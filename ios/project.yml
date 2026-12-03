@@ -31,6 +31,12 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # App Store Connect가 iPad 멀티태스킹 때문에 네 방향을 모두 요구한다(오류 90474, 2026-12-03)
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         FeedBaseURL: https://didgmltmd.github.io/trend-radar/
         CFBundleURLTypes:
           - CFBundleURLName: com.didgmltmd.trendradar
