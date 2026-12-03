@@ -1,0 +1,34 @@
+name: iOS 빌드 확인
+
+# 서명 없이 시뮬레이터용으로 컴파일만 한다. 맥이 없으니 Swift 코드가 맞는지는 여기서만 알 수 있다.
+# 공개 저장소라 맥 러너도 사용 시간이 들지 않는다.
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios-build.yml"]
+  pull_request:
+    paths: ["ios/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: 시뮬레이터용 빌드
+        run: |
+          xcodebuild -project TrendRadar.xcodeproj -scheme TrendRadar -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build \
+            | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*(deprecated|unused)|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"

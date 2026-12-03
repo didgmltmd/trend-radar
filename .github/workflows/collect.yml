@@ -1,0 +1,49 @@
+name: 트렌드 수집
+
+# 세 시간마다 공개 출처를 읽어 gh-pages 브랜치의 feed.json과 history/를 고친다.
+# 공개 저장소라 리눅스 러너 사용 시간은 들지 않는다. 모델·유료 API는 부르지 않는다.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 수집
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python code/collector/collect.py --out pages
+      - name: gh-pages에 올리기
+        working-directory: pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -q -m "data: 트렌드 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          # 이 PC의 브리핑 올리기와 겹치면 받아서 다시 올린다
+          for i in 1 2 3; do
+            git push -q origin HEAD:gh-pages && exit 0
+            git pull -q --rebase origin gh-pages
+          done
+          exit 1
