@@ -1,7 +1,7 @@
-__pycache__/
+*.p8
 *.pyc
+.DS_Store
+.env
+__pycache__/
 ios/*.xcodeproj/
 ios/build/
-.DS_Store
-*.p8
-.env

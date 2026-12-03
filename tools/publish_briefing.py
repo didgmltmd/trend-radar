@@ -10,17 +10,16 @@
 """
 
 import argparse
-import base64
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pages import put  # noqa: E402
+
 BRIEFING_DIR = Path(r"D:\orca\vault\_work\briefing")
-REPO = "didgmltmd/trend-radar"
-BRANCH = "gh-pages"
 PRIVATE_LABELS = ("왜 나한테",)  # 공개하지 않는 줄
 URL_RE = re.compile(r"https?://[^\s\]\)>,]+")
 
@@ -120,32 +119,6 @@ def parse(md):
             if text.startswith("- "):
                 out["unchecked"].append(strip_md(text[2:]))
     return out
-
-
-def gh(*args, input_=None):
-    r = subprocess.run(["gh", *args], input=input_, capture_output=True, text=True, encoding="utf-8")
-    return r.returncode, r.stdout, r.stderr
-
-
-def current(path):
-    code, out, _ = gh("api", f"repos/{REPO}/contents/{path}?ref={BRANCH}")
-    if code != 0:
-        return None, None
-    d = json.loads(out)
-    return d["sha"], base64.b64decode(d["content"]).decode("utf-8")
-
-
-def put(path, text, message):
-    sha, old = current(path)
-    if old == text:
-        return False
-    body = {"message": message, "branch": BRANCH, "content": base64.b64encode(text.encode("utf-8")).decode()}
-    if sha:
-        body["sha"] = sha
-    code, _, err = gh("api", "-X", "PUT", f"repos/{REPO}/contents/{path}", "--input", "-", input_=json.dumps(body))
-    if code != 0:
-        raise RuntimeError(f"{path} 올리기 실패: {err.strip()[:300]}")
-    return True
 
 
 def main():

@@ -65,8 +65,9 @@ struct HotWidget: Widget {
                 .containerBackground(for: .widget) { WidgetBackground() }
         }
         .configurationDisplayName("지금 뜨는 기술")
-        .description("GitHub·Hacker News·Hugging Face에서 지금 관심이 몰리는 것과 주제 추세")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
+        .description("지금 관심이 몰리는 기술과 한 줄 설명")
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge,
+                            .accessoryRectangular, .accessoryInline])
     }
 }
 
@@ -78,6 +79,6 @@ struct BriefingWidget: Widget {
         }
         .configurationDisplayName("오늘의 세 줄")
         .description("매일 아침 정리한 기술 브리핑의 핵심 세 줄")
-        .supportedFamilies([.systemMedium, .systemLarge])
+        .supportedFamilies([.systemMedium, .systemLarge, .systemExtraLarge])
     }
 }

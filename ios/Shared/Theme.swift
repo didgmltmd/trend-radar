@@ -24,6 +24,10 @@ extension SourceStyle {
         case "hf-models": return Color(red: 1.0, green: 0.74, blue: 0.0)
         case "papers": return Color(red: 0.58, green: 0.45, blue: 0.98)
         case "releases": return Color(red: 0.20, green: 0.78, blue: 0.45)
+        case "geeknews": return Color(red: 0.13, green: 0.55, blue: 0.95)
+        case "lobsters": return Color(red: 0.75, green: 0.15, blue: 0.15)
+        case "producthunt": return Color(red: 0.85, green: 0.33, blue: 0.20)
+        case "announcements": return Color(red: 0.0, green: 0.62, blue: 0.62)
         default: return .gray
         }
     }
@@ -35,6 +39,10 @@ extension SourceStyle {
         case "hf-models": return "HF"
         case "papers": return "논문"
         case "releases": return "릴리스"
+        case "geeknews": return "GeekNews"
+        case "lobsters": return "Lobsters"
+        case "producthunt": return "PH"
+        case "announcements": return "발표"
         default: return source
         }
     }
@@ -98,7 +106,15 @@ enum ItemText {
         }
         if item.source == "hackernews" { return "Hacker News · \(item.subtitle ?? "")" }
         if item.source == "papers" { return "Hugging Face 논문" }
+        if let p = item.publisher { return p }
         return item.subtitle ?? SourceStyle.label(item.source)
+    }
+
+    /// 한국어 한 줄 설명. 설명이 아직 없으면 원문 소개로.
+    static func oneLine(_ item: TrendItem, _ snap: Snapshot) -> String {
+        if let e = snap.explanation(item) { return e.oneLine }
+        if item.source == "geeknews", let s = item.subtitle, !s.isEmpty { return s }
+        return detail(item)
     }
 
     static func detail(_ item: TrendItem) -> String {

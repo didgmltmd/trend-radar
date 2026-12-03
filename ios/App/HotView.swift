@@ -37,13 +37,13 @@ struct HotView: View {
                         }
                     } else {
                         if let top = items.first {
-                            TopCard(item: top) { model.open(top.url) }
+                            TopCard(item: top) { model.show(top) }
                                 .appearIn(0)
                         }
                         Card(padding: 6) {
                             VStack(spacing: 0) {
                                 ForEach(Array(items.dropFirst().enumerated()), id: \.element.id) { i, item in
-                                    Button { model.open(item.url) } label: {
+                                    Button { model.show(item) } label: {
                                         TrendRow(rank: i + 2, item: item)
                                     }
                                     .buttonStyle(PressableStyle())
@@ -65,6 +65,8 @@ struct HotView: View {
                 }
                 .padding(.horizontal, Metrics.gutter)
                 .padding(.bottom, 40)
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
             }
             .background(Color(.systemGroupedBackground))
             .toolbar(.hidden, for: .navigationBar)
@@ -102,6 +104,7 @@ struct HotView: View {
 
 /// 1위: 화면의 주인공
 struct TopCard: View {
+    @EnvironmentObject private var model: AppModel
     let item: TrendItem
     let open: () -> Void
 
@@ -125,7 +128,7 @@ struct TopCard: View {
                         .font(.system(size: 24, weight: .heavy))
                         .foregroundStyle(.white)
                         .lineLimit(2)
-                    Text(ItemText.detail(item))
+                    Text(ItemText.oneLine(item, model.snapshot))
                         .font(.system(size: 14))
                         .foregroundStyle(.white.opacity(0.7))
                         .lineLimit(2)
@@ -145,6 +148,7 @@ struct TopCard: View {
 }
 
 struct TrendRow: View {
+    @EnvironmentObject private var model: AppModel
     let rank: Int
     let item: TrendItem
 
@@ -163,7 +167,7 @@ struct TrendRow: View {
                         .lineLimit(1)
                     if item.isNew == true { NewTag() }
                 }
-                Text(ItemText.sub(item))
+                Text(ItemText.oneLine(item, model.snapshot))
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

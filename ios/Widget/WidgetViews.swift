@@ -23,6 +23,7 @@ struct HotWidgetView: View {
             switch family {
             case .systemSmall: small
             case .systemLarge: large
+            case .systemExtraLarge: extraLarge
             case .accessoryRectangular: rectangular
             case .accessoryInline: Text("지금 뜨는 · " + ItemText.title(hot[0]))
             default: medium
@@ -60,7 +61,7 @@ struct HotWidgetView: View {
             VStack(spacing: 0) {
                 ForEach(Array(hot.prefix(3).enumerated()), id: \.element.id) { i, item in
                     Link(destination: DeepLink.open(item.url)) {
-                        HotLine(item: item, titleSize: 15)
+                        HotLine(item: item, line: ItemText.oneLine(item, entry.snapshot), titleSize: 15)
                     }
                     .frame(maxHeight: .infinity)
                     if i < 2 { Rectangle().fill(.white.opacity(0.1)).frame(height: 0.5) }
@@ -83,7 +84,7 @@ struct HotWidgetView: View {
                             .font(.system(size: 19, weight: .heavy))
                             .foregroundStyle(.white)
                             .lineLimit(1)
-                        Text(ItemText.detail(top))
+                        Text(ItemText.oneLine(top, entry.snapshot))
                             .font(.system(size: 12))
                             .foregroundStyle(.white.opacity(0.7))
                             .lineLimit(2)
@@ -98,7 +99,7 @@ struct HotWidgetView: View {
             VStack(spacing: 0) {
                 ForEach(Array(hot.dropFirst().prefix(4).enumerated()), id: \.element.id) { i, item in
                     Link(destination: DeepLink.open(item.url)) {
-                        HotLine(item: item, titleSize: 14)
+                        HotLine(item: item, line: ItemText.oneLine(item, entry.snapshot), titleSize: 14)
                     }
                     .frame(maxHeight: .infinity)
                     if i < 3 { Rectangle().fill(.white.opacity(0.1)).frame(height: 0.5) }
@@ -106,6 +107,63 @@ struct HotWidgetView: View {
             }
             TopicStrip(topics: Array((entry.snapshot.feed?.topics ?? []).prefix(3)))
                 .padding(.top, 8)
+        }
+    }
+
+    // 아이패드 가로 4칸: 왼쪽은 1위를 설명과 함께 크게, 오른쪽은 2~6위
+    private var extraLarge: some View {
+        let top = hot[0]
+        let ex = entry.snapshot.explanation(top)
+        return VStack(alignment: .leading, spacing: 0) {
+            WidgetHeader(title: "지금 뜨는 기술", snapshot: entry.snapshot, showTime: true)
+                .padding(.bottom, 12)
+            HStack(alignment: .top, spacing: 16) {
+                Link(destination: DeepLink.open(top.url)) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 10) {
+                            SourceBadge(source: top.source, size: 34)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(ItemText.title(top))
+                                    .font(.system(size: 20, weight: .heavy))
+                                    .foregroundStyle(.white)
+                                    .lineLimit(1)
+                                Text(MetricText.compact(top))
+                                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                                    .foregroundStyle(Brand.soft)
+                            }
+                        }
+                        Text(ex?.oneLine ?? ItemText.detail(top))
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(.white)
+                            .lineLimit(2)
+                        if let what = ex?.what {
+                            Text(what)
+                                .font(.system(size: 12))
+                                .foregroundStyle(.white.opacity(0.75))
+                                .lineLimit(4)
+                        }
+                        if let hotWhy = ex?.whyHot {
+                            Label { Text(hotWhy).lineLimit(2) } icon: { Image(systemName: "flame.fill") }
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(Brand.soft)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+                VStack(spacing: 0) {
+                    ForEach(Array(hot.dropFirst().prefix(5).enumerated()), id: \.element.id) { i, item in
+                        Link(destination: DeepLink.open(item.url)) {
+                            HotLine(item: item, line: ItemText.oneLine(item, entry.snapshot), titleSize: 14)
+                        }
+                        .frame(maxHeight: .infinity)
+                        if i < 4 { Rectangle().fill(.white.opacity(0.1)).frame(height: 0.5) }
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
         }
     }
 
@@ -127,6 +185,7 @@ struct HotWidgetView: View {
 /// 위젯 한 줄: 출처 표시 · 제목/보조 · 지표
 struct HotLine: View {
     let item: TrendItem
+    var line: String
     var titleSize: CGFloat = 15
 
     var body: some View {
@@ -146,9 +205,9 @@ struct HotLine: View {
                             .background(Brand.soft, in: Capsule())
                     }
                 }
-                Text(ItemText.sub(item))
-                    .font(.system(size: titleSize - 4, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.6))
+                Text(line)
+                    .font(.system(size: titleSize - 3, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.68))
                     .lineLimit(1)
             }
             Spacer(minLength: 6)
@@ -170,7 +229,7 @@ struct BriefingWidgetView: View {
 
     var body: some View {
         if let b = entry.snapshot.briefing, !b.headline.isEmpty {
-            let big = family == .systemLarge
+            let big = family == .systemLarge || family == .systemExtraLarge
             VStack(alignment: .leading, spacing: 0) {
                 HStack(alignment: .firstTextBaseline) {
                     Label("오늘의 세 줄", systemImage: "sun.max.fill")

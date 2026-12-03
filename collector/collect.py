@@ -34,12 +34,31 @@ GITHUB_TRENDING = [
     ("rust", "https://github.com/trending/rust?since=daily"),
 ]
 RELEASE_REPOS = ["anthropics/claude-code", "openai/codex", "ollama/ollama", "tauri-apps/tauri"]
+# 새 기술 발표를 놓치지 않으려고 더한 글 목록(RSS/Atom). 최근 FRESH_HOURS 안의 글만 쓴다.
+FRESH_HOURS = 48
+FEEDS = {
+    "geeknews": [("GeekNews", "https://news.hada.io/rss/news")],
+    "lobsters": [("Lobsters", "https://lobste.rs/rss")],
+    "producthunt": [("Product Hunt", "https://www.producthunt.com/feed")],
+    "announcements": [
+        ("OpenAI", "https://openai.com/news/rss.xml"),
+        ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
+        ("Google 개발자 블로그", "https://developers.googleblog.com/feeds/posts/default"),
+        ("GitHub 변경 기록", "https://github.blog/changelog/feed/"),
+        ("Hugging Face 블로그", "https://huggingface.co/blog/feed.xml"),
+        ("Simon Willison", "https://simonwillison.net/atom/everything/"),
+    ],
+}
 SOURCE_LABELS = {
     "github": "GitHub Trending",
     "hackernews": "Hacker News",
     "hf-models": "Hugging Face 모델",
     "papers": "Hugging Face 논문",
     "releases": "주요 도구 릴리스",
+    "geeknews": "GeekNews",
+    "lobsters": "Lobsters",
+    "producthunt": "Product Hunt",
+    "announcements": "회사 공식 발표",
 }
 # 한 출처가 '지금 뜨는' 목록을 다 차지하지 않게 하는 출처별 무게와 최대 개수
 HOT_WEIGHT = {"github": 1.0, "hackernews": 1.0, "hf-models": 0.85, "papers": 0.7}
@@ -209,6 +228,74 @@ def collect_releases(token):
     return sorted(out, key=lambda x: x.get("publishedAt") or "", reverse=True)
 
 
+def parse_feed(xml_text):
+    """RSS 2.0과 Atom을 모두 읽어 (제목, 링크, 요약, 날짜) 목록으로."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+
+    root = ET.fromstring(xml_text.encode("utf-8"))
+    out = []
+
+    def local(tag):
+        return tag.rsplit("}", 1)[-1]
+
+    for el in root.iter():
+        if local(el.tag) not in ("item", "entry"):
+            continue
+        d = {"title": "", "link": "", "summary": "", "date": None}
+        for c in el:
+            name = local(c.tag)
+            if name == "title":
+                d["title"] = clean(c.text or "")
+            elif name == "link":
+                href = c.get("href")
+                if href and c.get("rel", "alternate") == "alternate":
+                    d["link"] = href
+                elif not href and c.text:
+                    d["link"] = c.text.strip()
+            elif name in ("description", "summary", "content") and not d["summary"]:
+                d["summary"] = clean(c.text or "")
+            elif name in ("pubDate", "published", "updated", "date") and d["date"] is None and c.text:
+                t = c.text.strip()
+                try:
+                    d["date"] = dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
+                except ValueError:
+                    try:
+                        d["date"] = parsedate_to_datetime(t)
+                    except (TypeError, ValueError):
+                        pass
+        if d["title"] and d["link"]:
+            out.append(d)
+    return out
+
+
+def collect_feed_group(sid):
+    now = dt.datetime.now(dt.timezone.utc)
+    out, errors = [], []
+    for name, url in FEEDS[sid]:
+        try:
+            rows = parse_feed(fetch(url, accept="application/rss+xml, application/atom+xml, text/xml"))
+        except Exception as e:  # 묶음 안 한 곳이 실패해도 나머지는 쓴다
+            errors.append(f"{name}: {e}")
+            continue
+        for r in rows:
+            when = r["date"]
+            if when is None or when.tzinfo is None or (now - when).total_seconds() > FRESH_HOURS * 3600:
+                continue
+            link = re.sub(r"[?&]utm_[^&]+", "", r["link"]).rstrip("?&")
+            summary = r["summary"]
+            out.append(item(
+                sid, link, r["title"], link,
+                subtitle=(summary[:400] + "…") if len(summary) > 400 else summary,
+                value=None, metric=name,
+                extra={"publisher": name, "publishedAt": when.astimezone(KST).isoformat(timespec="minutes")},
+            ))
+    if not out and errors:
+        raise RuntimeError("; ".join(errors)[:300])
+    out.sort(key=lambda x: x["publishedAt"], reverse=True)
+    return out
+
+
 # ---------- 기록과 추세 ----------
 
 def load_history(out_dir, today):
@@ -313,7 +400,7 @@ def main():
     jobs = [
         ("github", collect_github), ("hackernews", collect_hackernews), ("hf-models", collect_hf_models),
         ("papers", collect_papers), ("releases", lambda: collect_releases(token)),
-    ]
+    ] + [(sid, (lambda sid=sid: collect_feed_group(sid))) for sid in FEEDS]
     for sid, fn in jobs:
         try:
             lists[sid] = fn()
@@ -328,7 +415,7 @@ def main():
         return 1
 
     hist = load_history(out_dir, today)
-    trend_items = [x for sid in ("github", "hackernews", "hf-models", "papers") for x in lists[sid]]
+    trend_items = [x for sid in ("github", "hackernews", "hf-models", "papers", *FEEDS) for x in lists[sid]]
     counts = topic_counts(trend_items)
 
     # 오늘 기록은 하루에 여러 번 덮어쓴다. 출처가 실패한 회차는 그 출처를 이전 값으로 둔다.
@@ -359,6 +446,8 @@ def main():
         "hfModels": lists["hf-models"][:20],
         "papers": lists["papers"][:15],
         "releases": lists["releases"],
+        # 새로 나온 것: 기사·발표 글을 최신순으로(점수가 없는 출처라 '지금 뜨는' 순위와 따로 둔다)
+        "fresh": sorted((x for sid in FEEDS for x in lists[sid]), key=lambda x: x["publishedAt"], reverse=True)[:40],
     }
     (out_dir / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"feed.json: 지금 뜨는 {len(feed['hot'])}개, 출처 "

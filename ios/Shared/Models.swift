@@ -16,6 +16,7 @@ struct Feed: Codable {
     var hfModels: [TrendItem]?
     var papers: [TrendItem]?
     var releases: [TrendItem]?
+    var fresh: [TrendItem]?
 }
 
 struct SourceStatus: Codable, Identifiable, Hashable {
@@ -42,6 +43,8 @@ struct TrendItem: Codable, Identifiable, Hashable {
     var publishedAt: String?
     var isNew: Bool?
     var streakDays: Int?
+    var publisher: String?
+    var comments: Int?
 }
 
 struct Topic: Codable, Identifiable, Hashable {
@@ -95,12 +98,36 @@ struct BriefingRepo: Codable, Hashable, Identifiable {
     var starsToday: String
 }
 
+/// 기술 설명(tools/explain.py가 원문을 근거로 만든다). 원문으로 알 수 없는 칸은 비어 있다.
+struct Explanation: Codable, Hashable {
+    var id: String
+    var name: String?
+    var oneLine: String
+    var what: String
+    var whyGood: String?
+    var whyHot: String?
+    var useCases: [String]?
+    var vsBefore: String?
+    var tryIt: String?
+    var url: String?
+    var generatedAt: String?
+}
+
+struct ExplainStore: Codable {
+    var version: Int
+    var items: [String: Explanation]
+    var updatedAt: String?
+}
+
 /// 앱과 위젯이 함께 쓰는 한 번 받아 온 결과. 받기에 실패하면 마지막으로 받은 것을 그대로 보여 준다.
 struct Snapshot: Codable {
     var feed: Feed?
     var briefing: Briefing?
+    var explain: ExplainStore?
     var fetchedAt: Date
     var failed: Bool
 
-    static let empty = Snapshot(feed: nil, briefing: nil, fetchedAt: .distantPast, failed: true)
+    static let empty = Snapshot(feed: nil, briefing: nil, explain: nil, fetchedAt: .distantPast, failed: true)
+
+    func explanation(_ item: TrendItem) -> Explanation? { explain?.items[item.id] }
 }

@@ -42,6 +42,8 @@ struct TopicsView: View {
                 }
                 .padding(.horizontal, Metrics.gutter)
                 .padding(.bottom, 40)
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
             }
             .background(Color(.systemGroupedBackground))
             .toolbar(.hidden, for: .navigationBar)
@@ -192,7 +194,7 @@ struct TopicDetail: View {
                     Card(padding: 6) {
                         VStack(spacing: 0) {
                             ForEach(Array(related.enumerated()), id: \.element.id) { i, item in
-                                Button { model.open(item.url) } label: { TrendRow(rank: i + 1, item: item) }
+                                Button { model.show(item) } label: { TrendRow(rank: i + 1, item: item) }
                                     .buttonStyle(PressableStyle())
                                 if i < related.count - 1 { Divider().padding(.leading, 62) }
                             }

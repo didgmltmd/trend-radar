@@ -39,6 +39,8 @@ struct TodayView: View {
                 }
                 .padding(.horizontal, Metrics.gutter)
                 .padding(.bottom, 40)
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
             }
             .background(Color(.systemGroupedBackground))
             .toolbar(.hidden, for: .navigationBar)

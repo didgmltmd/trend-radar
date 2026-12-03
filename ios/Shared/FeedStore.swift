@@ -9,7 +9,7 @@ enum FeedStore {
 
     private static var cacheURL: URL {
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-        return dir.appendingPathComponent("snapshot-v1.json")
+        return dir.appendingPathComponent("snapshot-v2.json")
     }
 
     private static let session: URLSession = {
@@ -29,14 +29,16 @@ enum FeedStore {
     static func load() async -> Snapshot {
         async let feed: Feed? = get("feed.json")
         async let briefing: Briefing? = get("briefing/latest.json")
-        let (f, b) = await (feed, briefing)
+        async let explain: ExplainStore? = get("explain.json")
+        let (f, b, e) = await (feed, briefing, explain)
         let old = cached()
         if f == nil && b == nil {
             var s = old ?? .empty
             s.failed = true
             return s
         }
-        let snap = Snapshot(feed: f ?? old?.feed, briefing: b ?? old?.briefing, fetchedAt: Date(), failed: f == nil)
+        let snap = Snapshot(feed: f ?? old?.feed, briefing: b ?? old?.briefing, explain: e ?? old?.explain,
+                            fetchedAt: Date(), failed: f == nil)
         if let data = try? encoder.encode(snap) {
             try? data.write(to: cacheURL, options: .atomic)
         }
@@ -66,6 +68,10 @@ enum SourceStyle {
         case "hf-models": return "HF 모델"
         case "papers": return "논문"
         case "releases": return "릴리스"
+        case "geeknews": return "GeekNews"
+        case "lobsters": return "Lobsters"
+        case "producthunt": return "Product Hunt"
+        case "announcements": return "공식 발표"
         default: return source
         }
     }
@@ -77,6 +83,10 @@ enum SourceStyle {
         case "hf-models": return "cube.fill"
         case "papers": return "doc.text.fill"
         case "releases": return "shippingbox.fill"
+        case "geeknews": return "newspaper.fill"
+        case "lobsters": return "bubble.left.and.bubble.right.fill"
+        case "producthunt": return "sparkles"
+        case "announcements": return "megaphone.fill"
         default: return "circle.fill"
         }
     }
