@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T12:07:22+09:00",
+ "generatedAt": "2026-12-03T12:15:37+09:00",
  "date": "2026-12-03",
  "historyDays": 1,
  "sources": [
@@ -50,7 +50,7 @@
     "security"
    ],
    "language": "Python",
-   "stars": 33291,
+   "stars": 33301,
    "lists": [
     "all",
     "python"
@@ -66,13 +66,13 @@
    "title": "NSA advises immediate transition to post-quantum cryptography",
    "subtitle": "nsa.gov",
    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-   "value": 1695,
-   "metric": "1,695점 · 댓글 883",
+   "value": 1702,
+   "metric": "1,702점 · 댓글 885",
    "topics": [
     "security"
    ],
    "discussUrl": "https://news.ycombinator.com/item?id=50730738",
-   "comments": 883,
+   "comments": 885,
    "kind": "front",
    "createdAt": "2026-12-02T15:52:27Z",
    "score": 1.0,
@@ -124,15 +124,15 @@
    "title": "baidu/Unlimited-SVG",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/baidu/Unlimited-SVG",
-   "value": 1146,
-   "metric": "좋아요 1,365",
+   "value": 1148,
+   "metric": "좋아요 1,367",
    "topics": [
     "llm"
    ],
-   "likes": 1365,
+   "likes": 1367,
    "downloads": 5610,
    "createdAt": "2026-11-25T03:40:42.000Z",
-   "score": 0.679,
+   "score": 0.68,
    "firstSeen": "2026-12-03",
    "streakDays": 1,
    "isNew": false
@@ -150,7 +150,7 @@
     "skills"
    ],
    "language": "Shell",
-   "stars": 331535,
+   "stars": 331539,
    "lists": [
     "all"
    ],
@@ -165,14 +165,14 @@
    "title": "Don't Trust People Who Talk Like This",
    "subtitle": "honest-broker.com",
    "url": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this",
-   "value": 932,
-   "metric": "932점 · 댓글 414",
+   "value": 934,
+   "metric": "934점 · 댓글 415",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50728302",
-   "comments": 414,
+   "comments": 415,
    "kind": "front",
    "createdAt": "2026-12-02T12:37:23Z",
-   "score": 0.55,
+   "score": 0.549,
    "firstSeen": "2026-12-03",
    "streakDays": 1,
    "isNew": false
@@ -183,15 +183,15 @@
    "title": "thinkingmachines/Inkling-2-Mini",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-   "value": 905,
-   "metric": "좋아요 3,905",
+   "value": 903,
+   "metric": "좋아요 3,906",
    "topics": [
     "llm"
    ],
-   "likes": 3905,
+   "likes": 3906,
    "downloads": 286752,
    "createdAt": "2026-11-17T00:26:57.000Z",
-   "score": 0.536,
+   "score": 0.535,
    "firstSeen": "2026-12-03",
    "streakDays": 1,
    "isNew": false
@@ -209,7 +209,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 215523,
+   "stars": 215530,
    "lists": [
     "all",
     "typescript"
@@ -231,7 +231,7 @@
     "coding-agents"
    ],
    "language": "HTML",
-   "stars": 77962,
+   "stars": 77964,
    "lists": [
     "all"
    ],
@@ -563,7 +563,7 @@
     "security"
    ],
    "language": "Python",
-   "stars": 33291,
+   "stars": 33301,
    "lists": [
     "all",
     "python"
@@ -582,7 +582,7 @@
     "skills"
    ],
    "language": "Shell",
-   "stars": 331535,
+   "stars": 331539,
    "lists": [
     "all"
    ]
@@ -600,7 +600,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 215523,
+   "stars": 215530,
    "lists": [
     "all",
     "typescript"
@@ -618,7 +618,7 @@
     "coding-agents"
    ],
    "language": "HTML",
-   "stars": 77962,
+   "stars": 77964,
    "lists": [
     "all"
    ]
@@ -636,7 +636,7 @@
     "local-ai"
    ],
    "language": "Python",
-   "stars": 21063,
+   "stars": 21067,
    "lists": [
     "all",
     "python"
@@ -652,7 +652,7 @@
    "metric": "오늘 +771★",
    "topics": [],
    "language": "Python",
-   "stars": 23635,
+   "stars": 23642,
    "lists": [
     "all",
     "python"
@@ -671,7 +671,7 @@
     "skills"
    ],
    "language": "Python",
-   "stars": 79658,
+   "stars": 79661,
    "lists": [
     "all",
     "python"
@@ -689,7 +689,7 @@
     "agents"
    ],
    "language": "Python",
-   "stars": 70044,
+   "stars": 70049,
    "lists": [
     "all",
     "python"
@@ -707,7 +707,7 @@
     "llm"
    ],
    "language": "Python",
-   "stars": 74889,
+   "stars": 74897,
    "lists": [
     "all",
     "python"
@@ -725,7 +725,7 @@
     "llm"
    ],
    "language": "Python",
-   "stars": 45112,
+   "stars": 45113,
    "lists": [
     "python"
    ]
@@ -743,7 +743,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 81801,
+   "stars": 81803,
    "lists": [
     "all",
     "typescript"
@@ -766,7 +766,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 15765,
+   "stars": 15768,
    "lists": [
     "all",
     "typescript"
@@ -787,7 +787,7 @@
     "security"
    ],
    "language": "Shell",
-   "stars": 10639,
+   "stars": 10641,
    "lists": [
     "all"
    ]
@@ -804,7 +804,7 @@
     "agents"
    ],
    "language": "Python",
-   "stars": 17653,
+   "stars": 17657,
    "lists": [
     "all",
     "python"
@@ -823,7 +823,7 @@
     "desktop"
    ],
    "language": "Rust",
-   "stars": 132831,
+   "stars": 132837,
    "lists": [
     "rust"
    ]
@@ -861,7 +861,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 21134,
+   "stars": 21137,
    "lists": [
     "all",
     "typescript"
@@ -882,7 +882,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 125323,
+   "stars": 125328,
    "lists": [
     "typescript"
    ]
@@ -897,7 +897,7 @@
    "metric": "오늘 +206★",
    "topics": [],
    "language": "Python",
-   "stars": 153532,
+   "stars": 153534,
    "lists": [
     "python"
    ]
@@ -912,7 +912,7 @@
    "metric": "오늘 +191★",
    "topics": [],
    "language": "Python",
-   "stars": 199526,
+   "stars": 199528,
    "lists": [
     "python"
    ]
@@ -944,7 +944,7 @@
    "metric": "오늘 +157★",
    "topics": [],
    "language": "C++",
-   "stars": 13625,
+   "stars": 13626,
    "lists": [
     "all"
    ]
@@ -962,7 +962,7 @@
     "skills"
    ],
    "language": "Python",
-   "stars": 59435,
+   "stars": 59436,
    "lists": [
     "python"
    ]
@@ -995,7 +995,7 @@
    "metric": "오늘 +132★",
    "topics": [],
    "language": "C",
-   "stars": 34262,
+   "stars": 34263,
    "lists": [
     "all"
    ]
@@ -1008,13 +1008,13 @@
    "title": "NSA advises immediate transition to post-quantum cryptography",
    "subtitle": "nsa.gov",
    "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-   "value": 1695,
-   "metric": "1,695점 · 댓글 883",
+   "value": 1702,
+   "metric": "1,702점 · 댓글 885",
    "topics": [
     "security"
    ],
    "discussUrl": "https://news.ycombinator.com/item?id=50730738",
-   "comments": 883,
+   "comments": 885,
    "kind": "front",
    "createdAt": "2026-12-02T15:52:27Z"
   },
@@ -1024,11 +1024,11 @@
    "title": "Don't Trust People Who Talk Like This",
    "subtitle": "honest-broker.com",
    "url": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this",
-   "value": 932,
-   "metric": "932점 · 댓글 414",
+   "value": 934,
+   "metric": "934점 · 댓글 415",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50728302",
-   "comments": 414,
+   "comments": 415,
    "kind": "front",
    "createdAt": "2026-12-02T12:37:23Z"
   },
@@ -1038,11 +1038,11 @@
    "title": "What to Make of the NSA Advisory",
    "subtitle": "words.filippo.io",
    "url": "https://words.filippo.io/nsa-advisory/",
-   "value": 606,
-   "metric": "606점 · 댓글 183",
+   "value": 608,
+   "metric": "608점 · 댓글 186",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50734452",
-   "comments": 183,
+   "comments": 186,
    "kind": "front",
    "createdAt": "2026-12-02T19:24:41Z"
   },
@@ -1052,11 +1052,11 @@
    "title": "Anthropic and OpenAI should release their secret internal models",
    "subtitle": "dwarkesh.com",
    "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
-   "value": 570,
-   "metric": "570점 · 댓글 376",
+   "value": 579,
+   "metric": "579점 · 댓글 377",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50735572",
-   "comments": 376,
+   "comments": 377,
    "kind": "front",
    "createdAt": "2026-12-02T20:28:54Z"
   },
@@ -1066,11 +1066,11 @@
    "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
    "subtitle": "lists.zx2c4.com",
    "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-   "value": 516,
-   "metric": "516점 · 댓글 123",
+   "value": 517,
+   "metric": "517점 · 댓글 127",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50736464",
-   "comments": 123,
+   "comments": 127,
    "kind": "front",
    "createdAt": "2026-12-02T21:26:00Z"
   },
@@ -1080,11 +1080,11 @@
    "title": "The end of freelance web development",
    "subtitle": "marcarea.com",
    "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
-   "value": 384,
-   "metric": "384점 · 댓글 348",
+   "value": 386,
+   "metric": "386점 · 댓글 355",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50732864",
-   "comments": 348,
+   "comments": 355,
    "kind": "front",
    "createdAt": "2026-12-02T18:00:41Z"
   },
@@ -1094,13 +1094,13 @@
    "title": "Nvidia partners with SpaceX to launch datacenters into space",
    "subtitle": "nextplatform.com",
    "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
-   "value": 338,
-   "metric": "338점 · 댓글 998",
+   "value": 342,
+   "metric": "342점 · 댓글 1,008",
    "topics": [
     "hardware"
    ],
    "discussUrl": "https://news.ycombinator.com/item?id=50730556",
-   "comments": 998,
+   "comments": 1008,
    "kind": "front",
    "createdAt": "2026-12-02T15:41:51Z"
   },
@@ -1110,29 +1110,13 @@
    "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
    "subtitle": "gamemaker.io",
    "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
-   "value": 207,
-   "metric": "207점 · 댓글 214",
+   "value": 208,
+   "metric": "208점 · 댓글 215",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50729675",
-   "comments": 214,
+   "comments": 215,
    "kind": "front",
    "createdAt": "2026-12-02T14:48:05Z"
-  },
-  {
-   "id": "hackernews:50734745",
-   "source": "hackernews",
-   "title": "OpenSSH Post-Quantum Cryptography",
-   "subtitle": "openssh.org",
-   "url": "https://www.openssh.org/pq.html",
-   "value": 190,
-   "metric": "190점 · 댓글 19",
-   "topics": [
-    "security"
-   ],
-   "discussUrl": "https://news.ycombinator.com/item?id=50734745",
-   "comments": 19,
-   "kind": "front",
-   "createdAt": "2026-12-02T19:42:32Z"
   },
   {
    "id": "hackernews:50733552",
@@ -1140,8 +1124,8 @@
    "title": "Amber Eye: a Slay the Spire engine approaching top-level play",
    "subtitle": "8e9f.github.io",
    "url": "https://8e9f.github.io/amber_eye/",
-   "value": 188,
-   "metric": "188점 · 댓글 91",
+   "value": 193,
+   "metric": "193점 · 댓글 91",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50733552",
    "comments": 91,
@@ -1149,13 +1133,29 @@
    "createdAt": "2026-12-02T18:38:35Z"
   },
   {
+   "id": "hackernews:50734745",
+   "source": "hackernews",
+   "title": "OpenSSH Post-Quantum Cryptography",
+   "subtitle": "openssh.org",
+   "url": "https://www.openssh.org/pq.html",
+   "value": 192,
+   "metric": "192점 · 댓글 21",
+   "topics": [
+    "security"
+   ],
+   "discussUrl": "https://news.ycombinator.com/item?id=50734745",
+   "comments": 21,
+   "kind": "front",
+   "createdAt": "2026-12-02T19:42:32Z"
+  },
+  {
    "id": "hackernews:50733624",
    "source": "hackernews",
    "title": "Zig gets improved float parser/formatter",
    "subtitle": "codeberg.org",
    "url": "https://codeberg.org/ziglang/zig/pulls/37793",
-   "value": 179,
-   "metric": "179점 · 댓글 46",
+   "value": 181,
+   "metric": "181점 · 댓글 46",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50733624",
    "comments": 46,
@@ -1183,10 +1183,10 @@
    "subtitle": "github.com",
    "url": "https://github.com/laravel/go",
    "value": 167,
-   "metric": "167점 · 댓글 129",
+   "metric": "167점 · 댓글 132",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50733083",
-   "comments": 129,
+   "comments": 132,
    "kind": "front",
    "createdAt": "2026-12-02T18:16:11Z"
   },
@@ -1196,11 +1196,11 @@
    "title": "The Michigan Left is a clever highway fix for cutting left-turn crashes",
    "subtitle": "jalopnik.com",
    "url": "https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/",
-   "value": 157,
-   "metric": "157점 · 댓글 196",
+   "value": 159,
+   "metric": "159점 · 댓글 201",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50719276",
-   "comments": 196,
+   "comments": 201,
    "kind": "front",
    "createdAt": "2026-12-01T18:52:27Z"
   },
@@ -1210,11 +1210,11 @@
    "title": "B.C. home suspected of hosting North Korean 'laptop farm' raided by RCMP",
    "subtitle": "cbc.ca",
    "url": "https://www.cbc.ca/news/canada/north-korea-remote-workers-home-raid-9.7432396",
-   "value": 154,
-   "metric": "154점 · 댓글 157",
+   "value": 155,
+   "metric": "155점 · 댓글 158",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50731512",
-   "comments": 157,
+   "comments": 158,
    "kind": "front",
    "createdAt": "2026-12-02T16:35:22Z"
   },
@@ -1224,8 +1224,8 @@
    "title": "Subminute CI",
    "subtitle": "engineering.moab.com",
    "url": "https://engineering.moab.com/posts/subminute-ci/",
-   "value": 135,
-   "metric": "135점 · 댓글 53",
+   "value": 137,
+   "metric": "137점 · 댓글 53",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50732761",
    "comments": 53,
@@ -1238,11 +1238,11 @@
    "title": "AI adoption is an org design problem",
    "subtitle": "cottageindustry.ai",
    "url": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
-   "value": 132,
-   "metric": "132점 · 댓글 107",
+   "value": 133,
+   "metric": "133점 · 댓글 108",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50733215",
-   "comments": 107,
+   "comments": 108,
    "kind": "front",
    "createdAt": "2026-12-02T18:22:32Z"
   },
@@ -1252,8 +1252,8 @@
    "title": "Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU",
    "subtitle": "pryzmera.com",
    "url": "https://pryzmera.com/",
-   "value": 122,
-   "metric": "122점 · 댓글 53",
+   "value": 123,
+   "metric": "123점 · 댓글 53",
    "topics": [
     "hardware"
    ],
@@ -1269,10 +1269,10 @@
    "subtitle": "irl.meta.com",
    "url": "https://irl.meta.com/",
    "value": 108,
-   "metric": "108점 · 댓글 113",
+   "metric": "108점 · 댓글 115",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50732953",
-   "comments": 113,
+   "comments": 115,
    "kind": "front",
    "createdAt": "2026-12-02T18:07:08Z"
   },
@@ -1282,8 +1282,8 @@
    "title": "Finding faster quantum algorithms with agents and formal verification",
    "subtitle": "deepmind.google",
    "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
-   "value": 107,
-   "metric": "107점 · 댓글 20",
+   "value": 108,
+   "metric": "108점 · 댓글 20",
    "topics": [
     "agents"
    ],
@@ -1298,8 +1298,8 @@
    "title": "Truss: A programming language optimized for agent-written software",
    "subtitle": "github.com",
    "url": "https://github.com/finiteloop/truss",
-   "value": 103,
-   "metric": "103점 · 댓글 76",
+   "value": 104,
+   "metric": "104점 · 댓글 76",
    "topics": [
     "agents"
    ],
@@ -1314,11 +1314,11 @@
    "title": "After a year of tinkering, my factory is finally running smoothly",
    "subtitle": "twitter.com",
    "url": "https://twitter.com/Steve_Yegge/status/2127977854944288923",
-   "value": 98,
-   "metric": "98점 · 댓글 169",
+   "value": 100,
+   "metric": "100점 · 댓글 173",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50736864",
-   "comments": 169,
+   "comments": 173,
    "kind": "front",
    "createdAt": "2026-12-02T21:52:43Z"
   },
@@ -1328,8 +1328,8 @@
    "title": "Kagi Us-East4 Outage",
    "subtitle": "status.kagi.com",
    "url": "https://status.kagi.com/cmx6g51q90c2t1bp7gdhw9x95",
-   "value": 96,
-   "metric": "96점 · 댓글 26",
+   "value": 97,
+   "metric": "97점 · 댓글 26",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50733106",
    "comments": 26,
@@ -1342,11 +1342,11 @@
    "title": "Ask HN: Who wants to be hired? (December 2026)",
    "subtitle": "news.ycombinator.com",
    "url": "https://news.ycombinator.com/item?id=50716605",
-   "value": 89,
-   "metric": "89점 · 댓글 460",
+   "value": 90,
+   "metric": "90점 · 댓글 461",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50716605",
-   "comments": 460,
+   "comments": 461,
    "kind": "front",
    "createdAt": "2026-12-01T16:01:40Z"
   },
@@ -1357,12 +1357,12 @@
    "subtitle": "praveenperera.com",
    "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
    "value": 88,
-   "metric": "88점 · 댓글 13",
+   "metric": "88점 · 댓글 14",
    "topics": [
     "hardware"
    ],
    "discussUrl": "https://news.ycombinator.com/item?id=50730725",
-   "comments": 13,
+   "comments": 14,
    "kind": "show",
    "createdAt": "2026-12-02T15:51:19Z"
   }
@@ -1390,12 +1390,12 @@
    "title": "baidu/Unlimited-SVG",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/baidu/Unlimited-SVG",
-   "value": 1146,
-   "metric": "좋아요 1,365",
+   "value": 1148,
+   "metric": "좋아요 1,367",
    "topics": [
     "llm"
    ],
-   "likes": 1365,
+   "likes": 1367,
    "downloads": 5610,
    "createdAt": "2026-11-25T03:40:42.000Z"
   },
@@ -1405,12 +1405,12 @@
    "title": "thinkingmachines/Inkling-2-Mini",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-   "value": 905,
-   "metric": "좋아요 3,905",
+   "value": 903,
+   "metric": "좋아요 3,906",
    "topics": [
     "llm"
    ],
-   "likes": 3905,
+   "likes": 3906,
    "downloads": 286752,
    "createdAt": "2026-11-17T00:26:57.000Z"
   },
@@ -1420,7 +1420,7 @@
    "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
    "subtitle": "text-generation",
    "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-   "value": 649,
+   "value": 648,
    "metric": "좋아요 1,084",
    "topics": [
     "agents",
@@ -1470,10 +1470,10 @@
    "title": "SulphurAI/Sulphur-3",
    "subtitle": "",
    "url": "https://huggingface.co/SulphurAI/Sulphur-3",
-   "value": 384,
-   "metric": "좋아요 1,342",
+   "value": 383,
+   "metric": "좋아요 1,343",
    "topics": [],
-   "likes": 1342,
+   "likes": 1343,
    "downloads": 1105896,
    "createdAt": "2026-10-31T20:31:01.000Z"
   },
@@ -1484,12 +1484,12 @@
    "subtitle": "image-to-video",
    "url": "https://huggingface.co/Lightricks/LTX-2.5",
    "value": 357,
-   "metric": "좋아요 13,783",
+   "metric": "좋아요 13,784",
    "topics": [
     "vision",
     "research"
    ],
-   "likes": 13783,
+   "likes": 13784,
    "downloads": 3059203,
    "createdAt": "2026-07-23T07:55:24.000Z"
   },
@@ -1499,7 +1499,7 @@
    "title": "unsloth/Inkling-2-Mini-GGUF",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
-   "value": 344,
+   "value": 343,
    "metric": "좋아요 1,706",
    "topics": [
     "llm",
@@ -1627,9 +1627,9 @@
    "subtitle": "",
    "url": "https://huggingface.co/facebook/sam-3d-body-dinov3",
    "value": 198,
-   "metric": "좋아요 2,201",
+   "metric": "좋아요 2,202",
    "topics": [],
-   "likes": 2201,
+   "likes": 2202,
    "downloads": 24957,
    "createdAt": "2025-11-17T18:44:24.000Z"
   },
@@ -1639,7 +1639,7 @@
    "title": "sand-ai/MAGI-2-preview",
    "subtitle": "image-text-to-video",
    "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
-   "value": 196,
+   "value": 193,
    "metric": "좋아요 427",
    "topics": [
     "vision"
@@ -1664,20 +1664,20 @@
    "createdAt": "2026-11-03T21:44:40.000Z"
   },
   {
-   "id": "hf-models:strata-engine/Inkling-2-Mini-Strata",
+   "id": "hf-models:AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "source": "hf-models",
-   "title": "strata-engine/Inkling-2-Mini-Strata",
+   "title": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
    "subtitle": "image-text-to-text",
-   "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
-   "value": 159,
-   "metric": "좋아요 334",
+   "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+   "value": 158.2,
+   "metric": "좋아요 1,066",
    "topics": [
     "llm",
     "local-ai"
    ],
-   "likes": 334,
-   "downloads": 6709,
-   "createdAt": "2026-11-21T18:46:06.000Z"
+   "likes": 1066,
+   "downloads": 1903528,
+   "createdAt": "2026-11-20T20:42:23.000Z"
   }
  ],
  "papers": [
@@ -1738,6 +1738,21 @@
    "publishedAt": "2026-11-18T00:00:00.000Z"
   },
   {
+   "id": "papers:2612.01413",
+   "source": "papers",
+   "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
+   "subtitle": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can buil…",
+   "url": "https://huggingface.co/papers/2612.01413",
+   "value": 11,
+   "metric": "추천 11",
+   "topics": [
+    "llm",
+    "research"
+   ],
+   "githubRepo": "https://github.com/OpenDCAI/GameFactory-3A",
+   "publishedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
    "id": "papers:2612.00750",
    "source": "papers",
    "title": "Agentic Group Evolution For Frontier Scientific Discovery",
@@ -1779,21 +1794,6 @@
    ],
    "githubRepo": null,
    "publishedAt": "2026-11-26T00:00:00.000Z"
-  },
-  {
-   "id": "papers:2612.01413",
-   "source": "papers",
-   "title": "3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities",
-   "subtitle": "Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can buil…",
-   "url": "https://huggingface.co/papers/2612.01413",
-   "value": 10,
-   "metric": "추천 10",
-   "topics": [
-    "llm",
-    "research"
-   ],
-   "githubRepo": "https://github.com/OpenDCAI/GameFactory-3A",
-   "publishedAt": "2026-12-01T00:00:00.000Z"
   },
   {
    "id": "papers:2612.00215",
