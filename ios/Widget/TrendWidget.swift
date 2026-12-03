@@ -34,6 +34,22 @@ struct TrendProvider: TimelineProvider {
     }
 }
 
+/// 위젯 배경: 남색 면에 레이더 고리를 오른쪽 위에 아주 옅게. 글자보다 눈에 띄지 않게 둔다.
+struct WidgetBackground: View {
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            Brand.gradient
+            ZStack {
+                ForEach([60.0, 110.0, 160.0], id: \.self) { r in
+                    Circle().stroke(.white.opacity(0.06), lineWidth: 1).frame(width: r * 2, height: r * 2)
+                }
+                Circle().fill(Brand.glow.opacity(0.35)).frame(width: 90, height: 90).blur(radius: 40)
+            }
+            .offset(x: 70, y: -70)
+        }
+    }
+}
+
 @main
 struct TrendWidgetBundle: WidgetBundle {
     var body: some Widget {
@@ -46,7 +62,7 @@ struct HotWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "HotWidget", provider: TrendProvider()) { entry in
             HotWidgetView(entry: entry)
-                .containerBackground(.fill.tertiary, for: .widget)
+                .containerBackground(for: .widget) { WidgetBackground() }
         }
         .configurationDisplayName("지금 뜨는 기술")
         .description("GitHub·Hacker News·Hugging Face에서 지금 관심이 몰리는 것과 주제 추세")
@@ -58,7 +74,7 @@ struct BriefingWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "BriefingWidget", provider: TrendProvider()) { entry in
             BriefingWidgetView(entry: entry)
-                .containerBackground(.fill.tertiary, for: .widget)
+                .containerBackground(for: .widget) { WidgetBackground() }
         }
         .configurationDisplayName("오늘의 세 줄")
         .description("매일 아침 정리한 기술 브리핑의 핵심 세 줄")
