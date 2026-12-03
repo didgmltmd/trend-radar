@@ -32,7 +32,7 @@
 
 ## 검사
 
-- 수집기: `python -X utf8 collector/collect.py --out <임시 폴더>` 가 다섯 출처를 ok로 내야 한다.
+- 수집기: `python -X utf8 collector/collect.py --out <임시 폴더>` 가 아홉 출처를 모두 ok로 내야 한다.
 - 브리핑 변환: `python -X utf8 tools/publish_briefing.py --dry-run` 결과에 '왜 나한테'가 없어야 한다.
 - iOS: `main`에 `ios/**`를 올리면 Actions 'iOS 빌드 확인'(시뮬레이터 빌드, 서명 없음)이 돈다. 통과해야 올린 것이다.
 
