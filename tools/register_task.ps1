@@ -10,9 +10,9 @@ $script = Join-Path $PSScriptRoot 'publish_briefing.py'
 $log = Join-Path $env:LOCALAPPDATA 'trend-radar\publish.log'
 New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
 
-$cmd = "& '$python' -X utf8 '$script' *>> '$log'"
-$action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument "-NoProfile -WindowStyle Hidden -Command `"$cmd`""
+# cmd로 돌려 파이썬의 UTF-8 출력을 그대로 기록한다(PowerShell 5로 넘기면 한글이 깨진다)
+$action = New-ScheduledTaskAction -Execute 'cmd.exe' `
+    -Argument "/c `"`"$python`" -X utf8 `"$script`" >> `"$log`" 2>&1`""
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Date.AddHours(9).AddMinutes(30) `
     -RepetitionInterval (New-TimeSpan -Hours 1)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 5) `
