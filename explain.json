@@ -1911,7 +1911,148 @@
    "url": "https://huggingface.co/papers/2612.05439",
    "generatedAt": "2026-12-04T23:31+09:00",
    "basis": []
+  },
+  "hackernews:50756729": {
+   "name": "Chrome의 ECDSA P-256 신뢰 중단",
+   "oneLine": "Chrome이 ECDSA P-256 기반 CA 키를 더 이상 신뢰하지 않는 보안 정책",
+   "what": "Chrome이 ECDSA P-256(secp256r1)을 사용하는 인증 기관(CA) 키를 신뢰하지 않기로 결정했어요. 2027년 3월 15일부터 해당 키를 사용하는 사이트는 Chrome에서 전체 페이지 경고가 표시됩니다.",
+   "whyGood": "양자 내성 암호(PQC)로의 전환을 가속화하여 웹 트래픽을 더 안전하게 보호하기 위함이라고 해요.",
+   "whyHot": "Hacker News에서 453점을 받았고 댓글이 242개 달렸어요. 전환 기간이 너무 짧다는 의견과 Google이 표준을 무시하고 독단적으로 결정한다는 비판이 있어요.",
+   "useCases": [
+    "웹사이트 운영자의 인증서 교체",
+    "서버 키를 ECDSA P-256에서 다른 것으로 마이그레이션",
+    "X25519MLKEM768 하이브리드 키 합의 채택"
+   ],
+   "vsBefore": "기존 ECDSA P-256 CA 키를 사용하는 인증서를 신뢰했으나, 앞으로는 CNSA 1.0을 준수하거나 P-256을 사용하지 않는 CA의 인증서가 필요해요.",
+   "tryIt": null,
+   "id": "hackernews:50756729",
+   "source": "hackernews",
+   "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+   "generatedAt": "2026-12-05T04:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50759957": {
+   "name": "Online Form Data Collection",
+   "oneLine": "양식 제출 전 입력한 민감 정보가 광고 플랫폼으로 전송되는 현상",
+   "what": "사용자가 은행 계좌 신청서 등을 작성할 때, 'Submit' 버튼을 누르기 전이라도 입력한 이름, 이메일, SSN 등의 데이터가 해시 형태로 외부로 전송됩니다. 이 데이터는 X나 Reddit 같은 플랫폼의 호스트네임으로 전달됩니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 430점을 기록했으며, 은행이 제출 전 데이터를 보낸다는 점과 민감한 정보가 포함되었다는 점에 대해 매우 충격적이라는 반응이 있습니다.",
+   "useCases": [
+    "광고 플랫폼의 사용자 식별 및 맞춤형 광고 제공"
+   ],
+   "vsBefore": "해시 처리를 통해 익명화된다고 하지만, 플랫폼이 이미 사용자의 이메일을 알고 있다면 동일한 해시값을 비교해 사용자를 특정할 수 있습니다.",
+   "tryIt": null,
+   "id": "hackernews:50759957",
+   "source": "hackernews",
+   "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+   "generatedAt": "2026-12-05T04:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50760716": {
+   "name": "OpenAI 매출 부진 및 기술주 매도",
+   "oneLine": "OpenAI의 매출 목표 미달 소식에 따른 기술주 매도 현상",
+   "what": "ChatGPT를 만드는 OpenAI가 내부 매출 목표를 달성하지 못하고 있는 상황이에요. 최신 모델인 GPT-6.2의 데뷔가 부진하면서 9월 이후 매출 성장에 어려움을 겪고 있어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 173점을 받았고 댓글이 105개 달렸어요. 투자자들이 OpenAI의 성장성에 의문을 갖거나, AI 시장의 거품이 빠지는 신호로 보는 반응이 있어요.",
+   "useCases": [
+    "AI 산업의 건강 상태를 확인하는 지표",
+    "기술주 시장의 흐름 파악"
+   ],
+   "vsBefore": "이전에는 급격한 성장이 기대되었으나, 최근에는 매출 전망치가 예상보다 낮아지며 시장의 신뢰가 흔들리고 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50760716",
+   "source": "hackernews",
+   "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off",
+   "generatedAt": "2026-12-05T04:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50762368": {
+   "name": "CleanYourTV",
+   "oneLine": "Android/Google TV의 광고와 불필요한 앱을 제거하는 도구",
+   "what": "Android TV와 Google TV에서 광고와 불필요한 앱(bloatware)을 끄고, 깔끔한 런처로 교체해 줍니다. 루트 권한이 필요 없으며, 삭제 대신 비활성화 방식을 사용해 명령 하나로 원래 상태로 되돌릴 수 있습니다.",
+   "whyGood": "기존 앱을 삭제하지 않고 비활성화하며, 코딩 어시스턴트(Claude Code 등)를 이용해 TV를 찾아 설정을 진행할 수 있습니다.",
+   "whyHot": "Hacker News에서 141점을 받았으며, GitHub stars가 62,800개를 넘는 등 큰 관심을 받고 있습니다. 댓글에서는 사용 환경에서 매우 빠릿하게 작동한다는 반응이 있습니다.",
+   "useCases": [
+    "Android TV 광고 제거",
+    "Google TV 불필요한 앱 비활성화",
+    "깔끔한 홈 화면 런처 사용"
+   ],
+   "vsBefore": "만든 쪽은 광고와 불필요한 앱이 있는 기존 환경보다 더 깔끔한 환경을 제공한다고 해요.",
+   "tryIt": "git clone https://github.com/Gathin23/cleanyourtv",
+   "id": "hackernews:50762368",
+   "source": "hackernews",
+   "url": "https://cleanyour.tv",
+   "generatedAt": "2026-12-05T04:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50762625": {
+   "name": "Weavon",
+   "oneLine": "Pandoc을 대체하는 Rust 기반의 빠른 문서 변환 도구",
+   "what": "Markdown, HTML, Word, LaTeX 등 129개 포맷을 변환하는 도구예요. Rust로 작성되었으며 TeX 설치 없이도 PDF를 만들 수 있어요. 기존 Pandoc 스크립트를 그대로 쓸 수 있도록 호환 모드를 제공해요.",
+   "whyGood": "만든 쪽은 Pandoc 3.13보다 15~50배 빠르다고 해요. 또한 9.26 MB의 가벼운 바이너리로 실행할 수 있어요.",
+   "whyHot": "Hacker News 점수 70점을 기록했어요. 다만 댓글에서는 LLM을 이용해 GPL 코드를 Apache/MIT 라이선스로 세탁했다는 윤리적 비판이 있어요.",
+   "useCases": [
+    "Markdown을 HTML로 변환",
+    "TeX 없이 PDF 생성",
+    "Word/PowerPoint 파일 변환",
+    "문서 내 민감 데이터 삭제"
+   ],
+   "vsBefore": "만든 쪽은 Pandoc 3.13과 99.93%의 일치율을 보이면서도 속도는 훨씬 빠르다고 해요. TeX 엔진 없이도 PDF를 렌더링할 수 있다는 점이 달라요.",
+   "tryIt": "curl -fsSL https://weavon.org/install.sh | sh",
+   "id": "hackernews:50762625",
+   "source": "hackernews",
+   "url": "https://github.com/weavon/weavon",
+   "generatedAt": "2026-12-05T04:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50746915": {
+   "name": "74LS189 가짜 RAM 칩 사건",
+   "oneLine": "RAM 칩으로 속여 판 제품의 내부가 사실은 전화 다이얼링 칩이었던 사례",
+   "what": "74LS189 16x4 static RAM 칩으로 알려진 제품의 내부 다이(die)를 분석한 결과입니다. 실제로는 RAM 회로가 아닌, 전화기 버튼 입력 시 신호를 만드는 DTMF(Dual-Tone Multi-Frequency) 다이얼링 칩이 들어있었습니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 69점을 기록했으며, 댓글에서는 정보 기관의 은닉 가능성이나 가짜 칩 제조의 경제성에 대한 의문이 제기되었습니다.",
+   "useCases": [
+    "칩 내부 회로 분석",
+    "가짜 반도체 식별"
+   ],
+   "vsBefore": "정상적인 74LS189 칩은 bipolar 트랜지스터를 사용하지만, 이 가짜 칩은 CMOS 트랜지스터와 R-2R 저항 사다리 네트워크를 포함한 아날로그 회로를 가지고 있었습니다.",
+   "tryIt": null,
+   "id": "hackernews:50746915",
+   "source": "hackernews",
+   "url": "https://www.righto.com/2017/08/inside-fake-ram-chip-i-found-something.html",
+   "generatedAt": "2026-12-05T04:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.05986": {
+   "name": "ABot-World-0.5",
+   "oneLine": "물리적 인과관계가 유지되는 인터랙티브 월드 모델",
+   "what": "사용자의 행동에 따라 장면 상태가 변하고 물리적 결과가 예측 가능한 환경을 만드는 기술이에요. Iris-5B로 행동 조건부 비디오를 만들고 Halo-30B로 시청각 생성을 수행해요.",
+   "whyGood": "데이터를 150K에서 1.2M 샘플로 늘리면 중력 같은 물리적 역학의 신뢰도가 두 배 이상 높아진다고 해요. Halo-30B는 Iris-5B보다 적은 데이터로도 더 높은 성능을 낸다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 21건이에요.",
+   "useCases": [
+    "물리적 인과관계가 중요한 인터랙티브 월드 모델 구축",
+    "시청각이 동기화된 비디오 생성"
+   ],
+   "vsBefore": "단순한 시각적 사실성을 넘어, 모든 행동이 다음 상태를 결정하는 끊기지 않는 인과관계(CoC)를 구현하려고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.05986",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05986",
+   "generatedAt": "2026-12-05T04:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-04T23:31+09:00"
+ "updatedAt": "2026-12-05T04:31+09:00"
 }
