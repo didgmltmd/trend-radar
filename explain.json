@@ -1223,7 +1223,118 @@
    "url": "https://huggingface.co/papers/2612.03329",
    "generatedAt": "2026-12-04T13:30+09:00",
    "basis": []
+  },
+  "papers:2612.05086": {
+   "name": "Seoul World Model 2 (SWM2)",
+   "oneLine": "자연어 명령으로 서울의 지상과 하늘을 시뮬레이션하는 에이전트형 월드 모델이에요.",
+   "what": "자연어 쿼리를 입력하면 지형과 건물 정보를 바탕으로 시나리오에 적합한 카메라 경로와 고도를 스스로 결정해요. 지상 뷰부터 항공 뷰까지 도시의 변화와 역동성을 합성하여 보여주는 시뮬레이터예요.",
+   "whyGood": "만든 쪽은 SWM1보다 지상 FVD를 27.3% 줄이고 항공 카메라 에러를 65.9% 줄였다고 해요. 또한 평가된 비디오 월드 모델과 비디오 편집 모델 중 시뮬레이션 성능이 가장 좋다고 주장해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 58건을 기록했어요.",
+   "useCases": [
+    "도시 내 가상 시나리오 시뮬레이션",
+    "지상 및 항공 뷰 비디오 합성"
+   ],
+   "vsBefore": "기존 SWM1은 사용자가 텍스트 프롬프트와 카메라 경로를 직접 지정해야 했고 지상 뷰만 가능했지만, SWM2는 에이전트가 이를 스스로 결정하며 항공 뷰까지 지원해요.",
+   "tryIt": null,
+   "id": "papers:2612.05086",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05086",
+   "generatedAt": "2026-12-04T17:30+09:00",
+   "basis": []
+  },
+  "hf-models:unsloth/Qwen4-35B-A3B-GGUF": {
+   "name": "unsloth/Qwen4-35B-A3B-GGUF",
+   "oneLine": "이미지와 텍스트를 이해하는 Qwen4 기반의 효율적인 오픈 모델",
+   "what": "이미지와 텍스트를 동시에 처리할 수 있는 Causal Language Model이에요. Qwen4 아키텍처를 사용하여 긴 문맥을 효율적으로 처리하고 추론 속도를 높인 것이 특징이에요.",
+   "whyGood": "만든 쪽은 선형 attention과 sparse attention의 하이브리드 구조를 통해 1,000,000 토큰의 컨텍스트 창을 지원하고 추론 효율을 높였다고 해요. 또한 n-gram 임베딩을 통해 추가 연산 없이 모델 품질을 개선했다고 해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라와 있으며 좋아요 수가 569개예요.",
+   "useCases": [
+    "이미지 및 텍스트 기반 작업",
+    "코딩 및 시각적/창의적 결과물 생성",
+    "장기적인 에이전트 작업"
+   ],
+   "vsBefore": "Unsloth 측은 이 GGUF 모델이 로컬 추론 시 더 우수한 정확도를 제공한다고 해요. 또한 Qwen4의 Engram 기술을 통해 RAM/VRAM 사용량을 줄일 수 있어요.",
+   "tryIt": "pip install -U openai",
+   "id": "hf-models:unsloth/Qwen4-35B-A3B-GGUF",
+   "source": "hf-models",
+   "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+   "generatedAt": "2026-12-04T17:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38358": {
+   "name": "Jensen Huang 상원 청문회",
+   "oneLine": "Nvidia CEO의 상원 청문회 출석과 리더십 논란",
+   "what": "Nvidia CEO Jensen Huang이 상원 은행위원회 청문회에 출석했어요. 경영 리더십과 관련해 여야 의원들로부터 오만하고 무모하다는 비판을 받았어요.",
+   "whyGood": null,
+   "whyHot": "의원들의 초당적 반발과 감독 강화 약속, 그리고 CEO직 유지 불확실성 때문에 주목받고 있어요.",
+   "useCases": [
+    "Nvidia 경영 리더십 및 거취 확인",
+    "미국 경제 핵심 기업에 대한 정부 감독 강화 추이 파악"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38358",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38358",
+   "generatedAt": "2026-12-04T17:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38356": {
+   "name": "Qwen4-35B-A3B",
+   "oneLine": "텍스트, 이미지, 영상을 처리하는 멀티모달 MoE 모델이에요.",
+   "what": "여러 종류의 입력을 받는 전문가 혼합(MoE) 설계가 적용된 모델이에요. 주 매개변수는 약 35B이며, 토큰마다 약 3.8B의 매개변수가 활성화돼요.",
+   "whyGood": "1M 토큰의 긴 맥락을 지원하고 Apache-2.0 라이선스로 공개되었어요.",
+   "whyHot": "GeekNews에 게시되었어요.",
+   "useCases": [
+    "텍스트, 이미지, 영상 입력 처리",
+    "긴 맥락이 필요한 작업"
+   ],
+   "vsBefore": "Qwen의 다음 세대 혼합 설계를 제품 단계로 가져왔다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38356",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38356",
+   "generatedAt": "2026-12-04T17:30+09:00",
+   "basis": []
+  },
+  "papers:2612.03907": {
+   "name": "Recurloop Transformer",
+   "oneLine": "깊이와 토큰 간 superposition을 활용하는 Transformer 모델이에요.",
+   "what": "공유된 가중치를 여러 계산 단계에서 재사용하는 기술이에요. 수직적으로는 레이어를 반복하고, 수평적으로는 이전 토큰의 상태를 다음 토큰으로 전달해요.",
+   "whyGood": "만든 쪽은 기존 방식보다 높은 FLOP 효율과 더 높은 유효 밀도 용량을 제공한다고 해요. 또한 H100 기준 학습 속도가 빨라진다고 주장해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 43건이에요.",
+   "useCases": [
+    "entity tracking",
+    "scratchpad-free code execution",
+    "math benchmarks",
+    "coding benchmarks"
+   ],
+   "vsBefore": "단순한 single-stream 방식은 토큰 정체성과 이력 간의 충돌이 발생하지만, 이 모델은 두 개의 스트림을 사용해 정보를 더 깨끗하게 융합해요.",
+   "tryIt": null,
+   "id": "papers:2612.03907",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.03907",
+   "generatedAt": "2026-12-04T17:30+09:00",
+   "basis": []
+  },
+  "papers:2612.05163": {
+   "name": "EviPilot",
+   "oneLine": "코드 기반 하네스로 시각적 추론과 환경 상호작용을 연결하는 VLM 학습 방식",
+   "what": "시각적 증거를 해석하여 신뢰성 있게 행동하는 Embodied agent를 위한 기술이에요. Python 워크스페이스를 통해 도구를 조합하고, 실행 피드백을 확인하며 계산을 수정하는 방식으로 학습해요.",
+   "whyGood": "만든 쪽은 동일한 하네스를 사용하는 기본 VLM보다 12개의 시각적 벤치마크와 폐쇄 루프 평가에서 성능이 개선되었다고 해요. 작업에 따라 도구를 사용하고 피드백을 통해 계산을 수정하는 능력을 보여줘요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 30",
+   "useCases": [
+    "시각적 증거를 기반으로 한 환경 상호작용",
+    "도구 조합 및 계산이 필요한 시각적 추론 작업"
+   ],
+   "vsBefore": "기존 VLM보다 도구 사용과 피드백 기반 수정, 업데이트된 관찰을 통한 증거 습득 능력이 개선되었다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.05163",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05163",
+   "generatedAt": "2026-12-04T17:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-04T13:30+09:00"
+ "updatedAt": "2026-12-04T17:30+09:00"
 }
