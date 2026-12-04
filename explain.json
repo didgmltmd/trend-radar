@@ -1538,7 +1538,380 @@
    "url": "https://huggingface.co/papers/2612.04357",
    "generatedAt": "2026-12-04T20:31+09:00",
    "basis": []
+  },
+  "github:stablyai/orca": {
+   "name": "Orca",
+   "oneLine": "내 구독 기반의 AI 에이전트들을 관리하고 실행하는 IDE",
+   "what": "Claude Code나 Codex 같은 에이전트를 데스크톱, 모바일, 원격 서버에서 실행할 수 있게 해줘요. 하나의 큰 작업을 여러 워커 에이전트에게 나누어 맡기는 오케스트레이션 기능도 제공해요.",
+   "whyGood": "에이전트가 작업 중 도움이 필요할 때 모바일 앱으로 알림을 받고 바로 답장할 수 있어요. 또한 에이전트의 메모리가 Markdown 파일로 저장되어 직접 읽고 수정할 수 있어요.",
+   "whyHot": "오늘 하루 동안 스타가 2,417개 늘어났고, GitHub Trending 목록에 올라와 있어요.",
+   "useCases": [
+    "Slack이나 GitHub에서 버그 수정을 요청하고 결과 확인하기",
+    "에이전트에게 큰 작업을 할당해 여러 워커로 분할 실행하기",
+    "노트북이 잠든 사이에도 원격 서버에서 에이전트 계속 돌리기",
+    "에이전트가 작성한 코드의 diff를 리뷰하고 피드백 주기"
+   ],
+   "vsBefore": "터미널에서만 쓰던 CLI 에이전트를 Chat UI와 병행하며 컨텍스트를 유지한 채 사용할 수 있어요.",
+   "tryIt": null,
+   "id": "github:stablyai/orca",
+   "source": "github",
+   "url": "https://github.com/stablyai/orca",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "papers:2612.06137": {
+   "name": "PrismGuard",
+   "oneLine": "도구 사용 에이전트의 위험을 신호 기반으로 감지하는 보호 프레임워크",
+   "what": "에이전트가 도구를 사용할 때 발생하는 위험을 단일 판결이 아닌 구조화된 위험 신호로 관리합니다. State Tracker가 작업 의도와 실행 환경을 요약하고, Signal Guard가 안전 질문을 통해 병렬로 점수를 매깁니다.",
+   "whyGood": "재학습 없이 차단 엄격도를 조정하거나 질문을 추가할 수 있습니다. 만든 쪽은 기존 방식보다 오탐률을 낮추고 처리 속도를 높였다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 28건을 기록했습니다.",
+   "useCases": [
+    "도구를 사용하는 에이전트의 런타임 보호",
+    "멀티 스텝 워크플로우의 보안 모니터링"
+   ],
+   "vsBefore": "기존 모니터는 문맥 처리와 판결을 결합해 오탐이 발생하거나 속도가 느렸습니다. PrismGuard는 상태 압축을 통해 오탐률을 낮추고 베이스라인보다 빠른 속도를 보여준다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.06137",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.06137",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": []
+  },
+  "github:mattpocock/skills": {
+   "name": "mattpocock/skills",
+   "oneLine": "코딩 에이전트의 성능을 높이는 엔지니어링 스킬 모음",
+   "what": "코딩 에이전트가 사용자의 의도를 오해하거나, 너무 장황하게 말하거나, 잘못된 코드를 만드는 문제를 해결하기 위한 도구예요. 에이전트가 질문을 던지게 하거나, 공통 용어를 정의하고, TDD(테스트 주도 개발)를 수행하도록 돕는 작은 스킬들로 구성되어 있어요.",
+   "whyGood": "작고 조립 가능하며 어떤 모델과도 함께 쓸 수 있어요. 엔지니어링의 기본 원칙을 에이전트가 반복할 수 있는 실천법으로 담아냈어요.",
+   "whyHot": "오늘 하루에만 스타가 743개 늘어났고, 전체 스타는 339,019개를 기록하며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "에이전트와 개발자 간의 의도 정렬",
+    "프로젝트 용어 사전(Glossary) 구축",
+    "TDD 기반의 코드 작성",
+    "버그 진단 및 코드베이스 아키텍처 개선"
+   ],
+   "vsBefore": "기존의 접근 방식들은 프로세스를 통째로 맡겨버려 제어권을 뺏거나 버그 해결을 어렵게 만들 수 있지만, 이 스킬들은 작고 수정하기 쉬워 제어권을 유지할 수 있다고 해요.",
+   "tryIt": "npx skills@latest add mattpocock/skills -a <agent>",
+   "id": "github:mattpocock/skills",
+   "source": "github",
+   "url": "https://github.com/mattpocock/skills",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:nextlevelbuilder/ui-ux-pro-max-skill": {
+   "name": "UI UX Pro Max",
+   "oneLine": "다양한 플랫폼을 위한 전문적인 UI/UX 디자인 인텔리전스 AI 기술",
+   "what": "여러 플랫폼과 프레임워크에서 전문적인 UI/UX를 구축할 수 있도록 디자인 지능을 제공하는 AI 기술이에요. 프로젝트 요구사항을 분석해 패턴, 스타일, 색상, 타이포그래피를 포함한 맞춤형 디자인 시스템을 생성해 줘요.",
+   "whyGood": "194개의 산업별 추론 규칙과 80개의 UI 스타일, 194개의 색상 팔레트 등을 활용해 디자인 시스템을 빠르게 만들어줘요. 피해야 할 안티 패턴과 체크리스트까지 함께 제공해요.",
+   "whyHot": "오늘 하루에만 스타가 613개 늘어났고, 전체 스타는 158,574개를 기록하며 GitHub Trending Python 목록에 올랐어요.",
+   "useCases": [
+    "산업별 맞춤형 디자인 시스템 생성",
+    "플랫폼별 UI 스타일 추천",
+    "색상 및 타이포그래피 조합 결정"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "github:nextlevelbuilder/ui-ux-pro-max-skill",
+   "source": "github",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:dmtrKovalenko/fframes": {
+   "name": "fframes",
+   "oneLine": "코드로 비디오를 만드는 빠른 렌더링 프레임워크",
+   "what": "코드를 통해 비디오를 렌더링하는 프레임워크예요. Rust 함수와 svgr! 매크로를 사용해 각 프레임을 SVG 트리로 작성하여 영상을 만듭니다.",
+   "whyGood": "만든 쪽은 AI 에이전트의 반복 작업에 유리하고 실시간 미리보기가 가능하며, 업계에서 가장 빠른 렌더링 속도를 제공한다고 해요.",
+   "whyHot": "오늘 스타가 552개 늘어났으며, GitHub Trending의 Rust 목록에 올라와 있어요.",
+   "useCases": [
+    "AI 에이전트를 이용한 비디오 생성",
+    "데이터 스토리텔링 및 기술 설명 영상",
+    "오디오 시각화 영상"
+   ],
+   "vsBefore": "만든 쪽은 Remotion보다 30배 이상 빠르다고 주장해요.",
+   "tryIt": "cargo install --locked cargo-fframes",
+   "id": "github:dmtrKovalenko/fframes",
+   "source": "github",
+   "url": "https://github.com/dmtrKovalenko/fframes",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:ethanplusai/sellbird": {
+   "name": "Sellbird",
+   "oneLine": "Claude나 ChatGPT 플랜을 활용해 영업 이메일을 자동화하는 오픈소스 플랫폼",
+   "what": "잠재 고객 기업과 의사 결정자를 찾아 이메일 주소를 검증하고, 개인화된 콜드 메일을 작성하여 발송합니다. 수신된 답장을 확인하고 답변 초안을 작성하는 기능도 포함합니다.",
+   "whyGood": "별도의 모델 API 비용 없이 기존의 Claude Pro나 ChatGPT 구독 플랜을 그대로 사용할 수 있습니다. 또한 사용자가 승인하기 전까지는 이메일이 발송되지 않습니다.",
+   "whyHot": "오늘 하루 동안 스타가 306개 늘어났으며, 전체 스타는 8,268개를 기록하고 있습니다. GitHub Trending의 python 카테고리에 올라와 있습니다.",
+   "useCases": [
+    "잠재 고객 기업 및 담당자 발굴",
+    "개인화된 콜드 메일 작성 및 발송",
+    "수신된 이메일 답장 관리"
+   ],
+   "vsBefore": "만든 쪽은 별도의 API 키나 토큰 비용 없이 기존 구독 서비스를 활용할 수 있다고 해요.",
+   "tryIt": "sellbird connect",
+   "id": "github:ethanplusai/sellbird",
+   "source": "github",
+   "url": "https://github.com/ethanplusai/sellbird",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:andrewyng/openworker": {
+   "name": "OpenWorker",
+   "oneLine": "일상 업무를 돕는 데스크톱 앱과 에이전트 앱 구축을 위한 SDK",
+   "what": "사용자의 도구들을 연결해 업무를 수행하는 AI 동료 앱이에요. 데스크톱 앱으로 직접 사용하거나, Harness SDK를 이용해 자신만의 에이전트 앱을 만들 수 있어요.",
+   "whyGood": "클라우드나 로컬 모델(Ollama 등)을 자유롭게 가져와 쓸 수 있고, 에이전트의 행동에 대해 사용자가 승인하거나 권한을 설정하는 제어 기능이 있어요.",
+   "whyHot": "오늘 하루 동안 스타가 291개 늘어나며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "리서치 및 문서 작성",
+    "코드 보안 리스크 검토",
+    "GitHub, Slack 등 기존 도구 연동 업무",
+    "반복적인 업무 자동화"
+   ],
+   "vsBefore": "만든 쪽은 에이전트가 스스로 권한을 부여할 수 없도록 설계된 'Governed by design' 구조를 강조해요.",
+   "tryIt": "npm install @openworkerai/harness-sdk",
+   "id": "github:andrewyng/openworker",
+   "source": "github",
+   "url": "https://github.com/andrewyng/openworker",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:WhiteTowerAI/ohmygame": {
+   "name": "ohmygame",
+   "oneLine": "AI 에이전트로 게임 제작의 전 과정을 수행하는 오픈소스 스튜디오",
+   "what": "게임에 대해 설명하면 에이전트가 설계부터 코드 작성, 아트 생성, 플레이 테스트까지 진행해요. 이미지, 비디오, 3D, 오디오 등 모든 에셋을 하나의 캔버스에서 관리하고 링크 하나로 게임을 바로 배포할 수 있어요.",
+   "whyGood": "여러 앱을 오갈 필요 없이 한 곳에서 모든 에셋을 관리할 수 있고, 사용자가 가진 모델 키를 연결해 사용할 수 있어요.",
+   "whyHot": "GitHub Trending typescript 목록에 올랐으며, 오늘 하루에만 스타가 282개 늘어 전체 스타 5,271개를 기록했어요.",
+   "useCases": [
+    "Web games (Phaser, Three.js 등)",
+    "Multiplayer games",
+    "General games with any engine"
+   ],
+   "vsBefore": "다섯 개의 서로 다른 앱을 사용하는 대신, 하나의 캔버스에서 디자인 문서, 이미지, 비디오, 3D, 오디오를 모두 관리할 수 있다고 해요.",
+   "tryIt": "git clone https://github.com/WhiteTowerAI/ohmygame.git\ncd ohmygame\nbun install --frozen-lockfile\nbun run dev",
+   "id": "github:WhiteTowerAI/ohmygame",
+   "source": "github",
+   "url": "https://github.com/WhiteTowerAI/ohmygame",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:meta/astryx": {
+   "name": "Astryx",
+   "oneLine": "사람과 AI 에이전트가 함께 사용하는 커스텀 가능 디자인 시스템",
+   "what": "Meta 내부에서 8년 동안 13,000개 이상의 앱에 사용된 오픈소스 디자인 시스템이에요. 150개 이상의 접근 가능한 컴포넌트와 테마, CLI를 제공해요. React 19와 StyleX를 기반으로 작동해요.",
+   "whyGood": "만든 쪽은 별도의 빌드 플러그인 없이도 사용 가능하며, Tailwind나 CSS modules 등으로 스타일을 쉽게 덮어쓸 수 있다고 해요. 또한 컴포넌트의 소스를 직접 추출하는 swizzle 기능을 지원해요.",
+   "whyHot": "오늘 하루에만 스타가 269개 늘어났고, 전체 스타는 34,866개를 기록했어요.",
+   "useCases": [
+    "React 19 기반 UI 구축",
+    "AI 에이전트와 협업하는 개발 환경",
+    "브랜드 테마가 적용된 디자인 시스템 구축"
+   ],
+   "vsBefore": "만든 쪽은 기존 방식과 달리 사람과 AI 에이전트가 동일한 도구와 레퍼런스를 사용하여 똑같은 방식으로 빌드할 수 있다고 해요.",
+   "tryIt": "npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex && npm install -D @astryxdesign/cli",
+   "id": "github:meta/astryx",
+   "source": "github",
+   "url": "https://github.com/meta/astryx",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:thesysdev/openui": {
+   "name": "OpenUI",
+   "oneLine": "모델이 생성한 UI를 스트리밍으로 렌더링하는 프레임워크예요.",
+   "what": "OpenUI Lang이라는 압축된 언어를 사용하여 모델이 생성한 UI를 정의하고 렌더링해요. 컴포넌트 라이브러리를 기반으로 프롬프트를 생성하고, 토큰이 도착하는 대로 UI를 점진적으로 보여주는 스트리밍 렌더러를 제공해요.",
+   "whyGood": "만든 쪽은 OpenUI Lang이 JSON보다 토큰을 최대 67% 적게 사용한다고 해요. 또한 사용자가 정의한 컴포넌트 내에서만 출력이 제한되도록 제어할 수 있어요.",
+   "whyHot": "오늘 하루에만 스타가 222개 늘어났고, 전체 스타는 16,783개를 기록하며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "AI 어시스턴트 및 코파일럿 구축",
+    "대화형 제품 흐름 개발",
+    "이메일 생성 및 HTML 내보내기"
+   ],
+   "vsBefore": "JSON 기반 방식보다 토큰 효율이 높다고 해요. 벤치마크 결과에 따르면 총 토큰 사용량에서 Vercel JSON-Render 대비 52.8% 적게 사용한다고 해요.",
+   "tryIt": "npx @openuidev/cli@latest create --name genui-chat-app",
+   "id": "github:thesysdev/openui",
+   "source": "github",
+   "url": "https://github.com/thesysdev/openui",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:TauricResearch/TradingAgents": {
+   "name": "TradingAgents",
+   "oneLine": "에이전트 기술을 활용한 금융 연구 프레임워크예요.",
+   "what": "질문에 대해 금융 데이터를 조사하고 답변을 생성하는 도구예요. 메인 에이전트가 계획을 세우면 주식, 매크로, 퀀트, 리스크 분석 등 전문 에이전트들이 협업하여 연구를 수행해요.",
+   "whyGood": "답변의 모든 수치에 출처가 표시되며, 연구 결과를 PDF나 Markdown으로 저장할 수 있어요.",
+   "whyHot": "오늘 스타가 212개 늘어났고 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "기업 분석 (실적 리뷰, 공시 검토)",
+    "시장 전망 (매크로 아웃룩, 섹터 리뷰)",
+    "리스크 평가 (포트폴리오 리뷰)",
+    "퀀트 연구 (수익률, 변동성 분석)"
+   ],
+   "vsBefore": null,
+   "tryIt": "curl -fsSL https://tauric.ai/tradingagents/install.sh | sh",
+   "id": "github:TauricResearch/TradingAgents",
+   "source": "github",
+   "url": "https://github.com/TauricResearch/TradingAgents",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:magnitudedev/magnitude": {
+   "name": "Magnitude",
+   "oneLine": "모델을 GPU, RAM, SSD에 분산해 실행하는 오픈소스 추론 엔진",
+   "what": "모델을 GPU, RAM, SSD에 나누어 배치하여 일반적인 Mac과 PC에서도 실행할 수 있게 돕는 엔진이에요. 사용자의 하드웨어에 맞춰 커널을 최적화하고, 다음에 필요한 데이터를 미리 예측해 가져오는 방식을 사용해요.",
+   "whyGood": "하드웨어에 맞춰 커널을 자동으로 최적화하며, 별도의 설정 없이 바로 사용할 수 있어요. 또한 모델이 메모리보다 커도 SSD 등을 활용해 실행할 수 있어요.",
+   "whyHot": "오늘 하루 동안 스타가 198개 늘어났으며, 전체 스타는 9,695개를 기록하고 있어요. GitHub Trending의 Rust 목록에도 올라와 있어요.",
+   "useCases": [
+    "일반 Mac 및 PC에서 대규모 오픈 모델 실행",
+    "Pi, OpenCode, Hermes, Codex 등 에이전트 연결",
+    "로컬 환경에서의 프라이빗한 모델 추론"
+   ],
+   "vsBefore": "만든 쪽은 다른 엔진들이 범용 커널을 사용하는 것과 달리, Magnitude는 실제 칩에 맞춰 커널을 자동으로 튜닝하고 데이터를 미리 가져오기 때문에 더 빠르다고 해요.",
+   "tryIt": "curl -fsSL https://magnitude.dev/install.sh | sh",
+   "id": "github:magnitudedev/magnitude",
+   "source": "github",
+   "url": "https://github.com/magnitudedev/magnitude",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:flyhero/antumi": {
+   "name": "Antumi",
+   "oneLine": "여러 AI Agent를 한곳에서 관리하고 협업시키는 데스크톱 워크벤치",
+   "what": "Claude Code, Codex, Cursor 같은 Agent CLI 앞에 서서 작업을 관리하는 도구예요. 새로운 버그나 태스크를 받아서 적절한 Agent에게 배분하고, 동료가 메신저에서 물어보는 질문에 대신 답하기도 해요.",
+   "whyGood": "사용 중인 Agent의 계정을 그대로 쓰면서, 사용량이 다 떨어지면 다른 계정으로 바꿔서 작업을 끊김 없이 이어갈 수 있어요.",
+   "whyHot": "오늘 하루에만 스타가 190개 늘어났고, 전체 스타는 875개를 기록하며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "새로운 버그나 태스크 자동 분석 및 수정",
+    "Slack, Feishu, DingTalk 등에서 동료의 질문에 답변",
+    "여러 Agent에게 작업을 위임하거나 팀 단위 협업"
+   ],
+   "vsBefore": "기존 Agent를 개별적으로 쓰는 것과 달리, 여러 Agent를 동시에 돌리거나 서로 일을 넘겨줄 수 있어요.",
+   "tryIt": "xattr -dr com.apple.quarantine /Applications/Antumi.app",
+   "id": "github:flyhero/antumi",
+   "source": "github",
+   "url": "https://github.com/flyhero/antumi",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:vercel-labs/agent-browser": {
+   "name": "agent-browser",
+   "oneLine": "AI 에이전트가 브라우저를 조작하게 돕는 Rust 기반 CLI",
+   "what": "AI 에이전트가 페이지를 열고, 접근성 트리로 읽고, 요소에 동작을 수행할 수 있게 하는 도구예요. 쉘에서 한 번에 하나의 명령어를 실행하며, 브라우저 상태를 유지하며 단계별로 작업을 이어갈 수 있어요.",
+   "whyGood": "페이지를 `@e1` 같은 짧은 참조 값(ref)이 포함된 텍스트로 스냅샷을 찍어 전달하므로 에이전트가 이해하기 쉬워요.",
+   "whyHot": "오늘 하루 스타가 188개 늘어났으며, 전체 스타는 55,453개를 기록하고 있어요.",
+   "useCases": [
+    "AI 에이전트의 브라우저 자동화",
+    "웹 페이지 요소 조작 및 데이터 읽기",
+    "MCP 클라이언트를 위한 MCP 서버 실행"
+   ],
+   "vsBefore": null,
+   "tryIt": "npm install -g agent-browser\nagent-browser install",
+   "id": "github:vercel-labs/agent-browser",
+   "source": "github",
+   "url": "https://github.com/vercel-labs/agent-browser",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:usestrix/strix": {
+   "name": "Strix",
+   "oneLine": "취약점을 찾고 직접 수정까지 하는 자율형 AI 침투 테스트 도구",
+   "what": "실제 해커처럼 코드를 동적으로 실행하며 취약점을 찾아내는 AI 에이전트입니다. 발견한 취약점에 대해 실제 작동하는 PoC를 검증하고 패치까지 생성할 수 있습니다.",
+   "whyGood": "만든 쪽은 기존의 정적 분석 도구와 달리 오탐(False Positive)이 적고, 수동 침투 테스트의 부담을 줄여준다고 해요. CI/CD 파이프라인과 통합하여 보안 코드를 자동으로 차단할 수도 있습니다.",
+   "whyHot": "오늘 하루에만 스타가 182개 늘어났으며, 현재 GitHub Trending Python 목록에 올라와 있습니다.",
+   "useCases": [
+    "애플리케이션 보안 테스트",
+    "버그 바운티 자동화",
+    "CI/CD 통합 보안 스캔"
+   ],
+   "vsBefore": "기존의 취약점 스캐너와 달리 실제 작동하는 PoC를 통해 취약점을 검증한다고 해요.",
+   "tryIt": "curl -sSL https://strix.ai/install | bash",
+   "id": "github:usestrix/strix",
+   "source": "github",
+   "url": "https://github.com/usestrix/strix",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38368": {
+   "name": "molcajete",
+   "oneLine": "Rust와 WebGL2로 만든 Apache Guacamole 호환 웹 원격 데스크톱",
+   "what": "브라우저 탭에서 RDP, VNC, SSH에 바로 접속할 수 있는 게이트웨이예요. 게이트웨이와 데몬은 Rust로, 브라우저 클라이언트는 Rust/WebAssembly로 작성되었어요.",
+   "whyGood": "만든 쪽은 Web Worker와 OffscreenCanvas를 사용해 메인 스레드 CPU 사용량을 기존 guacamole-common-js 대비 1/3~1/6 수준으로 낮췄다고 해요. 또한 원격 한글 조합 모드를 지원해 글자 입력이 더 자연스러워요.",
+   "whyHot": "null",
+   "useCases": [
+    "RDP, VNC, SSH 원격 접속",
+    "SFTP·RDP 파일 전송",
+    "세션 녹화 재생",
+    "Sunshine/Moonlight 연결"
+   ],
+   "vsBefore": "기존 Guacamole 대비 메인 스레드 CPU 사용량이 적고, 바이너리 전송 확장을 통해 트래픽을 약 25% 줄였다고 해요. 한글 입력 시 글자가 조합되는 과정이 화면에 바로 찍히는 점도 다르다고 해요.",
+   "tryIt": "brew install molcajete-dev/tap/molcajete\nbrew services start molcajete molcajete-gateway",
+   "id": "geeknews:https://news.hada.io/topic?id=38368",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38368",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38366": {
+   "name": "RSeekLite",
+   "oneLine": "Rust로 만든 저메모리 기반의 문서 본문 검색 지원 파일 검색기",
+   "what": "Windows에서 파일명과 문서 본문을 검색할 수 있는 도구예요. Rust와 Slint를 사용해 만들었으며, 사용하지 않을 때는 메모리 점유를 최소화하도록 설계되었어요.",
+   "whyGood": "문서 본문 검색 시 별도의 오피스 프로그램 설치가 필요 없어요. 또한 내장 MCP 서버를 통해 AI 에이전트와 연동할 수 있어요.",
+   "whyHot": "GeekNews에 2026-12-04에 올라왔어요.",
+   "useCases": [
+    "파일명 및 문서 본문 검색",
+    "AI 에이전트의 로컬 파일 검색 연동",
+    "정규식 및 다양한 필터를 활용한 파일 탐색"
+   ],
+   "vsBefore": "만든 쪽은 Everything의 CLI와 비교했을 때 기본 인덱스 설정 기준 실행 시간이 약 31~67% 짧다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38366",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38366",
+   "generatedAt": "2026-12-04T23:30+09:00",
+   "basis": []
+  },
+  "papers:2612.05439": {
+   "name": "AirViewCars",
+   "oneLine": "드론 시점에서 차량을 정밀하게 식별하는 기술과 데이터셋",
+   "what": "드론이 다양한 고도와 각도에서 촬영한 차량 이미지 데이터셋이에요. 차량의 브랜드와 모델을 식별하기 위해 강화 학습을 활용하여 최적의 시점을 선택하는 프레임워크를 제공해요.",
+   "whyGood": "만든 쪽은 학습된 시점 선택이 무작위 선택보다 정확도를 높여준다고 해요. 관찰 데이터가 쌓일수록 브랜드별 적응을 통해 정확도가 더 좋아진다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 22회",
+   "useCases": [
+    "드론을 이용한 차량 식별",
+    "3차원 교통 시스템을 위한 비전 시스템 연구"
+   ],
+   "vsBefore": "기존 연구는 주로 지면 높이의 시점에서 이루어졌으나, 이 기술은 공중에서 변하는 형태와 스케일에 대응해요.",
+   "tryIt": null,
+   "id": "papers:2612.05439",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05439",
+   "generatedAt": "2026-12-04T23:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-04T20:31+09:00"
+ "updatedAt": "2026-12-04T23:31+09:00"
 }
