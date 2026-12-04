@@ -1086,7 +1086,144 @@
    "url": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
    "generatedAt": "2026-12-04T12:30+09:00",
    "basis": []
+  },
+  "hf-models:Qwen/Qwen4-35B-A3B": {
+   "name": "Qwen4-35B-A3B",
+   "oneLine": "이미지와 텍스트를 처리하는 효율적인 차세대 언어 모델",
+   "what": "이미지와 텍스트를 입력받아 처리하는 Causal Language Model이에요. 선형 어텐션과 희소 어텐션이 결합된 아키텍처를 사용해요.",
+   "whyGood": "만든 쪽은 긴 시퀀스에서도 추론이 빠르고 캐시 사용량이 적어 효율적이라고 해요. 또한 1,000,000 토큰의 컨텍스트 창을 지원해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라와 있으며 좋아요가 1,143개예요.",
+   "useCases": [
+    "프론트엔드 개발",
+    "3D 모델링",
+    "게임 개발",
+    "지식 작업 워크플로우"
+   ],
+   "vsBefore": "만든 쪽은 이전보다 토큰 효율이 높아져 작업 완료 비용이 낮아지고 속도가 빨라졌다고 해요.",
+   "tryIt": "pip install -U openai",
+   "id": "hf-models:Qwen/Qwen4-35B-A3B",
+   "source": "hf-models",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "generatedAt": "2026-12-04T13:30+09:00",
+   "basis": []
+  },
+  "hackernews:50755448": {
+   "name": "Qwen4-35B-A3B",
+   "oneLine": "3B 파라미터만 활성화하여 효율을 높인 멀티모달 MoE 모델",
+   "what": "이미지와 텍스트를 함께 처리할 수 있는 Causal Language Model이에요. 선형 어텐션과 희소 어텐션이 결합된 Qwen4 아키텍처를 사용해요.",
+   "whyGood": "1,000,000 토큰의 긴 컨텍스트를 지원하며 추론 속도가 빠르고 캐시 사용량이 적어요. n-gram 임베딩을 통해 추가 연산 없이도 모델 품질을 높였어요.",
+   "whyHot": "Hacker News 270점, 댓글 51개를 기록했어요. 댓글에서는 3B만 활성화하면서도 이전 모델들을 능가하는 성능을 보여준 점이 인상적이라는 반응이 있어요.",
+   "useCases": [
+    "프론트엔드 개발",
+    "3D 모델링",
+    "게임 개발",
+    "지식 작업 보조"
+   ],
+   "vsBefore": "만든 쪽은 Qwen3.8-Flash-Next나 Qwen3.8-27B보다 성능이 뛰어나다고 해요. 또한 태스크 완료에 필요한 토큰 효율이 개선되어 비용이 낮아졌다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50755448",
+   "source": "hackernews",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "generatedAt": "2026-12-04T13:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38350": {
+   "name": "Qwen4-35B-A3B",
+   "oneLine": "100만 토큰 컨텍스트를 지원하는 멀티모달 MoE 모델",
+   "what": "비전 인코더를 갖춘 언어 모델로, 350억 개의 파라미터 중 30억 개만 활성화하여 동작해요. 선형 어텐션과 희소 어텐션을 결합해 긴 시퀀스 추론 속도와 캐시 효율을 높인 것이 특징이에요.",
+   "whyGood": "긴 컨텍스트를 지원하며, 프런트엔드 개발이나 3D 모델링 같은 시각적 결과물을 만드는 코딩 작업에 강점이 있어요. n-gram 임베딩을 결합해 추가 연산 부담 없이 모델 품질을 높였다고 해요.",
+   "whyHot": "활성 파라미터가 30억 개뿐인데도 이전 모델들을 능가하는 성능을 보여준다는 점에 반응이 좋아요. 다만, 지능 대비 API 비용이 높다는 비판도 있어요.",
+   "useCases": [
+    "장기 에이전트 작업",
+    "지식 업무",
+    "프런트엔드 개발",
+    "3D 모델링",
+    "게임 개발"
+   ],
+   "vsBefore": "만든 쪽은 Qwen3.8-Flash-Next와 Qwen3.8-27B를 능가하거나 그 사이 수준의 성능을 보인다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38350",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38350",
+   "generatedAt": "2026-12-04T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38346": {
+   "name": "Show GN",
+   "oneLine": "ChatGPT에서 타입캐스트 TTS를 바로 사용하는 플러그인",
+   "what": "타입캐스트의 TTS 서비스를 ChatGPT 내에서 간편하게 사용할 수 있게 해주는 도구예요. 플러그인을 설치하고 연동하면 모바일과 PC, 웹 어디서든 바로 목소리를 쓸 수 있어요.",
+   "whyGood": "AI 기반 목소리 추천 기능이 있어 필요한 목소리를 설명만 해도 찾아줘요. 결제 없이 가입만 해도 매달 15,000 크레딧을 받을 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "쇼츠 영상 제작",
+    "사내 공유용 기술 영상의 목소리 삽입",
+    "특색 있는 목소리를 가진 대화 에이전트 제작"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38346",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38346",
+   "generatedAt": "2026-12-04T13:30+09:00",
+   "basis": []
+  },
+  "papers:2611.41659": {
+   "name": "ScreenSpot-Efficiency (SS-E)",
+   "oneLine": "GUI 작업 시 시각적 요소 탐색의 효율성을 측정하는 벤치마크예요.",
+   "what": "GUI 태스크를 수행할 때 필요한 시각적 grounding의 효율성을 평가하는 도구예요. 실제 화면 녹화 데이터 기반의 9,160개 태스크와 인간 전문가의 완료 시간을 참조하는 H-GATE 지표를 포함해요.",
+   "whyGood": "단순 정확도뿐만 아니라 인간의 작업 시간 대비 지연 시간(latency)을 함께 평가할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 수치가 41이에요.",
+   "useCases": [
+    "GUI 에이전트의 응답 속도 및 효율성 평가",
+    "복잡한 인터페이스에서의 시각적 탐색 성능 측정"
+   ],
+   "vsBefore": "기존 에이전트들은 정확도를 높이려고 추론이나 줌(zooming)을 늘리지만, 이로 인해 지연 시간이 발생하는 트레이드오프가 있었어요.",
+   "tryIt": null,
+   "id": "papers:2611.41659",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2611.41659",
+   "generatedAt": "2026-12-04T13:30+09:00",
+   "basis": []
+  },
+  "papers:2612.03411": {
+   "name": "USDCraft v2",
+   "oneLine": "코딩 에이전트로 물리적 특성이 반영된 사물을 만드는 기술이에요.",
+   "what": "코딩 에이전트가 사물의 각 부분을 rigid body, rod, shell, volume 타입으로 정의하는 실행 가능한 프로그램을 작성해요. 시뮬레이션 실패를 수정하면 그 해결책이 시스템에 저장되어 다음 사물 생성에 반영되는 self-improving loop를 갖추고 있어요.",
+   "whyGood": "사물의 각 부분에 개별적인 물리 모델을 부여할 수 있어요. 만든 쪽은 기존 생성기보다 더 안정적이고 기능적인 사물을 생성한다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 27건이에요.",
+   "useCases": [
+    "로봇 학습을 위한 시뮬레이션용 사물 생성",
+    "변형 가능한 물체 및 액체 생성 테스트"
+   ],
+   "vsBefore": "기존 방식은 사물의 각 부분에 개별 물리 모델을 줄 수 없거나, 시뮬레이션 실패를 수정해도 다음 사물에 도움이 되지 않았어요.",
+   "tryIt": null,
+   "id": "papers:2612.03411",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.03411",
+   "generatedAt": "2026-12-04T13:30+09:00",
+   "basis": []
+  },
+  "papers:2612.03329": {
+   "name": "FantasticML",
+   "oneLine": "전문가가 검증한 최신 ML 연구용 벤치마크",
+   "what": "ML 연구의 최전선에 있는 48개 태스크를 다루는 벤치마크예요. 모든 태스크에는 해당 분야 전문가가 깊이 참여하여 신뢰성을 높였고, 모델이 기존 기술을 재현하며 일반화와 전이 능력을 테스트하도록 설계되었어요.",
+   "whyGood": "전문가가 직접 검증하여 신뢰할 수 있고, 보상 해킹(reward hacking)을 견딜 수 있는 환경을 제공해요. 또한 모델의 성능을 에이전트 실행 없이 예측하는 FanML-Alchemy 데이터셋도 함께 제공해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 26회 기록되었어요.",
+   "useCases": [
+    "ML 연구 분야의 LLM 성능 측정",
+    "에이전트의 일반화 및 전이 능력 테스트",
+    "모델의 연구 성과 예측"
+   ],
+   "vsBefore": "기존의 자동 생성되거나 크라우드소싱된 벤치마크와 달리, 전문가가 직접 검증하여 신뢰성 문제를 해결했다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.03329",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.03329",
+   "generatedAt": "2026-12-04T13:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-04T12:30+09:00"
+ "updatedAt": "2026-12-04T13:30+09:00"
 }
