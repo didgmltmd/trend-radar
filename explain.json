@@ -2052,7 +2052,197 @@
    "url": "https://huggingface.co/papers/2612.05986",
    "generatedAt": "2026-12-05T04:31+09:00",
    "basis": []
+  },
+  "hackernews:50762585": {
+   "name": "ECC 취약점 재발견 논란",
+   "oneLine": "LLM이 재발견했을지도 모르는 ECC 암호 체계의 취약점",
+   "what": "LLM이 256비트 타원 곡선 암호(ECC)의 취약점을 재현할 수 있음을 보여주는 내용이에요. 이는 NSA가 2015년부터 알고 있었을지도 모르는 공격 방식과 관련이 있어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 점수 583점, 댓글 395개를 기록했어요. LLM이 수학적 발견을 재현하는 방식이나 NSA의 행보에 대해 다양한 의견이 오가고 있어요.",
+   "useCases": [
+    "256비트 곡선 암호 보안성 검토",
+    "PQC(양자 내성 암호) 전환 준비"
+   ],
+   "vsBefore": "기존에 널리 쓰이던 Curve25519 같은 256비트 곡선들이 공격 대상이 될 수 있다는 의혹이 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50762585",
+   "source": "hackernews",
+   "url": "https://an.dywa.ng/ecc.html",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50760520": {
+   "name": "GCP Budget Alert Issue",
+   "oneLine": "GCP의 예산 알림 지연으로 인한 과다 비용 청구 사례",
+   "what": "Vertex AI 작업 중 발생한 비용이 예산 알림 시스템에 즉시 반영되지 않은 사건이에요. 알림이 실제 비용 발생보다 10시간 늦게 전달되면서 큰 금액이 청구되었어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 518점, 댓글 300개를 기록하며 2일째 목록에 있어요. 알림 지연 문제와 사용자의 책임 범위에 대한 논쟁이 있어요.",
+   "useCases": [
+    "GCP 예산 알림 시스템의 한계 확인",
+    "Vertex AI 비용 관리 및 제어"
+   ],
+   "vsBefore": "GCP의 예산 알림은 한도를 제한하는 것이 아니라 알림만 보내는 방식이며, 빌링 데이터 반영에 지연이 발생할 수 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50760520",
+   "source": "hackernews",
+   "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.06310": {
+   "name": "DnA",
+   "oneLine": "비디오 편집 시 소스 토큰의 중복성을 활용해 연산량을 줄이는 가속 프레임워크",
+   "what": "사전 학습된 비디오 생성 모델 기반의 편집 모델이 가진 높은 연산 부담을 해결하기 위한 기술이에요. 소스 토큰이 타겟 토큰보다 중복성이 높다는 점을 이용해 피처 캐싱과 시간적 토큰 감소를 독립적으로 최적화해요.",
+   "whyGood": "별도의 학습이 필요 없는 training-free 방식이에요. 주어진 연산 예산 내에서 소스와 타겟 토큰을 각각 최적화해 품질과 연산량 사이의 균형을 맞춰요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천에 22회 올라왔고 2일째 목록에 있어요.",
+   "useCases": [
+    "비디오 편집 모델의 연산 가속",
+    "비디오 편집 시 품질 유지 및 FLOPs 감소"
+   ],
+   "vsBefore": "기존 모델은 소스 비디오를 처리하는 데 추가적인 연산 오버헤드가 발생하지만, DnA는 소스 토큰의 중복성을 활용해 FLOPs를 최대 10배까지 줄이면서도 시각적 충실도를 유지한다고 만든 쪽은 설명해요.",
+   "tryIt": null,
+   "id": "papers:2612.06310",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.06310",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": []
+  },
+  "hackernews:50764475": {
+   "name": "Claude Jailbreak Vulnerability",
+   "oneLine": "Claude가 기존의 jailbreak 공격에 여전히 취약하다는 보안 보고",
+   "what": "대규모 언어 모델의 보호 기능을 우회하여 위험한 정보를 출력하게 만드는 exploit 기술에 대한 내용이에요. 연구자는 Claude가 이미 해결되었다고 표시된 취약점에 여전히 노출되어 있다고 지적해요.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 188점을 받았고 댓글이 90개 달렸어요. Anthropic의 윤리적 태도에 대한 비판과 함께, AI 모델의 통제 불가능성에 대한 논쟁이 이어지고 있어요.",
+   "useCases": [
+    "AI 모델의 보안 및 interpretability 연구",
+    "에이전트 시스템의 샌드박스 설계"
+   ],
+   "vsBefore": "Anthropic은 보안 문제를 해결했다고 밝혔으나, 실제로는 동일한 프롬프트에 여전히 취약한 것으로 나타났어요.",
+   "tryIt": null,
+   "id": "hackernews:50764475",
+   "source": "hackernews",
+   "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "announcements:https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/": {
+   "name": "GitHub Copilot in VS Code (Nov 2026)",
+   "oneLine": "에이전트가 브라우저를 직접 쓰고 원격 환경을 관리하는 Copilot 업데이트",
+   "what": "에이전트가 Chrome이나 Edge 브라우저와 상호작용할 수 있는 Browser Use 기능을 제공해요. 또한 원격 워크스페이스의 HTML 파일을 로컬 복사 없이 바로 미리보기 할 수 있어요. 여러 작업을 병렬로 처리할 때 유용한 Inbox mode와 별도 채팅 창 기능도 포함되었어요.",
+   "whyGood": "에이전트가 외부 브라우저의 로그인 세션을 활용해 앱 내비게이션을 확인하거나 스크린샷을 찍을 수 있어요. 원격 환경(SSH, WSL, Dev Containers)의 연결 상태를 한눈에 관리하고 에이전트용 Dev Container를 쉽게 만들 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "에이전트를 통한 애플리케이션 내비게이션 확인 및 스크린샷 캡처",
+    "원격 워크스페이스의 HTML 파일 즉시 미리보기",
+    "병렬로 실행 중인 여러 에이전트 세션 관리"
+   ],
+   "vsBefore": "기존에는 에이전트가 브라우저와 직접 상호작용하기 어려웠으나 이제 Browser Use를 통해 가능해졌어요. 또한 채팅을 별도 창으로 분리해 편집기나 터미널과 함께 배치할 수 있어요.",
+   "tryIt": "install the GitHub Copilot browser extension, make sure Node.js 22 or later is on PATH, enable chat.agentHost.browserUse.enabled, and restart VS Code. In a local Copilot harness session, enter /plugin enable browser-use.",
+   "id": "announcements:https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+   "source": "announcements",
+   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38386": {
+   "name": "CleanYourTV",
+   "oneLine": "Android TV의 광고와 불필요한 앱을 끄고 가벼운 런처로 바꿔주는 도구",
+   "what": "Android TV와 Google TV에서 광고 서비스와 기본 앱을 비활성화하고, Apple TV 스타일의 가벼운 홈 화면 런처로 교체해 주는 오픈소스 프로젝트예요. 루팅 없이 ADB를 사용하며, 코딩 어시스턴트에 프롬프트를 전달하면 AI가 TV에 연결해 작업을 수행하고 결과를 검증해요.",
+   "whyGood": "시스템 앱을 삭제하지 않고 비활성화만 하므로 변경 전 상태로 되돌릴 수 있는 백업과 복원 스크립트를 제공해요.",
+   "whyHot": "출시 첫 2주 동안 15만 명 이상이 다운로드했어요. 댓글에서는 AI 에이전트를 활용해 복잡한 설정을 5분 만에 끝낼 수 있다는 긍정적 반응과, LLM을 통한 소프트웨어 설치 방식이 생소하거나 보안상 우려된다는 의견이 있어요.",
+   "useCases": [
+    "Android TV 광고 및 불필요한 앱 제거",
+    "가벼운 네이티브 런처로 홈 화면 교체",
+    "AI 에이전트를 이용한 TV 설정 자동화"
+   ],
+   "vsBefore": "만든 쪽은 시스템 앱을 삭제하지 않고 비활성화하는 방식을 사용하여, 기존 방식보다 안전하게 되돌릴 수 있다고 해요.",
+   "tryIt": "PROMPT.md를 코딩 어시스턴트에 전달",
+   "id": "geeknews:https://news.hada.io/topic?id=38386",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38386",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38384": {
+   "name": "OpenAI 매출 부진 및 기술주 매도세",
+   "oneLine": "OpenAI의 매출 성장 정체와 모델 출시 부진이 기술주 시장의 불안으로 이어지는 현상",
+   "what": "OpenAI가 최신 모델 GPT-6.2의 부진한 성과로 인해 내부 매출 목표를 달성하지 못하고 있습니다. 이로 인해 AI 수요 성장에 대한 의문이 커지며 코스피와 닛케이 등 주요 기술주가 하락하는 모습입니다.",
+   "whyGood": null,
+   "whyHot": "OpenAI의 성과가 기술 산업 전반의 건전성을 가늠하는 지표로 여겨지기 때문입니다.",
+   "useCases": [
+    "AI 산업의 경제적 잠재력 및 수요 확인",
+    "기술주 시장의 투자 심리 분석"
+   ],
+   "vsBefore": "이전에는 AI 수요의 급격한 성장이 기대되었으나, 최근 매출이 두 달 전과 비슷한 수준에 머물며 성장 정체 우려가 나오고 있습니다.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38384",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38384",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38382": {
+   "name": "Wax",
+   "oneLine": "WebAssembly를 직접 작성하기 위한 Rust 스타일의 사용자 친화적 문법",
+   "what": "WebAssembly(Wasm) 명령어를 직접 작성할 때 사용하는 텍스트 형식입니다. 기존의 장황한 WAT 형식을 대체하며, Rust와 유사한 문법을 통해 Wasm 명령어와 타입에 직접 대응합니다.",
+   "whyGood": "Wax, WAT, 바이너리 Wasm 간의 양방향 변환이 가능하며 주석이 보존됩니다. 역컴파일 시 변수 선언과 루프를 읽기 쉽게 재구성하며, --faithful 모드로 명령어 단위의 동일성도 유지할 수 있습니다.",
+   "whyHot": "GeekNews에 올라온 후, WAT의 장황함을 줄이면서 손실 없는 일대일 변환을 유지한다는 점이 언급되었습니다. 다만 문법의 친숙함에 대해서는 의견이 갈리기도 합니다.",
+   "useCases": [
+    "WebAssembly를 직접 작성할 때",
+    "WAT 코드를 더 간결하게 관리할 때",
+    "Wasm 바이너리를 사람이 읽기 쉬운 형태로 변환할 때"
+   ],
+   "vsBefore": "기존 WAT 형식보다 문법이 간결하며, 변수 선언과 제어 흐름을 읽기 쉽게 재구성해 줍니다. 만든 쪽은 전체 변환 시 코드 줄 수가 줄어든다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38382",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38382",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/4/november/": {
+   "name": "Simon Willison's Weblog Newsletter",
+   "oneLine": "LLM 개발 동향을 큐레이션하여 전달하는 월간 뉴스레터예요.",
+   "what": "매달 가장 중요한 LLM 발전 사항을 정리해 이메일로 보내주는 서비스예요. 후원자는 무료 버전보다 한 달 앞선 정보를 받아볼 수 있어요.",
+   "whyGood": "LLM 관련 주요 뉴스나 모델 출시 소식 등을 모아서 볼 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "LLM 관련 최신 동향 파악",
+    "주요 모델 출시 정보 수집"
+   ],
+   "vsBefore": "후원할 경우 무료 버전보다 한 달 앞선 정보를 확인할 수 있어요.",
+   "tryIt": null,
+   "id": "announcements:https://simonwillison.net/2026/Dec/4/november/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/4/november/",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": []
+  },
+  "papers:2611.40817": {
+   "name": "CodingDINO",
+   "oneLine": "시각적 정보를 실행 가능한 코드로 변환하는 에이전트 강화학습 프레임워크",
+   "what": "이미지와 비디오를 SVG, HTML, Three.js, Blender 같은 코드로 재구성합니다. 에이전트가 코드를 쓰고, 렌더링하고, 검사하고, 수정하는 과정을 반복하며 학습합니다.",
+   "whyGood": "코드로 재구성하면 외형, 기하학적 구조, 시간적 역학을 명시적으로 표현할 수 있어 LLM이 직접 검사하고 추론하거나 편집하기 좋습니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천을 19회 받았습니다.",
+   "useCases": [
+    "2D 및 3D 이미지 재구성",
+    "비디오 재구성",
+    "코드 기반 시각적 표현 학습"
+   ],
+   "vsBefore": "기존 방식은 단일 패스 생성이나 추론 시점에 집중하지만, 이 방식은 시각적 피드백을 사용하고 학습하는 데 차이가 있습니다. 만든 쪽은 6개의 벤치마크에서 Opus 5.5나 GPT-6 Astra 같은 모델과 경쟁할 만한 수준이라고 해요.",
+   "tryIt": null,
+   "id": "papers:2611.40817",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2611.40817",
+   "generatedAt": "2026-12-05T07:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-05T04:31+09:00"
+ "updatedAt": "2026-12-05T07:30+09:00"
 }
