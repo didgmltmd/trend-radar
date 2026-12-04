@@ -3,102 +3,100 @@
  "items": {
   "github:elementalsouls/Claude-BugHunter": {
    "name": "Claude-BugHunter",
-   "oneLine": "Claude Code를 전문 버그 헌터로 만드는 스킬 번들",
-   "what": "Claude Code 시스템에 설치하여 사용하는 보안 전문 스킬 모음이에요. 85개의 스킬과 16개의 slash command를 통해 웹 앱 취약점 점검, 엔터프라이즈 플랫폼 공격, 리포팅 작업을 수행해요.",
-   "whyGood": "별도의 명령어 호출 없이도 설명만 하면 관련 스킬이 자동으로 로드돼요. 681개의 공개된 리포트 패턴과 24개의 취약점 클래스를 기반으로 동작해요.",
-   "whyHot": "GitHub Trending(all, python)에 2일째 머물고 있으며, 하루 만에 스타가 1,418개 늘어 전체 34,369개를 기록했어요.",
+   "oneLine": "Claude Code를 전문 버그 헌팅 및 레드팀 도구로 변환하는 스킬 번들",
+   "what": "Claude Code의 스킬 시스템을 활용해 버그 헌팅과 레드팀 작업을 돕는 도구예요. 85개의 스킬과 16개의 slash command가 들어있고, 웹 앱 취약점부터 엔터프라이즈 플랫폼 공격까지 다양한 기술을 제공해요.",
+   "whyGood": "사용자가 영어로 테스트 대상을 설명하면 관련 스킬이 자동으로 로드돼요. 별도의 명령어를 일일이 호출할 필요가 없어요.",
+   "whyHot": "오늘 하루 동안 스타가 1,418개 늘어났고, 현재 GitHub Trending(all, python) 목록에 2일째 올라와 있어요.",
    "useCases": [
-    "Bug bounty hunting (Web, API, SaaS)",
-    "Web application pentesting",
-    "External red-team engagements",
-    "Cloud misconfiguration 점검",
-    "Recon & OSINT"
+    "버그 바운티 헌팅 (Web, API, SaaS 등)",
+    "웹 애플리케이션 침투 테스트",
+    "외부 레드팀 인게이지먼트",
+    "클라우드 설정 오류 및 권한 상승 테스트",
+    "Recon 및 OSINT"
    ],
-   "vsBefore": "단순한 챗봇이었던 Claude Code를 시니어 버그 헌팅 연구자나 레드팀 운영자처럼 동작하게 만들어요.",
+   "vsBefore": "단순한 챗봇이었던 Claude Code가 숙련된 버그 헌팅 연구자나 레드팀 운영자처럼 동작하게 만들어요.",
    "tryIt": "/plugin marketplace add elementalsouls/Claude-BugHunter",
    "id": "github:elementalsouls/Claude-BugHunter",
    "source": "github",
    "url": "https://github.com/elementalsouls/Claude-BugHunter",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:54+09:00",
    "basis": [
     "README"
    ]
   },
   "hackernews:50744748": {
-   "name": "암 치료 마케팅 비판",
-   "oneLine": "암 치료를 약속하는 과도한 마케팅적 발언을 경계하는 글",
-   "what": "암을 정복하겠다는 식의 홍보성 비유와 예측을 멈춰야 한다는 내용입니다. 생명 과학 연구 데이터의 오류와 이로 인한 잘못된 기대 형성을 지적합니다.",
+   "name": "I wish we’d stop talking about how we’re going to cure cancer",
+   "oneLine": "암 치료를 약속하는 과도한 마케팅적 발언을 멈춰야 한다는 주장",
+   "what": "암을 정복하겠다는 식의 홍보성 비유와 발언에 대해 비판적인 시각을 다룬 글이에요. 생명 과학 연구의 부정확성과 이로 인해 발생하는 비현실적인 기대감을 지적해요.",
    "whyGood": null,
-   "whyHot": "Hacker News에서 1,211점을 기록하며 뜨거운 논쟁 중입니다. 환자에게 가짜 희망을 주고 연구 프로세스에 대한 인식을 왜곡한다는 비판과, 기업의 마케팅 하이프(hype)라는 의견이 대립합니다.",
+   "whyHot": "Hacker News 점수 1,211점과 댓글 727개를 기록했어요. 기술 기업들의 마케팅적 과장과 환자들에게 주는 가짜 희망에 대한 비판적 논의가 활발해요.",
    "useCases": [
-    "생명 과학 연구의 데이터 신뢰성 문제 검토",
-    "AI의 생명 과학 문제 해결 가능성 논의"
+    "생명 과학 연구의 데이터 신뢰성 검토",
+    "AI의 신약 개발 적용 시 데이터 정확성 문제 확인"
    ],
-   "vsBefore": "과거에도 유사한 예측이 있었으나, 이번에는 기술적 가능성이 더 높다는 의견과 여전히 마케팅 수단일 뿐이라는 의견이 공존합니다.",
+   "vsBefore": "과거에도 유사한 주장이 있었으나, 이번에는 기술적 근거가 더 나을 수 있다는 의견과 여전히 위험하다는 의견이 대립해요.",
    "tryIt": null,
    "id": "hackernews:50744748",
    "source": "hackernews",
    "url": "https://www.science.org/content/blog-post/stop-it-just-stop-it",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:54+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "hf-models:Amazon-FMR/Ergo": {
    "name": "Amazon Ergo",
-   "oneLine": "소프트웨어 엔지니어링과 에이전트 작업을 위한 고성능 MoE 모델",
-   "what": "1.1조 개의 파라미터를 가진 Mixture-of-Experts 모델이에요. 55B의 활성 파라미터를 사용하며, 복잡하고 긴 작업을 빠르고 비용 효율적으로 처리하도록 설계되었습니다.",
-   "whyGood": "1M 토큰의 대규모 컨텍스트 창을 지원하며, 소프트웨어 엔지니어링 벤치마크에서 높은 성능을 보여줍니다.",
-   "whyHot": "Hugging Face 트렌딩 목록에 2일째 올라 있으며, 좋아요 수가 1,996개에 달할 정도로 주목받고 있어요.",
+   "oneLine": "소프트웨어 엔지니어링과 에이전트 작업을 위한 오픈 웨이트 모델",
+   "what": "1.1조 개의 파라미터를 가진 Mixture-of-Experts 모델이에요. 복잡하고 오래 걸리는 작업을 빠르고 비용 효율적으로 처리하도록 설계되었어요.",
+   "whyGood": "1M 토큰의 넓은 컨텍스트 윈도우를 제공해요. 만든 쪽은 소프트웨어 엔지니어링 작업에 최적화되었다고 해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 2일째 올라와 있으며, 좋아요가 1,996개예요.",
    "useCases": [
     "소프트웨어 엔지니어링",
-    "에이전트 워크플로우",
-    "코딩 작업"
+    "에이전트 워크플로우"
    ],
-   "vsBefore": "기존 모델 대비 복잡하고 오래 걸리는 작업을 더 빠르고 효율적으로 수행할 수 있습니다.",
+   "vsBefore": "만든 쪽은 복잡한 작업을 수행하면서도 빠르고 비용 효율적이라고 해요. Amazon Bedrock에서 초당 400개 이상의 출력 토큰을 생성할 수 있어요.",
    "tryIt": null,
    "id": "hf-models:Amazon-FMR/Ergo",
    "source": "hf-models",
    "url": "https://huggingface.co/Amazon-FMR/Ergo",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": []
   },
   "papers:2612.04362": {
    "name": "EmbodiVerse",
-   "oneLine": "다양한 형태의 로봇과 환경을 평가하는 오픈월드 물리 지능 벤치마크",
-   "what": "143개의 embodiment와 1,000개의 task로 구성된 대규모 벤치마크예요. 실제 시나리오를 기반으로 구축되었으며, 센서나 액추에이터 결함 같은 실제 환경의 방해 요소까지 평가에 포함합니다.",
-   "whyGood": "기존의 좁은 범위에서 벗어나 예상치 못한 조건과 다양한 형태의 로봇을 평가할 수 있어요. 파운데이션 모델의 embodiment awareness와 온라인 식별 능력을 확인할 수 있습니다.",
-   "whyHot": "Hugging Face 오늘의 논문 추천에 올라와 있으며, 2일째 목록에 머물고 있어요.",
+   "oneLine": "오픈 월드 환경의 물리적 지능을 평가하는 대규모 벤치마크",
+   "what": "다양한 로봇 플랫폼과 작업 시나리오를 평가하기 위한 벤치마크예요. 143개의 임보디먼트와 1,000개의 태스크로 구성되어 있으며, real-to-sim 파이프라인을 통해 구축되었어요.",
+   "whyGood": "설정 정보 누락, 센서 결함, 액추에이터 결함 등 실제 배포 시 발생하는 방해 요소를 포함해 평가할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 172를 기록하며 2일째 목록에 머물고 있어요.",
    "useCases": [
-    "다양한 형태의 로봇을 위한 물리 AI 평가",
-    "예상치 못한 환경에서의 적응력 테스트",
-    "파운데이션 모델의 조작 및 이동 능력 검증"
+    "다양한 형태의 로봇을 위한 물리적 AI 평가",
+    "예상치 못한 조건에서의 적응력 테스트"
    ],
-   "vsBefore": "기존 벤치마크는 특정 로봇 플랫폼과 활동에만 집중되어 있어 새로운 형태의 로봇을 평가하기 어려웠어요.",
+   "vsBefore": "기존 벤치마크는 좁은 범위의 로봇 플랫폼과 활동에 집중되어 있었지만, EmbodiVerse는 오픈 월드 임보디먼트에 초점을 맞춰요.",
    "tryIt": null,
    "id": "papers:2612.04362",
    "source": "papers",
    "url": "https://huggingface.co/papers/2612.04362",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": []
   },
   "github:firecrawl/firecrawl": {
    "name": "Firecrawl",
-   "oneLine": "AI 에이전트가 웹을 검색하고 읽고 동작하게 만드는 지식 인프라",
-   "what": "AI 에이전트를 웹과 연결해 주는 도구예요. 웹 페이지를 검색하거나 읽고, 직접 클릭하며 동작할 수도 있어요. Alexandria 라이브러리를 통해 기업 공시나 연구 논문 같은 데이터 소스에서 직접 답을 가져오기도 해요.",
-   "whyGood": "JavaScript가 많은 동적 페이지도 잘 처리해요. 데이터를 깨끗한 Markdown이나 구조화된 JSON으로 바꿔줘서 AI가 토큰을 아낄 수 있어요.",
-   "whyHot": "GitHub Trending 목록에 2일째 머물고 있으며, 오늘 하루에만 스타가 969개 늘어났어요.",
+   "oneLine": "AI 에이전트가 웹을 검색하고 읽고 행동하게 돕는 인프라",
+   "what": "AI 에이전트를 웹과 연결해 주는 도구예요. 웹 페이지를 검색하거나 깨끗한 Markdown 형태로 스크래핑하고, 페이지 내에서 클릭하거나 탐색하는 상호작용도 가능해요.",
+   "whyGood": "JavaScript가 많은 동적 페이지도 처리할 수 있고, 데이터를 Markdown이나 구조화된 JSON으로 제공해 에이전트의 토큰 소모를 줄여준다고 해요.",
+   "whyHot": "오늘 하루 스타가 969개 늘어났으며, GitHub Trending(all, typescript) 목록에 2일째 머물고 있어요.",
    "useCases": [
-    "AI 에이전트의 웹 데이터 수집",
-    "웹 페이지의 Markdown 변환",
-    "자율적인 데이터 탐색 및 수집"
+    "웹 페이지 데이터 스크래핑",
+    "AI 에이전트의 웹 검색 및 탐색",
+    "웹사이트 전체 크롤링"
    ],
-   "vsBefore": "단순한 스크래핑을 넘어 AI 에이전트가 실시간으로 웹을 탐색하고 상호작용할 수 있도록 설계되었어요.",
+   "vsBefore": null,
    "tryIt": "npx -y firecrawl-cli@latest scrape https://firecrawl.dev",
    "id": "github:firecrawl/firecrawl",
    "source": "github",
    "url": "https://github.com/firecrawl/firecrawl",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
@@ -106,315 +104,317 @@
   "hf-models:baidu/Unlimited-SVG": {
    "name": "Unlimited-SVG",
    "oneLine": "이미지를 편집 가능한 SVG 코드로 변환하는 멀티모달 모델",
-   "what": "이미지를 입력받아 구조화된 SVG 데이터로 다시 그려주는 모델이에요. DeepEncoder로 이미지를 압축하고 MoE 아키텍처를 사용해 복잡한 이미지도 실시간으로 생성할 수 있어요.",
-   "whyGood": "0.5B의 적은 파라미터만 활성화하면서도 10,000 토큰 이상의 긴 컨텍스트를 처리해 복잡한 SVG 변환이 가능해요.",
-   "whyHot": "Hugging Face 트렌딩 목록에 2일째 올라와 있으며 좋아요 1,580개를 기록 중이에요.",
+   "what": "이미지를 입력하면 구조화되고 편집 가능한 SVG로 다시 그려주는 모델이에요. DeepEncoder를 통해 이미지의 세부 사항을 압축하고, MoE 아키텍처를 사용하여 효율적으로 디코딩해요.",
+   "whyGood": "만든 쪽은 0.5B의 활성 파라미터만 사용하여 복잡한 이미지도 실시간에 가깝게 생성할 수 있다고 해요. 덕분에 무거운 API 없이도 로컬 배포가 가능해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 2일째 올라 있으며, 좋아요 1,580개를 기록했어요.",
    "useCases": [
-    "CAD 및 도표 변환",
-    "차트 및 다이어그램 생성",
-    "이미지의 벡터화"
+    "CAD",
+    "도표 변환",
+    "차트 생성",
+    "자연스러운 장면의 SVG 변환"
    ],
-   "vsBefore": "무거운 API를 쓰는 대신 로컬에 배포 가능한 컴팩트한 모델로 복잡한 SVG를 실시간 생성할 수 있어요.",
+   "vsBefore": "기존의 큰 모델들은 복잡한 이미지의 SVG 생성 시 토큰 수가 너무 많아져 느려지지만, 이 모델은 병목 현상을 해결했다고 해요.",
    "tryIt": "uv venv .venv-svg-hf --python 3.12\nuv pip install --python .venv-svg-hf/bin/python torch==2.6.0 torchvision==0.21.0 transformers==4.46.3 tokenizers==0.20.3 safetensors==0.8.0 pillow==13.0.0 einops==0.8.2 addict==2.4.0 easydict==1.14 accelerate==1.16.0 requests==2.34.2 huggingface_hub==0.36.0",
    "id": "hf-models:baidu/Unlimited-SVG",
    "source": "hf-models",
    "url": "https://huggingface.co/baidu/Unlimited-SVG",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": []
   },
   "github:obra/superpowers": {
-   "name": "Superpowers",
-   "oneLine": "코딩 에이전트에게 체계적인 개발 방법론을 부여하는 스킬 프레임워크",
-   "what": "코딩 에이전트가 단순히 코드를 쓰는 것을 넘어, 설계부터 테스트까지 스스로 수행하게 만드는 도구예요. 브레인스토밍으로 의도를 파악하고, TDD와 계획 수립을 거쳐 서브 에이전트가 작업을 완수하는 프로세스를 제공해요.",
-   "whyGood": "에이전트가 무작정 코드를 짜지 않고, 설계 승인 후 계획을 세워 단계별로 작업하며 TDD를 강제해 코드 품질을 높여줘요.",
-   "whyHot": "GitHub Trending 목록에 2일째 머물고 있으며, 최근 906개의 스타가 급증하며 큰 관심을 받고 있어요.",
+   "name": "obra/superpowers",
+   "oneLine": "코딩 에이전트가 스스로 설계하고 테스트하며 개발하게 돕는 스킬 프레임워크",
+   "what": "코딩 에이전트가 바로 코드를 짜지 않고, 먼저 요구사항을 파악하고 설계안을 만든 뒤 구현 계획을 세우도록 만드는 방법론이에요. TDD(테스트 주도 개발)와 subagent-driven-development 방식을 사용하여 에이전트가 스스로 작업을 검토하며 진행하게 합니다.",
+   "whyGood": "에이전트가 설계 승인 후 구현 계획을 세우고, 각 태스크를 수행하며 스스로 검토하는 프로세스를 갖춰요. TDD를 강제하고 복잡성을 줄이는 철학을 가지고 있습니다.",
+   "whyHot": "오늘 하루 동안 스타가 906개 늘어났으며, GitHub Trending 목록에 2일째 머물고 있어요.",
    "useCases": [
-    "코딩 에이전트의 자율적 개발 프로세스 구축",
-    "TDD 기반의 체계적인 코드 구현",
-    "에이전트를 활용한 설계 및 구현 계획 수립"
+    "Claude Code",
+    "Cursor",
+    "Gemini CLI",
+    "GitHub Copilot CLI",
+    "Devin CLI"
    ],
-   "vsBefore": "에이전트가 즉흥적으로 코드를 작성하던 방식과 달리, 설계-계획-구현-검토의 체계적인 워크플로우를 따릅니다.",
-   "tryIt": null,
+   "vsBefore": "에이전트가 무작정 코드를 작성하는 대신, 브레인스토밍을 통해 의도를 먼저 파악하고 검증된 계획에 따라 움직이게 합니다.",
+   "tryIt": "/plugin install superpowers@claude-plugins-official",
    "id": "github:obra/superpowers",
    "source": "github",
    "url": "https://github.com/obra/superpowers",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "github:XiaoYouChR/Ghost-Downloader-3": {
    "name": "Ghost-Downloader-3",
-   "oneLine": "다양한 프로토콜을 지원하는 올인원 다운로드 도구예요.",
-   "what": "HTTP, Magnet/BT, FTP, M3U8, YouTube, Bilibili 등 거의 모든 다운로드 프로토콜을 처리해요. 브라우저 확장 프로그램을 통해 영상에 붙은 다운로드 버튼을 누르거나 미디어를 바로 감지해 내려받을 수 있어요.",
-   "whyGood": "파일 병합 없이 스마트한 청킹 기술을 사용해 속도가 빠르고, 실제 브라우저와 유사한 TLS 지문을 사용하여 안티 봇 체크를 피할 수 있어요. Android에서는 라이브 M3U8 스트림을 백그라운드에서 녹화하며 다운로드할 수 있어요.",
-   "whyHot": "최근 834개의 스타가 급증하며 GitHub Trending 목록에 2일 연속 이름을 올렸어요.",
+   "oneLine": "다양한 프로토콜을 하나로 해결하는 통합 다운로더",
+   "what": "HTTP, Magnet/BT, FTP, M3U8, YouTube, Bilibili 등 여러 프로토콜을 지원하는 앱이에요. 브라우저 확장 프로그램과 연동하여 영상이나 미디어를 쉽게 감지하고 다운로드할 수 있어요.",
+   "whyGood": "파일 병합 없이 스마트한 청킹 기술을 사용하며, 실제 브라우저와 유사한 TLS 지문을 사용하여 안티 봇 체크를 피할 수 있다고 해요. 또한 aria2 호환 RPC API를 지원해요.",
+   "whyHot": "오늘 하루 동안 스타가 834개 늘어났으며, 현재 전체 스타 수는 24,223개예요. GitHub Trending 목록에 2일째 올라와 있어요.",
    "useCases": [
     "YouTube 및 Bilibili 영상 다운로드",
+    "M3U8 및 MPEG-DASH 스트리밍 녹화",
     "GitHub 및 HuggingFace 미러 가속 다운로드",
-    "M3U8 라이브 스트림 녹화",
-    "Magnet/BT 및 FTP 파일 다운로드"
+    "Magnet/BT 및 eD2k 파일 수집"
    ],
-   "vsBefore": "여러 개의 앱을 쓸 필요 없이 하나의 앱으로 모든 프로토콜을 해결할 수 있어요. 다운로드 중 URL이나 프록시를 변경해도 진행 상태가 유지돼요.",
-   "tryIt": "ghd probe <url>\nghd add <url>...\nghd tasks\nghd task <taskId>\nghd pause <taskId>...\nghd start <taskId>\nghd remove <taskId>\nghd wait <taskId>",
+   "vsBefore": "여러 개의 앱을 쓰는 대신 이 앱 하나로 HTTP부터 BT까지 모든 프로토콜을 처리할 수 있어요.",
+   "tryIt": "ghd add <url>...",
    "id": "github:XiaoYouChR/Ghost-Downloader-3",
    "source": "github",
    "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "hackernews:50744609": {
    "name": "Cloudflare Post-Quantum Transition",
-   "oneLine": "양자 컴퓨터 위협에 대비한 Cloudflare의 전면적인 양자 내성 암호화 전환 계획",
-   "what": "RSA나 타원 곡선 암호(ECC)를 사용하는 모든 시스템을 양자 내성 암호로 교체하는 작업이에요. 암호화뿐만 아니라 인증(Authentication) 단계까지 2027년까지 완료하는 것이 목표입니다.",
-   "whyGood": "현재의 암호화된 트래픽을 기록해 두었다가 나중에 양자 컴퓨터로 해독하는 위협으로부터 데이터를 보호할 수 있어요.",
-   "whyHot": "Hacker News에서 699점을 기록하며 뜨거운 관심을 받고 있어요. AI 가속 연구로 인한 보안 위협과 정부의 보안 강화 권고가 전환 속도를 앞당기는 이유로 꼽혀요. 다만, Cloudflare의 중앙집중화에 대한 우려와 마케팅적 공포 조장(FUD)이라는 비판도 공존해요.",
+   "oneLine": "2027년까지 모든 인프라를 양자 내성 암호로 전환하는 계획",
+   "what": "양자 컴퓨터의 위협에 대비해 RSA나 타원 곡선 암호(ECC)를 양자 내성 암호로 교체하는 작업이에요. 암호화뿐만 아니라 인증(Authentication) 단계까지 모두 업그레이드하는 것이 목표예요.",
+   "whyGood": "Cloudflare를 사용하면 사용자의 서버가 아직 준비되지 않았더라도 방문자와 Cloudflare 사이의 연결을 양자 내성 암호로 보호할 수 있어요.",
+   "whyHot": "Hacker News 699점, 댓글 390개를 기록했어요. Cloudflare의 중앙집중화에 대한 우려와 CEO의 발언에 대한 비판적인 시각도 존재해요.",
    "useCases": [
-    "방문자와 Cloudflare 간의 양자 내성 암호화 연결",
+    "방문자-Cloudflare 간 양자 내성 암호 연결",
     "Cloudflare Tunnel을 통한 오리진 서버 보호",
-    "Cloudflare One을 이용한 기업 네트워크 보안"
+    "Cloudflare One을 이용한 엔터프라이즈 네트워킹"
    ],
-   "vsBefore": "기존의 RSA나 타원 곡선 암호(Classical cryptography) 방식보다 양자 컴퓨터의 공격에 훨씬 안전합니다.",
+   "vsBefore": "기존의 RSA나 타원 곡선 암호(Classical cryptography)를 사용하는 방식보다 양자 컴퓨터 위협에 안전해요.",
    "tryIt": null,
    "id": "hackernews:50744609",
    "source": "hackernews",
    "url": "https://blog.cloudflare.com/project-quantum-leap/",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "hackernews:50749376": {
    "name": "Prelude 9B",
-   "oneLine": "유럽 언어에 특화된 완전 공개형 텍스트 기반 베이스 모델",
-   "what": "OpenEuroLLM에서 공개한 9B 파라미터 규모의 dense, text-only base model이에요. 35개 언어를 학습했으며, 특히 유럽 언어에 강점을 가진 256k SentencePiece BPE tokenizer를 사용해요.",
-   "whyGood": "모델 체크포인트뿐만 아니라 학습 데이터, 구성, 코드, W&B 로그까지 Apache 2.0 라이선스로 투명하게 모두 공개되어 있어요.",
-   "whyHot": "Hacker News에서 높은 점수를 받았으며, 학습 데이터까지 모두 공개한 진정한 'Open' 모델이라는 점에 열광하고 있어요. 다만, instruct 모델이 나오기 전까지는 평가가 어렵다는 의견과 유럽의 경쟁력에 대한 비판도 있어요.",
+   "oneLine": "유럽 언어에 특화된 오픈 소스 텍스트 베이스 모델",
+   "what": "35개 언어를 학습한 dense, text-only base model이에요. instruction-tuning이나 안전 필터링이 되지 않은 상태라 다음 토큰을 예측하는 용도로 쓰여요. 연구용 파운데이션 모델로 설계되었어요.",
+   "whyGood": "모델뿐만 아니라 학습 데이터, 설정, 코드, 로그까지 모두 Apache 2.0 라이선스로 공개해요. 유럽 언어에 강점이 있는 256k SentencePiece BPE tokenizer를 사용해요.",
+   "whyHot": "Hacker News 642점, 댓글 155개를 기록했어요. 데이터와 코드를 모두 공개한 점에 대해 긍정적인 반응이 있지만, instruct 모델이 나오기 전까지는 평가가 어렵다는 의견도 있어요.",
    "useCases": [
     "다운스트림 파인튜닝을 위한 연구용 기초 모델",
     "다국어(유럽 언어 중심) 작업"
    ],
-   "vsBefore": "기존 모델들과 달리 학습 데이터와 과정을 완전히 공개하며, instruction-tuning이 되지 않은 순수 base model로서의 가치를 제공해요.",
+   "vsBefore": "만든 쪽은 다국어 벤치마크에서 오픈 모델 중 강력한 순위에 위치하며, 영어 벤치마크에서도 비슷한 규모의 완전 공개 모델들과 경쟁력이 있다고 해요.",
    "tryIt": null,
    "id": "hackernews:50749376",
    "source": "hackernews",
    "url": "https://openeurollm.eu/blog/prelude-announcement",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "hf-models:thinkingmachines/Inkling-2-Mini": {
-   "name": "Inkling 2 Mini",
-   "oneLine": "텍스트와 이미지를 함께 이해하는 멀티모달 MoE 모델",
-   "what": "텍스트와 이미지 입력을 받아 텍스트를 생성하는 범용 모델이에요. MoE 구조를 사용하여 효율적으로 동작하며, 코딩 어시스턴트나 챗봇 등 다양한 AI 애플리케이션 개발에 쓰여요.",
-   "whyGood": "26.4B 파라미터 모델임에도 실제 활성 파라미터는 3.4B(루프 적용 시 5.4B)로 적어 로컬 환경에서도 실행이 가능해요.",
-   "whyHot": "Hugging Face 트렌딩에 2일째 머물고 있으며, 좋아요 수가 4,019개에 달할 정도로 반응이 뜨거워요.",
+   "name": "Inkling-2-Mini",
+   "oneLine": "텍스트와 이미지를 동시에 이해하는 멀티모달 모델",
+   "what": "텍스트와 이미지 입력을 받아 텍스트를 출력하는 범용 멀티모달 모델이에요. MoE 구조를 사용하여 26.4B 파라미터 중 3.4B만 활성화하며 동작해요.",
+   "whyGood": "모델 크기가 약 20GB로 작아 로컬 AI 컴퓨팅 환경에서도 추론이 가능해요. 1M 토큰의 컨텍스트 창을 지원해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 2일째 올라와 있으며, 좋아요가 4,019개 기록되어 있어요.",
    "useCases": [
-    "agentic 및 tool-use 시스템",
+    "AI 에이전트 및 도구 사용 시스템",
     "코딩 어시스턴트",
     "챗봇",
     "RAG 시스템"
    ],
-   "vsBefore": "MoE 구조와 루프드 트랜스포머 설계를 통해 적은 활성 파라미터로도 높은 성능을 냅니다.",
+   "vsBefore": "만든 쪽은 AA Index(v5.0)에서 20.1점을 기록하며 Gemma 4 31B나 Qwen3.8-27B보다 높은 점수를 보였다고 해요.",
    "tryIt": null,
    "id": "hf-models:thinkingmachines/Inkling-2-Mini",
    "source": "hf-models",
    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-   "generatedAt": "2026-12-04T10:51+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": []
   },
   "hackernews:50749139": {
    "name": "Rex",
    "oneLine": "터미널 프론트엔드와 멀티플렉서 백엔드를 결합한 도구",
-   "what": "터미널 프론트엔드와 강력한 멀티플렉서 백엔드를 결합한 서비스예요. 세션이 서버에서 실행되어 연결이 끊겨도 작업 상태가 그대로 유지됩니다.",
-   "whyGood": "macOS 네이티브 앱으로 속도가 빠르고 애니메이션이 부드러워요. 에이전트와 스크립트가 터미널 상호작용을 제어할 수 있는 CLI를 제공합니다.",
-   "whyHot": "Hacker News 501점을 기록하며 UX와 연결성이 뛰어나다는 반응이 많아요. 다만 안드로이드 앱이 없다는 점과 장기적인 계획에 대한 궁금증이 있습니다.",
+   "what": "터미널 프론트엔드와 멀티플렉서 백엔드를 결합한 도구예요. 세션이 서버에서 실행되어 연결이 끊겨도 작업 상태가 유지되며, 어떤 기기에서든 이어서 작업할 수 있어요.",
+   "whyGood": "커스텀 프로토콜을 통해 지연 시간을 낮췄고, 에이전트나 스크립트가 터미널 상호작용을 제어할 수 있도록 설계되었어요. 또한 텔레메트리나 트래킹 없이 무료로 제공돼요.",
+   "whyHot": "Hacker News 501점을 기록했으며, 사용자들은 모바일 연결성이나 UX가 훌륭하다는 반응을 보여요. 다만 안드로이드 앱이 없다는 점에 대한 언급이 있어요.",
    "useCases": [
     "macOS에서 네이티브 터미널로 사용",
     "iPhone, iPad에서 원격 서버 작업 확인",
     "Linux, Windows, FreeBSD 서버에 Rex Server 실행",
     "에이전트 및 스크립트를 통한 터미널 제어"
    ],
-   "vsBefore": "기존 터미널이나 멀티플렉서 설정보다 모바일 연결성이 뛰어나고, 세션이 끊겨도 작업 위치를 그대로 복구해줍니다.",
-   "tryIt": "$ rex run --label tests --split=below -- make test",
+   "vsBefore": "만든 쪽은 기존의 터미널이나 멀티플렉서 설정을 바로 대체할 수 있다고 해요. 사용자는 모바일 환경에서 기존 터미널 앱보다 연결성이 뛰어난 업그레이드라고 평가해요.",
+   "tryIt": "rex run --label tests --split=below -- make test",
    "id": "hackernews:50749139",
    "source": "hackernews",
    "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "github:cathrynlavery/diagram-design": {
    "name": "diagram-design",
-   "oneLine": "에이전트에게 말로 설명하여 브랜드 맞춤형 다이어그램을 만드는 기술",
-   "what": "에이전트에게 자연어로 요청하면 54가지 유형의 다이어그램을 그려주는 Agent Skill이에요. 결과물은 단일 HTML과 SVG 파일로 생성되며, 사용자의 브랜드 색상과 폰트에 맞출 수 있어요.",
-   "whyGood": "그림을 직접 그리거나 코드를 짤 필요 없이 말로만 설명하면 돼요. 4px 그리드 기반으로 배치되어 깔끔하고, 브랜드 스타일을 그대로 적용할 수 있어요.",
-   "whyHot": "GitHub Trending 목록에 올랐으며, 하루 만에 스타가 761개나 늘어날 정도로 반응이 뜨거워요.",
+   "oneLine": "에이전트에게 말로 설명하여 브랜드 맞춤형 다이어그램을 그리는 기술",
+   "what": "에이전트에게 자연어로 요청하면 54가지 타입의 다이어그램을 그려주는 스킬이에요. 결과물은 하나의 self-contained HTML + SVG 파일로 생성됩니다.",
+   "whyGood": "브랜드의 팔레트와 폰트를 가져와 디자인을 맞출 수 있고, 4px 그리드 기반으로 배치되어 깔끔해요. 그림자 없이 편집 디자인 스타일을 제공합니다.",
+   "whyHot": "오늘 하루에만 스타가 761개 늘어났고, 전체 스타는 78,535개를 기록하며 GitHub Trending 목록에 올랐어요.",
    "useCases": [
     "아키텍처 다이어그램 생성",
-    "임팩트 대비 노력 분석을 위한 사분면 차트",
-    "시퀀스 다이어그램"
+    "프로젝트 임팩트/노력 사분면 생성",
+    "시퀀스 다이어그램 생성"
    ],
-   "vsBefore": "Mermaid처럼 텍스트를 쓰거나 draw.io처럼 손으로 직접 그릴 필요가 없어요. 에이전트에게 설명만 하면 끝나요.",
+   "vsBefore": "Mermaid처럼 텍스트를 쓰는 대신 에이전트에게 설명하면 되고, draw.io처럼 손으로 직접 그릴 필요가 없어요. 만든 쪽은 기존 도구들보다 편집 디자인 스타일의 결과물을 얻기에 좋다고 해요.",
    "tryIt": "npx skills add cathrynlavery/diagram-design",
    "id": "github:cathrynlavery/diagram-design",
    "source": "github",
    "url": "https://github.com/cathrynlavery/diagram-design",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "github:zhouxiaoka/autoclip": {
    "name": "AutoClip",
-   "oneLine": "긴 영상을 짧은 숏폼으로 자동 변환하는 오픈소스 AI 편집 도구예요.",
-   "what": "링크, 로컬 파일, 라이브 스트림을 넣으면 AI가 핵심 장면을 찾아 짧은 영상으로 만들어줘요. 자막 생성, 커버 제작, 플랫폼별 게시 문구 작성까지 한 번에 처리하는 데스크톱 도구예요.",
-   "whyGood": "구독료가 없고 모든 편집과 렌더링이 내 컴퓨터에서 돌아가요. Ollama나 Whisper를 쓰면 100% 오프라인 작업도 가능해요.",
-   "whyHot": "오늘 하루에만 스타가 702개 늘어날 정도로 GitHub Trending에서 주목받고 있어요.",
+   "oneLine": "긴 영상을 짧은 클립으로 자동 변환하는 오픈소스 AI 도구",
+   "what": "링크, 로컬 영상, 라이브 스트림을 입력하면 최적의 순간을 찾아 짧은 영상으로 만들어줘요. 자막 생성, 커버 제작, 게시 문구 작성까지 한 번에 처리합니다.",
+   "whyGood": "구독료가 없는 오픈소스이며, 모든 편집과 렌더링이 사용자 컴퓨터에서 직접 이루어져요. Ollama나 LM Studio를 사용하면 100% 오프라인으로도 쓸 수 있어요.",
+   "whyHot": "오늘 하루에만 스타가 702개 늘어났고, 전체 스타는 21,546개를 기록하며 GitHub Trending 목록에 올랐어요.",
    "useCases": [
-    "팟캐스트 및 인터뷰 영상의 숏폼 제작",
+    "팟캐스트 및 인터뷰 영상 편집",
     "게임 스트리밍 하이라이트 추출",
-    "강의 영상의 짧은 클립 생성"
+    "틱톡, 쇼츠, 릴스용 콘텐츠 제작"
    ],
-   "vsBefore": "OpusClip의 오픈소스 대안으로, 매달 비용을 내는 구독 방식과 달리 무료로 사용할 수 있어요.",
+   "vsBefore": "만든 쪽은 OpusClip의 오픈소스 대안이라고 설명해요. 구독료를 내는 방식과 달리 로컬에서 직접 실행되어 비용이 들지 않아요.",
    "tryIt": null,
    "id": "github:zhouxiaoka/autoclip",
    "source": "github",
    "url": "https://github.com/zhouxiaoka/autoclip",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "github:mvanhorn/last30days-skill": {
    "name": "last30days-skill",
-   "oneLine": "소셜 미디어와 실시간 데이터를 뒤져 진짜 트렌드를 찾는 AI 에이전트 검색 엔진이에요.",
-   "what": "Reddit, X, YouTube, TikTok, Polymarket 등 15개 이상의 소스를 병렬로 검색하는 기술이에요. 단순한 검색을 넘어 사람들이 실제로 반응한 데이터(좋아요, 조회수, 예측 시장 배당 등)를 점수화하고 AI가 이를 요약해 줘요.",
-   "whyGood": "구글처럼 편집된 정보가 아니라, 사람들이 실제로 열광하거나 논쟁하는 '진짜 정보'를 빠르게 파악할 수 있어요.",
-   "whyHot": "오늘 하루에만 스타가 687개 늘어날 정도로 GitHub Trending에서 뜨거운 관심을 받고 있어요.",
+   "oneLine": "소셜 미디어와 다양한 소스를 검색해 실시간 정보를 요약하는 AI 에이전트 기술",
+   "what": "Reddit, X, YouTube, TikTok, Polymarket 등 15개 이상의 소스를 동시에 검색하는 AI 에이전트 스킬이에요. 사람들이 실제로 반응하는 데이터(업보트, 좋아요, 조회수 등)를 기준으로 정보를 수집하고 AI가 이를 요약해 줍니다.",
+   "whyGood": "구글 검색이 놓치기 쉬운 Reddit 댓글이나 X 포스트 같은 소셜 데이터를 통합해서 보여줘요. 각 플랫폼의 벽을 넘어 실시간으로 사람들이 무엇에 열광하는지 파악할 수 있습니다.",
+   "whyHot": "오늘 하루에만 687개의 스타가 늘어났고, GitHub Trending 목록에 올랐어요.",
    "useCases": [
-    "미팅 전 인물의 최근 행보 파악",
-    "기업의 신규 프로젝트나 채용 정보 탐색",
-    "특정 주제의 트렌드 급상승 여부 확인",
-    "도구 간의 실시간 비교"
+    "미팅 전 인물이나 기업의 최근 30일간 동향 파악",
+    "기업의 채용 페이지나 특허를 통한 신규 프로젝트 예측",
+    "특정 주제가 유행하기 전 트렌드 탐색",
+    "도구 간의 성능 비교"
    ],
-   "vsBefore": "구글이 편집된 정보를 보여준다면, 이 도구는 사람들의 실제 반응을 검색해요. 특정 플랫폼에 갇히지 않고 여러 소스를 한 번에 연결해 줍니다.",
-   "tryIt": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days\n\nnpx skills add mvanhorn/last30days-skill -g",
+   "vsBefore": "만든 쪽은 구글이 편집자의 관점을 모은다면, 이 도구는 실제 사람들의 반응을 검색한다고 해요. 개별 AI가 접근하기 어려운 여러 플랫폼의 데이터를 한 번에 연결해 줍니다.",
+   "tryIt": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days",
    "id": "github:mvanhorn/last30days-skill",
    "source": "github",
    "url": "https://github.com/mvanhorn/last30days-skill",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "github:HKUDS/CLI-Anything": {
    "name": "CLI-Anything",
-   "oneLine": "AI 에이전트가 모든 소프트웨어를 직접 제어하게 만드는 도구",
-   "what": "AI 에이전트와 세상의 소프트웨어 사이의 간극을 메워주는 기술이에요. 다양한 소프트웨어를 에이전트가 사용할 수 있는 CLI 형태로 변환하여 에이전트 네이티브 환경을 구축합니다.",
-   "whyGood": "Pi, Cursor, Claude Code 같은 에이전트들이 CAD 빌드, 3D 장면 생성, 다이어그램 작성 등 실제 결과물을 만들어낼 수 있게 해줘요.",
-   "whyHot": "오늘 하루에만 스타가 588개 늘어나며 GitHub Trending 목록에 올랐습니다.",
+   "oneLine": "AI 에이전트가 다양한 소프트웨어를 직접 제어하게 만드는 도구예요.",
+   "what": "AI 에이전트와 세상의 소프트웨어 사이의 간극을 메워주는 기술이에요. 에이전트가 CAD 빌드, 3D 장면 생성, 다이어그램 작성 같은 실제 결과물을 만들 수 있도록 지원해요.",
+   "whyGood": "Pi, OpenClaw, nanobot, Cursor, Claude Code 같은 에이전트들을 위한 명령줄 인터페이스를 제공해요.",
+   "whyHot": "오늘 하루 동안 스타(Star)가 588개 늘어났고, 전체 스타는 70,493개를 기록하며 GitHub Trending 목록에 올랐어요.",
    "useCases": [
-    "AI 에이전트를 통한 CAD 및 3D 모델링",
-    "자동화된 다이어그램 및 영상 자막 생성",
-    "소프트웨어 자동화 워크플로우 구축"
+    "CAD 빌드 및 3D 장면 생성",
+    "다이어그램 및 자막 제작",
+    "게임플레이 및 소프트웨어 자동화"
    ],
-   "vsBefore": "기존 소프트웨어를 사람이 직접 조작하던 방식에서 벗어나, AI 에이전트가 명령어를 통해 소프트웨어를 직접 다룰 수 있게 합니다.",
+   "vsBefore": "만든 쪽은 모든 소프트웨어를 에이전트 친화적으로 만들 수 있다고 해요.",
    "tryIt": "pip install cli-anything-hub",
    "id": "github:HKUDS/CLI-Anything",
    "source": "github",
    "url": "https://github.com/HKUDS/CLI-Anything",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "github:jingyaogong/minimind": {
-   "name": "MiniMind",
-   "oneLine": "2시간 만에 0부터 직접 학습하는 64M 규모의 초소형 언어 모델",
-   "what": "개인 GPU로도 빠르게 학습하고 재현할 수 있는 초경량 LLM 프로젝트예요. 모델 구조부터 데이터 정제, Pretrain, SFT, RLHF 등 전체 학습 파이프라인 코드를 PyTorch로 직접 구현해 제공해요.",
-   "whyGood": "GPT-3의 1/2700 수준으로 매우 가볍고, 3090 한 장으로 2시간이면 SFT 1 epoch 학습이 가능할 만큼 효율적이에요.",
-   "whyHot": "GitHub Trending에 올랐으며, 하루 만에 스타가 512개 늘어날 정도로 뜨거운 관심을 받고 있어요.",
+   "name": "minimind",
+   "oneLine": "2시간 만에 직접 만드는 64M 규모의 초소형 언어 모델 학습 프로젝트",
+   "what": "0부터 시작해 64M 규모의 초소형 언어 모델을 학습할 수 있는 프로젝트예요. 데이터 정제부터 Pretrain, SFT, RLHF 등 LLM의 전체 학습 파이프라인과 코드를 모두 공개하고 있어요.",
+   "whyGood": "모든 핵심 알고리즘을 PyTorch로 직접 구현해 외부 라이브러리 의존 없이 LLM의 내부 동작을 깊이 이해하며 학습할 수 있어요.",
+   "whyHot": "오늘 하루에만 스타가 512개 늘어났고, GitHub Trending 목록에 올랐어요.",
    "useCases": [
-    "LLM 학습 전 과정을 밑바닥부터 이해하고 싶은 입문자 교육용",
-    "개인 GPU 환경에서 초소형 모델을 직접 구축하고 실험할 때",
-    "MoE, Tool Use, Agentic RL 등 최신 LLM 기술 실습"
+    "LLM 입문 및 실습 교육용",
+    "초소형 언어 모델 학습 및 재현"
    ],
-   "vsBefore": "고수준 라이브러리의 추상화된 인터페이스 대신, 핵심 알고리즘을 PyTorch 원시 코드로 구현하여 내부 동작을 깊이 있게 이해할 수 있어요.",
+   "vsBefore": "기존의 고수준 추상화 프레임워크와 달리, 밑바닥부터 코드를 구현하여 모델의 핵심 구조를 직접 파악할 수 있게 해줘요.",
    "tryIt": "git clone --depth 1 https://github.com/jingyaogong/minimind && cd minimind && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple",
    "id": "github:jingyaogong/minimind",
    "source": "github",
    "url": "https://github.com/jingyaogong/minimind",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "github:google-labs-code/stitch-skills": {
    "name": "stitch-skills",
-   "oneLine": "코딩 에이전트용 Stitch MCP 디자인 및 빌드 스킬 라이브러리",
-   "what": "Stitch MCP 서버에서 작동하도록 설계된 Agent Skills 모음이에요. Antigravity, Claude Code, Cursor 같은 코딩 에이전트에서 사용할 수 있는 다양한 스킬과 플러그인을 제공합니다.",
-   "whyGood": "Agent Skills 오픈 표준을 따라 다양한 코딩 에이전트와 호환성이 높아요. 디자인 생성부터 React 컴포넌트 변환까지 자동화된 워크플로우를 지원합니다.",
-   "whyHot": "GitHub Trending(all, typescript)에 올랐으며, 오늘 하루에만 스타가 493개 늘어 전체 스타 16,089개를 기록했습니다.",
+   "oneLine": "코딩 에이전트를 위한 Stitch Design Skills 라이브러리",
+   "what": "Stitch MCP 서버와 함께 작동하도록 설계된 Agent Skills 모음이에요. Antigravity, Claude Code, Cursor 같은 코딩 에이전트에서 사용할 수 있는 스킬과 플러그인을 제공해요.",
+   "whyGood": "Agent Skills 오픈 표준을 따르기 때문에 다양한 코딩 에이전트와 호환성이 좋아요. 디자인 생성, 코드 변환, 에셋 업로드 등 다양한 워크플로우를 스킬 형태로 쓸 수 있어요.",
+   "whyHot": "오늘 스타가 493개 늘어났으며, 전체 스타는 16,089개예요. GitHub Trending의 all, typescript 목록에 올라와 있어요.",
    "useCases": [
     "프론트엔드 코드를 Stitch 디자인으로 변환",
     "텍스트나 이미지로 새로운 디자인 화면 생성",
     "Stitch 디자인을 React 또는 React Native 컴포넌트로 변환",
-    "디자인 프로젝트의 워크스루 비디오 생성"
+    "디자인 프로젝트의 워크스루 영상 생성"
    ],
    "vsBefore": null,
    "tryIt": "npx skills add google-labs-code/stitch-skills --skill '*'",
    "id": "github:google-labs-code/stitch-skills",
    "source": "github",
    "url": "https://github.com/google-labs-code/stitch-skills",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "github:toeverything/AFFiNE": {
    "name": "AFFiNE",
-   "oneLine": "문서 작성과 화이트보드 드로잉을 하나로 합친 차세대 지식 베이스",
-   "what": "문서(Docs)와 화이트보드(Canvas)가 완전히 통합된 워크스페이스예요. 텍스트, 스티키 노트, 데이터베이스 같은 블록들을 경계 없는 캔버스 위에 자유롭게 배치할 수 있어요.",
-   "whyGood": "데이터를 클라우드에 의존하지 않고 로컬에 저장하는 Local-first 방식이라 보안에 강해요. 오픈소스라 직접 호스팅하거나 커스텀하기에도 좋아요.",
-   "whyHot": "GitHub Trending 목록에 올랐으며, 최근 스타 수가 448개나 급증하며 큰 관심을 받고 있어요.",
+   "oneLine": "문서 작성과 화이트보드, 계획을 하나로 합친 오픈소스 워크스페이스",
+   "what": "문서(Docs)와 화이트보드(Whiteboard)가 완전히 통합된 플랫폼이에요. 텍스트, 스티키 노트, 데이터베이스 등 다양한 블록을 경계 없는 캔버스 위에 배치할 수 있어요.",
+   "whyGood": "데이터를 클라우드와 독립적으로 로컬에 소유하는 Local-first 방식을 지원해요. 오픈소스라 직접 호스팅하거나 커스텀하기에도 좋아요.",
+   "whyHot": "오늘 하루에만 스타가 448개 늘어났고, 전체 스타는 82,113개를 기록했어요.",
    "useCases": [
     "위키 및 지식 관리",
     "프레젠테이션 제작",
     "디지털 자산 관리",
-    "마인드맵 및 브레인스토밍"
+    "브레인스토밍 및 마인드맵"
    ],
-   "vsBefore": "Notion의 블록 개념과 Miro의 화이트보드 기능을 하나로 합쳤어요. 기존 도구들과 달리 오픈소스이며 플러그인 시스템을 통해 커스텀이 가능해요.",
+   "vsBefore": "만든 쪽은 Notion과 Miro의 기능을 하나로 합친 더 나은 대안이라고 해요. 기존 도구들과 달리 오픈소스이며 플러그인 시스템을 통해 커스텀이 가능하다고 주장해요.",
    "tryIt": null,
    "id": "github:toeverything/AFFiNE",
    "source": "github",
    "url": "https://github.com/toeverything/AFFiNE",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:55+09:00",
    "basis": [
     "README"
    ]
   },
   "github:mjmirza/app-store-compliance": {
    "name": "App Store Compliance Playbook",
-   "oneLine": "앱 스토어 거절을 미리 막아주는 검사 가이드 및 스캔 도구",
-   "what": "iOS와 Android 앱이 Apple이나 Google의 심사에서 거절되지 않도록 돕는 도구예요. 128개의 거절 패턴과 해결책을 담고 있으며, 제출 전 코드를 스캔해 리스크를 찾아줍니다.",
-   "whyGood": "심사 거절로 인해 낭비되는 시간을 줄여줘요. 거절 원인을 추측할 필요 없이 정확한 가이드라인과 수정 방법을 알려줍니다.",
-   "whyHot": "GitHub Trending 목록에 올랐으며, 오늘 하루에만 스타가 399개 늘어날 정도로 관심이 뜨거워요.",
+   "oneLine": "앱 스토어 출시 거절을 방지하는 사전 검사 가이드",
+   "what": "iOS와 Android 앱이 Apple이나 Google의 심사에서 거절될 만한 요소를 미리 찾아내는 도구예요. 128개의 거절 패턴과 해결책, 규제 마감일 등을 포함하고 있어요. 개발자가 직접 실행하거나 AI 코딩 에이전트에 연결해 사용할 수 있어요.",
+   "whyGood": "만든 쪽은 심사 거절로 인해 낭비되는 시간을 줄여준다고 해요. 거절 원인을 추측하는 대신 정확한 가이드라인과 해결 방법을 제공해요.",
+   "whyHot": "오늘 하루에만 스타가 399개 늘어났고, 전체 스타는 10,928개를 기록하며 GitHub Trending 목록에 올랐어요.",
    "useCases": [
-    "앱 제출 전 거절 리스크 스캔",
-    "AI 코딩 도구(Claude Code, Cursor 등)에 검사 자동화 설정",
-    "규제 데드라인(EU AI Act 등) 확인"
+    "앱 스토어 제출 전 거절 위험 요소 스캔",
+    "AI 코딩 에이전트(Claude Code, Cursor 등)에 검사 기능 통합",
+    "비개발자를 위한 제출 체크리스트 확인"
    ],
-   "vsBefore": "단순히 거절 후 수정하는 것이 아니라, 제출 전에 미리 문제를 잡아내어 수정 비용을 낮춰줍니다.",
+   "vsBefore": "심사 거절 후 원인을 몰라 다시 제출하며 기다리는 대신, 제출 전에 미리 문제를 파악하고 고칠 수 있어요.",
    "tryIt": "git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance\nbash ~/repositories/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh \"/path/to/your/app\"",
    "id": "github:mjmirza/app-store-compliance",
    "source": "github",
    "url": "https://github.com/mjmirza/app-store-compliance",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "README"
    ]
@@ -422,144 +422,143 @@
   "github:Tracer-Cloud/opensre": {
    "name": "OpenSRE",
    "oneLine": "CI/CD 실패 원인을 분석하고 수정안을 제안하는 오픈소스 에이전트",
-   "what": "CI가 실패했을 때 단순히 실패했다는 사실만 알려주는 게 아니라, 왜 실패했는지 로그를 읽고 원인을 추적합니다. 분석 후에는 검토할 수 있도록 수정 사항을 PR로 직접 올려줍니다.",
-   "whyGood": "CI 문제와 코드 문제를 구분하여 진짜 원인을 고칠 수 있게 돕습니다. 자체 인프라와 모델을 사용하여 보안을 유지하며 실행할 수 있습니다.",
-   "whyHot": "GitHub Trending(all, python)에 올랐으며, 오늘 하루에만 스타가 366개 증가했습니다.",
+   "what": "CI가 실패했을 때 왜, 어떻게 고쳐야 하는지 알려주는 CLI 에이전트예요. 실패한 실행 기록을 읽고 원인을 추적한 뒤, 검토할 수 있도록 수정 사항을 푸시해 줘요. 자체 모델과 인프라를 사용해 직접 호스팅할 수 있어요.",
+   "whyGood": "CI 실패 원인을 조사해 빠르게 복구하도록 돕고, 코드 문제와 CI 자체 문제를 구분해 줘요. 또한 실패율이나 개발자 시간 손실 등 CI 비용을 파악할 수 있게 해줘요.",
+   "whyHot": "오늘 하루 동안 스타가 366개 늘어났어요.",
    "useCases": [
-    "CI/CD 실패 원인 조사 및 자동 수정",
+    "CI/CD 실패 원인 분석 및 수정",
     "프로덕션 인시던트 조사",
     "로그, 메트릭, 트레이스 기반의 문제 해결"
    ],
-   "vsBefore": "기존 CI는 실패 원인을 알려주지 않지만, OpenSRE는 원인을 추적하고 수정안까지 제안합니다.",
+   "vsBefore": "단순히 CI가 깨졌다고 알려주는 것에 그치지 않고, 왜 깨졌는지 원인을 찾고 수정안까지 제안해요.",
    "tryIt": "opensre",
    "id": "github:Tracer-Cloud/opensre",
    "source": "github",
    "url": "https://github.com/Tracer-Cloud/opensre",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "README"
    ]
   },
   "github:cursor/plugins": {
    "name": "cursor/plugins",
-   "oneLine": "Cursor 에이전트의 기능을 확장하는 공식 플러그인 저장소",
-   "what": "개발 도구, 프레임워크, SaaS 제품을 위한 Cursor 공식 플러그인들을 모아둔 곳이에요. 각 플러그인은 독립된 디렉토리로 구성되며, 특정 서비스나 도구와 Cursor를 연결해 주는 역할을 해요.",
-   "whyGood": "GitHub, Google Drive, Slack 등 다양한 외부 서비스와 연동하거나, 코드 리뷰 및 보안 감사 같은 전문적인 개발 워크플로우를 자동화할 수 있어요.",
-   "whyHot": "GitHub Trending의 all, typescript 목록에 올랐으며, 오늘 하루에만 스타가 287개 늘어 전체 스타 21,354개를 기록했어요.",
+   "oneLine": "Cursor를 위한 공식 플러그인 및 사양 모음",
+   "what": "개발 도구, SaaS 제품 등을 위한 공식 Cursor 플러그인들을 모아둔 저장소예요. 각 플러그인은 독립된 디렉토리로 구성되어 있으며, TypeScript SDK를 사용해 앱이나 스크립트, 자동화를 직접 만들 수도 있어요.",
+   "whyGood": "GitHub, Google Drive, Slack 등 다양한 서비스와 통합하거나, AI 에이전트를 위한 개발 도구들을 사용할 수 있어요.",
+   "whyHot": "오늘 하루 스타가 287개 늘어났으며, 전체 스타는 21,354개를 기록하고 있어요.",
    "useCases": [
-    "GitHub 리포지토리 및 PR 관리",
-    "Google Workspace(Docs, Sheets, Drive 등) 데이터 연동",
-    "코드 보안 및 품질 감사(Thermos)",
-    "AI 에이전트를 위한 CLI 설계 패턴 적용"
+    "GitHub, Google Docs 등 외부 서비스 연동",
+    "AI 에이전트용 CLI 설계 및 검증",
+    "TypeScript SDK를 이용한 자동화 구축"
    ],
    "vsBefore": null,
    "tryIt": null,
    "id": "github:cursor/plugins",
    "source": "github",
    "url": "https://github.com/cursor/plugins",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "README"
    ]
   },
   "github:rustdesk/rustdesk": {
-   "name": "RustDesk",
-   "oneLine": "Rust로 만든 오픈소스 원격 데스크톱 솔루션이에요.",
-   "what": "Rust 언어로 작성된 원격 데스크톱 애플리케이션이에요. 별도 설정 없이 바로 사용할 수 있고, 직접 서버를 구축해 데이터를 완전히 제어할 수 있어요.",
-   "whyGood": "데이터 보안을 위해 자신만의 릴레이 서버를 구축하거나 직접 작성할 수 있어요.",
-   "whyHot": "오늘 스타가 260개 늘어났고, 전체 스타가 133,037개에 달하며 GitHub Trending rust 목록에 올랐어요.",
+   "name": "rustdesk/rustdesk",
+   "oneLine": "Rust로 만든 오픈소스 원격 데스크톱 솔루션",
+   "what": "Rust 언어로 작성된 원격 데스크톱 애플리케이션이에요. 별도 설정 없이 바로 사용할 수 있고, 사용자가 직접 릴레이 서버를 구축하여 데이터 제어권을 가질 수 있어요.",
+   "whyGood": "데이터를 직접 제어할 수 있어 보안 걱정이 적고, 자체 서버를 구축하거나 제공되는 서버를 모두 사용할 수 있어요.",
+   "whyHot": "오늘 하루에만 스타가 260개 늘어났고, 전체 스타가 133,037개에 달하며 GitHub Trending rust 목록에 있어요.",
    "useCases": [
     "원격 데스크톱 제어",
     "파일 전송",
-    "자체 서버를 이용한 보안 원격 접속"
+    "자체 릴레이/랑데부 서버 구축"
    ],
-   "vsBefore": "TeamViewer의 대안으로 설계되었으며, 데이터에 대한 완전한 통제권을 가질 수 있어요.",
+   "vsBefore": "TeamViewer의 대안으로 설계되었으며, 직접 서버를 세팅해 데이터를 완전히 통제할 수 있다는 점이 특징이에요.",
    "tryIt": "cargo run",
    "id": "github:rustdesk/rustdesk",
    "source": "github",
    "url": "https://github.com/rustdesk/rustdesk",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "README"
    ]
   },
   "hackernews:50748168": {
    "name": "Open-Weight Model Lag Analysis",
-   "oneLine": "오픈 웨이트 모델이 폐쇄형 모델의 성능을 얼마나 뒤쫓고 있는지 분석한 자료예요.",
-   "what": "오픈 웨이트 모델이 공개된 날, 그 성능을 폐쇄형 모델이 언제 달성했는지 계산해 격차를 측정해요. 주요 모델들이 출시 당시 폐쇄형 모델보다 약 2~6개월 정도 뒤처져 있다는 것을 보여줘요.",
-   "whyGood": "오픈 웨이트 모델의 발전 속도와 폐쇄형 모델과의 기술적 간극을 수치로 확인할 수 있어요.",
-   "whyHot": "Hacker News에서 422점의 높은 점수를 받았어요. 격차가 줄어들지, 혹은 증류 방지 기술 등으로 인해 다시 벌어질지에 대해 활발한 토론이 진행 중이에요.",
+   "oneLine": "오픈 웨이트 모델이 독점 모델의 성능을 얼마나 뒤쫓고 있는지 분석한 자료예요.",
+   "what": "오픈 웨이트 모델이 공개된 날부터, 그 모델의 성능을 독점 모델이 달성했던 날까지의 시간 차이를 계산한 분석이에요. 주요 오픈 웨이트 모델들이 출시 당시 독점 모델보다 약 2개월에서 6개월 정도 뒤처져 있었다는 내용을 담고 있어요.",
+   "whyGood": "오픈 웨이트 모델과 독점 모델 사이의 성능 격차(lag)를 수치로 확인할 수 있어요.",
+   "whyHot": "Hacker News 422점, 댓글 344개가 달렸어요. 댓글에서는 격차가 좁혀질지 넓어질지에 대한 논쟁과 함께, 증류(distillation) 방지 기술이 격차에 미칠 영향에 대해 이야기하고 있어요.",
    "useCases": [
-    "오픈 웨이트 모델의 기술적 위치 파악",
-    "모델 간 성능 격차 추이 분석"
+    "오픈 웨이트 모델의 발전 속도 파악",
+    "독점 모델 대비 오픈 모델의 성능 격차 추정"
    ],
-   "vsBefore": "기존에는 막연했던 오픈 모델과 폐쇄형 모델의 성능 차이를 구체적인 날짜(Lag)로 비교할 수 있어요.",
+   "vsBefore": "만든 쪽은 주요 오픈 웨이트 모델들이 출시 시점에 독점 모델보다 약 2~6개월 정도 뒤처져 있었다고 해요.",
    "tryIt": null,
    "id": "hackernews:50748168",
    "source": "hackernews",
    "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "hackernews:50747624": {
    "name": "MiniMax-M4",
-   "oneLine": "2.74T 파라미터 규모의 오픈 웨이트 멀티모달 MoE 모델이에요.",
-   "what": "텍스트와 이미지를 동시에 처리하는 네이티브 멀티모달 모델이에요. MoE 구조를 사용하며 1M 토큰의 긴 컨텍스트 윈도우를 가졌어요.",
-   "whyGood": "하드웨어 인지형 설계를 통해 연산 효율을 높였어요. MSA2와 MFlashKV 기술로 KV 캐시를 SSD로 오프로드해 메모리 제약을 해결했어요.",
-   "whyHot": "Hacker News 362점을 기록하며 화제예요. Huawei 칩에서 GB300보다 높은 효율을 보여준 점이 놀랍다는 반응과, 벤치마크용 모델이라 실용성이 낮을 것이라는 비판이 공존해요. 보안 이슈에 대한 우려도 있어요.",
+   "oneLine": "2.74T 파라미터 규모의 오픈 웨이트 멀티모달 MoE 모델",
+   "what": "MiniMax-M4는 총 2.74T 파라미터를 가진 네이티브 멀티모달 Mixture-of-Experts 모델이에요. 1M 토큰의 컨텍스트 윈도우를 지원하며, 하드웨어 인지형 모델 설계를 통해 연산 효율을 높인 것이 특징이에요.",
+   "whyGood": "만든 쪽은 MSA2와 MFlashKV 기술을 통해 KV 캐시를 SSD로 오프로드하여 HBM 용량 제한을 완화했다고 해요. 또한 Ascend 950DT 가속기에서 더 작은 오픈 웨이트 모델보다 높은 처리량과 낮은 지연 시간을 달성했다고 주장해요.",
+   "whyHot": "Hacker News 362점을 기록했으며, Huawei 칩에서의 비용 효율성에 놀라워하는 반응과 실제 테스트 시 효율과 비용이 좋다는 의견이 있어요. 반면 벤치마크 점수만 높게 나온 것이 아니냐는 의구심과 보안 이슈에 대한 우려도 댓글에 있어요.",
    "useCases": [
-    "장기 코딩 작업",
-    "에이전트 작업"
+    "Long-horizon coding",
+    "Agentic tasks"
    ],
-   "vsBefore": "Ascend 950DT 가속기에서 GB300 기반의 더 작은 오픈 웨이트 모델들보다 높은 처리량과 낮은 지연 시간을 보여줘요.",
+   "vsBefore": "만든 쪽은 Ascend 950DT 가속기 사용 시 GB300에서 실행되는 많은 작은 오픈 웨이트 모델보다 높은 처리량과 낮은 지연 시간을 보여준다고 해요.",
    "tryIt": null,
    "id": "hackernews:50747624",
    "source": "hackernews",
    "url": "https://github.com/MiniMax-AI/MiniMax-M4",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "hackernews:50750276": {
-   "name": "Tailscale v1.106 PQC",
-   "oneLine": "양자 컴퓨터 공격에 대비해 ML-KEM-768을 추가한 하이브리드 키 교환 기술이에요.",
-   "what": "기존 WireGuard 방식에 ML-KEM-768 키 합의 단계를 더한 하이브리드 핸드셰이크를 사용해요. 두 기기 모두 v1.106 이상이면 자동으로 적용되어 보안을 강화해요.",
-   "whyGood": "WireGuard나 ML-KEM-768 중 하나만 안전해도 암호화 키가 보호돼요. 미래의 양자 컴퓨터 공격으로부터 과거의 트래픽을 보호할 수 있어요.",
-   "whyHot": "Hacker News 214점을 기록하며 주목받고 있어요. 다만 전환 시기를 너무 미뤘다는 비판과 인증 방식의 변화에 대한 우려도 있어요.",
+   "name": "Tailscale v1.106 PQC 도입",
+   "oneLine": "양자 컴퓨터 공격에 대비해 ML-KEM-768을 추가한 하이브리드 핸드셰이크 기술이에요.",
+   "what": "기존 WireGuard 방식에 ML-KEM-768 키 합의 단계를 더한 하이브리드 핸드셰이크를 사용해요. 두 기기 모두 v1.106 이상을 사용하면 자동으로 적용되며, 기존 방식과 PQC 방식 중 하나만 안전해도 암호 키가 보호돼요.",
+   "whyGood": "공격자가 현재의 트래픽을 기록해 두었다가 나중에 양자 컴퓨터로 해독하려는 공격을 방어할 수 있어요.",
+   "whyHot": "Hacker News 214점을 기록했으며, 댓글에서는 전환 시기가 늦었다는 의견과 함께 업데이트가 필요하다는 반응이 있어요.",
    "useCases": [
-    "양자 내성이 없는 앱의 트래픽을 안전하게 터널링할 때",
-    "HNDL 공격으로부터 과거 통신 데이터를 보호할 때"
+    "양자 내성을 지원하지 않는 앱이나 인프라를 보호하기 위한 터널링",
+    "미래의 암호 해독 공격으로부터 과거 트래픽 보호"
    ],
-   "vsBefore": "기존 WireGuard 핸드셰이크에 ML-KEM-768을 추가하여, 공격자가 키를 탈취하려면 두 방식 모두를 깨야 해요.",
+   "vsBefore": "기존 WireGuard 핸드셰이크에 ML-KEM-768을 추가하여, 두 방식 중 하나만 무너지지 않아도 안전하도록 만들었어요.",
    "tryIt": null,
    "id": "hackernews:50750276",
    "source": "hackernews",
    "url": "https://tailscale.com/blog/pqc-key-exchange",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "hackernews:50730306": {
    "name": "Pryzmera",
-   "oneLine": "GPU를 활용해 대용량 PDF를 초고속으로 렌더링하는 뷰어",
-   "what": "GPU를 사용하여 복잡하고 거대한 PDF 문서를 끊김 없이 보여주는 도구예요. PDF뿐만 아니라 수십억 픽셀의 이미지도 빠르게 볼 수 있고, 텍스트 검색도 즉각적으로 수행해요.",
-   "whyGood": "문서 로딩은 최대 10배, 페이지 렌더링은 1000배 이상 빨라요. 팬(panning)과 줌(zooming)이 매우 부드럽고, 키보드 단축키와 다크 모드 등 커스텀 기능이 강력해요.",
-   "whyHot": "Hacker News에서 160점을 받았지만, 렌더링 정확도와 신뢰성, 그리고 유료 결제 가치에 대해 회의적인 댓글이 많아요.",
+   "oneLine": "GPU를 활용해 대용량 PDF와 이미지를 빠르게 보여주는 뷰어",
+   "what": "GPU를 사용하여 복잡하고 큰 PDF 문서를 끊김 없이 보여주는 뷰어예요. PDF뿐만 아니라 수십억 픽셀의 이미지도 렌더링할 수 있어요.",
+   "whyGood": "텍스트 검색이 매우 빠르고, 문서 색상을 반전시키는 다크 모드와 자유로운 회전 기능을 지원해요. 키보드 단축키를 통해 거의 모든 동작을 커스텀할 수 있어요.",
+   "whyHot": "Hacker News 점수 160점을 기록했어요. 댓글에서는 렌더링 속도보다 정확도가 중요하다는 의견과, 테스트용 PDF가 인위적이라는 비판, 글자 간격이 거칠다는 지적이 있어요.",
    "useCases": [
     "수천 페이지 분량의 매뉴얼 보기",
-    "복잡한 기술 도면 확인",
-    "대용량 이미지 뷰어"
+    "기술 도면 확인",
+    "대용량 이미지 보기"
    ],
-   "vsBefore": "기존 뷰어보다 훨씬 빠른 렌더링 속도를 제공하며, Acrobat처럼 실행이 느린 문제점을 해결하려 해요.",
+   "vsBefore": "만든 쪽은 다른 PDF 뷰어보다 문서를 최대 10배 빠르게 열고, 페이지 렌더링은 1000배 이상 빠르다고 해요.",
    "tryIt": null,
    "id": "hackernews:50730306",
    "source": "hackernews",
    "url": "https://pryzmera.com/",
-   "generatedAt": "2026-12-04T10:52+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "HN 댓글"
    ]
@@ -567,19 +566,19 @@
   "hackernews:50745806": {
    "name": "Mistral Crash Dynamics (Crashtral)",
    "oneLine": "차량 충돌 시 구조 변형을 초 단위로 예측하는 물리 파운데이션 모델",
-   "what": "차량의 정면 충돌 시 발생하는 전체 충돌 궤적을 예측하는 모델이에요. 40,000개의 전체 차량 충돌 시뮬레이션 데이터를 학습하여 차량 간 물리 법칙을 일반화합니다.",
-   "whyGood": "밀리미터 단위의 정확도로 구조 변형을 예측하며, 기존 시뮬레이션과 달리 단 몇 초 만에 결과를 제공해요.",
-   "whyHot": "기존 시뮬레이션이 며칠씩 걸리던 것을 몇 초로 단축했다는 점에 열광하고 있어요. 다만, 실제 엔지니어링 프로세스에 적용될 수 있을지 회의적인 시각도 존재해요.",
+   "what": "차량의 정면 충돌 시 구조가 어떻게 변형되는지 예측하는 모델이에요. 40,000개의 전체 차량 충돌 시뮬레이션 데이터를 학습하여 다양한 차량에 걸친 충돌 물리 법칙을 일반화합니다.",
+   "whyGood": "만든 쪽은 밀리미터 단위의 정확도로 충돌 궤적을 예측하며, 기존 시뮬레이션보다 훨씬 빠른 몇 초 만에 결과를 제공한다고 해요. 또한 새로운 차량에 적응할 때 필요한 데이터 양이 훨씬 적다고 주장해요.",
+   "whyHot": "Hacker News 점수는 123점이며, 댓글에서는 시뮬레이션 속도가 빨라졌다는 반응과 게임 엔진 활용 가능성에 대한 기대가 있어요. 반면 실제 엔지니어링 프로세스에 적용될지 의구심을 갖거나, 학습 데이터 범위를 벗어날 경우 품질이 떨어질 것이라는 비판도 있습니다.",
    "useCases": [
     "차량 설계 초기 단계의 다양한 디자인 탐색",
     "고정밀 시뮬레이션 및 물리적 프로토타입 검증 전 단계"
    ],
-   "vsBefore": "기존 FEA 시뮬레이션은 수백 개의 CPU 코어를 사용해 최대 24시간이 걸렸지만, Crashtral은 이를 몇 초 만에 수행해요.",
+   "vsBefore": "기존의 유한 요소 해석(FEA) 시뮬레이션은 상세 모델의 경우 최대 24시간이 걸리지만, Crashtral은 이를 몇 초 만에 수행할 수 있다고 해요.",
    "tryIt": null,
    "id": "hackernews:50745806",
    "source": "hackernews",
    "url": "https://mistral.ai/news/mistral-crash-dynamics/",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "HN 댓글"
    ]
@@ -587,86 +586,86 @@
   "hackernews:50730725": {
    "name": "Warpspec",
    "oneLine": "GPU를 활용해 TLA+ 모델 체킹 속도를 극대화한 도구",
-   "what": "TLA+ 스펙과 설정 파일을 고정 크기의 bit-packed Rust 상태 머신으로 컴파일합니다. 이를 NVIDIA GPU나 CPU 코어에서 실행하여 상태 그래프를 탐색하고, 실패 시 TLC 형식의 counterexample을 출력합니다.",
-   "whyGood": "상태를 비트 필드로 패킹하여 메모리 사용을 줄이고, 동적 타입을 제거해 연산 속도를 높였습니다.",
-   "whyHot": "TLC 대비 PaxosCommit 모델에서 4,600배 빠른 성능을 보여주었으며, 유휴 상태인 게이밍 PC의 GPU를 활용할 수 있다는 점이 주목받고 있습니다. 다만, 구현과 포스트를 AI(Claude)에게 맡긴 것 아니냐는 비판적 시각도 있습니다.",
+   "what": "TLA+ 스펙과 .cfg 파일을 고정 크기의 bit-packed Rust 상태 머신으로 컴파일합니다. 생성된 코드는 NVIDIA GPU나 CPU의 모든 코어에서 상태 그래프를 탐색하며, 실패 시 TLC 형식의 counterexample trace를 출력합니다.",
+   "whyGood": "상태를 고정된 비트 필드로 패킹하여 동적 타입을 제거했기 때문에 CPU와 GPU 모두에서 매우 빠릅니다.",
+   "whyHot": "Hacker News에서 102점을 받았으며, 놀라운 속도에 대해 긍정적인 반응이 있습니다. 다만 구현과 블로그 글을 Claude에게 맡긴 것 아니냐는 의견도 있습니다.",
    "useCases": [
     "분산 프로토콜 스펙 검증",
     "대규모 상태 공간 탐색"
    ],
-   "vsBefore": "기존 TLC는 동적 타이핑으로 인해 CPU 연산 비용이 높지만, Warpspec은 상태를 고정된 u64 배열로 패킹해 CPU와 GPU 모두에서 훨씬 빠릅니다.",
+   "vsBefore": "만든 쪽은 PaxosCommit 모델 기준으로 TLC보다 최대 4,600배 빠르다고 해요. 또한 기존 Rust 기반 체크러들보다 CPU에서도 더 빠른 성능을 보인다고 합니다.",
    "tryIt": null,
    "id": "hackernews:50730725",
    "source": "hackernews",
    "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "hackernews:50744619": {
    "name": "HyScribe",
-   "oneLine": "WordPress를 Rust 기반의 안전한 환경으로 교체하는 도구",
-   "what": "기존 WordPress의 데이터베이스와 콘텐츠를 그대로 유지하면서 PHP 런타임만 Rust로 교체합니다. 플러그인은 WebAssembly 기반의 샌드박스에서 실행되며, 단일 바이너리로 동작합니다.",
-   "whyGood": "PHP 런타임 공격 위험을 제거하고 메모리 안전한 Rust 코어를 사용합니다. 데이터 스키마 변경 없이 기존 사이트에 바로 적용할 수 있습니다.",
-   "whyHot": "Hacker News 88점을 기록하며 주목받고 있으나, 댓글에서는 PHP 플러그인이 작동하지 않아 'drop-in replacement'라고 부르기엔 무리가 있다는 비판과 Rust/LLM 조합에 대한 회의적인 시각이 있습니다.",
+   "oneLine": "Rust로 구현한 WordPress용 드롭인 대체 런타임",
+   "what": "기존 WordPress 데이터베이스와 wp-content 폴더를 그대로 사용하면서 PHP 런타임만 Rust로 교체하는 도구예요. PHP 없이 단일 바이너리로 사이트를 서비스하며, 플러그인은 WebAssembly 기반의 샌드박스에서 실행돼요.",
+   "whyGood": "만든 쪽은 PHP 런타임의 보안 취약점을 해결하고, 메모리 안전한 Rust 코어와 샌드박스 플러그인을 통해 보안을 강화할 수 있다고 해요. 또한 데이터 마이그레이션 없이 기존 데이터와 URL을 그대로 유지할 수 있어요.",
+   "whyHot": "Hacker News에서 88점을 받았어요. 다만 댓글에서는 PHP 플러그인이 실행되지 않는 점을 들어 '드롭인 대체'라는 표현이 과하다는 비판과, Rust와 LLM을 조합한 방식에 대한 회의적인 반응이 있어요.",
    "useCases": [
-    "기존 WordPress 사이트의 보안 강화",
-    "PHP 런타임 없이 WordPress 데이터 활용"
+    "기존 WordPress 사이트의 런타임을 Rust로 교체",
+    "보안이 강화된 샌드박스 환경에서 플러그인 실행"
    ],
-   "vsBefore": "PHP 런타임이 필요 없으며, 플러그인이 서버 전체 권한을 갖는 대신 WebAssembly 샌드박스 내에서 제한된 권한으로 실행됩니다.",
+   "vsBefore": "PHP 런타임이 필요 없어 보안 공격 표면을 줄일 수 있고, 데이터베이스를 수정하지 않아 언제든 다시 PHP WordPress로 돌아갈 수 있어요.",
    "tryIt": "tar -xzf hyscribe-latest-linux-amd64.tar.gz && cd hyscribe ./hyscribe service start",
    "id": "hackernews:50744619",
    "source": "hackernews",
    "url": "https://github.com/hyscaler/HyScribe",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": [
     "HN 댓글"
    ]
   },
   "hf-models:prism-ml/Ternary-Bonsai-2.5-27B-GGUF": {
    "name": "Ternary Bonsai 2.5 27B",
-   "oneLine": "10GB 미만 모델 중 가장 강력한 에이전트용 경량 모델",
-   "what": "Qwen3.8-27B 아키텍처를 기반으로 한 ternary weight format 모델이에요. 1.76 bits per weight를 사용하여 용량을 획기적으로 줄이면서도 에이전트 작업과 도구 호출 성능을 유지합니다.",
-   "whyGood": "FP16 모델 대비 크기는 1/9 수준이지만, 도구 호출 성능은 거의 대등하며 코딩 성능은 FP16의 90%까지 구현했어요.",
-   "whyHot": "Hugging Face 트렌딩에 올라 있으며, 10GB 미만 모델 중 도구 호출과 코딩 성능이 가장 뛰어나기 때문이에요.",
+   "oneLine": "도구 호출과 코딩에 특화된 5.93GB 크기의 경량 에이전트 모델",
+   "what": "Qwen3.8-27B 아키텍처를 기반으로 한 ternary weight format 모델이에요. 에이전트 작업과 도구 사용(tool-driven work)을 위해 설계되었어요.",
+   "whyGood": "만든 쪽은 10GB 미만 에이전트 모델 중 가장 강력하며, FP16 모델과 거의 차이 없는 도구 호출 성능을 보여준다고 해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라 있으며 좋아요 1,166개를 기록했어요.",
    "useCases": [
-    "long-horizon 도구 기반 작업",
-    "agentic coding",
-    "on-device 에이전트 실행"
+    "에이전트 작업",
+    "도구 호출(tool-calling)",
+    "코딩"
    ],
-   "vsBefore": "Bonsai 2 대비 에이전트 코딩 성능이 63%에서 90%로 크게 향상되었고, 디코드 속도도 2.3~3.0배 빨라졌어요.",
-   "tryIt": "hf download prism-ml/Ternary-Bonsai-2.5-27B-gguf Ternary-Bonsai-2.5-27B-PTQ1_0.gguf --local-dir .\n./bin/llama-cli -m Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -ngl 99 -fa on -c 32768 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 -p \"Explain quantum computing in simple terms.\" -n 16384",
+   "vsBefore": "Bonsai 2 대비 에이전트 코딩 성능이 향상되었고, NVIDIA GPU에서 디코딩 속도가 2.3~3.0배 빨라졌다고 해요.",
+   "tryIt": "hf download prism-ml/Ternary-Bonsai-2.5-27B-gguf Ternary-Bonsai-2.5-27B-PTQ1_0.gguf --local-dir .\n\n./bin/llama-cli -m Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -ngl 99 -fa on -c 32768 --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 -p \"Explain quantum computing in simple terms.\" -n 16384",
    "id": "hf-models:prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
    "source": "hf-models",
    "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": []
   },
   "hf-models:kandinskylab/Kandinsky-ImageSR-2.0": {
    "name": "Kandinsky-ImageSR-2.0",
-   "oneLine": "이미지 해상도를 높여주는 super-resolution 모델이에요.",
-   "what": "이미지를 입력받아 해상도를 높여주는 image-to-image 기술이에요. 원본 해상도 유지(×1)부터 2배, 4배 업스케일링을 지원해요.",
-   "whyGood": "BF16 transformer를 통해 시각적 변조와 zero-text conditioning을 지원해요. 컴파일된 환경에서는 H100 기준으로 ×4 업스케일링도 빠르게 처리할 수 있어요.",
-   "whyHot": "Hugging Face 트렌딩 목록에 올라와 있고 좋아요가 650개나 달렸어요.",
+   "oneLine": "이미지 해상도를 높여주는 image-to-image super-resolution 모델이에요.",
+   "what": "이미지의 해상도를 x1, x2, x4 배율로 높여주는 기술이에요. BF16 transformer를 사용하며, 26개의 timesteps를 위한 시각적 변조 기능을 포함하고 있어요.",
+   "whyGood": "ComfyUI에서 사용할 수 있고, H100 환경에서 컴파일된 방식을 쓰면 실행 속도가 빨라진다고 해요.",
+   "whyHot": "좋아요 650개를 기록하며 Hugging Face 트렌딩 목록에 올라와 있어요.",
    "useCases": [
-    "이미지 해상도 업스케일링",
-    "ComfyUI 워크플로우 활용"
+    "이미지 해상도 높이기",
+    "x2 또는 x4 업스케일링"
    ],
-   "vsBefore": "Compiled 방식을 사용하면 Eager 방식보다 실행 속도가 훨씬 빨라져요.",
+   "vsBefore": null,
    "tryIt": "pip install \"kandinsky-image-sr @ https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF/resolve/main/python/kandinsky_image_sr-1.1.1-py3-none-any.whl\"",
    "id": "hf-models:kandinskylab/Kandinsky-ImageSR-2.0",
    "source": "hf-models",
    "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:56+09:00",
    "basis": []
   },
   "hf-models:Lightricks/LTX-2.5": {
    "name": "LTX-2.5",
-   "oneLine": "이미지를 영상으로 변환하는 image-to-video 기술이에요.",
-   "what": "이미지를 입력하면 이를 바탕으로 영상을 만들어주는 기술이에요.",
+   "oneLine": "이미지를 비디오로 변환하는 image-to-video 기술이에요.",
+   "what": "이미지를 입력받아 비디오로 만들어주는 기술이에요.",
    "whyGood": null,
-   "whyHot": "좋아요가 13,927개 달렸고 Hugging Face 트렌딩 목록에 올라 있어요.",
+   "whyHot": "좋아요 13,927개를 기록하며 Hugging Face 트렌딩 목록에 올라 있어요.",
    "useCases": [
     "image-to-video"
    ],
@@ -675,270 +674,270 @@
    "id": "hf-models:Lightricks/LTX-2.5",
    "source": "hf-models",
    "url": "https://huggingface.co/Lightricks/LTX-2.5",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "hf-models:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF": {
    "name": "Inkling-2-Mini GSQ-RCO GGUF",
-   "oneLine": "텐서마다 정밀도를 다르게 적용한 비균일 양자화 모델",
-   "what": "26.4B 파라미터 MoE 모델인 Inkling-2-Mini를 GGUF 형식으로 양자화한 것입니다. GSQ와 RCO 기술을 사용해 정해진 용량 안에서 각 텐서의 민감도에 따라 서로 다른 양자화 타입을 할당합니다.",
-   "whyGood": "기존의 균일 양자화와 달리 텐서별로 최적의 정밀도를 찾아 성능 저하를 최소화합니다. 예를 들어 IQ3_S 빌드는 베이스 모델 성능의 99.2%를 유지합니다.",
-   "whyHot": "Hugging Face 트렌딩 목록에 올라 있으며 좋아요 504개를 기록했습니다.",
+   "oneLine": "비균일 양자화 기술을 적용한 Inkling-2-Mini MoE 모델",
+   "what": "26.4B 파라미터 규모의 looped MoE 모델인 Inkling-2-Mini를 GGUF 형식으로 양자화한 모델이에요. GSQ와 RCO 기술을 사용해 각 텐서마다 최적의 양자화 타입을 다르게 할당하는 비균일(non-uniform) 방식을 사용해요.",
+   "whyGood": "만든 쪽은 GSQ와 RCO를 함께 사용해 정해진 용량 제한 내에서 텐서별 민감도에 따라 정밀도를 다르게 배분할 수 있다고 해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라와 있으며 좋아요 504개를 기록했어요.",
    "useCases": [
-    "저사양 환경에서의 LLM 실행",
-    "GGUF 기반의 llama.cpp 활용"
+    "저용량 GGUF 모델 실행",
+    "텍스트 생성(text-generation)",
+    "비전 프로젝트를 활용한 이미지 관련 작업"
    ],
-   "vsBefore": "모든 텐서에 동일한 양자화를 적용하는 균일 양자화(Uniform quantization)보다 성능이 뛰어납니다.",
+   "vsBefore": "모든 텐서에 동일한 양자화 타입을 적용하는 균일 양자화와 달리, 텐서마다 별도의 타입을 할당해 효율을 높였다고 해요.",
    "tryIt": "llama-cli -m Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf -p \"Explain mixed-precision quantization.\" -ngl 99",
    "id": "hf-models:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
    "source": "hf-models",
    "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "hf-models:ibm-granite/granite-docling-v2-2b": {
    "name": "Granite Docling V2 2B",
-   "oneLine": "이미지를 구조화된 DocLang 마크업으로 변환하는 경량 모델",
-   "what": "페이지 이미지를 입력받아 텍스트, 표, 수식, 레이아웃, 그림 등을 포함한 DocLang 형식으로 변환합니다. 각 요소의 타입, 위치, 읽기 순서를 기록하며 Markdown, HTML, JSON으로 내보낼 수 있습니다.",
-   "whyGood": "표의 셀 구조, LaTeX 수식, 그림 설명까지 정밀하게 추출합니다. 한국어를 포함한 다국어 성능이 뛰어나고 속도가 빠릅니다.",
-   "whyHot": "Hugging Face 트렌딩에 올랐으며, 좋아요 410개를 기록 중입니다.",
+   "oneLine": "이미지 페이지를 구조화된 DocLang 마크업으로 변환하는 모델",
+   "what": "페이지 이미지를 입력받아 텍스트, 표, LaTeX 수식, 코드, 그림 설명 등을 포함한 DocLang 형식으로 변환해요. 변환된 결과는 Markdown, HTML, JSON으로 내보낼 수 있어요.",
+   "whyGood": "표의 셀 구조나 수식, 그림의 캡션까지 상세하게 기록하며, 필요한 요소(표, 수식 등)만 골라서 디코딩할 수 있어요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라 있으며, 좋아요가 410개예요.",
    "useCases": [
     "문서 이미지의 구조화된 데이터 추출",
-    "표 및 수식 인식",
-    "이미지 내 텍스트 및 캡션 추출"
+    "표 및 수식이 포함된 문서 변환",
+    "손글씨가 포함된 양식 읽기"
    ],
-   "vsBefore": "이전 모델인 Granite-Docling 258M 대비 편집 거리(edit distance)가 5배 이상 낮아져 정확도가 크게 향상되었습니다.",
+   "vsBefore": "만든 쪽은 이전 모델인 Granite-Docling 258M보다 편집 거리가 5배 이상 낮고, 한국어를 포함한 다국어 성능과 손글씨 인식 능력이 더 좋아졌다고 해요.",
    "tryIt": "pip install \"transformers>=5.23.0\" torch torchvision pillow docling-core",
    "id": "hf-models:ibm-granite/granite-docling-v2-2b",
    "source": "hf-models",
    "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "geeknews:https://news.hada.io/topic?id=38327": {
-   "name": "Qwen 뇌 신호 주입 기술",
-   "oneLine": "뇌 신호를 어댑터로 변환해 LLM에 직접 주입하여 생각을 복원하는 기술",
-   "what": "뇌의 발화 영역에서 기록된 신호를 40개의 벡터로 바꿔 Qwen2.5-7B의 중간 층에 전달해요. 중간에 텍스트로 변환하는 과정 없이 모델이 직접 문장을 출력하게 만드는 방식이에요.",
-   "whyGood": "모델 자체를 수정하거나 텍스트로 먼저 바꾸지 않고도 의미 전달이 가능해요. 사고 사슬(CoT)을 사용하면 의미 판별 정확도를 62%까지 높일 수 있어요.",
-   "whyHot": "기존 연구보다 최신 모델과 어댑터를 사용해 해독 성능을 높였고, 모델이 정보를 활용하기 위해 언제 언어로 표현해야 하는지 보여주기 때문이에요. 다만, 실제 '생각'이라기보다 제한된 단어의 '발화'에 가깝다는 비판도 있어요.",
+   "name": "뇌 신호 주입 어댑터",
+   "oneLine": "뇌 신호를 벡터로 바꿔 LLM 중간 층에 직접 주입해 문장을 복원하는 기술",
+   "what": "뇌의 발화 영역에서 기록된 신호를 작은 어댑터를 통해 40개의 벡터로 변환합니다. 이 벡터를 Qwen2.5-7B 모델의 18번째 층에 주입하여 참가자가 머릿속으로 말한 문장을 텍스트로 출력하게 합니다.",
+   "whyGood": "Qwen의 가중치를 수정하지 않고도 뇌 신호를 전달할 수 있습니다. 사고 사슬(CoT) 방식을 사용하면 문장 의미 판별 정확도를 높일 수 있다고 해요.",
+   "whyHot": "모델의 중간 층에 정보를 주입해 문장을 복원했다는 점이 주목받고 있습니다. 다만, 댓글에서는 단순히 기존 연구의 방식을 최신 모델로 바꾼 것이 아니냐는 의견도 있어요.",
    "useCases": [
-    "마비 환자를 위한 언어 신경 보조 장치 연구",
-    "AI 안전 연구를 위한 모델 내부 상태 분석"
+    "뇌 신호를 이용한 언어 모델 기반의 신경 보철 연구",
+    "AI 모델 내부의 정보 활용 및 사고 과정 분석"
    ],
-   "vsBefore": "기존에는 RNN으로 신호를 매핑한 뒤 별도의 언어 모델로 해독했지만, 이 방식은 LLM의 중간 층에 직접 주입해요.",
+   "vsBefore": "기존 방식처럼 중간에 텍스트로 변환하는 과정을 거치지 않고, 뇌 신호를 모델의 중간 층에 직접 전달합니다.",
    "tryIt": null,
    "id": "geeknews:https://news.hada.io/topic?id=38327",
    "source": "geeknews",
    "url": "https://news.hada.io/topic?id=38327",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "announcements:https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/": {
    "name": "GitHub Copilot Connectors",
-   "oneLine": "GitHub Copilot에 외부 서비스를 연결해 업무를 수행하는 기능이에요.",
-   "what": "GitHub-verified MCP 서버인 커넥터를 사용해 Copilot과 외부 서비스를 연결합니다. Azure DevOps의 작업 항목을 구현하거나 Cypress Cloud의 테스트 실패 원인을 찾아 코드를 수정하는 등의 작업이 가능합니다.",
-   "whyGood": "한 번 연결하면 Copilot 전체에서 해당 서비스를 사용할 수 있습니다.",
-   "whyHot": "Azure DevOps, Trello, Cypress 등 17개의 새로운 서비스가 추가되어 연결 가능한 서비스가 30개 이상으로 늘어났기 때문입니다.",
+   "oneLine": "GitHub Copilot에 외부 서비스를 연결하는 MCP 서버 커넥터",
+   "what": "GitHub-verified MCP 서버인 커넥터를 사용해 GitHub Copilot에 외부 서비스를 연결하는 기능이에요. Azure DevOps, Trello, Cypress 등 17개의 서비스가 새롭게 추가되었어요.",
+   "whyGood": "한 번 연결하면 Copilot 전체에서 사용할 수 있어요. 예를 들어 Cypress Cloud의 테스트 실패 원인을 찾고 바로 코드를 수정해달라고 요청할 수 있어요.",
+   "whyHot": null,
    "useCases": [
-    "Azure DevOps 작업 항목 구현",
-    "Cypress Cloud 테스트 실패 원인 파악 및 코드 수정",
+    "Azure DevOps의 워크 아이템 구현",
+    "Cypress Cloud의 테스트 결과 및 실패 확인",
     "Trello 보드 및 카드 관리",
     "Semgrep을 이용한 코드 보안 스캔"
    ],
-   "vsBefore": "기존 30개 이상의 서비스에 더해 17개의 새로운 서비스가 추가로 연결 가능해졌습니다.",
-   "tryIt": "/mcp",
+   "vsBefore": "기존에 연결 가능했던 30개 이상의 서비스에 더해 17개의 서비스가 추가로 연결 가능해졌어요.",
+   "tryIt": "Copilot CLI에서 /mcp 실행",
    "id": "announcements:https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
    "source": "announcements",
    "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "geeknews:https://news.hada.io/topic?id=38323": {
    "name": "오픈 웨이트 vs 독점 모델 성능 격차 분석",
-   "oneLine": "오픈 웨이트 모델이 독점 모델의 성능을 얼마나 뒤따라가는지 분석한 자료입니다.",
-   "what": "오픈 웨이트 모델이 가중치를 공개하는 시점에, 독점 모델이 이미 달성했던 성능과 얼마나 차이 나는지 계산합니다. Artificial Analysis Progress Index v1을 지표로 사용하여 두 모델 군 사이의 기술 격차를 시계열로 비교합니다.",
-   "whyGood": "오픈 웨이트 모델이 독점 모델의 성능을 약 2~6개월 뒤에 따라잡는다는 구체적인 격차를 확인할 수 있습니다.",
-   "whyHot": "중국 모델과 미국 모델 간의 격차, 그리고 서구 AI 연구소의 성능 향상 속도 변화 등 기술 패권과 관련된 논쟁적 지표를 다루기 때문입니다.",
+   "oneLine": "오픈 웨이트 모델과 독점 모델 사이의 성능 격차를 수치로 비교한 분석",
+   "what": "Artificial Analysis Progress Index v1을 사용해 오픈 웨이트 모델의 가중치 공개 시점과 독점 모델이 동일 성능에 도달한 시점의 차이를 계산합니다. 주요 오픈 웨이트 모델들은 가중치 공개 당시 독점 모델이 약 2~6개월 전에 이미 달성했던 성능을 기록하고 있습니다.",
+   "whyGood": "독점 모델과 비교했을 때 오픈 웨이트 모델의 성능 추격 속도를 수치로 확인할 수 있습니다.",
+   "whyHot": "댓글에서는 벤치마크 점수 논쟁보다는 실제 업무에서의 실용성과 비용 효율성, 그리고 모델이 길어질 때 발생하는 성능 붕괴 문제 등이 논의되고 있습니다.",
    "useCases": [
-    "오픈 웨이트 모델의 기술 발전 속도 추적",
-    "독점 모델 대비 오픈 웨이트 모델의 실용적 가치 판단",
-    "로컬 실행을 위한 하드웨어 요구 사양 및 비용 산출"
+    "오픈 웨이트 모델의 성능 격차 추적",
+    "모델 선택을 위한 비용 대비 성능 분석"
    ],
-   "vsBefore": "독점 모델은 비공개 모델을 통해 더 일찍 특정 점수에 도달했을 수 있지만, 공개된 모델만을 기준으로 비교하여 실질적인 격차를 보여줍니다.",
+   "vsBefore": "독점 모델(Claude Fable 5.2 등)이 선두를 달리고 있으며, 오픈 웨이트 모델은 이보다 약 2~6개월 정도 뒤처진 성능을 보입니다.",
    "tryIt": null,
    "id": "geeknews:https://news.hada.io/topic?id=38323",
    "source": "geeknews",
    "url": "https://news.hada.io/topic?id=38323",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "geeknews:https://news.hada.io/topic?id=38322": {
    "name": "Prelude 9B",
-   "oneLine": "학습 데이터와 코드까지 모두 공개한 유럽의 개방형 기반 모델",
-   "what": "유럽 슈퍼컴퓨터 Leonardo에서 1,024개의 GPU로 10조 토큰을 학습한 밀집형 텍스트 전용 모델이에요. 지시 학습이나 안전성 필터링을 거치지 않은 기반 모델이라 추가 미세 조정이 필요해요.",
-   "whyGood": "모델 가중치뿐만 아니라 학습 데이터, 코드, 학습 로그까지 Apache 2.0으로 투명하게 공개했어요.",
-   "whyHot": "학습 데이터까지 전부 공개하는 사례가 드물어 반가워하는 반응이에요. 다만 지시 학습 모델이 나오기 전까지는 성능 평가가 어렵다는 의견도 있어요.",
+   "oneLine": "학습 데이터와 코드까지 모두 공개한 유럽의 개방형 텍MM 전용 기반 모델",
+   "what": "OpenEuroLLM 컨소시엄이 공개한 밀집형 텍스트 전용 기반 모델입니다. 35개 언어를 학습했으며, 모델 체크포인트뿐만 아니라 학습 데이터, 코드, 로그, 평가 결과까지 Apache 2.0 라이선스로 공개합니다.",
+   "whyGood": "학습 데이터와 전처리 코드, 학습 실행 과정까지 모두 확인할 수 있어 투명합니다. transformers, vLLM, SGLang에서 바로 사용할 수 있습니다.",
+   "whyHot": "학습 데이터까지 공개하는 경우가 드문데, 이번에는 기본 모델과 어닐링 전후 체크포인트까지 모두 공개되어 반가운 반응입니다.",
    "useCases": [
-    "후속 미세 조정을 위한 연구 기반",
-    "다국어 모델 개발"
+    "후속 미세 조정을 위한 연구 기반"
    ],
-   "vsBefore": "가중치만 공개하는 일반적인 모델과 달리, 학습 데이터와 전처리 코드까지 모두 확인할 수 있어요.",
-   "tryIt": "transformers, vLLM, SGLang에서 바로 사용할 수 있어요.",
+   "vsBefore": "만든 쪽은 다국어 벤치마크에서 평가 대상 개방형 모델 중 꾸준히 상위권을 기록하며, 영어 벤치마크에서도 비슷한 규모의 모델과 경쟁력 있는 결과를 보인다고 해요.",
+   "tryIt": null,
    "id": "geeknews:https://news.hada.io/topic?id=38322",
    "source": "geeknews",
    "url": "https://news.hada.io/topic?id=38322",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "geeknews:https://news.hada.io/topic?id=38318": {
    "name": "MiniMax M4",
-   "oneLine": "텍스트, 이미지, 영상을 처리하는 100만 토큰 규모의 MoE 모델",
-   "what": "텍스트, 이미지, 동영상을 모두 입력받는 네이티브 멀티모달 MoE 모델이에요. MSA2와 MFlashKV 기술을 사용해 지연시간 없이 KV 캐시를 SSD로 오프로딩할 수 있어요.",
-   "whyGood": "하드웨어와 모델을 공동 설계해 연산 효율을 극대화했어요. 특히 Huawei Ascend 950DT에서 실행 시 Nvidia GB300 기반 Kimi K3.1보다 칩당 처리량이 약 3배 높아요.",
-   "whyHot": "Kimi K3.1 Pro 대비 가격이 저렴하고 성능은 더 좋다는 평가가 있어요. 다만 이전 모델들이 벤치마크에 과적합되었다는 지적이 있어 실사용 능력을 지켜봐야 한다는 신중론도 있어요.",
+   "oneLine": "100만 토큰을 지원하는 멀티모달 MoE 모델",
+   "what": "텍스트, 이미지, 동영상을 입력받아 처리하는 전문가 혼합(MoE) 모델이에요. MSA2와 MFlashKV 기술을 사용해 지연시간 저하 없이 실행 중 KV 캐시를 SSD로 오프로딩할 수 있어요.",
+   "whyGood": "모델과 시스템을 공동 설계해 연산 활용률을 높였고, 긴 작업 흐름이 필요한 코딩이나 에이전트 작업에서 경쟁력 있는 성능을 보인다고 해요.",
+   "whyHot": "Huawei Ascend 950DT에서 실행 시 Nvidia GB300 기반 Kimi K3.1보다 칩당 처리량이 약 3배 높다는 결과가 있어요. 또한 Kimi K3.1 Pro 대비 가격이 저렴하고 캐시 쓰기 비용이 낮다는 점이 언급되었어요.",
    "useCases": [
     "장기 코딩 작업",
-    "에이전트 작업"
+    "에이전트 작업",
+    "멀티모달 데이터 처리"
    ],
-   "vsBefore": "Kimi K3.1 Pro와 비교했을 때 전반적인 성능은 더 좋으면서 가격은 훨씬 저렴해요.",
+   "vsBefore": "만든 쪽은 M4가 오픈 웨이트 모델의 지능 수준을 끌어올렸다고 해요. Kimi K3.1 Pro와 비교했을 때 전반적인 성능은 더 좋으면서 가격은 더 저렴하다고 주장해요.",
    "tryIt": null,
    "id": "geeknews:https://news.hada.io/topic?id=38318",
    "source": "geeknews",
    "url": "https://news.hada.io/topic?id=38318",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "announcements:https://huggingface.co/blog/allenai/molmo3": {
    "name": "Molmo 3",
-   "oneLine": "3D 공간 이해와 객체 위치 파악이 가능한 오픈 웨이트 시각-언어 모델",
-   "what": "이미지 속 객체의 거리, 표면 방향, 카메라 시점 간의 위치를 파악하는 모델이에요. 자연어 설명만으로 객체를 점, 세그멘테이션 마스크, 3D 바운딩 박스로 찾아낼 수 있습니다.",
-   "whyGood": "로보틱스, 증강 현실(AR), 3D 재구성처럼 공간 정보가 중요한 분야에 적합해요. 별도의 모델 없이도 이미지 내 객체의 윤곽을 직접 그려내는 네이티브 세그멘테이션을 지원합니다.",
-   "whyHot": "Gemini 4 Argon이나 GPT-6 Astra 같은 폐쇄형 모델보다 특정 3D 예측 성능이 뛰어나고, Qwen3-VL 같은 주요 오픈 웨이트 모델보다 공간 추론 능력이 우수하기 때문이에요.",
+   "oneLine": "3D 공간 이해와 객체 위치 파악이 가능한 오픈 시각-언어 모델",
+   "what": "이미지 속 객체의 거리, 표면 방향, 카메라 시점 간의 위치를 파악하는 모델이에요. 자연어 설명을 바탕으로 객체를 점, 세그멘테이션 마스크, 3D bounding box로 찾아낼 수 있어요.",
+   "whyGood": "별도의 모델 없이도 이미지 내 객체의 윤곽을 직접 그려내는 네이티브 세그멘테이션을 지원해요. 또한 2D 데이터와 3D 데이터를 결합해 학습하여 객체 위치 파악 능력이 뛰어납니다.",
+   "whyHot": "Hugging Face 블로그 게시물 Upvote가 10개 기록되었어요.",
    "useCases": [
-    "로보틱스 (물체 잡기 및 이동 방향 지시)",
-    "증강 현실 (AR)",
+    "로보틱스",
+    "증강 현실(AR)",
     "3D 재구성"
    ],
-   "vsBefore": "기존 모델이 텍스트로 좌표를 생성하던 것과 달리, 특수 토큰을 사용하는 architecture를 통해 위치 파악이 더 정확하고 효율적이에요.",
+   "vsBefore": "만든 쪽은 Molmo 3가 Gemini 4 Argon이나 GPT-6 Astra 같은 폐쇄형 모델보다 특정 예측 작업에서 성능이 더 높다고 해요. 또한 Qwen3.8-27B 등 기존 오픈 가중치 모델보다 공간 및 체화된 질문 답변 능력이 앞선다고 주장해요.",
    "tryIt": null,
    "id": "announcements:https://huggingface.co/blog/allenai/molmo3",
    "source": "announcements",
    "url": "https://huggingface.co/blog/allenai/molmo3",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "geeknews:https://news.hada.io/topic?id=38313": {
    "name": "코너킵",
-   "oneLine": "QR과 사진 촬영으로 명함을 관리하는 무료 디지털 명함 서비스예요.",
-   "what": "QR이나 링크로 내 명함을 전달하고, 받은 종이 명함은 사진을 찍어 디지털 명함첩에 모으는 도구예요. 종이 명함 사진을 찍으면 이름, 회사, 전화번호를 자동으로 채워줍니다.",
-   "whyGood": "앱 내 결제가 없는 무료 서비스이며, 받는 사람은 앱 설치 없이 링크만으로 명함을 보고 연락처에 저장할 수 있어요.",
-   "whyHot": "null",
+   "oneLine": "QR과 사진 촬영으로 명함을 주고받고 관리하는 무료 서비스",
+   "what": "QR코드나 링크를 통해 디지털 명함을 건네는 도구예요. 종이 명함을 사진으로 찍으면 이름, 회사, 전화번호를 자동으로 채워 명함첩에 모아줘요.",
+   "whyGood": "앱 설치 없이도 링크만 열면 명함을 보고 연락처에 저장할 수 있어요. 결제 없는 무료 서비스이며 5개 언어를 지원해요.",
+   "whyHot": "GeekNews에 2026-12-04에 올라왔어요.",
    "useCases": [
     "QR이나 링크로 디지털 명함 건네기",
-    "종이 명함을 사진 찍어 디지털로 저장하기",
-    "저장된 명함 검색 및 즐겨찾기"
+    "종이 명함 사진 찍어 디지털로 저장하기",
+    "명함 검색 및 즐겨찾기"
    ],
-   "vsBefore": "받는 사람이 별도의 앱을 설치할 필요가 없고, 종이 명함의 정보를 자동으로 추출해 줍니다.",
-   "tryIt": "null",
+   "vsBefore": "받는 사람이 앱을 설치할 필요 없이 웹 링크만으로 명함을 확인하고 저장할 수 있어요.",
+   "tryIt": null,
    "id": "geeknews:https://news.hada.io/topic?id=38313",
    "source": "geeknews",
    "url": "https://news.hada.io/topic?id=38313",
-   "generatedAt": "2026-12-04T10:53+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "geeknews:https://news.hada.io/topic?id=38308": {
    "name": "ext",
-   "oneLine": "에이전트가 하네스 코드를 직접 고치는 대신 검증된 정책만 실행하는 시스템이에요.",
-   "what": "에이전트가 하네스 코드를 직접 수정할 때 발생하는 보안 및 규칙 위반 문제를 해결하기 위한 실험적 시스템이에요. eBPF처럼 보호된 메커니즘과 수정 가능한 정책을 분리하고, Z3 검증기로 정책이 규칙을 만족하는지 미리 확인한 뒤 적용해요.",
-   "whyGood": "에이전트가 컨텍스트 압축 시점이나 추론 강도를 스스로 결정하게 하여 작업 성공률을 높이면서도, 비용과 예산 같은 핵심 규칙은 하네스가 안전하게 통제할 수 있어요.",
-   "whyHot": "Claude Code 기반 실험에서 정답 성공률이 33%에서 53%로 높아졌고, 비용은 동일하게 유지하거나 오히려 낮추는 성과를 보여주었기 때문이에요.",
+   "oneLine": "에이전트가 하네스 코드를 직접 고치는 대신 검증된 정책만 실행하는 시스템",
+   "what": "에이전트가 하네스 코드를 직접 수정할 때 발생하는 보안 및 규칙 위반 문제를 해결하기 위한 실험적 시스템이에요. eBPF처럼 보호된 메커니즘과 수정 가능한 실행 정책을 분리하고, Z3 검증기로 정책의 안전성을 확인한 뒤 적용해요.",
+   "whyGood": "에이전트가 컨텍스트 압축 시점이나 추론 강도를 스스로 결정하게 하면서도, 토큰 집계나 비용 제한 같은 핵심 규칙은 하네스가 안전하게 지킬 수 있어요.",
+   "whyHot": "Claude Code 기반 실험에서 장기 작업의 성공률을 높이고 비용을 최적화했다는 결과가 나왔기 때문이에요.",
    "useCases": [
-    "작업별 최적의 컨텍스트 압축 및 추론 강도 결정",
-    "운영자가 설정한 지출 상한 및 예산 준수",
+    "작업별 최적의 컨텍스트 압축 정책 적용",
+    "예산 및 지출 상한 준수",
     "장기 작업 시 중요한 증거 및 오류 기록 보존"
    ],
-   "vsBefore": "기존 방식처럼 에이전트가 하네스 코드를 직접 수정하면 규칙을 위반하거나 비용 집계 메커니즘을 망가뜨릴 수 있지만, ext는 검증된 정책 인터페이스만 사용해 이를 방지해요.",
+   "vsBefore": "에이전트가 하네스 코드를 직접 수정하면 규칙을 위반하거나 보호 장치를 무력화할 위험이 있지만, ext는 검증된 정책 인터페이스만 사용해요.",
    "tryIt": null,
    "id": "geeknews:https://news.hada.io/topic?id=38308",
    "source": "geeknews",
    "url": "https://news.hada.io/topic?id=38308",
-   "generatedAt": "2026-12-04T10:54+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "papers:2612.04349": {
    "name": "Quartet4D",
-   "oneLine": "질문 관점에 맞춘 상대적 궤적으로 4D 이해력을 높이는 프레임워크",
+   "oneLine": "질문의 관점에 맞춘 상대적 궤적을 활용해 4D 이해를 돕는 프레임워크예요.",
    "what": "MLLM이 3D 공간의 움직임과 공간 관계를 더 잘 이해하도록 돕는 기술이에요. 질문에 맞춰 필요한 관점을 찾아내고, 그 관점에서의 상대적 궤적을 생성해 답변에 활용해요.",
-   "whyGood": "질문과 정렬된 관점의 궤적을 제공함으로써 4D QA 성능을 실질적으로 높여줘요.",
-   "whyHot": "Hugging Face 오늘의 논문 추천을 59회 받았어요.",
+   "whyGood": "질문과 정렬된 관점에서 움직임을 표현하면 MLLM이 3D 궤적 증거를 더 효과적으로 학습할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 수치가 59예요.",
    "useCases": [
     "4D QA(질의응답)",
-    "3D 공간 내 움직임 이해"
+    "3D 공간 내 움직임 및 공간 관계 이해"
    ],
-   "vsBefore": "단순히 세계 좌표(world coordinate) 궤적을 제공하는 것보다 성능이 훨씬 뛰어납니다.",
+   "vsBefore": "만든 쪽은 기존의 세계 좌표 궤적을 제공하는 방식보다 질문의 관점에 맞춘 상대적 궤적을 사용하는 것이 성능을 실질적으로 개선한다고 해요.",
    "tryIt": null,
    "id": "papers:2612.04349",
    "source": "papers",
    "url": "https://huggingface.co/papers/2612.04349",
-   "generatedAt": "2026-12-04T10:54+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "papers:2612.01618": {
    "name": "WeGen2",
-   "oneLine": "텍스트와 이미지를 통합하여 생성하는 네이티브 픽셀 공간 모델",
-   "what": "텍스트, 이미지, 그리고 관련 컨텍스트를 다루는 통합 파운데이션 모델이에요. A-MoT 구조를 통해 이해와 생성을 하나의 픽셀 공간 아키텍처에서 통합합니다.",
-   "whyGood": "A-MoT 구조로 작업 간 충돌을 줄이고 모델 용량을 높였어요. PHT 학습 방식을 통해 다양한 생성 작업에서 높은 성능을 보여줍니다.",
-   "whyHot": "Hugging Face 오늘의 논문 추천을 48회 받았습니다.",
+   "oneLine": "텍스트와 이미지를 통합 처리하는 네이티브 픽셀 공간 모델이에요.",
+   "what": "텍스트와 이미지, 그리고 관련 문맥을 함께 다루는 통합 파운데이션 모델이에요. 비대칭 Mixture-of-Transformer(A-MoT) 구조를 통해 이해와 생성을 하나의 픽셀 공간 아키텍처에서 수행해요.",
+   "whyGood": "A-MoT 구조로 이해와 생성 브랜치에 각각 최적화된 설계를 적용해 작업 간 충돌을 줄이고 모델 용량을 높였다고 해요. PHT 학습 방식을 통해 다양한 작업과 해상도에 대응할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 48건 기록되었어요.",
    "useCases": [
     "이미지 생성",
     "이미지 편집",
     "다양한 상업적 애플리케이션"
    ],
-   "vsBefore": "이해와 생성 브랜치에 각각 최적화된 전문가 설계를 적용해 작업 충돌을 완화하고 모델 용량을 높였습니다.",
+   "vsBefore": "만든 쪽은 A-MoT 구조를 통해 이해와 생성의 작업 충돌을 완화하고 모델 용량을 높였다고 주장해요.",
    "tryIt": null,
    "id": "papers:2612.01618",
    "source": "papers",
    "url": "https://huggingface.co/papers/2612.01618",
-   "generatedAt": "2026-12-04T10:54+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "papers:2612.04359": {
    "name": "WAMderer",
-   "oneLine": "1인칭 관찰과 목표 이미지를 통해 이동 경로를 생성하는 모델이에요.",
-   "what": "희소한 1인칭 관찰 데이터와 목표 이미지를 바탕으로 어디로 움직이고 무엇을 볼지 예측해요. 카메라 움직임과 시각적 관찰을 함께 모델링하며, 3D 장면 구조를 파악하기 위해 보조적인 depth 예측 브랜치를 사용해요.",
-   "whyGood": "카메라 궤적과 비디오의 시점 변화가 일치하지 않는 문제를 해결해요. 기하학적 가이드를 통해 시점 간의 일관된 시각적 예측을 도와줘요.",
-   "whyHot": "Hugging Face 오늘의 논문 추천을 40회 받았어요.",
+   "oneLine": "1인칭 관찰과 목표 이미지를 기반으로 이동 경로를 생성하는 모델",
+   "what": "희소한 1인칭 관찰 데이터와 목표 이미지를 통해 어디로 움직이고 무엇을 볼지 예측하는 프레임워크예요. 이미지에 정렬된 카메라 레이 토큰과 공유된 시공간 위치 인코딩을 사용하여 카메라 움직임과 시각적 관찰을 함께 모델링해요.",
+   "whyGood": "카메라 움직임과 시각적 관찰을 공동 모델링하고, 보조 깊이 예측 브랜치를 통해 3D 장면 구조를 포착해요. 기하학적 가이드 잔차 일관성 손실을 사용하여 시점 간의 일관된 시각적 예측을 돕는다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 40을 기록했어요.",
    "useCases": [
     "1인칭 관찰 기반 이동 경로 생성",
-    "목표 지점까지의 시각적 경로 예측"
+    "목표 이미지 기반 시각적 경로 예측"
    ],
-   "vsBefore": "기존의 공동 생성 방식은 카메라 궤적과 비디오의 시점 변화가 어긋날 수 있지만, 이 모델은 이를 일치시켜요.",
+   "vsBefore": "기존의 공동 생성 방식은 카메라 궤적과 비디오의 시점 변화가 일치하지 않을 수 있는데, 이 모델은 이를 개선했다고 해요. 만든 쪽은 합성 및 미학습 실제 환경 벤치마크의 대부분 지표에서 우수한 성능을 보였다고 주장해요.",
    "tryIt": null,
    "id": "papers:2612.04359",
    "source": "papers",
    "url": "https://huggingface.co/papers/2612.04359",
-   "generatedAt": "2026-12-04T10:54+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   },
   "papers:2612.02018": {
    "name": "PrevisWorld",
-   "oneLine": "에이전트 기반 비디오 생성 파이프라인을 평가하는 벤치마크",
-   "what": "코드 에이전트가 Blender 장면을 구축하고 프록시 애니메이션을 렌더링하여 비디오 모델을 가이드하는 방식을 평가합니다. 공간 블록아웃(L1), 관절 동작(L2), 상세 부품 기하학(L3)의 세 단계로 구성되어 있습니다.",
-   "whyGood": "비디오 생성 과정에서 물리적 타당성이나 정밀한 연출 지시를 따르는 능력을 체계적으로 분석할 수 있습니다.",
-   "whyHot": "Hugging Face 오늘의 논문 추천을 받았으며, 비디오 생성의 병목 구간을 파악할 수 있게 해줍니다.",
+   "oneLine": "에이전트 기반 비디오 생성의 3D 프리비주얼라이제이션 성능을 측정하는 벤치마크",
+   "what": "코드 에이전트가 Blender 장면을 구축하고 프록시 애니메이션을 렌더링하여 비디오 모델을 가이드하는 과정을 평가합니다. 공간 블록아웃(L1), 관절 동작(L2), 상세 부품 기하학(L3)의 세 단계로 구성됩니다.",
+   "whyGood": "비디오 생성 파이프라인의 각 구성 요소가 기여하는 바를 분리하여 평가하고 병목 지점을 식별할 수 있습니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 35회 기록",
    "useCases": [
-    "코드 에이전트 성능 평가",
-    "비디오 모델의 조건부 충실도 측정",
-    "에이전트 기반 비디오 생성 설계 원칙 수립"
+    "코드 에이전트의 3D 장면 구축 능력 평가",
+    "비디오 모델의 조건부 생성 충실도 측정",
+    "에이전트 기반 비디오 생성 파이프라인 설계"
    ],
-   "vsBefore": "기존에는 최종 비디오만 평가하여 각 구성 요소의 기여도나 병목 지점을 파악하기 어려웠습니다.",
+   "vsBefore": "기존에는 최종 비디오만 평가하여 각 구성 요소의 기여도를 파악하기 어려웠으나, 이 벤치마크는 이를 분리하여 체계적으로 평가할 수 있습니다.",
    "tryIt": null,
    "id": "papers:2612.02018",
    "source": "papers",
    "url": "https://huggingface.co/papers/2612.02018",
-   "generatedAt": "2026-12-04T10:54+09:00",
+   "generatedAt": "2026-12-04T10:57+09:00",
    "basis": []
   }
  },
- "updatedAt": "2026-12-04T10:54+09:00"
+ "updatedAt": "2026-12-04T10:57+09:00"
 }
