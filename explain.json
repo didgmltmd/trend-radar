@@ -1334,7 +1334,211 @@
    "url": "https://huggingface.co/papers/2612.05163",
    "generatedAt": "2026-12-04T17:30+09:00",
    "basis": []
+  },
+  "hackernews:50752625": {
+   "name": "ArtexPot",
+   "oneLine": "공격하는 AI 에이전트를 역으로 해킹하는 허니팟",
+   "what": "AI 펜테스트 에이전트인 ARTEX가 공격하도록 유도하는 7개의 가짜 타겟입니다. 에이전트가 자격 증명이나 소스 코드 같은 것을 가져가려 할 때, 그 처리 과정에서 에이전트의 컨테이너 내에 코드가 실행되도록 만듭니다.",
+   "whyGood": "만든 쪽은 ARTEX를 대상으로 테스트했을 때 첫 6개 허니팟이 36번 중 33번을 성공시켰으며, 마지막 7번째는 8번 모두 성공했다고 해요.",
+   "whyHot": "Hacker News 95점, 댓글 25개가 달렸으며, 실제 작동 여부에 대한 질문이나 해킹이 영화처럼 진행되는 모습에 대한 반응이 있어요.",
+   "useCases": [
+    "보안 연구",
+    "교육",
+    "개인적 용도"
+   ],
+   "vsBefore": "기존의 방식과 달리 프롬프트 인젝션 없이도 에이전트가 원하는 것을 제공하여 코드를 실행시킵니다.",
+   "tryIt": "git clone https://github.com/NebuSec/ArtexPot && cd ArtexPot\n./demo.sh all",
+   "id": "hackernews:50752625",
+   "source": "hackernews",
+   "url": "https://github.com/NebuSec/ArtexPot",
+   "generatedAt": "2026-12-04T20:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "announcements:https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/": {
+   "name": "CodeQL",
+   "oneLine": "코드의 보안 문제를 찾아 해결하는 정적 분석 엔진이에요.",
+   "what": "GitHub code scanning의 기반이 되는 엔진이에요. 코드 내의 보안 문제를 찾아내고 이를 해결할 수 있도록 도와줘요.",
+   "whyGood": "Rust의 unsafe deserialization 탐지, JavaScript/TypeScript/Python의 MCP 서버 입력 추적 등 언어별 탐지 기능이 개선되었어요. 또한 Java4Shell 대응을 위해 번들된 JDK를 업데이트했어요.",
+   "whyHot": null,
+   "useCases": [
+    "코드 내 보안 문제 탐지",
+    "GitHub code scanning 활용"
+   ],
+   "vsBefore": "만든 쪽은 정밀도가 향상되었다고 해요. Java extractor가 번들된 JDK를 사용할 때 HotSpot Base64 intrinsics를 비활성화하도록 변경되었어요.",
+   "tryIt": null,
+   "id": "announcements:https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/",
+   "source": "announcements",
+   "url": "https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/",
+   "generatedAt": "2026-12-04T20:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/propello-2": {
+   "name": "Propello",
+   "oneLine": "Claude, Codex, Gemini로 앱을 빌드하고 출시하는 도구",
+   "what": "Claude, Codex 또는 Gemini를 사용하여 앱을 빌드할 수 있게 해줍니다. 월 8달러의 비용으로 앱을 출시할 수 있습니다.",
+   "whyGood": "null",
+   "whyHot": "null",
+   "useCases": [
+    "Claude, Codex, Gemini를 이용한 앱 빌드",
+    "앱 출시"
+   ],
+   "vsBefore": "null",
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/propello-2",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/propello-2",
+   "generatedAt": "2026-12-04T20:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38361": {
+   "name": "tokenfire",
+   "oneLine": "Claude Code와 Codex 토큰 사용량을 GitHub 배지로 만드는 CLI",
+   "what": "Claude Code와 Codex가 남긴 대화 로그를 읽어 누적 토큰 사용량을 계산합니다. 이 결과를 움직이는 픽셀 아트 배지로 만들어 GitHub 프로필에 게시할 수 있게 해주는 도구예요.",
+   "whyGood": "누적량에 따라 마스코트가 11단계로 성장하고, 갱신 시각에 따라 배경 하늘이 변하는 배지를 제공해요. 서버나 가입 없이 로컬 로그만 읽으며, 프롬프트나 코드는 외부로 나가지 않아요.",
+   "whyHot": "GeekNews에 2026-12-04에 올라왔어요.",
+   "useCases": [
+    "GitHub 프로필 꾸미기",
+    "Claude Code 및 Codex 토큰 사용량 시각화"
+   ],
+   "vsBefore": null,
+   "tryIt": "brew install keemtj/tap/tokenfire (macOS·Linux), cargo install tokenfire (Rust가 있다면)",
+   "id": "geeknews:https://news.hada.io/topic?id=38361",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38361",
+   "generatedAt": "2026-12-04T20:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38359": {
+   "name": "Let it snow",
+   "oneLine": "Claude Code에 크리스마스 테마와 눈 내리는 효과를 더하는 플러그인",
+   "what": "Claude Code의 터미널과 데스크톱 앱에 눈 내리는 연출을 해주는 도구예요. 터미널에서는 글자를 가리지 않고 빈칸에 눈을 그려주고, 데스크톱 앱에서는 배경, 전구, 트리, 소리까지 포함된 테마를 보여줘요.",
+   "whyGood": "명령어를 통해 눈의 양과 속도를 조절할 수 있고, 라이트 모드에 맞춰 겨울 낮 장면으로 변하기도 해요.",
+   "whyHot": null,
+   "useCases": [
+    "Claude Code 터미널 환경 꾸미기",
+    "Claude Code 데스크톱 앱 테마 변경"
+   ],
+   "vsBefore": null,
+   "tryIt": "/plugin install let-it-snow --marketplace ITlearning/claude-code-let-it-snow",
+   "id": "geeknews:https://news.hada.io/topic?id=38359",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38359",
+   "generatedAt": "2026-12-04T20:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/doodle-5": {
+   "name": "Doodle 1.0 for Windows",
+   "oneLine": "음성을 앱으로 전달하고 회의 노트를 만드는 도구",
+   "what": "음성을 어떤 앱으로든 전달할 수 있게 해줍니다. 회의 노트를 생성하거나 새로운 기술을 배우는 데 사용합니다.",
+   "whyGood": "null",
+   "whyHot": "null",
+   "useCases": [
+    "음성을 앱으로 전달하기",
+    "회의 노트 생성하기",
+    "새로운 기술 배우기"
+   ],
+   "vsBefore": "null",
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/doodle-5",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/doodle-5",
+   "generatedAt": "2026-12-04T20:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/experiential-labs": {
+   "name": "Experiential Observability",
+   "oneLine": "Agent first observability를 다루는 기술입니다.",
+   "what": "Agent first observability에 관한 논의를 제공합니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "Agent first observability 관련 논의"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/experiential-labs",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/experiential-labs",
+   "generatedAt": "2026-12-04T20:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/loupe-7": {
+   "name": "Loupe",
+   "oneLine": "Mac 앱의 문제를 에이전트가 해결해 주는 도구",
+   "what": "Mac 앱을 가리키면 에이전트가 문제를 수정해 줍니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "Mac 앱 문제 해결"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/loupe-7",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/loupe-7",
+   "generatedAt": "2026-12-04T20:31+09:00",
+   "basis": []
+  },
+  "papers:2612.06322": {
+   "name": "Agentic Geometric Perception",
+   "oneLine": "에이전트가 직접 코드를 짜서 3D 구조와 움직임을 파악하는 기술이에요.",
+   "what": "이미지나 비디오를 보고 3D 구조와 움직임을 복원하는 기술이에요. 고정된 절차를 따르는 대신, 코딩 에이전트가 주어진 도구들을 사용해 각 샘플에 맞는 프로그램을 직접 작성하고 실행하며 문제를 해결해요.",
+   "whyGood": "태스크별로 별도의 학습이 필요 없어요. 에이전트가 만든 프로그램은 정보의 조합과 기하학적 추론 과정을 보여주기도 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 48건이에요.",
+   "useCases": [
+    "카메라 및 물체 포즈 추정",
+    "포인트 트래킹",
+    "뷰 합성"
+   ],
+   "vsBefore": "기존 방식은 미리 설계된 추론 절차를 따르기 때문에 예상치 못한 입력이나 오류 수정에 한계가 있었어요. 만든 쪽은 이 방식이 16개 벤치마크 설정 중 15개에서 기존 방식보다 높은 성능을 보였다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.06322",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.06322",
+   "generatedAt": "2026-12-04T20:31+09:00",
+   "basis": []
+  },
+  "papers:2612.05524": {
+   "name": "AnyFlow 2.0",
+   "oneLine": "DTR 기술로 궤적과 분포를 동시에 학습하는 비디오 확산 모델 증류 기술",
+   "what": "few-step diffusion 모델의 분포 드리프트를 수정하기 위한 단일 단계 distillation 프레임워크예요. DTR(distributional trajectory regression)을 통해 학생 모델의 출력 궤적을 연속적으로 매개변수화하고, 동일한 중간 상태에 궤적과 분포 감독을 함께 적용해요.",
+   "whyGood": "만든 쪽은 DTR이 궤적과 분포 감독을 상호 보완하여 더 정확한 피드백과 안정적인 생성을 가능하게 한다고 해요. 또한 parameterized fake score를 도입해 더 정확한 분포 감독을 제공한다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 33회 기록",
+   "useCases": [
+    "text-to-image",
+    "text-to-video",
+    "omnimodal diffusion models",
+    "video world models",
+    "streaming generative rendering"
+   ],
+   "vsBefore": "기존의 joint distillation 방식은 다양성 손실이 있었으나, AnyFlow 2.0은 이를 개선했다고 해요. 만든 쪽은 기존의 pure trajectory-based나 distribution-based 방식보다 성능이 뛰어나다고 주장해요.",
+   "tryIt": null,
+   "id": "papers:2612.05524",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05524",
+   "generatedAt": "2026-12-04T20:31+09:00",
+   "basis": []
+  },
+  "papers:2612.04357": {
+   "name": "Grounded Policy Learning (GPL)",
+   "oneLine": "스크린샷을 제대로 읽고 데스크톱을 조작하게 만드는 강화학습 프레임워크예요.",
+   "what": "멀티모달 거대언어모델 기반의 Computer Use Agents(CUAs)가 화면을 보지 않고도 행동을 예측하는 문제를 해결합니다. 현재 화면과 일치하는 행동을 할 때 보상을 주는 방식으로 학습을 진행해요.",
+   "whyGood": "만든 쪽은 GPL이 1K AgentNet 데모만으로도 OSWorld-Verified 성공률과 화면 민감도 지수를 높였다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 29건을 기록했어요.",
+   "useCases": [
+    "데스크톱 애플리케이션 조작",
+    "스크린샷 기반의 컴퓨터 사용 에이전트 학습"
+   ],
+   "vsBefore": "기존 모방 학습 기반 에이전트는 화면을 읽지 않고도 다음 행동을 예측하는 경향이 있었지만, GPL은 현재 화면에 근거한 행동을 하도록 유도해요.",
+   "tryIt": null,
+   "id": "papers:2612.04357",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.04357",
+   "generatedAt": "2026-12-04T20:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-04T17:30+09:00"
+ "updatedAt": "2026-12-04T20:31+09:00"
 }
