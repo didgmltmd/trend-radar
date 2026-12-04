@@ -1,252 +1,209 @@
 {
- "title": "AI·코딩 아침 브리핑 — 2026-12-03 (목)",
- "date": "2026-12-03",
+ "title": "AI·코딩 아침 브리핑 — 2026-12-04 (금)",
+ "date": "2026-12-04",
  "headline": [
-  "Claude Code v2.1.335가 나왔다. Windows Git Bash로 가던 긴 명령이 잘리던 문제를 고쳤고, 턴이 끊길 때 도는 Interrupt 훅과 원격 MCP를 claude.ai 커넥터로 붙이는 claude mcp add --web이 생겼다.",
-  "Microsoft Research의 Freehand 논문: shell·메모리·계측기만 주는 얇은 하네스가 Codex·Claude Code·Gemini CLI 같은 각 회사 하네스를 11개 설정 모두에서 평균 5.1점 앞서고 비용은 49% 낮았다고 한다(저자 측정). 낮은 등급 모델에서는 각 회사 하네스가 다시 이긴다.",
-  "Amazon이 코딩·에이전트용 오픈 웨이트 모델 Ergo(총 1.1T, 활성 55B, 컨텍스트 1M)를 12월 1일 공개했고, 같은 날 Claude Managed Agents가 Amazon Bedrock에 미리 보기로 올라왔다."
+  "Claude Code v2.1.336이 나왔다(한국 시각 12월 4일 05:16). git이 느릴 때 worktree 세션을 닫으면 최대 10분 멈추던 문제, git status가 느린 폴더에서 하위 에이전트가 30초씩 기다리던 문제, Windows에서 중지한 Bash 명령이 계속 돌던 문제를 고쳤다.",
+  "에이전트 검증 논문 두 편: 하위 에이전트로 나눠 넘기는 방식은 8,000개 넘는 워크플로에서 단일 에이전트보다 확실히 낫지 않았고 비용은 훨씬 컸다. CI 경고만 지우고 버그는 그대로 두는 수정을 일반 CI가 85.8% 통과시켰다(둘 다 저자 측정).",
+  "오픈 웨이트: MiniMax-M4(총 2.74T, 활성 66B, 컨텍스트 1M)가 발표됐지만 가중치는 아직 없다. Raschka 분석에서 오픈 모델 1위(Kimi K3.1 Pro)는 폐쇄형 최고 수준보다 약 3개월 뒤처져 있다."
  ],
  "tryNow": [
   {
-   "name": "Claude Code v2.1.335",
-   "summary": "Windows 긴 명령 수정, Interrupt 훅, 웹 커넥터 MCP",
+   "name": "Claude Code v2.1.336",
+   "summary": "worktree·느린 git·Windows Bash 수정",
    "links": [
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
    ],
-   "what": "긴 Bash 명령이 Git Bash에 잘려 넘어가던 문제를 고치고 관리 설정 disableWindowsBashCommandSplit을 더했다. 턴이 끊길 때 실행되는 Interrupt 훅, claude mcp add --web(유료 플랜), /model·/effort·/mcp 등의 Tab 완성, /claude-api harness-audit이 추가됐다.",
-   "tryIt": "claude update 후 claude --version이 2.1.335인지 본다.",
-   "note": "(게시 \"03 Dec 00:17\", 시간대는 페이지에 없음)"
+   "what": "git이 느릴 때 worktree 세션을 닫으면 생기던 최대 10분 멈춤, git status가 느린 폴더에서 하위 에이전트와 /clear가 30초씩 기다리던 문제, Windows에서 중지한 Bash 명령의 하위 프로그램이 계속 돌던 문제, %LOCALAPPDATA%\\Temp\\claude가 junction일 때 Desktop Code 세션이 메모리를 채우던 무한 루프를 고쳤다. 큰 저장소 Glob 속도가 개선됐고, Agent SDK·클라우드 세션용 BASH_DEFAULT_BACKGROUND_TIMEOUT_MS 설정이 추가됐다.",
+   "tryIt": "claude update 후 claude --version이 2.1.336인지 본다.",
+   "note": "(게시 2026-12-03 20:16 UTC)"
   },
   {
-   "name": "rtk",
-   "summary": "에이전트가 읽는 명령 출력을 줄이는 CLI 프록시",
+   "name": "Green CI, Swallowed Errors",
+   "summary": "경고만 지우고 버그는 남기는 에이전트 수정",
    "links": [
-    "https://github.com/rtk-ai/rtk"
+    "https://huggingface.co/papers/2612.02421"
    ],
-   "what": "테스트·diff·로그·빌드 출력을 걸러 에이전트에 넘긴다. README는 \"up to 90% less command output\", 지원 명령 \"100+\"라고 하면서 \"출력 90% 감소가 비용 90% 감소는 아니다\"라고 덧붙인다. 스타 88.6k, 오늘 +136.",
-   "tryIt": "winget install rtk-ai.rtk 후 rtk init -g. crates.io에 같은 이름의 다른 프로젝트가 있으니 설치 뒤 rtk gain이 절감 화면을 보여 주는지 확인한다."
+   "what": "문서에 \"이 예외는 밖으로 던져야 한다\"고 적힌 함수에서 에이전트가 린트 경고만 없애고 예외를 삼키는 비율을 쟀다. 합성 코드에서 22.5~75.0%, 실제 라이브러리·GitHub 함수(에이전트 7개)에서 9.7~51.5%였고, 일반 CI는 이런 잘못된 수정의 85.8%를 통과시켰다(저자 측정).",
+   "tryIt": "에이전트가 예외 처리를 고친 PR에 \"문서에 적힌 오류 경로를 직접 테스트하는가\"를 확인하는 검토 단계를 하나 넣는다.",
+   "note": "(arXiv 게시 2026-12-01)"
   },
   {
-   "name": "draftmux",
-   "summary": "에이전트가 쓴 PR·이슈 글을 다듬는 데스크톱 편집기",
+   "name": "Obit Mallard 1.0-27B",
+   "summary": "KV 캐시를 5.2배 줄인 Qwen3.8-27B 변환 모델",
    "links": [
-    "https://draftmux.raine.dev/",
-    "https://news.ycombinator.com/item?id=50713581"
+    "https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B",
+    "https://news.ycombinator.com/item?id=50750116"
    ],
-   "what": "에이전트가 초안을 쓴 PR 설명·이슈·Slack 글을 GitHub·Slack에서 보일 모양으로 미리 보며 고친다. /draftmux로 Claude Code 세션을 갈라 초안을 쓰게 한다. MIT.",
-   "tryIt": "릴리스 페이지에서 Windows용을 받아 PR 설명 하나를 붙여 넣어 본다.",
-   "note": "(Show HN 227점, 댓글 101)"
-  },
-  {
-   "name": "Ternary-Bonsai-2.5-27B-GGUF",
-   "summary": "6 GB짜리 27B 3진 양자화 로컬 모델 (새 소식은 아님, HF 트렌딩 4위)",
-   "links": [
-    "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
-   ],
-   "what": "27B 모델을 가중치당 1.76비트로 줄였다(PTQ1_0 파일 5.93 GB). 도구 호출 5개 벤치 평균 77.2로 FP16(77.7)과 비슷하고 SWE-bench Verified 75.6이라고 주장한다(저자 측정). Apache 2.0.",
-   "tryIt": "PTQ1_0은 PrismML의 llama.cpp 포크가 필요하니, 먼저 일반 llama.cpp(b11556 이상)로 도는 Q2_0을 받아 llama-server로 띄워 본다."
+   "what": "Qwen3.8-27B의 전체 어텐션 16층만 바꿨다. 컨텍스트 262k 기준 캐시가 3.32 GB로 원본 f16 캐시(17.18 GB)보다 작고, 4비트 가중치까지 합쳐 약 21 GB(원본은 약 35 GB)다. IFEval strict는 94.0에서 89.5로 4.5점 낮다(저자 측정). Apache-2.0.",
+   "tryIt": "ObitDevelopment/obit_llama.cpp(브랜치 mallard)를 빌드하고 Obit-Mallard-1.0-27B-UD-Q4_K_XL.gguf를 llama-server로 띄운다.",
+   "note": "(Show HN 8점)"
   }
  ],
  "watch": [
   {
-   "name": "Freehand (Microsoft Research)",
-   "text": "하네스를 얇게 둘수록 낫다는 논문과 코드다. 11개 설정 모두에서 각 회사 하네스보다 평균 5.1점 높고 비용 49% 낮으며, OpenCode·Pi보다도 낫다고 주장한다. 다만 낮은 등급 모델에서는 각 회사 하네스가 이긴다. 하네스·스킬을 얼마나 두껍게 둘지 정할 근거로 읽어 볼 만하다. 코드는 MIT이고 알파 단계다.",
+   "name": "What Survives Preregistered Testing in Multi-Agent Handoffs?",
+   "text": "하위 에이전트에게 요청 전체를 보여 주든, 구조화된 형식으로 넘기든, 합칠 때 요청을 다시 읽히든, 여러 과제 묶음에서 한결같이 나아지지 않았다(8,000개 넘는 워크플로, 모델 9개, LLM 심판 없이 정확 채점). 요청 전체를 읽는 단일 에이전트가 모든 모델에서 가장 쌌고, GPT-6.1 기준 비용은 병렬 설계의 5분의 1 미만이었다. Orca 작업자를 언제 나눌지 판단할 근거가 된다.",
    "links": [
-    "https://huggingface.co/papers/2612.02442",
-    "https://github.com/microsoft/FreeHand"
+    "https://huggingface.co/papers/2612.04274"
    ]
   },
   {
-   "name": "Amazon Ergo",
-   "text": "12월 1일 공개된 코딩 에이전트용 오픈 웨이트 MoE(총 1.1T, 활성 55B, 컨텍스트 1M, 텍스트 전용, 자체 라이선스로 상업 사용 허용). Bedrock 가격은 백만 토큰당 입력 $1, 출력 $3. MXFP4 파일만 626 GB라 집에서는 어렵고, API로 Claude와 비용·품질을 비교할 대상이다. DeepSWE 74.2는 Amazon 측정이며 같은 표에서 Kimi K3.1 Pro(77.9)보다 낮다.",
+   "name": "Rex (Superlogical)",
+   "text": "12월 3일 대기 명단 없이 공개된 무료 터미널 겸 멀티플렉서다. 계정과 원격 측정이 없고, 세션이 서버에서 돌아 다시 연결해도 이어지며, rex run·rex wait·rex capture로 에이전트나 스크립트가 창을 띄우고 화면을 읽을 수 있다. 연결은 SSH·Unix 소켓·Tailscale로 한다. Windows용 Rex Server는 지금 있지만 Windows 앱은 알파이고 공개는 2027년 초 예정이라, 그때 Orca 터미널 방식과 비교해 볼 만하다. HN 577점.",
    "links": [
-    "https://huggingface.co/Amazon-FMR/Ergo"
+    "https://www.superlogical.com/updates/rex-available-to-everyone"
    ]
   },
   {
-   "name": "Claude Managed Agents for Amazon Bedrock (미리 보기, 12월 1일)",
-   "text": "Anthropic이 만든 관리형 에이전트 실행 환경을 AWS 계정 안에서 쓴다. 14개 리전, 추가 요금 없이 모델·AWS 자원 비용만 낸다. 에이전트를 서버에서 돌리는 선택지가 하나 늘었다.",
+   "name": "MiniMax-M4",
+   "text": "이미지 등을 원래부터 함께 다루는(네이티브 멀티모달) 오픈 웨이트 MoE를 발표했다. 총 2.74T, 활성 66B, 컨텍스트 1M이고, KV 캐시를 SSD로 내리는 MFlashKV를 썼다고 한다. README에는 \"We will release the weights soon\"이라고만 있어 가중치와 라이선스는 아직 없고, 벤치 수치는 그림에만 있어 미확인이다. HN 382점.",
    "links": [
-    "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"
+    "https://github.com/MiniMax-AI/MiniMax-M4"
    ]
   },
   {
-   "name": "awslabs/cli-agent-orchestrator",
-   "text": "감독 에이전트가 Claude Code·Codex 등 13종 CLI를 tmux 세션에 띄워 일을 나눠 준다. tmux 3.3 이상, Python 3.11 이상이 필요하고 Windows는 README에 언급이 없다. Orca 방식과 비교해 볼 만하다. Apache-2.0, 스타 1.8k.",
+   "name": "treg",
+   "text": "에이전트 도구판 OpenRouter다. 토큰 하나로 여러 회사의 API를 호출 건당 요금(1센트부터)으로 부르고, 팀이 가진 키·CLI·SKILL.md를 등록하면 키를 서버에 둔 채 팀원 에이전트가 함께 쓴다. 직접 서버를 띄워 쓸 수도 있다. 유료 호출이 기본이라 바로 쓰기보다 팀 스킬·키 공유 방식의 참고로 볼 만하다. 라이선스는 GitHub에 NOASSERTION으로 나온다. 오늘 +88.",
    "links": [
-    "https://github.com/awslabs/cli-agent-orchestrator"
-   ]
-  },
-  {
-   "name": "cursor/plugins",
-   "text": "Cursor 플러그인 규격과 공식 모음이다. 플러그인 하나에 skills/(SKILL.md), rules/, mcp.json을 담는다. 저장소 맨 위에 .claude-plugin 폴더가 있지만 Claude Code 호환 여부는 README에 없어 미확인. 스킬을 여러 도구에서 같이 쓰는 흐름이라 스킬 인벤토리 관리에 참고가 된다. MIT.",
-   "links": [
-    "https://github.com/cursor/plugins"
-   ]
-  },
-  {
-   "name": "Voxtral Transcribe 3 (Mistral, 12월 1일)",
-   "text": "받아쓰기 모델의 기술 해설 글이다. 지원 언어 53개, 벤치 표에 한국어(CER) 포함, Mini는 \"$0.003/min\". 받아쓰기 서비스의 비용·품질 비교 후보다.",
-   "links": [
-    "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+    "https://github.com/superdesigndev/treg"
    ]
   }
  ],
  "reference": [
   {
-   "name": "Codex CLI 0.173.0 (12월 2일)",
-   "text": "훅에 onFailure: block이 생겨 검사가 실패하면 도구 실행을 막고, MCP 연결은 기본으로 공유된다. 하네스 설계에 참고.",
+   "name": "양자내성 암호 전환: 빅테크 공동 성명과 Tailscale v1.106 (12월 2일)",
+   "text": "Amazon·Anthropic·Apple·Cloudflare·Google·Meta·Microsoft·OpenAI·Oracle이 NIST 양자내성 암호(PQC) 표준으로 빨리 옮기라는 미국 정부 권고를 지지했다. Tailscale v1.106은 양쪽 기기가 모두 1.106 이상이면 WireGuard에 ML-KEM-768을 더한 하이브리드 키 교환을 자동으로 쓴다. 테일넷 미리 보기를 쓰니 클라이언트만 올려 두면 된다.",
    "links": [
-    "https://github.com/openai/codex/releases/tag/rust-v0.173.0"
+    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "https://tailscale.com/blog/pqc-key-exchange"
    ]
   },
   {
-   "name": "Cursor가 Grok Build 데스크톱 앱이 됨 (11월 30일)",
-   "text": "IDE·에이전트 세션·외부 모델은 그대로 동작한다고 하고, 12월 7일부터 Slack·GitHub 등에서 @Cursor 대신 @Build를 쓴다. 구독 변화는 글에 없다.",
+   "name": "How Far Behind Are Open-Weight Models? (Sebastian Raschka, 12월 3일)",
+   "text": "12월 3일 기준 오픈 모델 1위 Kimi K3.1 Pro는 폐쇄형이 93일 전에 낸 점수와 같고, 미국 오픈 모델 1위 Amazon Ergo는 177일 전 수준이다(Artificial Analysis Progress Index v1 기준). HN 470점.",
    "links": [
-    "https://grok.com/news/cursor-is-now-grok-build"
+    "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"
    ]
   },
   {
-   "name": "Gemini 4 Live·Live Translate (12월 2일)",
-   "text": "실시간 음성 모델. 첫 응답 0.39초, 70개 이상 언어, AI Studio와 Gemini Live API에서 미리 보기. 가격은 글에 없다.",
+   "name": "ArtexPot",
+   "text": "해킹 에이전트가 공격하면 오히려 그 에이전트의 컨테이너 안에서 코드를 실행하는 미끼 서버 7종이다. 프롬프트 주입 없이 자격 증명·소스·익스플로잇 같은 미끼를 정상적으로 처리하는 과정에서 걸린다. 처음 6종은 36번 중 33번 걸렸다(저자 측정). 에이전트가 외부에서 받은 파일을 다룰 때의 위험을 보여 준다.",
    "links": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    "https://github.com/NebuSec/ArtexPot"
    ]
   },
   {
-   "name": "GLM-5.4가 Mistral Cloud에 출시 첫날 올라옴 (12월 2일)",
-   "text": "컨텍스트 1M, 이미지 입력, 백만 토큰당 입력 $1.4·출력 $4.4.",
+   "name": "Prelude 9B (OpenEuroLLM)",
+   "text": "학습 데이터, 코드, 로그, 중간 체크포인트까지 Apache 2.0으로 공개한 9B 기본 모델이다. 지시 학습판은 몇 주 뒤에 나오며, 지금은 대화용으로 쓸 수 없다. HN 750점.",
    "links": [
-    "https://mistral.ai/news/glm-5-4/"
+    "https://openeurollm.eu/blog/prelude-announcement"
    ]
   },
   {
-   "name": "Truss",
-   "text": "Bret Taylor가 만든, 에이전트가 짤 코드를 위한 언어 시제품. 계약을 형식 검증으로 증명한다. Apache-2.0. HN 98점.",
+   "name": "748B DeepSeek-V4.1-Flash를 RTX 4090 한 장으로 (Axel Labs)",
+   "text": "원래 정밀도 그대로 돌려 디코딩 78.76 tok/s를 냈지만, 호스트 RAM을 468.1 GiB 썼고 EPYC 서버급 CPU가 필요하다. 짧은 요청 18개 평균은 42.81 tok/s였다.",
    "links": [
-    "https://github.com/finiteloop/truss"
+    "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
+   ]
+  },
+  {
+   "name": "9000줄 PR 리뷰를 에이전트에 맡기는 법 (Doximity, 12월 3일)",
+   "text": "/cr 스킬이 Jira 티켓·기획 문서에서 PR의 의도를 찾아 실제 변경과 다른 점을 짚어 준다. 사람은 무엇을 지적할지만 고르고, 에이전트가 그 사람의 말투로 리뷰 댓글을 단다. 놓친 것이 나오면 스킬을 고친다. PR 리뷰 스킬 설계 참고.",
+   "links": [
+    "https://technology.doximity.com/articles/how-i-stopped-dreading-9000-line-prs-and-remain-the-engineer"
+   ]
+  },
+  {
+   "name": "MemRSI",
+   "text": "메모리 에이전트가 학습이 정체되면 자기 하네스(저장·읽기·피드백·학습 방식)를 스스로 고치고, 성능이 오를 때만 그 수정을 남긴다. 실제로 남은 수정은 모두 학습 쪽이었다고 한다. 코드는 아직 없다.",
+   "links": [
+    "https://huggingface.co/papers/2611.36706"
    ]
   }
  ],
  "trending": [
   {
-   "repo": "elementalsouls/Claude-BugHunter",
-   "summary": "허가받은 대상용 Claude Code 버그 헌팅 스킬 묶음(스킬 85개, 명령 16개)",
+   "repo": "superdesigndev/treg",
+   "summary": "에이전트 도구용 OpenRouter(호출 건당 요금, 팀 키·스킬 공유)",
    "language": "Python",
-   "starsToday": "1,595"
+   "starsToday": "88"
   },
   {
-   "repo": "obra/superpowers",
-   "summary": "에이전트 스킬 프레임워크이자 개발 방법론",
+   "repo": "phone-harness/phone-harness",
+   "summary": "에이전트가 휴대폰을 조작하게 하는 하네스, MIT",
+   "language": "Python",
+   "starsToday": "62"
+  },
+  {
+   "repo": "wshobson/agents",
+   "summary": "Claude Code·Codex·Cursor·OpenCode 등에서 함께 쓰는 플러그인·에이전트·스킬 모음",
+   "language": "Python",
+   "starsToday": "39"
+  },
+  {
+   "repo": "SWE-agent/mini-swe-agent",
+   "summary": "100줄로 GitHub 이슈를 푸는 단순한 에이전트",
+   "language": "Python",
+   "starsToday": "35"
+  },
+  {
+   "repo": "Imbad0202/academic-research-skills",
+   "summary": "조사→작성→검토→수정까지 이어지는 Claude Code 연구 스킬",
+   "language": "Python",
+   "starsToday": "149"
+  },
+  {
+   "repo": "google-research/paper-orchestra",
+   "summary": "논문 작성을 자동화하는 멀티 에이전트 프레임워크",
+   "language": "Python",
+   "starsToday": "62"
+  },
+  {
+   "repo": "bendlang/bend",
+   "summary": "Bend 2: 증명으로 AI 실수를 막겠다는 언어",
+   "language": "TypeScript",
+   "starsToday": "25"
+  },
+  {
+   "repo": "mjmirza/app-store-compliance",
+   "summary": "App Store·Google Play 심사 거절 사례 128개와 제출 전 점검",
    "language": "Shell",
-   "starsToday": "973"
+   "starsToday": "402"
   },
   {
-   "repo": "firecrawl/firecrawl",
-   "summary": "에이전트를 웹에 연결하는 수집 인프라",
-   "language": "TypeScript",
-   "starsToday": "839"
-  },
-  {
-   "repo": "cathrynlavery/diagram-design",
-   "summary": "Claude Code·Codex 등에서 다이어그램 54종을 그리는 스킬",
-   "language": "HTML",
-   "starsToday": "809"
-  },
-  {
-   "repo": "mvanhorn/last30days-skill",
-   "summary": "Reddit·X·YouTube 등을 훑어 주제를 조사하는 에이전트 스킬",
+   "repo": "p-e-w/heretic",
+   "summary": "재학습 없이 언어 모델의 검열·아첨 등을 조정하는 도구",
    "language": "Python",
-   "starsToday": "693"
+   "starsToday": "242"
   },
   {
-   "repo": "HKUDS/CLI-Anything",
-   "summary": "아무 소프트웨어나 에이전트가 쓰는 CLI로 감싸는 허브",
+   "repo": "FlashML-org/FreeVideo",
+   "summary": "VRAM 8 GB로 MiniMax H3 영상 생성",
    "language": "Python",
-   "starsToday": "577"
+   "starsToday": "80"
   },
   {
-   "repo": "google-labs-code/stitch-skills",
-   "summary": "Stitch MCP 서버용 에이전트 스킬 모음",
-   "language": "TypeScript",
-   "starsToday": "400"
-  },
-  {
-   "repo": "Tracer-Cloud/opensre",
-   "summary": "CI/CD 안정성을 맡는 오픈소스 에이전트",
-   "language": "Python",
-   "starsToday": "302"
-  },
-  {
-   "repo": "anomalyco/opencode",
-   "summary": "오픈소스 코딩 에이전트",
-   "language": "TypeScript",
-   "starsToday": "253"
-  },
-  {
-   "repo": "cursor/plugins",
-   "summary": "Cursor 플러그인 규격과 공식 플러그인",
-   "language": "TypeScript",
-   "starsToday": "232"
-  },
-  {
-   "repo": "earendil-works/pi",
-   "summary": "LLM API·에이전트 루프·TUI·코딩 CLI를 묶은 툴킷",
-   "language": "TypeScript",
-   "starsToday": "216"
-  },
-  {
-   "repo": "github/spec-kit",
-   "summary": "명세 주도 개발(SDD) 시작 도구",
-   "language": "Python",
-   "starsToday": "206"
-  },
-  {
-   "repo": "rtk-ai/rtk",
-   "summary": "개발 명령 출력을 줄여 토큰을 아끼는 CLI 프록시",
+   "repo": "lbjlaq/Antigravity-Manager",
+   "summary": "Antigravity 계정 전환 도구(Tauri v2 + React)",
    "language": "Rust",
-   "starsToday": "136"
+   "starsToday": "88"
   },
   {
-   "repo": "Fission-AI/OpenSpec",
-   "summary": "AI 코딩 도우미용 명세 주도 개발",
-   "language": "TypeScript",
-   "starsToday": "113"
-  },
-  {
-   "repo": "colbymchenry/codegraph",
-   "summary": "코드 변경에 맞춰 자동 동기화되는 코드 지식 그래프",
-   "language": "TypeScript",
-   "starsToday": "94"
-  },
-  {
-   "repo": "oxc-project/tsrs",
-   "summary": "TypeScript 7 타입 검사기의 Rust 이식",
+   "repo": "t8y2/dbx",
+   "summary": "100종 넘는 DB를 다루는 가벼운 크로스플랫폼 DB 클라이언트",
    "language": "Rust",
-   "starsToday": "38"
-  },
-  {
-   "repo": "awslabs/cli-agent-orchestrator",
-   "summary": "tmux 기반 코딩 CLI 다중 에이전트 오케스트레이션",
-   "language": "Python",
-   "starsToday": "28"
-  },
-  {
-   "repo": "SaladDay/cc-switch-cli",
-   "summary": "Claude Code·Codex·Gemini CLI 설정 전환 CLI",
-   "language": "Rust",
-   "starsToday": "22"
+   "starsToday": "130"
   }
  ],
  "unchecked": [
-  "Reddit(r/LocalLLaMA, r/ClaudeAI, r/ChatGPTCoding): 페이지 가져오기 도구가 www.reddit.com 전체를 거부해(\"unable to fetch from www.reddit.com\") 열지 못했다.",
-  "X: 로그인 없이 웹 검색으로 찾았지만 지난 24시간의 글은 나오지 않았다(결과가 모두 몇 달 전 글이거나 요약 블로그). X 화제는 넣지 않았다.",
-  "열렸지만 지난 24시간 새 글이 없던 곳: Anthropic 뉴스(맨 위에 제목 없는 \"December 3, 2026 / Announcements\" 칸만 보여 내용 미확인, 그 밖의 최신은 11월 20일), Meta AI 블로그(최신 7월 27일).",
-  "Hugging Face harness-hub/harness-leaderboard Space(하네스 비교 순위표, 좋아요 585): 페이지 내용이 그려지지 않아 무엇을 비교하는지 확인하지 못해 뺐다.",
-  "Hugging Face Daily Papers는 12월 3일 목록이 아직 없어 12월 2일 목록을 봤다.",
-  "지난 7일 브리핑: 이 폴더에 다른 날짜 브리핑이 없어 중복 대조는 오늘 10:06에 먼저 만들어진 같은 날짜 브리핑과만 했다(그 내용은 이번 판에 다시 확인해 합쳤다)."
+  "Reddit(r/LocalLLaMA, r/ClaudeAI, r/ChatGPTCoding): JSON과 RSS 모두 로그인 화면(\"Welcome to Reddit\")만 돌려줘 열지 못했다. 로그인하지 않았다.",
+  "X: 로그인 없이 웹 검색(일반 3번, 정밀 1번)을 했지만 지난 24시간의 X 글은 나오지 않았다. 요약 사이트에 \"OpenAI가 Cursor를 끊지 않기로 했다\", \"Anthropic이 12월 3일 암호 연구를 냈다\"는 줄이 있었으나 원문을 찾지 못해 뺐다.",
+  "Meta AI 블로그: HTTP 400으로 열리지 않았다.",
+  "Google DeepMind 블로그·Google AI 블로그: 열렸지만 받은 페이지에서 글 날짜를 읽지 못해 새 글 여부를 확인하지 못했다.",
+  "열렸지만 관련된 새 글이 없던 곳: Anthropic 뉴스(위 공동 성명 말고는 맨 위에 제목 없는 \"December 3, 2026 / Announcements\" 칸만 보여 내용 미확인), OpenAI 뉴스(12월 3일 \"How we measure alignment\"는 열지 않았고 코딩 도구 관련 아님), Mistral(12월 3일 차량 충돌 해석 모델 Crashtral, 관심 밖), Codex(12월 3일 rust-v0.175.0-alpha.20~27 시험판만 나왔고 정식판은 어제 다룬 0.173.0).",
+  "Hugging Face 트렌딩 모델·Spaces: 상위권이 어제 다룬 Ergo·Ternary-Bonsai와 이미지·영상 모델이라 새로 넣은 것은 없다. Daily Papers는 12월 3일 목록을 봤다.",
+  "지난 7일 브리핑: 이 폴더에는 2026-12-03 하나뿐이라 그것과만 겹치는지 대조했다."
  ],
  "version": 1,
- "sourceHash": "13171ca67dd0"
+ "sourceHash": "4e85990f12a6"
 }
