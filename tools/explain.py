@@ -46,7 +46,8 @@ PROMPT = """너는 개발자에게 새 기술을 설명하는 기자다. 아래 
 - [자료]에 없는 사실·숫자·이름은 쓰지 않는다. 자료로 알 수 없는 칸은 null.
 - 한국어 해요체, 문장은 짧게. 영어 고유명사(도구 이름, 명령어)는 그대로.
 - 광고 문구를 옮기지 말고 실제로 무엇을 하는지 쓴다.
-- "whyHot"은 [반응]의 수치와 댓글에서 읽히는 이유만. 댓글에 비판이 많으면 그것도 쓴다.
+- 성능 비교·순위·'최고/가장' 같은 말은 만든 쪽의 주장이다. 사실처럼 쓰지 말고 "만든 쪽은 ~라고 해요"로 밝힌다. oneLine에는 이런 주장을 넣지 않는다.
+- "whyHot"은 [반응]의 수치와 [자료]의 댓글에서 읽히는 것만 쓴다. 댓글이 없으면 수치만 짧게 쓰고, 성능이 좋아서 같은 이유를 짐작해 붙이지 않는다. 댓글에 비판이 많으면 그것도 쓴다.
 - "tryIt"은 자료에 나온 설치·실행 명령이 있을 때만 그 명령 그대로.
 
 JSON 하나로만 답한다. 첫 칸 "check"에 자료에서 확인한 핵심 사실을 먼저 3줄 이내로 적은 뒤 나머지를 채운다.
@@ -269,6 +270,7 @@ def main():
     ap.add_argument("--limit", type=int, default=25)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only")
+    ap.add_argument("--redo", action="store_true", help="이미 있는 설명도 다시 만든다(규칙을 고친 뒤)")
     a = ap.parse_args()
 
     env = load_env()
@@ -283,7 +285,7 @@ def main():
     cutoff = (dt.datetime.now(KST) - dt.timedelta(days=KEEP_DAYS)).isoformat()
     store["items"] = {k: v for k, v in store["items"].items() if v.get("generatedAt", "") >= cutoff}
 
-    todo = [x for x in candidates(feed) if (a.only and x["id"] == a.only) or (not a.only and x["id"] not in store["items"])]
+    todo = [x for x in candidates(feed) if (a.only and x["id"] == a.only) or (not a.only and (a.redo or x["id"] not in store["items"]))]
     todo = todo[: a.limit]
     print(f"설명할 항목 {len(todo)}개 (이미 있음 {len(store['items'])}개)")
     made = 0
