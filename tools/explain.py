@@ -169,6 +169,8 @@ def call_llm(env, prompt, max_tokens=1400):
     req = urllib.request.Request(env["LLM_BASE_URL"].rstrip("/") + "/chat/completions",
                                  data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json",
+                                          # 서버 앞단이 파이썬 기본 머리글(Python-urllib)을 막는다(Cloudflare 1010)
+                                          "User-Agent": "trend-radar/1.0",
                                           "Authorization": f"Bearer {env['LLM_API_KEY']}"})
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read())["choices"][0]["message"]["content"]
