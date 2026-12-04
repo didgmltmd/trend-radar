@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PY = sys.executable
-STALE_HOURS = 3
+STALE_HOURS = 2.75  # 매시간 확인이라 3시간 딱 맞을 때 놓치지 않게
 
 
 def run(args, timeout=1800):
