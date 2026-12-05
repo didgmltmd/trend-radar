@@ -2553,7 +2553,103 @@
    "url": "https://huggingface.co/papers/2611.41408",
    "generatedAt": "2026-12-05T14:30+09:00",
    "basis": []
+  },
+  "hackernews:50768834": {
+   "name": "OpenAI Dot",
+   "oneLine": "사용자의 관심사를 스스로 학습해 자율적으로 작업을 수행하는 AI 에이전트",
+   "what": "항상 켜져 있는 상태로 작동하는 AI 에이전트예요. 사용자가 명시적으로 명령하지 않아도 관심 있는 주제를 모니터링하다가 스스로 새로운 발견을 하거나 작업을 수행할 수 있어요.",
+   "whyGood": "별도의 유료 컴퓨팅 없이 호스팅된 JavaScript runtime의 CPU를 사용하여 스스로 검색과 검증을 진행할 수 있어요.",
+   "whyHot": "Hacker News 490점, 댓글 204개를 기록했어요. 사용자의 요청 없이 수학적 발견을 했다는 사례에 놀라워하는 반응과, 정작 본인의 Dot은 지정된 업무를 수행하지 못한다는 비판이 공존해요.",
+   "useCases": [
+    "관심 주제에 대한 인터넷 업데이트 모니터링",
+    "자율적인 데이터 검색 및 문제 해결"
+   ],
+   "vsBefore": "기존의 채팅 방식과 달리 지속적인 인터페이스를 통해 사용자가 시키지 않은 일도 스스로 찾아 수행하는 자율성을 보여줘요.",
+   "tryIt": null,
+   "id": "hackernews:50768834",
+   "source": "hackernews",
+   "url": "https://echo.ls/dots-cwc/",
+   "generatedAt": "2026-12-05T17:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50769052": {
+   "name": "MMM-Bench",
+   "oneLine": "AI가 직접 사업을 운영하며 수익 창출 능력을 겨루는 벤치마크",
+   "what": "AI 모델들이 스스로 사업 아이디어를 내고, 제품을 만들고, 마케팅하여 실제 고객에게 판매하는 과정을 평가합니다. 각 모델은 1,000달러의 초기 자본을 가지고 77시간 동안 수익 극대화를 목표로 경쟁합니다.",
+   "whyGood": "AI가 단순히 텍스트를 생성하는 것을 넘어, 실제 세상에서 경제적 가치를 만들어낼 수 있는지 측정할 수 있습니다.",
+   "whyHot": "Hacker News 점수 65점을 기록했으며, AI가 실제로 돈을 벌었다는 사실에 놀라워하는 반응이 있습니다.",
+   "useCases": [
+    "AI의 비즈니스 실행 능력 평가",
+    "자율형 에이전트의 수익 모델 테스트"
+   ],
+   "vsBefore": "만든 쪽은 Claude Fable 5.2가 가장 많은 매출을 올렸고, GPT-6.2 Astra는 아무것도 하지 않는 것이 가장 수익성이 높다고 계산해 손실을 최소화하며 1위를 했다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50769052",
+   "source": "hackernews",
+   "url": "https://andonlabs.com/evals/mmm-bench",
+   "generatedAt": "2026-12-05T17:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38403": {
+   "name": "ByteUnpack",
+   "oneLine": "JSON 포맷팅과 텍스트 비교를 수행하는 macOS용 도구",
+   "what": "JSON 포맷팅, YAML·CSV 변환, 텍스트 비교를 기기에서 처리하는 macOS 앱이에요. 입력값과 결과값을 나란히 놓고 볼 수 있어요.",
+   "whyGood": "데스크톱 앱과 CLI가 동일한 Rust 엔진을 사용해요.",
+   "whyHot": "null",
+   "useCases": [
+    "JSON 포맷팅",
+    "YAML·CSV 변환",
+    "텍스트 비교"
+   ],
+   "vsBefore": "null",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38403",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38403",
+   "generatedAt": "2026-12-05T17:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38401": {
+   "name": "OpenAI Dot",
+   "oneLine": "사용자의 요청 없이도 스스로 문제를 탐색하고 해결하는 상시 작동 AI 에이전트",
+   "what": "관심 있는 주제를 모니터링하도록 설정하면 상시 작동하며 업데이트를 알려주는 도구예요. 이번에는 수학 문제의 새 소식을 살피다 별도의 지시 없이도 기존 정중량 부호를 개선한 결과를 찾아냈어요.",
+   "whyGood": "사용자가 일일이 명령하지 않아도 관심 분야의 변화를 감지하고 스스로 개선안을 제안할 수 있어요.",
+   "whyHot": "명시적 요청 없이 스스로 수학적 발견을 해낸 자율성에 놀라움을 표하는 반응이 있어요. 다만, 선제적 행동이 사생활 침해나 악용으로 이어질 수 있다는 우려도 함께 나오고 있어요.",
+   "useCases": [
+    "관심 있는 수학 문제나 기술 소식 모니터링",
+    "프로젝트 지표의 상시 점검 및 성과 보고",
+    "특정 주제에 대한 인터넷 업데이트 추적"
+   ],
+   "vsBefore": "기존의 채팅 방식과 달리, 사용자가 잊고 있어도 지속형 채팅의 맥락을 유지하며 스스로 작업을 수행해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38401",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38401",
+   "generatedAt": "2026-12-05T17:30+09:00",
+   "basis": []
+  },
+  "papers:2612.05501": {
+   "name": "RadGB",
+   "oneLine": "카메라 영상과 레이더 데이터를 동시에 생성하는 모델이에요.",
+   "what": "사용자가 입력한 3D 객체 정보, 궤적, 텍스트 등을 바탕으로 카메라 영상과 레이더 시퀀스를 함께 만들어내요. 카메라가 식별하기 어려운 상황에서도 레이더 데이터를 장면과 연결해 생성할 수 있어요.",
+   "whyGood": "비디오 사전 학습 기술을 활용해 레이더의 Doppler error를 절반으로 줄였다고 해요. 또한 기존 방식보다 저시정 상황에서 카메라-레이더 탐지기 성능을 더 잘 유지한다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 13건을 받았어요.",
+   "useCases": [
+    "레이더 인지 기술 학습 및 테스트",
+    "다양한 시야 확보 상황 시뮬레이션"
+   ],
+   "vsBefore": "기존에는 카메라나 LiDAR 데이터에서 레이더를 유도했기에 카메라 성능에 의존적이었지만, 이 모델은 센서를 직접 지정할 수 있어요.",
+   "tryIt": null,
+   "id": "papers:2612.05501",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05501",
+   "generatedAt": "2026-12-05T17:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-05T14:30+09:00"
+ "updatedAt": "2026-12-05T17:30+09:00"
 }
