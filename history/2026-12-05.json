@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "updatedAt": "2026-12-05T16:30:12+09:00",
+ "updatedAt": "2026-12-05T16:45:47+09:00",
  "topicCounts": {
   "coding-agents": 15,
   "agents": 34,
@@ -11,7 +11,7 @@
   "speech": 4,
   "vision": 13,
   "rag": 4,
-  "security": 11,
+  "security": 12,
   "web-frontend": 19,
   "rust": 13,
   "desktop": 4,
@@ -95,6 +95,7 @@
   "geeknews:https://news.hada.io/topic?id=38403",
   "geeknews:https://news.hada.io/topic?id=38405",
   "geeknews:https://news.hada.io/topic?id=38406",
+  "geeknews:https://news.hada.io/topic?id=38408",
   "github:1c7/chinese-independent-developer",
   "github:Automattic/harper",
   "github:BitterSecurity/Decepticon",
@@ -209,6 +210,7 @@
   "hackernews:50770294",
   "hackernews:50770393",
   "hackernews:50770684",
+  "hackernews:50770896",
   "hf-models:Amazon-FMR/Ergo",
   "hf-models:Ashmotv/H3-Style-Transfer-LoRA",
   "hf-models:AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
