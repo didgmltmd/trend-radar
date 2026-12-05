@@ -2439,7 +2439,121 @@
    "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
    "generatedAt": "2026-12-05T11:30+09:00",
    "basis": []
+  },
+  "hackernews:50764235": {
+   "name": "blesswrong.com",
+   "oneLine": "삼위일체 교리와 관련된 이단을 판별하는 퀴즈 사이트",
+   "what": "사용자가 어떤 삼위일체 이단에 해당하는지 찾아내는 웹 서비스예요. JavaScript로 구현되어 있으며, 질문에 답하며 진행해요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 411점, 댓글 312개를 기록했어요. 재미있어서 친구들에게 공유한다는 반응과 함께, 내용의 정확성에 대해 논쟁하는 댓글이 있어요.",
+   "useCases": [
+    "삼위일체 이단 관련 퀴즈 수행"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50764235",
+   "source": "hackernews",
+   "url": "https://blesswrong.com",
+   "generatedAt": "2026-12-05T14:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50767519": {
+   "name": "OpenAI의 행렬 곱셈 논문 발견",
+   "oneLine": "AI가 행렬 곱셈을 풀다 이론 컴퓨터 과학의 난제를 우연히 해결했어요.",
+   "what": "OpenAI의 미공개 모델이 작성한 행렬 곱셈 관련 논문에서 Boolean circuit의 superlinear lower bound를 찾는 성과가 발견되었습니다. AI는 주어진 행렬 곱셈 문제를 풀기 위해 이 문제를 먼저 해결했습니다. 이 결과는 수학적 명제를 평가하는 Lean 언어를 사용해 증명되었습니다.",
+   "whyGood": "Boolean circuit 문제에서 선형(linear)보다 큰 하한선을 찾은 것은 처음 있는 일이에요. 이는 P vs NP 문제를 푸는 데 있어 새로운 가능성을 보여줄 수 있다고 전문가들은 말해요.",
+   "whyHot": "Hacker News 116점을 기록했으며, OpenAI가 이 성과를 몰랐다는 기사 내용에 대해 OpenAI 연구자가 알고 있었다고 반박하는 댓글이 있습니다.",
+   "useCases": [
+    "컴퓨터 코드의 최적성 확인",
+    "암호학 알고리즘의 보안성 검증"
+   ],
+   "vsBefore": "기존에는 Boolean circuit 관련 문제의 모든 하한선이 선형(linear)이었으나, 이번에 처음으로 superlinear 하한선이 발견되었습니다.",
+   "tryIt": null,
+   "id": "hackernews:50767519",
+   "source": "hackernews",
+   "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/",
+   "generatedAt": "2026-12-05T14:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50765213": {
+   "name": "Rust Engine",
+   "oneLine": "게임 Rust를 자체 제작 엔진으로 전환하는 프로젝트",
+   "what": "기존 Unity 엔진 대신 자체 제작한 인하우스 엔진을 사용합니다. 현재 서버 빌드가 Steam의 'new-engine' 브랜치에 공개되었습니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 97점, 댓글 118개가 달렸습니다. 게임 이름과 프로그래밍 언어 Rust를 혼동할 수 있다는 의견과 Unity에서 자체 엔진으로 바꾸는 것이라는 반응이 있습니다.",
+   "useCases": [
+    "Rust 게임 서버 구동"
+   ],
+   "vsBefore": "Unity 엔진을 사용하던 이전 방식과 비교하여 성능 개선을 목표로 합니다.",
+   "tryIt": "new-engine",
+   "id": "hackernews:50765213",
+   "source": "hackernews",
+   "url": "https://rust.facepunch.com/news/skin-deep#RustEngine",
+   "generatedAt": "2026-12-05T14:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38399": {
+   "name": "secp256k1 펜 플로터 시각화 앱",
+   "oneLine": "비트코인 타원곡선을 만화/SF 스타일의 형상으로 그려내는 앱",
+   "what": "타원곡선 시각화 논문을 코드로 구현하고 파이프라인을 재구축하여 만든 앱이에요. 통신 보호에 쓰이지만 눈에 보이지 않는 secp256k1 타원곡선을 펜 플로터로 그릴 수 있게 해줘요.",
+   "whyGood": "만화, SF, 신, 조각상 같은 독특한 형상으로 타원곡선을 시각화할 수 있어요.",
+   "whyHot": "댓글에서 이미지가 곡선과 어떻게 연결되는지, 수학과 예술적 해석의 경계가 어디인지 궁금해하는 반응이 있어요.",
+   "useCases": [
+    "타원곡선 시각화",
+    "펜 플로터 드로잉"
+   ],
+   "vsBefore": "Blender를 거치던 번거로운 초기 파이프라인을 재구축하여 개선했어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38399",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38399",
+   "generatedAt": "2026-12-05T14:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38398": {
+   "name": "aeon-crypto",
+   "oneLine": "2-adic 정수 기반의 Rust 구현 양자내성 암호 스위트",
+   "what": "유한체, S-box, RSA/ECC, SHA를 사용하지 않고 2-adic 정수와 아이젠슈타인 국소환 위에서 동작하는 암호 도구 모음이에요. 블록/스트림 암호, AEAD, 서명, 키 캡슐화 기능을 포함하고 있어요.",
+   "whyGood": "순수 Rust로 작성되었고 부동소수점 없이 상수 시간으로 동작해요. 만든 쪽은 Claude 모델을 활용한 구조화 격자 공격까지 막을 수 있다고 해요.",
+   "whyHot": "null",
+   "useCases": [
+    "블록/스트림 암호",
+    "AEAD",
+    "MPC-in-the-Head 방식 서명",
+    "키 캡슐화"
+   ],
+   "vsBefore": "유한체, S-box, RSA/ECC, SHA를 사용하지 않아요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38398",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38398",
+   "generatedAt": "2026-12-05T14:30+09:00",
+   "basis": []
+  },
+  "papers:2611.41408": {
+   "name": "Programmatic Multimodal Memory (PMM)",
+   "oneLine": "코드를 사용해 긴 영상 속 정보를 찾아 답변하는 메모리 시스템",
+   "what": "몇 시간 또는 며칠 분량의 긴 영상에서 필요한 증거를 찾는 기술이에요. 영상을 미리 압축하지 않고 타임스탬프가 찍힌 캡션과 트랜스크립트를 저장한 뒤, Python REPL 환경에서 코드를 실행하며 필요한 정보를 찾아내요.",
+   "whyGood": "질문이 들어온 시점에 무엇이 중요한지 결정할 수 있어요. Root 모델이 코드를 통해 기록을 필터링하고, 필요할 때만 원본 프레임을 검사할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 12건이에요.",
+   "useCases": [
+    "몇 시간 또는 며칠 분량의 긴 영상 분석",
+    "영상 기반 질문 답변"
+   ],
+   "vsBefore": "기존 시스템은 쓰기 단계에서 정보를 압축해 세부 사항을 잃지만, PMM은 읽기 단계로 결정을 미뤄요. 만든 쪽은 PMM-9B가 오픈소스 모델과 GPT-5, Gemini 2.5 Pro보다 성능이 높다고 해요.",
+   "tryIt": null,
+   "id": "papers:2611.41408",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2611.41408",
+   "generatedAt": "2026-12-05T14:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-05T11:30+09:00"
+ "updatedAt": "2026-12-05T14:30+09:00"
 }
