@@ -2849,7 +2849,105 @@
    "url": "https://news.hada.io/topic?id=38410",
    "generatedAt": "2026-12-05T21:30+09:00",
    "basis": []
+  },
+  "github:Infisical/infisical": {
+   "name": "Infisical",
+   "oneLine": "시크릿과 인증서, AI 에이전트 권한까지 관리하는 오픈소스 보안 플랫폼",
+   "what": "시크릿, 인증서, 키, 권한 있는 액세스 및 AI 에이전트 액세스를 하나의 플랫폼에서 관리하는 오픈소스 보안 인프라예요. 애플리케이션 시크릿을 중앙 집중화하고, 코드 수정 없이 시크릿을 주입하거나 인증서 수명 주기를 관리할 수 있어요.",
+   "whyGood": "시크릿 버전 관리와 자동 회전 기능을 제공하며, AI 에이전트에게 실제 자격 증명을 넘기지 않고도 API에 접근할 수 있게 해줘요.",
+   "whyHot": "오늘 하루 동안 스타가 513개 늘어나며 전체 스타 31,687개를 기록했어요.",
+   "useCases": [
+    "애플리케이션 시크릿 및 설정 중앙 관리",
+    "X.509 인증서 발급 및 수명 주기 관리",
+    "데이터베이스 및 서버의 권한 있는 액세스 관리",
+    "AI 에이전트를 위한 안전한 API 접근 제어"
+   ],
+   "vsBefore": "만든 쪽은 보안 도구를 보안 팀뿐만 아니라 모든 사람이 더 쉽게 사용할 수 있도록 개발자 경험을 처음부터 다시 설계했다고 해요.",
+   "tryIt": null,
+   "id": "github:Infisical/infisical",
+   "source": "github",
+   "url": "https://github.com/Infisical/infisical",
+   "generatedAt": "2026-12-06T00:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:bitcoin/bitcoin": {
+   "name": "Bitcoin Core",
+   "oneLine": "비트코인 네트워크의 블록과 트랜잭션을 검증하는 소프트웨어예요.",
+   "what": "비트코인 P2P 네트워크에 연결해 블록과 트랜잭션을 다운로드하고 완전히 검증해요. 선택 사항으로 지갑과 GUI를 포함할 수 있어요.",
+   "whyGood": "MIT 라이선스로 제공되며, Windows, Linux, macOS 환경에서 테스트되는 CI 시스템을 갖추고 있어요.",
+   "whyHot": "오늘 늘어난 스타가 309개이며, 전체 스타는 91,197개예요.",
+   "useCases": [
+    "비트코인 블록 및 트랜잭션 검증",
+    "비트코인 지갑 사용"
+   ],
+   "vsBefore": null,
+   "tryIt": "ctest",
+   "id": "github:bitcoin/bitcoin",
+   "source": "github",
+   "url": "https://github.com/bitcoin/bitcoin",
+   "generatedAt": "2026-12-06T00:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hackernews:50773224": {
+   "name": "ESLint Rust 재작성 논의",
+   "oneLine": "ESLint를 Rust로 다시 만들지 않는 이유에 대한 토론",
+   "what": "JavaScript 기반의 린터인 ESLint를 Rust 언어로 재작성하는 것에 대한 논의예요. 메인테이너는 팀의 운영 방식, 기존 JavaScript 생태계와의 호환성, 그리고 테스트 환경 유지를 위해 재작성이 어렵다고 설명해요.",
+   "whyGood": "메인테이너는 효율적인 JavaScript 코드를 작성함으로써 성능을 개선할 수 있다고 해요. 실제로 AST 순회 방식을 바꿔 대규모 코드베이스에서 런타임을 9-10% 줄였다고 언급했어요.",
+   "whyHot": "Hacker News 60점을 기록했으며, 댓글에서는 ESLint가 느리고 메모리를 많이 사용한다는 비판과 함께 Rust 기반의 oxlint 같은 대안이 언급되고 있어요.",
+   "useCases": [
+    "JavaScript/TypeScript 코드 린팅"
+   ],
+   "vsBefore": "만든 쪽은 Rust 기반 린터들이 더 빠르지만, ESLint는 기존의 방대한 JavaScript 플러그인 생태계를 유지하고 자원봉사 팀원들이 기여하기 쉬운 환경을 지키는 것이 중요하다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50773224",
+   "source": "hackernews",
+   "url": "https://github.com/eslint/eslint/discussions/21626",
+   "generatedAt": "2026-12-06T00:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38417": {
+   "name": "허니토큰 기반 AI 에이전트 제어",
+   "oneLine": "허니토큰을 거절 문자열로 활용해 AI 에이전트의 범위를 제한하는 기술",
+   "what": "AI 에이전트가 허용된 범위를 벗어나 특정 문자열을 읽는 순간 응답을 중단시키는 방식이에요. 모델 컨텍스트에 허니토큰이 들어오면 서빙 쪽에서 오류를 내어 에이전트를 즉시 멈춰요.",
+   "whyGood": "기존 허니토큰과 달리 공격자가 사용하지 않고 읽기만 해도 즉시 차단할 수 있어요. Claude Enterprise의 inference hooks를 통해 조직별로 고유한 토큰을 사용할 수 있습니다.",
+   "whyHot": "null",
+   "useCases": [
+    "샌드박스를 벗어나려는 에이전트 감지",
+    "Kubernetes secret 키 보호",
+    "접근 금지 네트워크 서비스 토큰 보호"
+   ],
+   "vsBefore": "기존 허니토큰은 공격자가 실제로 사용해야 알림이 오고 공격을 막지는 못했지만, 이 방식은 읽기만 해도 응답을 중단시켜 한계를 보완해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38417",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38417",
+   "generatedAt": "2026-12-06T00:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38415": {
+   "name": "Qwen4 한자 섞임 방지 측정",
+   "oneLine": "로컬 Qwen4 모델의 한국어 답변 중 한자 섞임 현상을 logit_bias로 해결한 측정 결과예요.",
+   "what": "로컬에서 Qwen4 35B-A3B 모델을 한국어로 쓸 때 답변에 한자가 섞이는 문제를 다뤄요. logit_bias를 사용하여 한자가 포함된 토큰의 발생을 제어하는 방식을 테스트했어요.",
+   "whyGood": "logit_bias -100 설정을 통해 테스트한 60건의 질문에서 한자가 섞이는 사례를 0건으로 줄였어요.",
+   "whyHot": "null",
+   "useCases": [
+    "로컬 LLM 환경에서 한국어 답변 품질 개선",
+    "Qwen4 모델의 토큰 제어 테스트"
+   ],
+   "vsBefore": "기본 상태의 llama.cpp(8/60건)나 Ollama(7/60건) 환경보다 한자 섞임 현상을 줄일 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38415",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38415",
+   "generatedAt": "2026-12-06T00:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-05T21:30+09:00"
+ "updatedAt": "2026-12-06T00:30+09:00"
 }
