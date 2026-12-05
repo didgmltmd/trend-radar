@@ -2649,7 +2649,207 @@
    "url": "https://huggingface.co/papers/2612.05501",
    "generatedAt": "2026-12-05T17:30+09:00",
    "basis": []
+  },
+  "github:Niko1221/Strata": {
+   "name": "Strata",
+   "oneLine": "개인용 하드웨어에서 대규모 AI 모델을 실행하는 추론 엔진",
+   "what": "사용자의 컴퓨터에서 강력한 AI를 로컬로 실행할 수 있게 해주는 도구예요. Intel, AMD, Nvidia, Apple 하드웨어를 모두 지원하며, 데스크톱 앱이나 터미널 앱 형태로 사용할 수 있어요.",
+   "whyGood": "계정 없이 무료로 사용할 수 있고, OpenAI나 Anthropic 호환 API를 통해 기존 도구들과 연결할 수 있어요.",
+   "whyHot": "GitHub Trending 'all' 목록에 올랐으며, 오늘 하루에만 스타가 787개 늘어났어요.",
+   "useCases": [
+    "로컬 환경에서의 AI 채팅",
+    "로컬 AI를 활용한 코딩",
+    "이미지 작업",
+    "기존 코딩 도구와 API 연결"
+   ],
+   "vsBefore": "만든 쪽은 다양한 소비자용 하드웨어에서 클릭 한 번으로 설치하여 대규모 모델을 돌릴 수 있다고 해요.",
+   "tryIt": "strata launch",
+   "id": "github:Niko1221/Strata",
+   "source": "github",
+   "url": "https://github.com/Niko1221/Strata",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:debpalash/VoiceStudio": {
+   "name": "VoiceStudio",
+   "oneLine": "내 기기에서 직접 실행하는 오픈소스 AI 음성 스튜디오예요.",
+   "what": "음성 복제, 음성 설계, 비디오 더빙, 받아쓰기 및 전사 기능을 제공하는 도구예요. 646개 언어를 지원하며 노트북, 데스크톱, 서버, 모바일 등 다양한 기기에서 로컬로 작동해요.",
+   "whyGood": "계정 없이 자신의 하드웨어에서 모든 기능을 무료로 사용할 수 있어요. 로컬 API와 MCP를 통해 자동화도 가능해요.",
+   "whyHot": "오늘 하루에만 스타가 738개 늘어났고, 전체 스타는 123,202개를 기록하며 GitHub Trending Python 목록에 올랐어요.",
+   "useCases": [
+    "음성 복제 및 설계",
+    "비디오 더빙",
+    "오디오북 제작",
+    "음성 전사 및 받아쓰기"
+   ],
+   "vsBefore": "만든 쪽은 ElevenLabs의 오픈소스이자 로컬 실행이 가능한 대안이라고 해요.",
+   "tryIt": "brew tap debpalash/tap\nbrew trust --cask debpalash/tap/voicestudio\nbrew install --cask debpalash/tap/voicestudio",
+   "id": "github:debpalash/VoiceStudio",
+   "source": "github",
+   "url": "https://github.com/debpalash/VoiceStudio",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:VoltAgent/awesome-design-md": {
+   "name": "awesome-design-md",
+   "oneLine": "AI 에이전트가 일관된 UI를 만들도록 돕는 디자인 시스템 분석 모음",
+   "what": "유명 브랜드의 디자인 패턴, 토큰, 규칙을 분석한 DESIGN.md 파일을 모아둔 저장소예요. 이 마크다운 파일을 프로젝트에 넣고 AI 에이전트에게 요청하면 해당 디자인 언어와 일치하는 UI를 생성할 수 있어요.",
+   "whyGood": "별도의 Figma나 JSON 없이 LLM이 가장 잘 읽는 마크다운 형식을 사용해요. 분석된 깊이 있는 데이터를 통해 표면적인 결과물이 아닌 고품질의 UI 생성을 지원해요.",
+   "whyHot": "오늘 스타가 687개 늘어났으며, 전체 스타는 133,973개예요. GitHub Trending 목록에 올라와 있어요.",
+   "useCases": [
+    "AI 에이전트를 이용한 UI 자동 생성",
+    "브랜드 디자인 시스템 패턴 분석",
+    "프로젝트의 시각적 일관성 유지"
+   ],
+   "vsBefore": "Figma 내보내기나 특수 도구 없이도 AI 에이전트와 Google Stitch가 즉시 이해할 수 있는 plain-text 형식을 사용해요.",
+   "tryIt": null,
+   "id": "github:VoltAgent/awesome-design-md",
+   "source": "github",
+   "url": "https://github.com/VoltAgent/awesome-design-md",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:Alishahryar1/free-claude-code": {
+   "name": "free-claude-code",
+   "oneLine": "다양한 코딩 에이전트와 AI 모델을 무료로 연결해주는 오픈소스 도구",
+   "what": "Claude Code, Codex, Aider 등 12개의 코딩 에이전트를 지원하는 프로젝트예요. 61개의 프로바이더를 통해 다양한 AI 모델을 터미널, IDE, 브라우저, 모바일에서 사용할 수 있게 해줘요.",
+   "whyGood": "만든 쪽은 RTK와 Headroom을 사용해 토큰 사용량을 최대 90%까지 줄일 수 있다고 해요. 또한 자동 재시도와 모델 폴백 기능을 통해 서비스 장애 시에도 코딩을 이어갈 수 있어요.",
+   "whyHot": "오늘 하루에만 스타가 388개 늘어났고, 전체 스타 수도 76,852개에 달해요.",
+   "useCases": [
+    "터미널이나 IDE에서 코딩 에이전트 사용",
+    "Discord나 Telegram을 통한 모바일 코딩",
+    "브라우저에서 직접 코딩 세션 실행"
+   ],
+   "vsBefore": "만든 쪽은 61개의 프로바이더를 지원하여 다양한 모델을 연결할 수 있고, 토큰 사용량을 대폭 절감할 수 있다고 해요.",
+   "tryIt": "curl -fsSL \"https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.sh\" | sh",
+   "id": "github:Alishahryar1/free-claude-code",
+   "source": "github",
+   "url": "https://github.com/Alishahryar1/free-claude-code",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:ayghri/i-have-adhd": {
+   "name": "i-have-adhd",
+   "oneLine": "코딩 에이전트의 답변을 핵심 행동 중심으로 바꾸는 스킬",
+   "what": "코딩 어시스턴트가 답변을 길게 늘어뜨리지 않도록 제어하는 스킬이에요. 행동을 먼저 제시하고, 단계별로 번호를 매기며, 불필요한 인사말을 제거한 출력을 제공해요.",
+   "whyGood": "답변의 서론이나 결론을 없애고, 다음 행동을 먼저 보여주며, 다단계 작업에 번호를 매겨 가독성을 높여줘요.",
+   "whyHot": "오늘 스타가 338개 늘어났으며, 전체 스타는 64,490개이고 GitHub Trending Python 목록에 올라와 있어요.",
+   "useCases": [
+    "코딩 어시스턴트의 답변 구조 최적화",
+    "단계별 작업 지침 수령"
+   ],
+   "vsBefore": "기존에는 답변이 서론과 부연 설명으로 길어질 수 있었지만, 이 스킬을 쓰면 행동 중심의 간결한 답변을 받을 수 있다고 해요.",
+   "tryIt": "Install the i-have-adhd skill/plugin from https://github.com/ayghri/i-have-adhd, refer to the repo's AGENTS.md for instructions.",
+   "id": "github:ayghri/i-have-adhd",
+   "source": "github",
+   "url": "https://github.com/ayghri/i-have-adhd",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:karpathy/autoresearch": {
+   "name": "karpathy/autoresearch",
+   "oneLine": "AI 에이전트가 스스로 LLM 코드를 수정하며 학습 실험을 반복하는 도구",
+   "what": "AI 에이전트에게 작은 LLM 학습 환경을 주고 밤새 스스로 실험하게 만드는 프로젝트예요. 에이전트가 직접 train.py 코드를 수정하고 5분간 학습한 뒤, 결과가 좋아지면 유지하고 아니면 버리는 과정을 반복해요. 사용자는 Python 코드를 직접 만지는 대신 program.md 파일에 지시사항을 적어 에이전트를 제어해요.",
+   "whyGood": "모든 실험이 5분이라는 고정된 시간 내에 이루어져서 서로 다른 설정 간의 성능 비교가 쉬워요. 또한 에이전트가 모델 구조, 하이퍼파라미터, 옵티마이저 등을 자유롭게 수정하며 최적의 모델을 찾아낼 수 있어요.",
+   "whyHot": "오늘 하루 동안 스타가 246개 늘어났고, GitHub Trending의 python 카테고리에 올라와 있어요.",
+   "useCases": [
+    "자율적인 AI 에이전트 기반 연구",
+    "LLM 하이퍼파라미터 및 아키텍처 자동 최적화"
+   ],
+   "vsBefore": "연구자가 직접 Python 파일을 수정하며 실험하던 방식과 달리, 에이전트가 스스로 코드를 수정하고 실험 로그를 남겨줍니다.",
+   "tryIt": "uv sync\nuv run prepare.py\nuv run train.py",
+   "id": "github:karpathy/autoresearch",
+   "source": "github",
+   "url": "https://github.com/karpathy/autoresearch",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hackernews:50770896": {
+   "name": "NSA, NIST, and post-quantum cryptography",
+   "oneLine": "양자 내성 암호 표준화 과정에서의 NSA와 NIST의 역할을 다루는 블로그",
+   "what": "양자 컴퓨터 시대에 대비한 post-quantum cryptography 표준화 과정을 다룹니다. NSA가 공공 암호 표준을 방해해 온 정책적 결정과 NIST의 역할을 분석합니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 점수가 105점이며, 정부가 암호 표준을 다루는 방식에 대한 논쟁이 있습니다.",
+   "useCases": [
+    "post-quantum cryptography 연구",
+    "암호 표준화 프로세스 분석"
+   ],
+   "vsBefore": "과거 NBS(현 NIST)가 NSA의 도움을 받아 표준을 만들었던 역사적 사례를 언급합니다.",
+   "tryIt": null,
+   "id": "hackernews:50770896",
+   "source": "hackernews",
+   "url": "https://blog.cr.yp.to/20220805-nsa.html",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38413": {
+   "name": "Play Integrity API",
+   "oneLine": "Google이 인증한 정식 Android 기기와 앱만 확인하는 무결성 인증 도구예요.",
+   "what": "앱이 변조되었는지, 자동화 봇인지, 위험한 환경인지 확인하는 기술이에요. Google이 허용한 운영체제와 정식 앱인지 검사하여 보안을 유지하는 용도로 쓰여요.",
+   "whyGood": "변조된 앱 바이너리나 자동화 봇, 위험한 환경에서의 접근에 대응할 수 있어요.",
+   "whyHot": "GrapheneOS나 LineageOS 같은 대체 운영체제 사용자가 차량 제어나 정부 문서 접근에 제한을 받는 사례가 보고되어 논란이에요.",
+   "useCases": [
+    "변조된 앱 및 자동화 봇 차단",
+    "정식 앱 및 인증된 Android 기기 확인"
+   ],
+   "vsBefore": "기존 SafetyNet Attestation API를 대체하며, 2025년 1월에 기존 API는 완전히 종료돼요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38413",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38413",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38411": {
+   "name": "Nvidia 내부통제 취약점 이슈",
+   "oneLine": "Nvidia의 내부 회계통제 취약점 발생 및 분기 보고서 제출 지연",
+   "what": "Nvidia가 고위 경영진의 행위로 인해 내부 회계통제에 중대한 취약점이 발생했다고 밝혔어요. 이로 인해 미국 증권거래위원회(SEC)에 분기 보고서를 기한 내에 제출하지 못하게 되었어요.",
+   "whyGood": null,
+   "whyHot": "과거 외부 감사인이 작성한 보고서를 더 이상 신뢰할 수 없다는 공시가 나왔고, 댓글에서는 이것이 AI 산업 전체의 위기로 이어질 수 있다는 우려가 나오고 있어요.",
+   "useCases": [
+    "Nvidia의 재무 상태 및 내부 통제 현황 확인"
+   ],
+   "vsBefore": "기존에 신뢰했던 PricewaterhouseCoopers(PwC)의 내부 회계통제 효과성 보고서를 더 이상 믿을 수 없게 되었어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38411",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38411",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38410": {
+   "name": "코딩과 바이브 코딩의 스펙트럼",
+   "oneLine": "LLM 활용 수준을 설계와 책임 범위에 따라 5단계로 구분한 개념",
+   "what": "LLM을 얼마나 사용할지의 문제가 아니라, 사람이 설계와 코드를 얼마나 이해하고 책임지는지에 따른 연속적인 스펙트럼을 의미해요. 작업의 중요도에 따라 위임 수준을 선택하는 것이 핵심이에요.",
+   "whyGood": "vibetyping 방식을 쓰면 수작업보다 빠르면서도 품질은 비슷하거나 더 나은 결과를 얻을 수 있다고 해요.",
+   "whyHot": "개발 커뮤니티에서 AI 활용을 두고 극단적으로 갈라져 있는 상황에서, 실용적인 활용 기준을 제시하기 때문이에요.",
+   "useCases": [
+    "중요한 프로덕션 코드 작성",
+    "테스트 코드 생성",
+    "일회성 코드나 우선순위 낮은 작업"
+   ],
+   "vsBefore": "단순히 AI를 쓰느냐 마느냐의 이분법에서 벗어나, 작업별로 적절한 위임 수준을 선택할 수 있게 해줘요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38410",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38410",
+   "generatedAt": "2026-12-05T21:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-05T17:30+09:00"
+ "updatedAt": "2026-12-05T21:30+09:00"
 }
