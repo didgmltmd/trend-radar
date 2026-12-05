@@ -3148,7 +3148,184 @@
    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
    "generatedAt": "2026-12-06T03:31+09:00",
    "basis": []
+  },
+  "hackernews:50775641": {
+   "name": "Anthropic & OpenAI Cryptography Joint Statement",
+   "oneLine": "AI 모델 테스트 중 발견된 인터넷 암호화 수학적 취약점에 대한 공동 성명",
+   "what": "Anthropic과 OpenAI의 연구자들이 미출시 모델을 테스트하던 중 인터넷을 보호하는 일부 암호화 기술의 수학적 취약점을 각각 발견했어요. 이들은 발견 즉시 미국 정부에 보고했으며, 양자 내성 암호로의 전환을 가속화해야 한다고 강조하고 있어요.",
+   "whyGood": "취약점을 조기에 발견함으로써 방어자들이 대응할 시간을 확보할 수 있다고 해요.",
+   "whyHot": "Hacker News에서 608점과 482개의 댓글을 기록했어요. 댓글에서는 정보 공개가 부족하다는 비판과 발표 타이밍이 의심스럽다는 반응이 있어요.",
+   "useCases": [
+    "양자 내성 암호(post-quantum cryptography)로의 전환",
+    "AI 모델의 암호화 역량 테스트"
+   ],
+   "vsBefore": "기존 암호화 기술의 수학적 취약점과 달리, 양자 내성 암호 표준은 다른 수학 원리에 기반하여 이 취약점을 공유하지 않는다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50775641",
+   "source": "hackernews",
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "generatedAt": "2026-12-06T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50775540": {
+   "name": "STOP CSAM Act",
+   "oneLine": "암호화 메시징의 보안과 프라이버시를 위협할 수 있는 법안",
+   "what": "사용자의 행위를 근거로 웹사이트나 앱을 상대로 민사 소송을 제기할 수 있게 하는 법안이에요. 서비스 제공자가 내용을 읽을 수 없는 암호화 메시징 앱도 소송 대상이 될 수 있어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 146점, 댓글 28개가 달렸어요. 댓글에서는 '아이들을 보호한다'는 명분이 권력자가 감시를 강화하는 도구로 쓰인다는 비판이 많아요.",
+   "useCases": [
+    "암호화 메시징 서비스 운영",
+    "온라인 플랫폼 운영"
+   ],
+   "vsBefore": "기존에는 플랫폼이 CSAM을 인지하고 조치하지 않을 때 처벌받았지만, 이 법안은 내용을 알지 못해도 소송을 당할 수 있는 위험을 만들어요.",
+   "tryIt": null,
+   "id": "hackernews:50775540",
+   "source": "hackernews",
+   "url": "https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote",
+   "generatedAt": "2026-12-06T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50776787": {
+   "name": "CVE-2008-0166 관련 DKIM 취약성",
+   "oneLine": "20년 전 Debian OpenSSL 버그로 생성된 취약한 DKIM 키 문제",
+   "what": "이메일 발신 도메인을 인증하는 DKIM 표준이 도입될 무렵, Debian의 OpenSSL 버그로 인해 생성된 취약한 키들에 대한 내용이에요. 당시 난수 생성기 문제로 키의 가짓수가 매우 적어 공격자가 키를 쉽게 찾아낼 수 있었어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 점수 95점이며, 댓글 20개가 달렸어요. 여전히 많은 도메인이 취약한 키를 사용하고 있다는 사실에 대한 반응이 있어요.",
+   "useCases": [
+    "이메일 도메인 인증(DKIM)",
+    "보안 키 생성 및 관리"
+   ],
+   "vsBefore": "Debian OpenSSL 버그가 발생하기 전의 정상적인 난수 생성 환경과 비교하여, 당시에는 생성 가능한 키의 수가 아키텍처당 32,768개로 제한되었어요.",
+   "tryIt": null,
+   "id": "hackernews:50776787",
+   "source": "hackernews",
+   "url": "https://dreamstation.systems/personal/dkimdebian.html",
+   "generatedAt": "2026-12-06T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50773867": {
+   "name": "AI-Driven Scam Economy",
+   "oneLine": "AI를 활용한 사기 경제와 소비자 취약성 연구",
+   "what": "AI가 어떻게 설득력을 갖추고 사기에 활용되는지, 그리고 소비자의 취약성을 어떻게 파고드는지 다루는 연구입니다. AI 기술이 마케팅과 결합했을 때 발생하는 윤리적 문제와 소비자 신뢰에 미치는 영향을 탐구합니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 점수 84점, 댓글 36개를 기록했습니다. 댓글에서는 AI가 사회 공학적 기법을 통해 정보를 추출하는 능력이 정교해지고 있다는 우려가 나옵니다.",
+   "useCases": [
+    "AI 기반 사기 메커니즘 분석",
+    "AI 마케팅의 윤리적 영향 연구",
+    "소비자 취약성 방어 전략 수립"
+   ],
+   "vsBefore": "과거의 단순한 사기 방식과 달리, 최신 LLM은 매우 설득력 있고 미묘한 방식으로 사회 공학적 공격을 수행한다고 언급됩니다.",
+   "tryIt": null,
+   "id": "hackernews:50773867",
+   "source": "hackernews",
+   "url": "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+   "generatedAt": "2026-12-06T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50734463": {
+   "name": "Counter-based RNG",
+   "oneLine": "카운터를 암호화해 GPU 메모리 사용을 줄이는 난수 생성 방식",
+   "what": "GPU에서 난수를 만들 때 매번 상태를 읽고 쓰는 대신, 카운터를 암호화하거나 해싱하여 난수를 생성하는 방식이에요. 각 스레드가 VRAM에 접근하지 않고 순수 연산만으로 난수 시퀀스를 만들 수 있어요.",
+   "whyGood": "VRAM과 메모리 대역폭을 아낄 수 있고, 메모리 작업으로 인한 지연을 방지할 수 있어요. 상태 저장을 위한 메모리 할당이 필요 없어서 메모리 사용량도 줄어들어요.",
+   "whyHot": "Hacker News 38점을 기록했어요. 댓글에서는 이 방식이 암호학적 난수가 필요한 경우에 대한 논의나, 기존 PRNG와의 차이점에 대한 질문이 올라오고 있어요.",
+   "useCases": [
+    "머신러닝 (LLM 추론, Dropout, Diffusion 모델)",
+    "물리 시뮬레이션",
+    "베이지안 모델의 MCMC 샘플링"
+   ],
+   "vsBefore": "기존의 stateful RNG는 매번 VRAM에서 상태를 읽고 써야 하지만, 이 방식은 연산만으로 난수를 생성해 메모리 병목을 피할 수 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50734463",
+   "source": "hackernews",
+   "url": "https://klauria.tech/for-random-numbers-on-the-gpu-encrypt-a-counter/",
+   "generatedAt": "2026-12-06T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38433": {
+   "name": "Mistral Vibe",
+   "oneLine": "AI 비서와 코딩 에이전트가 통합된 대규모 코드베이스용 도구",
+   "what": "기존 Le Chat 기반의 업무용 AI 비서와 코딩 에이전트를 하나로 합친 제품이에요. 코드 작성부터 테스트, 배포까지 지원하며 비동기 에이전트에게 작업을 맡겨 PR 생성까지 진행할 수 있어요. 서비스 간 관계 파악이나 레거시 코드의 아키텍처 전환, 데이터베이스 마이그레이션도 도와줘요.",
+   "whyGood": "GitHub, GitLab, Jira 등 100개 이상의 도구와 연결되어 업무 맥락을 활용할 수 있어요. 기업 고객은 자체 인프라 배포와 데이터 상주, 모델 파인튜닝을 선택할 수 있다는 점이 특징이에요.",
+   "whyHot": "사용자 댓글에 따르면 미국 클라우드 제품 사용을 줄이려는 목적으로 구독을 유지한다는 의견이 있어요. 다만, 최상위 모델인 Claude 등에 비해 품질 차이가 느껴진다는 의견과 작업 속도가 느리다는 지적도 있어요.",
+   "useCases": [
+    "코드 작성 및 단위/통합 테스트 생성",
+    "레거시 코드의 언어 및 아키텍처 전환",
+    "데이터베이스 마이그레이션 및 의존성 업데이트",
+    "문서 및 보고서 작성"
+   ],
+   "vsBefore": "기존 Le Chat의 대화, 설정, 요금제를 그대로 이전하면서 코딩 에이전트 기능이 통합되었어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38433",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38433",
+   "generatedAt": "2026-12-06T07:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/": {
+   "name": "Cryptography weaknesses discovery",
+   "oneLine": "미출시 AI 모델 테스트 중 발견된 인터넷 암호화 수학적 취약점",
+   "what": "OpenAI와 Anthropic의 연구진이 미출시 모델을 테스트하다가 인터넷을 보호하는 일부 암호화 기술의 수학적 취약점을 각각 발견했어요. 이 취약점은 기존부터 존재해 왔던 수학적 문제입니다.",
+   "whyGood": "양자 내성 암호(post-quantum cryptography)로의 전환을 가속화해야 한다는 근거가 될 수 있어요.",
+   "whyHot": "null",
+   "useCases": [
+    "양자 내성 암호 표준 도입 검토"
+   ],
+   "vsBefore": "기존 암호화 방식은 발견된 수학적 취약점을 공유하지만, 양자 내성 암호는 다른 수학적 원리를 사용하여 이 취약점과 무관하다고 해요.",
+   "tryIt": null,
+   "id": "announcements:https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+   "generatedAt": "2026-12-06T07:31+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38428": {
+   "name": "thrift-mode",
+   "oneLine": "Claude Code의 서브에이전트 작업을 모델별로 자동 분배하는 플러그인",
+   "what": "Claude Code의 서브에이전트 호출을 분석하여 작업 성격에 따라 모델을 나누어 할당해요. 파일 찾기나 목록 세기는 Haiku로, 이동이나 이름 바꾸기는 Sonnet으로 보냅니다.",
+   "whyGood": "비싼 모델이 파일 찾기 같은 잔일까지 처리하며 한도가 빨리 닳는 문제를 해결할 수 있어요. 판단이 필요한 작업은 기존 모델을 유지하면서도 효율적으로 모델을 활용해요.",
+   "whyHot": null,
+   "useCases": [
+    "Claude Code 서브에이전트 작업 분배",
+    "모델 사용 한도 관리"
+   ],
+   "vsBefore": "가장 비싼 모델이 파일 찾기나 목록 세기 같은 잔일까지 모두 처리하던 방식보다 효율적이에요.",
+   "tryIt": "/plugin install thrift-mode --marketplace jota-kit/thrift-mode",
+   "id": "geeknews:https://news.hada.io/topic?id=38428",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38428",
+   "generatedAt": "2026-12-06T07:31+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38425": {
+   "name": "FreeHand",
+   "oneLine": "모델에게 셸과 메모리를 주고 판단을 맡기는 에이전트 하네스",
+   "what": "모델이 직접 셸을 사용하고, 메모리를 관리하며, 도구 사용 방식을 결정하도록 하는 범용 에이전트 하네스예요. 작업 절차나 행동 규칙을 프롬프트로 미리 정해두지 않고 모델의 자율성에 맡기는 것이 특징이에요.",
+   "whyGood": "모델이 직접 스크립트를 만들거나 오래된 출력을 제거하며 메모리를 관리할 수 있어요. 개발사는 이를 통해 최상위 모델 평가에서 평균 5.1점 향상과 비용 49% 절감을 달성했다고 해요.",
+   "whyHot": "LLM에게 가장 자연스러운 도구가 유닉스 셸이라는 점에 주목한 방식이라 반응이 있어요. 다만 모델의 행동을 막을 장치가 없어 위험할 수 있다는 의견도 있어요.",
+   "useCases": [
+    "GUI 예약 작업",
+    "재무제표 분석",
+    "문서 읽기 및 후속 작업",
+    "긴 작업의 타임아웃 관리"
+   ],
+   "vsBefore": "기존 하네스는 프롬프트로 행동을 제한하지만, FreeHand는 모델이 직접 결정하게 하여 최상위 모델의 성능을 더 잘 끌어낸다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38425",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38425",
+   "generatedAt": "2026-12-06T07:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-06T03:31+09:00"
+ "updatedAt": "2026-12-06T07:31+09:00"
 }
