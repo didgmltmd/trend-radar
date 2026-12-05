@@ -2260,7 +2260,186 @@
    "url": "https://huggingface.co/papers/2612.05233",
    "generatedAt": "2026-12-05T08:30+09:00",
    "basis": []
+  },
+  "hackernews:50757517": {
+   "name": "Intellectual Debt",
+   "oneLine": "AI가 만든 결과물에 가려져 실제 이해를 놓치는 '지적 부채' 현상",
+   "what": "생성형 AI를 사용해 결과물을 만드는 과정에서 원리나 내용을 깊이 이해하지 못해 발생하는 지식의 공백을 말해요. 기술적 부채가 코드의 결함을 의미하듯, 지적 부채는 이해 없는 숙련도를 의미해요.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 474점을 기록하며 화제가 되었어요. 댓글에서는 AI로 인해 뇌가 퇴화하는 느낌을 받거나, 이해하지 못한 채 생성된 프로젝트를 떠맡게 되는 상황에 대한 우려가 많아요.",
+   "useCases": [
+    "에세이 작성",
+    "지식 노동",
+    "코드 생성 및 리뷰"
+   ],
+   "vsBefore": "과거에는 글을 쓰거나 코드를 짜는 과정 자체가 주제를 이해하는 여정이었지만, 이제는 이해 없이 결과물만 얻는 것이 일상이 되었어요.",
+   "tryIt": null,
+   "id": "hackernews:50757517",
+   "source": "hackernews",
+   "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50757548": {
+   "name": "Avoiding embarrassment is getting expensive",
+   "oneLine": "AI 시대, 지적 노동을 통한 사회적 체면 유지가 비싸지고 있다는 통찰",
+   "what": "지적 노동이 과거에는 거절이나 수치심을 피하며 돈을 벌 수 있는 수단이었음을 설명해요. 하지만 AI가 이 영역을 대체하면서, 이제는 사람들이 피하려 했던 영업이나 대인 관계 같은 리스크 있는 업무의 가치가 더 중요해질 것이라고 말해요.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 446점을 기록하며 주목받았어요. 댓글에서는 개발자 채용 과정 자체가 이미 수치스럽다는 의견과, 기술적 역량이 오히려 더 큰 평가를 받는다는 반론 등 뜨거운 토론이 이어지고 있어요.",
+   "useCases": [
+    "AI 시대의 커리어 전략 고민",
+    "지적 노동과 실무적 리스크의 관계 이해"
+   ],
+   "vsBefore": "과거에는 똑똑함만으로 거절이나 대면 리스크 없이 안정적인 수익을 얻을 수 있었지만, 이제는 그 비용이 실직 위험이라는 형태로 커졌다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50757548",
+   "source": "hackernews",
+   "url": "https://tornikeo.com/avoiding-embarrassment/",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "github:ChromeDevTools/chrome-devtools-mcp": {
+   "name": "chrome-devtools-mcp",
+   "oneLine": "코딩 에이전트가 Chrome 브라우저를 직접 제어하고 디버깅하게 돕는 도구",
+   "what": "Antigravity, Claude, Cursor 같은 코딩 에이전트가 실제 Chrome 브라우저를 조작할 수 있게 연결해주는 MCP 서버이자 CLI입니다. 에이전트가 네트워크 요청 분석, 스크린샷 찍기, 성능 트레이스 기록 등을 수행할 수 있도록 지원해요.",
+   "whyGood": "Puppeteer를 활용해 에이전트가 동작 결과를 자동으로 기다리며 신뢰할 수 있는 자동화를 수행할 수 있고, 성능 인사이트 추출이나 콘솔 메시지 확인 같은 심층 디버깅이 가능해요.",
+   "whyHot": "오늘 하루에만 스타가 158개 늘어났으며, GitHub Trending의 all 및 typescript 부문 목록에 올라와 있어요.",
+   "useCases": [
+    "에이전트를 이용한 브라우저 자동화",
+    "웹 페이지 성능 분석 및 디버깅",
+    "접근성(a11y) 감사 및 수정",
+    "쿠키 및 세션 디버깅",
+    "메모리 누수 찾기"
+   ],
+   "vsBefore": null,
+   "tryIt": "npx -y chrome-devtools-mcp@latest",
+   "id": "github:ChromeDevTools/chrome-devtools-mcp",
+   "source": "github",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hackernews:50765708": {
+   "name": "LEST",
+   "oneLine": "LLM이 어셈블리로 구현한 C64용 1인칭 3D 게임",
+   "what": "Commodore 64 하드웨어에서 실행되는 1인칭 3D 게임이에요. 캐릭터 모드를 활용해 화면을 그리고, 다양한 최적화 기법을 사용하여 구현되었습니다.",
+   "whyGood": "만든 쪽은 기존 C64 3D 게임들보다 더 부드럽고 선명한 그래픽과 프레임 레이트를 보여줄 수 있다고 해요.",
+   "whyHot": "Hacker News에서 103점을 받았으며, LLM이 어셈블리 코드를 작성해 하드웨어의 잠재력을 끌어내는 방식에 대해 다양한 의견이 오가고 있어요.",
+   "useCases": [
+    "Commodore 64 실기 구동",
+    "VICE 에뮬레이터 실행",
+    "웹 브라우저 플레이"
+   ],
+   "vsBefore": "기존 C64 3D 게임들이 보통 10fps 미만의 낮은 프레임과 블록 형태의 그래픽을 가졌던 것과 달리, 더 매끄러운 성능을 목표로 해요.",
+   "tryIt": "node src/build-iray.mjs",
+   "id": "hackernews:50765708",
+   "source": "hackernews",
+   "url": "https://github.com/needlestack/lest-c64",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50767641": {
+   "name": "Nvidia 분기 보고서 연기",
+   "oneLine": "내부 통제 결함으로 인해 Nvidia의 분기 보고서 발표가 지연되었습니다.",
+   "what": "Nvidia가 내부 통제 시스템의 중대한 결함(material weaknesses)을 발견하여 예정된 분기 보고서 제출을 미룬 상황이에요. 이와 관련하여 SEC 공시를 통해 구체적인 이유를 설명하고 있어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 89점, 댓글 42개가 달렸어요. 댓글에서는 순환 출자(circular financing) 의혹이나 칩 밀수 문제 등을 언급하며 회사가 위기 상황이라는 반응이 있어요.",
+   "useCases": [
+    "Nvidia의 재무 건전성 확인",
+    "SEC 공시 내용 분석"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50767641",
+   "source": "hackernews",
+   "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "announcements:https://simonwillison.net/2026/Dec/4/talk-python/": {
+   "name": "Talk Python 팟캐스트",
+   "oneLine": "Simon Willison이 출연하여 Python 3.15와 다양한 주제를 다룬 팟캐스트예요.",
+   "what": "Michael Kennedy가 진행하는 팟캐스트 에피소드예요. Python 3.15와 Python 3.11 사용에 관한 내용, Datasette Lite, Datasette Agent 등 여러 주제를 이야기해요.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "Python 3.15 및 3.11 관련 주제 청취",
+    "Datasette Lite 및 Datasette Agent 정보 확인"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "announcements:https://simonwillison.net/2026/Dec/4/talk-python/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/4/talk-python/",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38393": {
+   "name": "Crashtral",
+   "oneLine": "차량의 정면충돌 변형을 수초 내 예측하는 물리 파운데이션 모델",
+   "what": "차량 메시를 토큰으로 압축하여 부품과 연결부의 상호작용을 학습한 모델이에요. 충돌 시 발생하는 노드 변위, 응력, 소성 변형률 등을 예측해요.",
+   "whyGood": "기존 시뮬레이션보다 훨씬 적은 데이터로도 목표 정확도에 도달할 수 있고, 새로운 차량이나 고해상도 메시에도 학습한 물리를 전이할 수 있어요.",
+   "whyHot": "기존에 며칠씩 걸리던 시뮬레이션을 훨씬 빠르게 돌릴 수 있다는 점에 놀라움을 표하는 반응이 있어요. 다만 실제 엔지니어링 과정의 병목 해결에는 회의적이거나 용도가 제한적이라는 비판도 있어요.",
+   "useCases": [
+    "초기 설계 탐색",
+    "차량 형상 및 재료 특성 변경에 따른 반복 평가"
+   ],
+   "vsBefore": "기존 유한요소해석(FEA) 시뮬레이션은 수백~수천 개의 CPU 코어로 수시간에서 최대 24시간이 소요되지만, 이 모델은 수초 내에 예측할 수 있다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38393",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38393",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38390": {
+   "name": "Weavon",
+   "oneLine": "Pandoc을 대체하는 Rust 기반의 초고속 문서 변환 도구",
+   "what": "Markdown, HTML, Word, LaTeX 등을 변환하는 도구예요. Rust로 만들어져서 매우 빠르고, TeX나 외부 프로그램 없이도 PDF를 직접 생성할 수 있어요.",
+   "whyGood": "Pandoc 3.13과 99.93%의 높은 호환성을 가지면서도 처리 속도는 15.3~49.7배 더 빠르다고 해요. 바이너리 크기도 9.26MB로 매우 가볍습니다.",
+   "whyHot": "GPL 라이선스인 Pandoc을 대체할 수 있는 재구현이 가능하다는 점이 논의되고 있어요.",
+   "useCases": [
+    "문서 형식 변환",
+    "LLM/RAG용 데이터 정제 및 청킹",
+    "TeX 없는 PDF 생성",
+    "문서 변경 내용 추적 및 비교"
+   ],
+   "vsBefore": "Pandoc 3.13 대비 속도가 최대 50배 가까이 빠르고, 외부 엔진 없이도 PDF를 만들 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38390",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38390",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": []
+  },
+  "announcements:https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/": {
+   "name": "Copilot usage metrics API 업데이트",
+   "oneLine": "Copilot 사용량 API에 사용자별 PR 활동 데이터가 추가되었습니다.",
+   "what": "엔터프라이즈와 조직을 위한 Copilot usage metrics API의 사용자 레벨 보고서 기능이에요. 사용자가 생성, 리뷰, 머지한 pull request 수와 Copilot cloud agent 및 Copilot code review가 해당 작업에 얼마나 참여했는지 보여줍니다.",
+   "whyGood": "별도의 API 호출을 조합하지 않고도 사용자 및 팀 간의 PR 처리량과 Copilot 지원 작업량을 비교할 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "사용자 및 팀별 PR 처리량 비교",
+    "Copilot을 활용한 작업 비중 분석"
+   ],
+   "vsBefore": "기존에는 PR 메트릭을 엔터프라이즈, 조직, 저장소 단위의 집계 보고서로만 볼 수 있었어요.",
+   "tryIt": null,
+   "id": "announcements:https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+   "source": "announcements",
+   "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+   "generatedAt": "2026-12-05T11:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-05T08:30+09:00"
+ "updatedAt": "2026-12-05T11:30+09:00"
 }
