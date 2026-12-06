@@ -3670,7 +3670,128 @@
    "url": "https://news.hada.io/topic?id=38451",
    "generatedAt": "2026-12-06T20:30+09:00",
    "basis": []
+  },
+  "github:RinDig/icm-architect": {
+   "name": "icm-architect",
+   "oneLine": "프로세스를 에이전트용 폴더 구조로 설계하는 스킬",
+   "what": "아이디어나 문제를 ICM 워크스페이스라는 폴더 구조로 설계하거나 기존 폴더를 재구성해요. 번호가 매겨진 폴더, 계층 구조, 마크다운 파일을 사용해 에이전트가 작업할 수 있는 환경을 만듭니다.",
+   "whyGood": "오케스트레이션 코드 대신 구조를 사용하며, 사람이 폴더를 열어 시스템 상태를 바로 확인할 수 있어요. 특정 벤더에 의존하지 않는 plain 폴더와 마크다운 형식을 사용해요.",
+   "whyHot": "오늘 늘어난 스타가 2,810개이며, GitHub Trending의 python 목록에 올라와 있어요.",
+   "useCases": [
+    "프로세스나 아이디어를 에이전트용 구조로 설계하기",
+    "기존 폴더나 레포지토리를 ICM 구조로 재구성하기"
+   ],
+   "vsBefore": "만든 쪽은 오케스트레이션 코드를 구조로 대체하여, 에이전트가 파일을 읽는 것만으로 멀티 에이전트 프레임워크처럼 작동할 수 있다고 해요.",
+   "tryIt": "gemini skills install [Git URL]",
+   "id": "github:RinDig/icm-architect",
+   "source": "github",
+   "url": "https://github.com/RinDig/icm-architect",
+   "generatedAt": "2026-12-06T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:unslothai/unsloth": {
+   "name": "unsloth",
+   "oneLine": "LLM과 diffusion 모델을 로컬에서 실행하고 학습하는 데스크톱 앱",
+   "what": "LLM, diffusion, audio 등 다양한 모델을 로컬 환경에서 실행하고 학습할 수 있는 도구예요. 데스크톱 앱, 웹 UI(Studio), 코드 기반(Core) 세 가지 방식으로 사용할 수 있어요.",
+   "whyGood": "만든 쪽은 모델 학습 시 VRAM을 70% 적게 쓰면서 속도는 2배 더 빠르다고 해요. 또한 LoRA, QLoRA, full fine tuning 등 다양한 학습 방식을 지원해요.",
+   "whyHot": "오늘 하루에만 스타가 476개 늘어났고, 전체 스타는 81,458개를 기록했어요.",
+   "useCases": [
+    "LLM 및 diffusion 모델 학습",
+    "로컬 모델 실행",
+    "데이터셋 구축"
+   ],
+   "vsBefore": "만든 쪽은 모델 학습 시 정확도 손실 없이 기존보다 2배 빠른 속도와 70% 적은 VRAM 사용이 가능하다고 해요.",
+   "tryIt": "brew install --cask unsloth",
+   "id": "github:unslothai/unsloth",
+   "source": "github",
+   "url": "https://github.com/unslothai/unsloth",
+   "generatedAt": "2026-12-06T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:ArnasDon/wacrm": {
+   "name": "wacrm",
+   "oneLine": "WhatsApp 비즈니스 API 기반의 오픈소스 CRM 템플릿",
+   "what": "WhatsApp을 통해 공유 인박스, 연락처 관리, 영업 파이프라인, 브로드캐스트 기능을 제공하는 도구예요. 노코드 자동화와 AI 답장 어시스턴트 기능도 포함되어 있어요.",
+   "whyGood": "MIT 라이선스로 무료이며, 데이터를 본인의 Supabase 프로젝트에 직접 저장할 수 있어요. 사용 인원수에 따른 추가 비용이 없는 것이 특징이에요.",
+   "whyHot": "오늘 하루에만 스타가 357개 늘어났고, 전체 스타는 3,422개를 기록하며 GitHub Trending(all, typescript)에 올랐어요.",
+   "useCases": [
+    "WhatsApp 공유 인박스 구축",
+    "영업 파이프라인 관리",
+    "노코드 메시지 자동화",
+    "AI 기반 고객 응대"
+   ],
+   "vsBefore": "기존 유료 서비스와 달리 구독료나 인당 비용이 없고, 데이터 주권을 직접 가질 수 있다고 만든 쪽은 설명해요.",
+   "tryIt": "git clone https://github.com/<your-username>/wacrm.git\ncd wacrm\nnpm install\ncp .env.local.example .env.local\nnpm run dev",
+   "id": "github:ArnasDon/wacrm",
+   "source": "github",
+   "url": "https://github.com/ArnasDon/wacrm",
+   "generatedAt": "2026-12-06T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:jundot/omlx": {
+   "name": "oMLX",
+   "oneLine": "Apple Silicon에 최적화된 LLM 추론 서버",
+   "what": "macOS 메뉴 바에서 관리할 수 있는 LLM 추론 서버예요. Continuous batching과 계층형 KV 캐싱을 지원하며, 텍스트 LLM부터 VLM, OCR, 임베딩 모델까지 지원해요.",
+   "whyGood": "자주 쓰는 데이터는 RAM에, 나머지는 SSD에 저장하는 계층형 캐싱을 통해 대화 맥락을 재사용할 수 있어요. 만든 쪽은 이를 통해 로컬 LLM을 실제 코딩 작업에 실용적으로 쓸 수 있게 했다고 해요.",
+   "whyHot": "오늘 늘어난 스타가 307개이며, 전체 스타는 24,618개예요. GitHub Trending의 all, python 목록에 올라와 있어요.",
+   "useCases": [
+    "Apple Silicon 기반 로컬 LLM 서버 구축",
+    "VLM을 활용한 멀티 이미지 및 비디오 채팅",
+    "Claude Code 등 외부 도구와의 연동"
+   ],
+   "vsBefore": "만든 쪽은 기존 LLM 서버들이 편의성과 제어 사이에서 선택을 강요했다고 해요. oMLX는 메모리에 모델을 고정하거나 SSD로 자동 스왑하는 등의 제어를 메뉴 바에서 쉽게 할 수 있어요.",
+   "tryIt": "brew install jundot/omlx/omlx --with-custom-kernel",
+   "id": "github:jundot/omlx",
+   "source": "github",
+   "url": "https://github.com/jundot/omlx",
+   "generatedAt": "2026-12-06T23:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38461": {
+   "name": "Obsidian 플러그인 개발 사례",
+   "oneLine": "LLM이 기사 기반 노트를 만들고 병합을 제안하는 Obsidian 플러그인 개발기",
+   "what": "기사를 입력하면 LLM이 개념과 인물별로 노트를 생성합니다. 이후 정리 단계에서 LLM이 비슷한 노트를 하나로 합치자고 제안하는 기능을 수행합니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "기사 기반의 개념 및 인물별 노트 생성",
+    "비슷한 노트의 병합 제안 및 정리"
+   ],
+   "vsBefore": "LLM의 병합 제안을 버그로 판단해 프롬프트를 수정했으나, 설계상으로는 만드는 단계와 정리 단계의 범위가 달라 두 제안 모두 맞았음을 확인했습니다.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38461",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38461",
+   "generatedAt": "2026-12-06T23:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38458": {
+   "name": "Claude 드론 제어 개념 증명",
+   "oneLine": "Claude가 드론을 조종해 특정 이미지를 찾는 자율 비행 실험",
+   "what": "Claude와 Ryze Tello 드론을 연결하여 참조 이미지 속 그림을 찾아 카메라 중앙에 맞추는 실험이에요. Claude가 직접 명령하는 대신 도구를 호출하면, 하네스가 깊이 추정과 충돌 방지 검사를 거쳐 이동을 결정하는 방식이에요.",
+   "whyGood": "범용 로보틱스 모델이 물리적 환경을 추론하고 제어할 수 있는 가능성을 보여줘요.",
+   "whyHot": "과거에는 복잡한 자율 시스템 기술 스택이 필요했지만, 이제 영상 스트림을 Claude에 연결하는 것만으로도 가능해진 시대라는 점에 주목하고 있어요.",
+   "useCases": [
+    "재난 수색과 구조",
+    "자율 배송",
+    "관개와 농업"
+   ],
+   "vsBefore": "과거에는 전체 장면 재구성을 위해 SLAM 모델 등이 필요했지만, 이제는 LLM/VLM이 사진과 텍스트만으로 주변을 추론할 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38458",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38458",
+   "generatedAt": "2026-12-06T23:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-06T20:30+09:00"
+ "updatedAt": "2026-12-06T23:30+09:00"
 }
