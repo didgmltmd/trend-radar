@@ -3362,7 +3362,139 @@
    "url": "https://news.hada.io/topic?id=38435",
    "generatedAt": "2026-12-06T09:30+09:00",
    "basis": []
+  },
+  "hackernews:50779419": {
+   "name": "Agentic Search over Event Logs",
+   "oneLine": "에이전트가 직접 로그를 검색하여 메모리를 관리하는 방식",
+   "what": "에이전트의 과거 경험을 요약하거나 압축하여 저장하는 대신, 모든 기록을 수정 불가능한 이벤트 로그로 남겨둡니다. 에이전트가 필요할 때 직접 SQL 쿼리나 FTS5 검색을 통해 로그에서 정보를 찾아 쓰도록 설계되었습니다.",
+   "whyGood": "정보를 압축하는 과정에서 발생하는 정보 손실을 방지할 수 있고, 모델의 지능이 높아질수록 성능이 확장됩니다.",
+   "whyHot": "Hacker News 150점, 댓글 46개를 기록했습니다. 댓글에서는 요약 방식이 노이즈를 만든다는 의견과 함께, 로그를 그대로 두고 에이전트가 검색하게 하는 결론이 타당하다는 반응이 있습니다.",
+   "useCases": [
+    "에이전트의 장기 기억 유지",
+    "과거 이벤트 로그 기반의 정보 검색"
+   ],
+   "vsBefore": "기존의 요약(Compaction)이나 추출(Encoding) 방식은 압축 과정에서 중요한 정보를 잃을 수 있지만, 이 방식은 쿼리 시점까지 압축을 미룹니다.",
+   "tryIt": null,
+   "id": "hackernews:50779419",
+   "source": "hackernews",
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "generatedAt": "2026-12-06T13:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50777717": {
+   "name": "Augmenting Self-attention with Persistent Memory",
+   "oneLine": "Feed-forward layer 없이 attention 레이어만으로 구성된 모델",
+   "what": "Transformer의 self-attention 레이어에 persistent memory vector를 추가한 모델이에요. 이를 통해 기존 모델의 구성 요소인 feed-forward layer를 제거할 수 있어요.",
+   "whyGood": "만든 쪽은 성능 저하 없이 feed-forward layer를 없앨 수 있다고 해요.",
+   "whyHot": "Hacker News 39점, 댓글 8개가 달렸어요. 댓글에서는 가중치를 약 45% 줄여 RAM 효율을 높일 수 있다는 의견과, 기존 아키텍처의 한계(환각 등)를 지적하는 의견이 있어요.",
+   "useCases": [
+    "Character level language modeling",
+    "Word level language modeling"
+   ],
+   "vsBefore": "기존 Transformer와 달리 feed-forward layer를 제거하고 attention 레이어만으로 구성할 수 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50777717",
+   "source": "hackernews",
+   "url": "https://arxiv.org/abs/1907.01470",
+   "generatedAt": "2026-12-06T13:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hf-models:google/cellgemma-e4b": {
+   "name": "CellGemma-e4b",
+   "oneLine": "세포의 변화를 예측하는 생물학 특화 언어 모델",
+   "what": "Gemma 4 E4B 아키텍처를 기반으로 미세 조정된 모델이에요. 세포가 특정 자극(perturbation)을 받았을 때 유전자 발현이 어떻게 변하는지 예측하는 역할을 해요. 2단계 시스템으로 작동하며, 먼저 변화된 유전자 목록을 뽑고 이후에 구체적인 발현 수치를 계산해요.",
+   "whyGood": "유전자 심볼을 별도의 토큰으로 처리해 효율적이에요. 또한 하이브리드 어텐션을 사용하여 추론 속도가 빠르고 메모리 사용량이 적다고 해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라와 있으며, 좋아요 수가 594개예요.",
+   "useCases": [
+    "세포의 유전자 발현 변화 예측",
+    "약물 처리나 CRISPR 섭동에 대한 반응 연구"
+   ],
+   "vsBefore": "만든 쪽은 기존의 mean-shift baseline 방식과 비교했을 때, 모든 자극에 공통적인 반응은 제외하고 자극 특이적인 반응(residual)만 예측함으로써 효율을 높였다고 해요.",
+   "tryIt": "pip install -U transformers torch accelerate safetensors huggingface_hub",
+   "id": "hf-models:google/cellgemma-e4b",
+   "source": "hf-models",
+   "url": "https://huggingface.co/google/cellgemma-e4b",
+   "generatedAt": "2026-12-06T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38441": {
+   "name": "기업용 코딩 에이전트 보안 가이드",
+   "oneLine": "코딩 에이전트의 오작동과 보안 사고를 막기 위한 다층 방어 전략",
+   "what": "코딩 에이전트가 프롬프트 인젝션에 속거나 권한을 오용하는 것을 방지하는 방법론입니다. 모델의 판단 계층 외에도 샌드박스 격리, 최소 권한 부여, 중앙 정책 잠금 등의 고정 경계를 함께 구축해야 한다고 설명합니다.",
+   "whyGood": "모델의 확률적 판단뿐만 아니라 결정론적인 고정 경계를 통해 에이전트의 피해 범위를 실질적으로 제한할 수 있습니다.",
+   "whyHot": "null",
+   "useCases": [
+    "기업용 코딩 에이전트 보안 기준 수립",
+    "에이전트 실행 환경의 격리 및 권한 제어",
+    "AI 에이전트 도입 시 보안 정책 설계"
+   ],
+   "vsBefore": "모델의 위험 판단(확률적)에만 의존하던 방식에서 벗어나, 실행 전 검사와 격리 환경(결정론적)을 더해 보안을 강화합니다.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38441",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38441",
+   "generatedAt": "2026-12-06T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38440": {
+   "name": "Rust 기반 도구 및 프레임워크 확산",
+   "oneLine": "기존 언어를 유지하며 Rust의 성능과 검증 능력을 활용하는 기술 흐름",
+   "what": "개발자가 직접 Rust를 배우지 않아도 Rust로 만든 번들러, 포매터, 컴파일러를 통해 기존 언어(TypeScript, PHP 등)의 작업 속도를 높이는 방식이에요. 코딩 에이전트가 생성한 코드를 빠르게 검증하는 도구로서의 가치도 커지고 있어요.",
+   "whyGood": "도구의 속도가 빨라지면 검사를 더 자주 실행할 수 있어 오류를 빨리 발견할 수 있어요. 또한 메모리 사용량을 줄이거나 서버 비용 발생을 늦출 가능성이 있어요.",
+   "whyHot": "tsrs 기반 린팅이 기존 방식보다 최대 122배 빠르다는 벤치마크 결과가 있고, Rolldown 기반 Vite의 메모리 사용량이 크게 줄었다는 결과가 있어요.",
+   "useCases": [
+    "TypeScript 코드를 빠르게 린팅하거나 타입 검사하기",
+    "Laravel의 개발 방식을 Rust 환경에서 사용하기",
+    "코딩 에이전트가 생성한 코드의 빠른 검증"
+   ],
+   "vsBefore": "기존 도구보다 실행 속도가 훨씬 빠르고, 애플리케이션 언어를 바꾸지 않고도 Rust 도구의 이점을 얻을 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38440",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38440",
+   "generatedAt": "2026-12-06T13:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/5/datasette-agent/": {
+   "name": "Datasette Agent",
+   "oneLine": "SQLite 데이터 분석과 탐색을 돕는 AI 어시스턴트예요.",
+   "what": "SQLite 데이터베이스에 담긴 데이터를 분석하고 탐색할 수 있게 도와주는 AI 도구예요. Datasette Charts와 통합되어 시각화된 데이터의 공백을 설명하는 주석을 추가하는 등의 작업도 할 수 있어요.",
+   "whyGood": "Datasette Charts와 연동하여 차트에 데이터 설명을 위한 주석을 달 수 있어요.",
+   "whyHot": "ai(2,349), datasette(1,593) 등 관련 태그의 조회수가 높아요.",
+   "useCases": [
+    "SQLite 데이터 분석 및 탐색",
+    "Datasette Charts를 활용한 데이터 시각화 및 주석 추가"
+   ],
+   "vsBefore": null,
+   "tryIt": "agent.datasette.io",
+   "id": "announcements:https://simonwillison.net/2026/Dec/5/datasette-agent/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+   "generatedAt": "2026-12-06T13:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/5/datasette-llm/": {
+   "name": "datasette-llm 0.2a0",
+   "oneLine": "Datasette에서 표준 LLM 명령어를 사용할 수 있게 해주는 플러그인이에요.",
+   "what": "Datasette에 llm 서브 명령어를 추가하여 표준 LLM 명령어들을 사용할 수 있게 해주는 통합 플러그인이에요. LLM 라이브러리를 의존성으로 가져와서 작동해요.",
+   "whyGood": "Datasette을 Homebrew나 uv로 설치했을 때 LLM이 $PATH에 없어도 명령어를 사용할 수 있어요.",
+   "whyHot": "ai 2,349, generative-ai 2,084 등 관련 태그의 수치가 높게 나타나요.",
+   "useCases": [
+    "Datasette 내에서 API 키 설정",
+    "Datasette 환경에서 표준 LLM 명령어 실행"
+   ],
+   "vsBefore": "이전에는 LLM을 직접 사용해야 했지만, 이제는 Datasette을 통해 명령어를 쓸 수 있어요.",
+   "tryIt": "datasette llm keys set openai",
+   "id": "announcements:https://simonwillison.net/2026/Dec/5/datasette-llm/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+   "generatedAt": "2026-12-06T13:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-06T09:30+09:00"
+ "updatedAt": "2026-12-06T13:30+09:00"
 }
