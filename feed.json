@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T02:52:13+09:00",
+ "generatedAt": "2026-12-07T06:30:15+09:00",
  "date": "2026-12-07",
  "historyDays": 5,
  "sources": [
@@ -14,7 +14,7 @@
    "id": "hackernews",
    "name": "Hacker News",
    "ok": true,
-   "count": 34
+   "count": 35
   },
   {
    "id": "hf-models",
@@ -44,7 +44,7 @@
    "id": "lobsters",
    "name": "Lobsters",
    "ok": true,
-   "count": 24
+   "count": 23
   },
   {
    "id": "producthunt",
@@ -56,7 +56,7 @@
    "id": "announcements",
    "name": "회사 공식 발표",
    "ok": true,
-   "count": 13
+   "count": 10
   }
  ],
  "hot": [
@@ -73,7 +73,7 @@
     "skills"
    ],
    "language": "Python",
-   "stars": 6978,
+   "stars": 7158,
    "lists": [
     "all",
     "python"
@@ -84,42 +84,22 @@
    "isNew": false
   },
   {
-   "id": "hackernews:50779419",
+   "id": "hackernews:50784883",
    "source": "hackernews",
-   "title": "The bitter lesson for agent memory",
-   "subtitle": "hatchery.build",
-   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-   "value": 476,
-   "metric": "476점 · 댓글 147",
-   "topics": [
-    "agents"
-   ],
-   "discussUrl": "https://news.ycombinator.com/item?id=50779419",
-   "comments": 147,
-   "kind": "front",
-   "createdAt": "2026-12-06T00:06:28Z",
-   "score": 1.0,
-   "firstSeen": "2026-12-06",
-   "streakDays": 2,
-   "isNew": false
-  },
-  {
-   "id": "hackernews:50778049",
-   "source": "hackernews",
-   "title": "OpenBridge, a modern standard for industrial UIs",
-   "subtitle": "openbridge.no",
-   "url": "https://www.openbridge.no",
-   "value": 435,
-   "metric": "435점 · 댓글 98",
+   "title": "Making open-source models reliable research assistants for mathematicians",
+   "subtitle": "hy.tencent.ai",
+   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "value": 642,
+   "metric": "642점 · 댓글 248",
    "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50778049",
-   "comments": 98,
+   "discussUrl": "https://news.ycombinator.com/item?id=50784883",
+   "comments": 248,
    "kind": "front",
-   "createdAt": "2026-12-05T21:31:51Z",
-   "score": 0.914,
-   "firstSeen": "2026-12-06",
-   "streakDays": 2,
-   "isNew": false
+   "createdAt": "2026-12-06T16:04:41Z",
+   "score": 1.0,
+   "firstSeen": "2026-12-07",
+   "streakDays": 1,
+   "isNew": true
   },
   {
    "id": "hf-models:Qwen/Qwen4-35B-A3B",
@@ -127,12 +107,12 @@
    "title": "Qwen/Qwen4-35B-A3B",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-   "value": 4997,
-   "metric": "좋아요 5,680",
+   "value": 5072,
+   "metric": "좋아요 5,775",
    "topics": [
     "llm"
    ],
-   "likes": 5680,
+   "likes": 5775,
    "downloads": 102783,
    "createdAt": "2026-12-03T02:45:46.000Z",
    "score": 0.85,
@@ -141,37 +121,59 @@
    "isNew": false
   },
   {
-   "id": "hackernews:50776982",
+   "id": "hackernews:50779419",
    "source": "hackernews",
-   "title": "The need for at least a third mobile OS option",
-   "subtitle": "blog.ovalerio.net",
-   "url": "https://blog.ovalerio.net/archives/3359",
-   "value": 389,
-   "metric": "389점 · 댓글 330",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50776982",
-   "comments": 330,
+   "title": "The bitter lesson for agent memory",
+   "subtitle": "hatchery.build",
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "value": 513,
+   "metric": "513점 · 댓글 158",
+   "topics": [
+    "agents"
+   ],
+   "discussUrl": "https://news.ycombinator.com/item?id=50779419",
+   "comments": 158,
    "kind": "front",
-   "createdAt": "2026-12-05T19:30:07Z",
-   "score": 0.817,
+   "createdAt": "2026-12-06T00:06:28Z",
+   "score": 0.799,
    "firstSeen": "2026-12-06",
    "streakDays": 2,
    "isNew": false
   },
   {
-   "id": "hackernews:50722008",
+   "id": "hackernews:50783703",
    "source": "hackernews",
-   "title": "Snakes can cartwheel, hilarious new slow-motion footage shows",
-   "subtitle": "sciencefocus.com",
-   "url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
-   "value": 366,
-   "metric": "366점 · 댓글 61",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50722008",
-   "comments": 61,
+   "title": "LLM UI Smells and How to Avoid Them",
+   "subtitle": "gist.github.com",
+   "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+   "value": 504,
+   "metric": "504점 · 댓글 237",
+   "topics": [
+    "llm"
+   ],
+   "discussUrl": "https://news.ycombinator.com/item?id=50783703",
+   "comments": 237,
    "kind": "front",
-   "createdAt": "2026-12-01T22:32:34Z",
-   "score": 0.769,
+   "createdAt": "2026-12-06T13:36:11Z",
+   "score": 0.785,
+   "firstSeen": "2026-12-07",
+   "streakDays": 1,
+   "isNew": true
+  },
+  {
+   "id": "hackernews:50778049",
+   "source": "hackernews",
+   "title": "OpenBridge, a modern standard for industrial UIs",
+   "subtitle": "openbridge.no",
+   "url": "https://www.openbridge.no",
+   "value": 491,
+   "metric": "491점 · 댓글 112",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50778049",
+   "comments": 112,
+   "kind": "front",
+   "createdAt": "2026-12-05T21:31:51Z",
+   "score": 0.765,
    "firstSeen": "2026-12-06",
    "streakDays": 2,
    "isNew": false
@@ -215,6 +217,22 @@
    "isNew": false
   },
   {
+   "id": "papers:2612.05986",
+   "source": "papers",
+   "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+   "subtitle": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) i…",
+   "url": "https://huggingface.co/papers/2612.05986",
+   "value": 24,
+   "metric": "추천 24",
+   "topics": [],
+   "githubRepo": null,
+   "publishedAt": "2026-12-03T00:00:00.000Z",
+   "score": 0.431,
+   "firstSeen": "2026-12-04",
+   "streakDays": 4,
+   "isNew": false
+  },
+  {
    "id": "github:Niko1221/Strata",
    "source": "github",
    "title": "Niko1221/Strata",
@@ -226,7 +244,7 @@
     "hardware"
    ],
    "language": "C++",
-   "stars": 53309,
+   "stars": 53595,
    "lists": [
     "all"
    ],
@@ -256,22 +274,6 @@
    "isNew": false
   },
   {
-   "id": "papers:2612.05986",
-   "source": "papers",
-   "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
-   "subtitle": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) i…",
-   "url": "https://huggingface.co/papers/2612.05986",
-   "value": 23,
-   "metric": "추천 23",
-   "topics": [],
-   "githubRepo": null,
-   "publishedAt": "2026-12-03T00:00:00.000Z",
-   "score": 0.413,
-   "firstSeen": "2026-12-04",
-   "streakDays": 4,
-   "isNew": false
-  },
-  {
    "id": "github:thesysdev/openui",
    "source": "github",
    "title": "thesysdev/openui",
@@ -283,7 +285,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 19011,
+   "stars": 19161,
    "lists": [
     "all",
     "typescript"
@@ -298,9 +300,9 @@
   {
    "id": "local-ai",
    "name": "로컬·오픈 모델",
-   "today": 24,
+   "today": 26,
    "average": 21.0,
-   "change": 3.0,
+   "change": 5.0,
    "series": [
     {
      "date": "2026-12-03",
@@ -320,7 +322,7 @@
     },
     {
      "date": "2026-12-07",
-     "value": 24
+     "value": 26
     }
    ],
    "examples": [
@@ -361,6 +363,74 @@
     "unslothai/unsloth",
     "jundot/omlx",
     "ml-explore/mlx-lm"
+   ]
+  },
+  {
+   "id": "research",
+   "name": "연구·논문",
+   "today": 21,
+   "average": 20.8,
+   "change": 0.2,
+   "series": [
+    {
+     "date": "2026-12-03",
+     "value": 19
+    },
+    {
+     "date": "2026-12-04",
+     "value": 19
+    },
+    {
+     "date": "2026-12-05",
+     "value": 23
+    },
+    {
+     "date": "2026-12-06",
+     "value": 22
+    },
+    {
+     "date": "2026-12-07",
+     "value": 21
+    }
+   ],
+   "examples": [
+    "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
+    "Quantization Everywhere with Rotated Fourier Surrogate",
+    "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+   ]
+  },
+  {
+   "id": "hardware",
+   "name": "칩·하드웨어",
+   "today": 8,
+   "average": 7.8,
+   "change": 0.2,
+   "series": [
+    {
+     "date": "2026-12-03",
+     "value": 10
+    },
+    {
+     "date": "2026-12-04",
+     "value": 10
+    },
+    {
+     "date": "2026-12-05",
+     "value": 6
+    },
+    {
+     "date": "2026-12-06",
+     "value": 5
+    },
+    {
+     "date": "2026-12-07",
+     "value": 8
+    }
+   ],
+   "examples": [
+    "Niko1221/Strata",
+    "karpathy/autoresearch",
+    "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI"
    ]
   },
   {
@@ -432,74 +502,6 @@
    ]
   },
   {
-   "id": "research",
-   "name": "연구·논문",
-   "today": 20,
-   "average": 20.8,
-   "change": -0.8,
-   "series": [
-    {
-     "date": "2026-12-03",
-     "value": 19
-    },
-    {
-     "date": "2026-12-04",
-     "value": 19
-    },
-    {
-     "date": "2026-12-05",
-     "value": 23
-    },
-    {
-     "date": "2026-12-06",
-     "value": 22
-    },
-    {
-     "date": "2026-12-07",
-     "value": 20
-    }
-   ],
-   "examples": [
-    "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
-    "ibm-granite/granite-docling-v2-2b",
-    "google/medgemma-2-26B-A4B-it"
-   ]
-  },
-  {
-   "id": "vision",
-   "name": "이미지·영상 생성",
-   "today": 13,
-   "average": 13.8,
-   "change": -0.8,
-   "series": [
-    {
-     "date": "2026-12-03",
-     "value": 13
-    },
-    {
-     "date": "2026-12-04",
-     "value": 17
-    },
-    {
-     "date": "2026-12-05",
-     "value": 12
-    },
-    {
-     "date": "2026-12-06",
-     "value": 13
-    },
-    {
-     "date": "2026-12-07",
-     "value": 13
-    }
-   ],
-   "examples": [
-    "unslothai/unsloth",
-    "PurpleDoubleD/locally-uncensored",
-    "kandinskylab/Kandinsky-ImageSR-2.0"
-   ]
-  },
-  {
    "id": "speech",
    "name": "음성",
    "today": 6,
@@ -562,9 +564,9 @@
     }
    ],
    "examples": [
+    "cheaper-inference/OmniRoute",
     "BitterSecurity/Decepticon",
-    "Show HN: Post-quantum secure boot for the ESP32 and Pico 2",
-    "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF"
+    "Show HN: Post-quantum secure boot for the ESP32 and Pico 2"
    ]
   },
   {
@@ -602,37 +604,37 @@
    ]
   },
   {
-   "id": "hardware",
-   "name": "칩·하드웨어",
-   "today": 6,
-   "average": 7.8,
+   "id": "vision",
+   "name": "이미지·영상 생성",
+   "today": 12,
+   "average": 13.8,
    "change": -1.8,
    "series": [
     {
      "date": "2026-12-03",
-     "value": 10
+     "value": 13
     },
     {
      "date": "2026-12-04",
-     "value": 10
+     "value": 17
     },
     {
      "date": "2026-12-05",
-     "value": 6
+     "value": 12
     },
     {
      "date": "2026-12-06",
-     "value": 5
+     "value": 13
     },
     {
      "date": "2026-12-07",
-     "value": 6
+     "value": 12
     }
    ],
    "examples": [
-    "Niko1221/Strata",
-    "karpathy/autoresearch",
-    "prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+    "unslothai/unsloth",
+    "PurpleDoubleD/locally-uncensored",
+    "Lightricks/LTX-2.5"
    ]
   },
   {
@@ -666,71 +668,37 @@
    "examples": []
   },
   {
-   "id": "agents",
-   "name": "AI 에이전트",
-   "today": 32,
-   "average": 36.2,
-   "change": -4.2,
+   "id": "rust",
+   "name": "Rust",
+   "today": 7,
+   "average": 11.5,
+   "change": -4.5,
    "series": [
     {
      "date": "2026-12-03",
-     "value": 45
+     "value": 18
     },
     {
      "date": "2026-12-04",
-     "value": 35
+     "value": 11
     },
     {
      "date": "2026-12-05",
-     "value": 32
-    },
-    {
-     "date": "2026-12-06",
-     "value": 33
-    },
-    {
-     "date": "2026-12-07",
-     "value": 32
-    }
-   ],
-   "examples": [
-    "RinDig/icm-architect",
-    "Alishahryar1/free-claude-code",
-    "Infisical/infisical"
-   ]
-  },
-  {
-   "id": "coding-agents",
-   "name": "코딩 에이전트",
-   "today": 12,
-   "average": 17.0,
-   "change": -5.0,
-   "series": [
-    {
-     "date": "2026-12-03",
-     "value": 23
-    },
-    {
-     "date": "2026-12-04",
-     "value": 13
-    },
-    {
-     "date": "2026-12-05",
-     "value": 20
-    },
-    {
-     "date": "2026-12-06",
      "value": 12
     },
     {
+     "date": "2026-12-06",
+     "value": 5
+    },
+    {
      "date": "2026-12-07",
-     "value": 12
+     "value": 7
     }
    ],
    "examples": [
-    "Alishahryar1/free-claude-code",
-    "ChromeDevTools/chrome-devtools-mcp",
-    "cursor/plugins"
+    "dmtrKovalenko/fframes",
+    "donutbrowser/donutbrowser",
+    "LadybirdBrowser/ladybird"
    ]
   },
   {
@@ -768,37 +736,71 @@
    ]
   },
   {
-   "id": "rust",
-   "name": "Rust",
-   "today": 5,
-   "average": 11.5,
-   "change": -6.5,
+   "id": "agents",
+   "name": "AI 에이전트",
+   "today": 30,
+   "average": 36.2,
+   "change": -6.2,
    "series": [
     {
      "date": "2026-12-03",
-     "value": 18
+     "value": 45
     },
     {
      "date": "2026-12-04",
-     "value": 11
+     "value": 35
     },
     {
      "date": "2026-12-05",
-     "value": 12
+     "value": 32
     },
     {
      "date": "2026-12-06",
-     "value": 5
+     "value": 33
     },
     {
      "date": "2026-12-07",
-     "value": 5
+     "value": 30
     }
    ],
    "examples": [
-    "dmtrKovalenko/fframes",
-    "donutbrowser/donutbrowser",
-    "LadybirdBrowser/ladybird"
+    "RinDig/icm-architect",
+    "Alishahryar1/free-claude-code",
+    "Infisical/infisical"
+   ]
+  },
+  {
+   "id": "coding-agents",
+   "name": "코딩 에이전트",
+   "today": 10,
+   "average": 17.0,
+   "change": -7.0,
+   "series": [
+    {
+     "date": "2026-12-03",
+     "value": 23
+    },
+    {
+     "date": "2026-12-04",
+     "value": 13
+    },
+    {
+     "date": "2026-12-05",
+     "value": 20
+    },
+    {
+     "date": "2026-12-06",
+     "value": 12
+    },
+    {
+     "date": "2026-12-07",
+     "value": 10
+    }
+   ],
+   "examples": [
+    "Alishahryar1/free-claude-code",
+    "ChromeDevTools/chrome-devtools-mcp",
+    "cursor/plugins"
    ]
   }
  ],
@@ -816,7 +818,7 @@
     "skills"
    ],
    "language": "Python",
-   "stars": 6978,
+   "stars": 7158,
    "lists": [
     "all",
     "python"
@@ -834,7 +836,7 @@
     "hardware"
    ],
    "language": "C++",
-   "stars": 53309,
+   "stars": 53595,
    "lists": [
     "all"
    ]
@@ -851,7 +853,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 19011,
+   "stars": 19161,
    "lists": [
     "all",
     "typescript"
@@ -871,7 +873,7 @@
     "speech"
    ],
    "language": "Python",
-   "stars": 77733,
+   "stars": 77777,
    "lists": [
     "python"
    ]
@@ -888,7 +890,7 @@
     "speech"
    ],
    "language": "Python",
-   "stars": 124201,
+   "stars": 124402,
    "lists": [
     "all",
     "python"
@@ -907,7 +909,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 32433,
+   "stars": 32512,
    "lists": [
     "all",
     "typescript"
@@ -925,7 +927,7 @@
     "skills"
    ],
    "language": "Python",
-   "stars": 159822,
+   "stars": 159878,
    "lists": [
     "python"
    ]
@@ -942,7 +944,7 @@
     "rust"
    ],
    "language": "Rust",
-   "stars": 6023,
+   "stars": 6052,
    "lists": [
     "rust"
    ]
@@ -957,7 +959,7 @@
    "metric": "오늘 +498★",
    "topics": [],
    "language": "Python",
-   "stars": 21235,
+   "stars": 21301,
    "lists": [
     "all",
     "python"
@@ -977,7 +979,7 @@
     "vision"
    ],
    "language": "Python",
-   "stars": 81554,
+   "stars": 81617,
    "lists": [
     "all",
     "python"
@@ -998,7 +1000,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 61261,
+   "stars": 61306,
    "lists": [
     "all",
     "typescript"
@@ -1016,7 +1018,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 3500,
+   "stars": 3550,
    "lists": [
     "all",
     "typescript"
@@ -1034,7 +1036,7 @@
     "llm"
    ],
    "language": "Python",
-   "stars": 24677,
+   "stars": 24722,
    "lists": [
     "all",
     "python"
@@ -1053,7 +1055,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 1213,
+   "stars": 1224,
    "lists": [
     "typescript"
    ]
@@ -1068,7 +1070,7 @@
    "metric": "오늘 +276★",
    "topics": [],
    "language": "C++",
-   "stars": 91571,
+   "stars": 91640,
    "lists": [
     "all"
    ]
@@ -1087,7 +1089,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 22073,
+   "stars": 22087,
    "lists": [
     "typescript"
    ]
@@ -1102,7 +1104,7 @@
    "metric": "오늘 +243★",
    "topics": [],
    "language": "Python",
-   "stars": 8723,
+   "stars": 8749,
    "lists": [
     "python"
    ]
@@ -1119,7 +1121,7 @@
     "rust"
    ],
    "language": "Rust",
-   "stars": 4780,
+   "stars": 4792,
    "lists": [
     "rust"
    ]
@@ -1136,7 +1138,7 @@
     "mcp"
    ],
    "language": "Python",
-   "stars": 2476,
+   "stars": 2481,
    "lists": [
     "python"
    ]
@@ -1145,16 +1147,17 @@
    "id": "github:cheaper-inference/OmniRoute",
    "source": "github",
    "title": "cheaper-inference/OmniRoute",
-   "subtitle": "OmniRoute is a free, open-source (MIT) AI gateway: one OpenAI-compatible endpoint for 412 providers and 1,600+ models, with smart routing, quota-aware fallback, caching and token compression. Works with Claude Code, Codex, Cursor, Cline and Copilot. Created by Diego Souza.",
+   "subtitle": "~11.7B free tokens a month. 412 providers, 59 with free access. 278 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
    "url": "https://github.com/cheaper-inference/OmniRoute",
    "value": 201,
    "metric": "오늘 +201★",
    "topics": [
     "coding-agents",
+    "security",
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 92573,
+   "stars": 92612,
    "lists": [
     "typescript"
    ]
@@ -1171,7 +1174,7 @@
     "rust"
    ],
    "language": "Rust",
-   "stars": 70722,
+   "stars": 70755,
    "lists": [
     "rust"
    ]
@@ -1189,7 +1192,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 125587,
+   "stars": 125606,
    "lists": [
     "typescript"
    ]
@@ -1207,7 +1210,7 @@
     "hardware"
    ],
    "language": "Python",
-   "stars": 101494,
+   "stars": 101505,
    "lists": [
     "python"
    ]
@@ -1224,7 +1227,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 29869,
+   "stars": 29886,
    "lists": [
     "typescript"
    ]
@@ -1241,7 +1244,7 @@
     "web-frontend"
    ],
    "language": "TypeScript",
-   "stars": 395737,
+   "stars": 395741,
    "lists": [
     "typescript"
    ]
@@ -1249,122 +1252,34 @@
  ],
  "hackernews": [
   {
+   "id": "hackernews:50784883",
+   "source": "hackernews",
+   "title": "Making open-source models reliable research assistants for mathematicians",
+   "subtitle": "hy.tencent.ai",
+   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "value": 642,
+   "metric": "642점 · 댓글 248",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50784883",
+   "comments": 248,
+   "kind": "front",
+   "createdAt": "2026-12-06T16:04:41Z"
+  },
+  {
    "id": "hackernews:50779419",
    "source": "hackernews",
    "title": "The bitter lesson for agent memory",
    "subtitle": "hatchery.build",
    "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-   "value": 476,
-   "metric": "476점 · 댓글 147",
+   "value": 513,
+   "metric": "513점 · 댓글 158",
    "topics": [
     "agents"
    ],
    "discussUrl": "https://news.ycombinator.com/item?id=50779419",
-   "comments": 147,
+   "comments": 158,
    "kind": "front",
    "createdAt": "2026-12-06T00:06:28Z"
-  },
-  {
-   "id": "hackernews:50778049",
-   "source": "hackernews",
-   "title": "OpenBridge, a modern standard for industrial UIs",
-   "subtitle": "openbridge.no",
-   "url": "https://www.openbridge.no",
-   "value": 435,
-   "metric": "435점 · 댓글 98",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50778049",
-   "comments": 98,
-   "kind": "front",
-   "createdAt": "2026-12-05T21:31:51Z"
-  },
-  {
-   "id": "hackernews:50776982",
-   "source": "hackernews",
-   "title": "The need for at least a third mobile OS option",
-   "subtitle": "blog.ovalerio.net",
-   "url": "https://blog.ovalerio.net/archives/3359",
-   "value": 389,
-   "metric": "389점 · 댓글 330",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50776982",
-   "comments": 330,
-   "kind": "front",
-   "createdAt": "2026-12-05T19:30:07Z"
-  },
-  {
-   "id": "hackernews:50722008",
-   "source": "hackernews",
-   "title": "Snakes can cartwheel, hilarious new slow-motion footage shows",
-   "subtitle": "sciencefocus.com",
-   "url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
-   "value": 366,
-   "metric": "366점 · 댓글 61",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50722008",
-   "comments": 61,
-   "kind": "front",
-   "createdAt": "2026-12-01T22:32:34Z"
-  },
-  {
-   "id": "hackernews:50780836",
-   "source": "hackernews",
-   "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
-   "subtitle": "microsoft.ai",
-   "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
-   "value": 361,
-   "metric": "361점 · 댓글 116",
-   "topics": [
-    "speech"
-   ],
-   "discussUrl": "https://news.ycombinator.com/item?id=50780836",
-   "comments": 116,
-   "kind": "front",
-   "createdAt": "2026-12-06T04:03:56Z"
-  },
-  {
-   "id": "hackernews:50783316",
-   "source": "hackernews",
-   "title": "Local models are good enough now",
-   "subtitle": "potluria.com",
-   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
-   "value": 348,
-   "metric": "348점 · 댓글 278",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50783316",
-   "comments": 278,
-   "kind": "front",
-   "createdAt": "2026-12-06T12:32:50Z"
-  },
-  {
-   "id": "hackernews:50781297",
-   "source": "hackernews",
-   "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
-   "subtitle": "github.com",
-   "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
-   "value": 346,
-   "metric": "346점 · 댓글 104",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50781297",
-   "comments": 104,
-   "kind": "front",
-   "createdAt": "2026-12-06T05:37:18Z"
-  },
-  {
-   "id": "hackernews:50784883",
-   "source": "hackernews",
-   "title": "Tencent solves 65 unsolved math problems with open-weight models and traces",
-   "subtitle": "hy.tencent.ai",
-   "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
-   "value": 339,
-   "metric": "339점 · 댓글 84",
-   "topics": [
-    "local-ai"
-   ],
-   "discussUrl": "https://news.ycombinator.com/item?id=50784883",
-   "comments": 84,
-   "kind": "front",
-   "createdAt": "2026-12-06T16:04:41Z"
   },
   {
    "id": "hackernews:50783703",
@@ -1372,29 +1287,87 @@
    "title": "LLM UI Smells and How to Avoid Them",
    "subtitle": "gist.github.com",
    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-   "value": 307,
-   "metric": "307점 · 댓글 142",
+   "value": 504,
+   "metric": "504점 · 댓글 237",
    "topics": [
     "llm"
    ],
    "discussUrl": "https://news.ycombinator.com/item?id=50783703",
-   "comments": 142,
+   "comments": 237,
    "kind": "front",
    "createdAt": "2026-12-06T13:36:11Z"
   },
   {
-   "id": "hackernews:50778976",
+   "id": "hackernews:50778049",
    "source": "hackernews",
-   "title": "I gave Claude a $100 drone and some instructions",
-   "subtitle": "oleksgorpynich.com",
-   "url": "https://oleksgorpynich.com/blog/claude-drone",
-   "value": 300,
-   "metric": "300점 · 댓글 110",
+   "title": "OpenBridge, a modern standard for industrial UIs",
+   "subtitle": "openbridge.no",
+   "url": "https://www.openbridge.no",
+   "value": 491,
+   "metric": "491점 · 댓글 112",
    "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50778976",
-   "comments": 110,
+   "discussUrl": "https://news.ycombinator.com/item?id=50778049",
+   "comments": 112,
    "kind": "front",
-   "createdAt": "2026-12-05T23:13:03Z"
+   "createdAt": "2026-12-05T21:31:51Z"
+  },
+  {
+   "id": "hackernews:50722008",
+   "source": "hackernews",
+   "title": "Snakes can cartwheel, hilarious new slow-motion footage shows",
+   "subtitle": "sciencefocus.com",
+   "url": "https://www.sciencefocus.com/news/snakes-cartwheel-footage",
+   "value": 457,
+   "metric": "457점 · 댓글 77",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50722008",
+   "comments": 77,
+   "kind": "front",
+   "createdAt": "2026-12-01T22:32:34Z"
+  },
+  {
+   "id": "hackernews:50783316",
+   "source": "hackernews",
+   "title": "Local models are good enough now",
+   "subtitle": "potluria.com",
+   "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+   "value": 442,
+   "metric": "442점 · 댓글 375",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50783316",
+   "comments": 375,
+   "kind": "front",
+   "createdAt": "2026-12-06T12:32:50Z"
+  },
+  {
+   "id": "hackernews:50780836",
+   "source": "hackernews",
+   "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
+   "subtitle": "microsoft.ai",
+   "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+   "value": 394,
+   "metric": "394점 · 댓글 120",
+   "topics": [
+    "speech"
+   ],
+   "discussUrl": "https://news.ycombinator.com/item?id=50780836",
+   "comments": 120,
+   "kind": "front",
+   "createdAt": "2026-12-06T04:03:56Z"
+  },
+  {
+   "id": "hackernews:50781297",
+   "source": "hackernews",
+   "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+   "subtitle": "github.com",
+   "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+   "value": 389,
+   "metric": "389점 · 댓글 137",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50781297",
+   "comments": 137,
+   "kind": "front",
+   "createdAt": "2026-12-06T05:37:18Z"
   },
   {
    "id": "hackernews:50780204",
@@ -1402,13 +1375,27 @@
    "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
    "subtitle": "esa.int",
    "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
-   "value": 281,
-   "metric": "281점 · 댓글 104",
+   "value": 319,
+   "metric": "319점 · 댓글 113",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50780204",
-   "comments": 104,
+   "comments": 113,
    "kind": "front",
    "createdAt": "2026-12-06T02:14:12Z"
+  },
+  {
+   "id": "hackernews:50785014",
+   "source": "hackernews",
+   "title": "Cracking the cryptogram in a Zürich law firm's window",
+   "subtitle": "dogatekin.com",
+   "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+   "value": 302,
+   "metric": "302점 · 댓글 55",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50785014",
+   "comments": 55,
+   "kind": "front",
+   "createdAt": "2026-12-06T16:20:37Z"
   },
   {
    "id": "hackernews:50781892",
@@ -1416,11 +1403,11 @@
    "title": "Intel confirms Hyper-Threading flaw in several CPUs",
    "subtitle": "tldrdailynews.com",
    "url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m",
-   "value": 236,
-   "metric": "236점 · 댓글 118",
+   "value": 281,
+   "metric": "281점 · 댓글 134",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50781892",
-   "comments": 118,
+   "comments": 134,
    "kind": "front",
    "createdAt": "2026-12-06T07:53:47Z"
   },
@@ -1430,41 +1417,13 @@
    "title": "How Hot Are Mitochondria?",
    "subtitle": "matthewleighton.substack.com",
    "url": "https://matthewleighton.substack.com/p/how-hot-are-mitochondria",
-   "value": 198,
-   "metric": "198점 · 댓글 57",
+   "value": 252,
+   "metric": "252점 · 댓글 100",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50716565",
-   "comments": 57,
+   "comments": 100,
    "kind": "front",
    "createdAt": "2026-12-01T15:58:51Z"
-  },
-  {
-   "id": "hackernews:50755200",
-   "source": "hackernews",
-   "title": "Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming",
-   "subtitle": "youtube.com",
-   "url": "https://www.youtube.com/watch?v=-1AajkwngqM",
-   "value": 193,
-   "metric": "193점 · 댓글 67",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50755200",
-   "comments": 67,
-   "kind": "front",
-   "createdAt": "2026-12-04T01:36:36Z"
-  },
-  {
-   "id": "hackernews:50784182",
-   "source": "hackernews",
-   "title": "OpenAI's CFO reveals \"$3B ad run rate\" was annualized off ONE DAY",
-   "subtitle": "twitter.com",
-   "url": "https://twitter.com/ns123abc/status/2128911006709457268",
-   "value": 169,
-   "metric": "169점 · 댓글 76",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50784182",
-   "comments": 76,
-   "kind": "front",
-   "createdAt": "2026-12-06T14:46:23Z"
   },
   {
    "id": "hackernews:50781605",
@@ -1472,13 +1431,55 @@
    "title": "Minisign 2 Is Here",
    "subtitle": "00f.net",
    "url": "https://00f.net/2026/12/04/minisign2/",
-   "value": 165,
-   "metric": "165점 · 댓글 20",
+   "value": 192,
+   "metric": "192점 · 댓글 21",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50781605",
-   "comments": 20,
+   "comments": 21,
    "kind": "front",
    "createdAt": "2026-12-06T06:49:14Z"
+  },
+  {
+   "id": "hackernews:50784058",
+   "source": "hackernews",
+   "title": "Mt. Gox still hasn't finished paying creditors, 12 years on",
+   "subtitle": "blog.everstrike.io",
+   "url": "https://blog.everstrike.io/mt-gox-repayment-timeline/",
+   "value": 191,
+   "metric": "191점 · 댓글 112",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50784058",
+   "comments": 112,
+   "kind": "front",
+   "createdAt": "2026-12-06T14:28:54Z"
+  },
+  {
+   "id": "hackernews:50716851",
+   "source": "hackernews",
+   "title": "I Randomly Started Caring About Coconut Water",
+   "subtitle": "natewooding.com",
+   "url": "https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html",
+   "value": 179,
+   "metric": "179점 · 댓글 111",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50716851",
+   "comments": 111,
+   "kind": "front",
+   "createdAt": "2026-12-01T16:14:11Z"
+  },
+  {
+   "id": "hackernews:50785772",
+   "source": "hackernews",
+   "title": "How fast can you break an elliptic curve?",
+   "subtitle": "ecdlp.live",
+   "url": "https://ecdlp.live/",
+   "value": 154,
+   "metric": "154점 · 댓글 43",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50785772",
+   "comments": 43,
+   "kind": "front",
+   "createdAt": "2026-12-06T17:44:04Z"
   },
   {
    "id": "hackernews:50728683",
@@ -1486,27 +1487,59 @@
    "title": "Evidence for the Tomb of Alexander the Great at Alexandria's Shallalat Gardens",
    "subtitle": "academia.edu",
    "url": "https://www.academia.edu/182065274/The_Sema_of_Alexandria_Archaeological_Architectural_and_Topographical_Evidence_for_the_Monumental_Mausoleum_at_the_Shallalat_Gardens",
-   "value": 116,
-   "metric": "116점 · 댓글 17",
+   "value": 139,
+   "metric": "139점 · 댓글 23",
    "topics": [],
    "discussUrl": "https://news.ycombinator.com/item?id=50728683",
-   "comments": 17,
+   "comments": 23,
    "kind": "front",
    "createdAt": "2026-12-02T13:18:58Z"
   },
   {
-   "id": "hackernews:50785014",
+   "id": "hackernews:50737051",
    "source": "hackernews",
-   "title": "Cracking the cryptogram in a Zürich law firm's window",
-   "subtitle": "dogatekin.com",
-   "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
-   "value": 96,
-   "metric": "96점 · 댓글 5",
+   "title": "Making It Easier to Build and Ship Games on Xbox",
+   "subtitle": "news.xbox.com",
+   "url": "https://news.xbox.com/en-us/2026/12/02/making-easier-build-and-ship-games-xbox/",
+   "value": 115,
+   "metric": "115점 · 댓글 48",
    "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50785014",
-   "comments": 5,
+   "discussUrl": "https://news.ycombinator.com/item?id=50737051",
+   "comments": 48,
    "kind": "front",
-   "createdAt": "2026-12-06T16:20:37Z"
+   "createdAt": "2026-12-02T22:04:52Z"
+  },
+  {
+   "id": "hackernews:50787332",
+   "source": "hackernews",
+   "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+   "subtitle": "newrepublic.com",
+   "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+   "value": 110,
+   "metric": "110점 · 댓글 38",
+   "topics": [
+    "hardware"
+   ],
+   "discussUrl": "https://news.ycombinator.com/item?id=50787332",
+   "comments": 38,
+   "kind": "front",
+   "createdAt": "2026-12-06T20:21:36Z"
+  },
+  {
+   "id": "hackernews:50785118",
+   "source": "hackernews",
+   "title": "Project Gutenberg stuck offline after vandal turns book pages into link farm",
+   "subtitle": "theregister.com",
+   "url": "https://www.theregister.com/security/2026/12/04/project-gutenberg-stuck-offline-after-vandal-turns-book-pages-into-smut-link-farm/5314326",
+   "value": 98,
+   "metric": "98점 · 댓글 37",
+   "topics": [
+    "local-ai"
+   ],
+   "discussUrl": "https://news.ycombinator.com/item?id=50785118",
+   "comments": 37,
+   "kind": "front",
+   "createdAt": "2026-12-06T16:32:32Z"
   },
   {
    "id": "hackernews:50772972",
@@ -1514,8 +1547,8 @@
    "title": "Show HN: Post-quantum secure boot for the ESP32 and Pico 2",
    "subtitle": "github.com",
    "url": "https://github.com/microtun/microtun-boot",
-   "value": 89,
-   "metric": "89점 · 댓글 31",
+   "value": 90,
+   "metric": "90점 · 댓글 31",
    "topics": [
     "security"
    ],
@@ -1525,93 +1558,62 @@
    "createdAt": "2026-12-05T12:50:49Z"
   },
   {
-   "id": "hackernews:50784058",
+   "id": "hackernews:50785466",
    "source": "hackernews",
-   "title": "Mt. Gox still hasn't finished paying creditors, 12 years on",
-   "subtitle": "blog.everstrike.io",
-   "url": "https://blog.everstrike.io/mt-gox-repayment-timeline/",
-   "value": 79,
-   "metric": "79점 · 댓글 39",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50784058",
-   "comments": 39,
-   "kind": "front",
-   "createdAt": "2026-12-06T14:28:54Z"
-  },
-  {
-   "id": "hackernews:50737051",
-   "source": "hackernews",
-   "title": "Making It Easier to Build and Ship Games on Xbox",
-   "subtitle": "news.xbox.com",
-   "url": "https://news.xbox.com/en-us/2026/12/02/making-easier-build-and-ship-games-xbox/",
-   "value": 56,
-   "metric": "56점 · 댓글 20",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50737051",
-   "comments": 20,
-   "kind": "front",
-   "createdAt": "2026-12-02T22:04:52Z"
-  },
-  {
-   "id": "hackernews:50783448",
-   "source": "hackernews",
-   "title": "An Antikythera Field Trip",
-   "subtitle": "analogue.press",
-   "url": "https://analogue.press/p/an-antikythera-field-trip",
-   "value": 44,
-   "metric": "44점 · 댓글 9",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50783448",
-   "comments": 9,
-   "kind": "front",
-   "createdAt": "2026-12-06T12:57:20Z"
-  },
-  {
-   "id": "hackernews:50778122",
-   "source": "hackernews",
-   "title": "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
-   "subtitle": "d20bench.com",
-   "url": "https://d20bench.com",
-   "value": 29,
-   "metric": "29점 · 댓글 2",
+   "title": "Mid-conversation system instructions in the Gemini API",
+   "subtitle": "blog.google",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "value": 69,
+   "metric": "69점 · 댓글 22",
    "topics": [
-    "llm",
-    "research"
+    "llm"
    ],
-   "discussUrl": "https://news.ycombinator.com/item?id=50778122",
-   "comments": 2,
-   "kind": "show",
-   "createdAt": "2026-12-05T21:38:56Z"
-  },
-  {
-   "id": "hackernews:50776426",
-   "source": "hackernews",
-   "title": "Show HN: Ibex a C++ engine for Polars and standalone DSL",
-   "subtitle": "ibexlang.org",
-   "url": "https://ibexlang.org/polars.html",
-   "value": 28,
-   "metric": "28점 · 댓글 8",
-   "topics": [],
-   "discussUrl": "https://news.ycombinator.com/item?id=50776426",
-   "comments": 8,
-   "kind": "show",
-   "createdAt": "2026-12-05T18:37:56Z"
-  },
-  {
-   "id": "hackernews:50785118",
-   "source": "hackernews",
-   "title": "Project Gutenberg stuck offline after vandal turns book pages into link farm",
-   "subtitle": "theregister.com",
-   "url": "https://www.theregister.com/security/2026/12/04/project-gutenberg-stuck-offline-after-vandal-turns-book-pages-into-smut-link-farm/5314326",
-   "value": 23,
-   "metric": "23점 · 댓글 3",
-   "topics": [
-    "local-ai"
-   ],
-   "discussUrl": "https://news.ycombinator.com/item?id=50785118",
-   "comments": 3,
+   "discussUrl": "https://news.ycombinator.com/item?id=50785466",
+   "comments": 22,
    "kind": "front",
-   "createdAt": "2026-12-06T16:32:32Z"
+   "createdAt": "2026-12-06T17:08:35Z"
+  },
+  {
+   "id": "hackernews:50785178",
+   "source": "hackernews",
+   "title": "Using Kindle Paperwhite first gen (5th gen) in 2026",
+   "subtitle": "issei.space",
+   "url": "https://issei.space/blog/kindle-paperwhite-5th-gen-2026/",
+   "value": 62,
+   "metric": "62점 · 댓글 46",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50785178",
+   "comments": 46,
+   "kind": "front",
+   "createdAt": "2026-12-06T16:38:31Z"
+  },
+  {
+   "id": "hackernews:50785139",
+   "source": "hackernews",
+   "title": "Mirage: VLM and OCR and Detection and Segment and Decide in 22 MB",
+   "subtitle": "cactuscompute.com",
+   "url": "https://cactuscompute.com/blog/mirage",
+   "value": 46,
+   "metric": "46점 · 댓글 10",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50785139",
+   "comments": 10,
+   "kind": "front",
+   "createdAt": "2026-12-06T16:35:19Z"
+  },
+  {
+   "id": "hackernews:50787563",
+   "source": "hackernews",
+   "title": "Trump Waived the Pollution Rules at a Texas Plant. It's Spewing Carcinogens",
+   "subtitle": "nytimes.com",
+   "url": "https://www.nytimes.com/2026/12/06/climate/port-neches-chemical-trump-waiver-tests.html",
+   "value": 45,
+   "metric": "45점 · 댓글 6",
+   "topics": [],
+   "discussUrl": "https://news.ycombinator.com/item?id=50787563",
+   "comments": 6,
+   "kind": "front",
+   "createdAt": "2026-12-06T20:48:15Z"
   }
  ],
  "hfModels": [
@@ -1621,12 +1623,12 @@
    "title": "Qwen/Qwen4-35B-A3B",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-   "value": 4997,
-   "metric": "좋아요 5,680",
+   "value": 5072,
+   "metric": "좋아요 5,775",
    "topics": [
     "llm"
    ],
-   "likes": 5680,
+   "likes": 5775,
    "downloads": 102783,
    "createdAt": "2026-12-03T02:45:46.000Z"
   },
@@ -1636,13 +1638,13 @@
    "title": "Amazon-FMR/Ergo",
    "subtitle": "text-generation",
    "url": "https://huggingface.co/Amazon-FMR/Ergo",
-   "value": 1984,
-   "metric": "좋아요 2,458",
+   "value": 2002,
+   "metric": "좋아요 2,482",
    "topics": [
     "llm",
     "local-ai"
    ],
-   "likes": 2458,
+   "likes": 2482,
    "downloads": 22534,
    "createdAt": "2026-11-23T19:59:25.000Z"
   },
@@ -1652,13 +1654,13 @@
    "title": "unsloth/Qwen4-35B-A3B-GGUF",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-   "value": 1822,
-   "metric": "좋아요 2,032",
+   "value": 1863,
+   "metric": "좋아요 2,078",
    "topics": [
     "llm",
     "local-ai"
    ],
-   "likes": 2032,
+   "likes": 2078,
    "downloads": 11246009,
    "createdAt": "2026-12-03T04:11:31.000Z"
   },
@@ -1668,12 +1670,12 @@
    "title": "baidu/Unlimited-SVG",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/baidu/Unlimited-SVG",
-   "value": 1691,
-   "metric": "좋아요 2,442",
+   "value": 1714,
+   "metric": "좋아요 2,466",
    "topics": [
     "llm"
    ],
-   "likes": 2442,
+   "likes": 2466,
    "downloads": 25432,
    "createdAt": "2026-11-25T03:40:42.000Z"
   },
@@ -1683,12 +1685,12 @@
    "title": "thinkingmachines/Inkling-2-Mini",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
-   "value": 663,
-   "metric": "좋아요 4,007",
+   "value": 657,
+   "metric": "좋아요 4,016",
    "topics": [
     "llm"
    ],
-   "likes": 4007,
+   "likes": 4016,
    "downloads": 350195,
    "createdAt": "2026-11-17T00:26:57.000Z"
   },
@@ -1698,31 +1700,15 @@
    "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-   "value": 514.5,
-   "metric": "좋아요 996",
+   "value": 547.4,
+   "metric": "좋아요 1,051",
    "topics": [
     "llm",
     "local-ai"
    ],
-   "likes": 996,
+   "likes": 1051,
    "downloads": 1876298,
    "createdAt": "2026-12-04T06:23:33.000Z"
-  },
-  {
-   "id": "hf-models:ibm-granite/granite-docling-v2-2b",
-   "source": "hf-models",
-   "title": "ibm-granite/granite-docling-v2-2b",
-   "subtitle": "image-text-to-text",
-   "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
-   "value": 442,
-   "metric": "좋아요 642",
-   "topics": [
-    "local-ai",
-    "research"
-   ],
-   "likes": 642,
-   "downloads": 12872,
-   "createdAt": "2026-11-23T14:03:57.000Z"
   },
   {
    "id": "hf-models:google/cellgemma-e4b",
@@ -1730,13 +1716,13 @@
    "title": "google/cellgemma-e4b",
    "subtitle": "text-generation",
    "url": "https://huggingface.co/google/cellgemma-e4b",
-   "value": 415,
-   "metric": "좋아요 616",
+   "value": 419,
+   "metric": "좋아요 620",
    "topics": [
     "llm",
     "speech"
    ],
-   "likes": 616,
+   "likes": 620,
    "downloads": 14517,
    "createdAt": "2026-09-27T03:08:55.000Z"
   },
@@ -1746,32 +1732,33 @@
    "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
    "subtitle": "text-generation",
    "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-   "value": 396,
-   "metric": "좋아요 1,319",
+   "value": 387,
+   "metric": "좋아요 1,324",
    "topics": [
     "agents",
     "llm",
     "local-ai",
     "hardware"
    ],
-   "likes": 1319,
+   "likes": 1324,
    "downloads": 1163594,
    "createdAt": "2026-11-24T16:32:20.000Z"
   },
   {
-   "id": "hf-models:google/medgemma-2-26B-A4B-it",
+   "id": "hf-models:Qwen/Qwen4-35B-A3B-FP8",
    "source": "hf-models",
-   "title": "google/medgemma-2-26B-A4B-it",
+   "title": "Qwen/Qwen4-35B-A3B-FP8",
    "subtitle": "image-text-to-text",
-   "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
-   "value": 289,
-   "metric": "좋아요 409",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+   "value": 374,
+   "metric": "좋아요 545",
    "topics": [
-    "research"
+    "llm",
+    "local-ai"
    ],
-   "likes": 409,
-   "downloads": 5446,
-   "createdAt": "2026-12-01T10:30:53.000Z"
+   "likes": 545,
+   "downloads": 62978,
+   "createdAt": "2026-12-03T02:46:44.000Z"
   },
   {
    "id": "hf-models:ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
@@ -1779,14 +1766,14 @@
    "title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
    "subtitle": "text-generation",
    "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-   "value": 280,
-   "metric": "좋아요 299",
+   "value": 356,
+   "metric": "좋아요 431",
    "topics": [
     "llm",
     "local-ai",
     "research"
    ],
-   "likes": 299,
+   "likes": 431,
    "downloads": 0,
    "createdAt": "2026-12-05T18:27:15.000Z"
   },
@@ -1796,17 +1783,33 @@
    "title": "openbmb/MiniCPM5-15B-A2.5B",
    "subtitle": "text-generation",
    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-   "value": 223.5,
-   "metric": "좋아요 855",
+   "value": 228.5,
+   "metric": "좋아요 865",
    "topics": [
     "agents",
     "llm",
     "local-ai",
     "research"
    ],
-   "likes": 855,
+   "likes": 865,
    "downloads": 11332,
    "createdAt": "2026-11-18T12:49:58.000Z"
+  },
+  {
+   "id": "hf-models:ibm-granite/granite-docling-v2-2b",
+   "source": "hf-models",
+   "title": "ibm-granite/granite-docling-v2-2b",
+   "subtitle": "image-text-to-text",
+   "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+   "value": 222.5,
+   "metric": "좋아요 663",
+   "topics": [
+    "local-ai",
+    "research"
+   ],
+   "likes": 663,
+   "downloads": 12872,
+   "createdAt": "2026-11-23T14:03:57.000Z"
   },
   {
    "id": "hf-models:strata-engine/Qwen4-35B-A3B-Strata",
@@ -1814,13 +1817,13 @@
    "title": "strata-engine/Qwen4-35B-A3B-Strata",
    "subtitle": "text-generation",
    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
-   "value": 205,
-   "metric": "좋아요 273",
+   "value": 215,
+   "metric": "좋아요 283",
    "topics": [
     "llm",
     "local-ai"
    ],
-   "likes": 273,
+   "likes": 283,
    "downloads": 593545,
    "createdAt": "2026-12-04T05:44:10.000Z"
   },
@@ -1830,30 +1833,15 @@
    "title": "sliderforthewin/Looped-Qwen4-35B-A3B",
    "subtitle": "",
    "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
-   "value": 201,
-   "metric": "좋아요 229",
+   "value": 203,
+   "metric": "좋아요 231",
    "topics": [
     "llm",
     "local-ai"
    ],
-   "likes": 229,
+   "likes": 231,
    "downloads": 0,
    "createdAt": "2026-12-05T00:03:40.000Z"
-  },
-  {
-   "id": "hf-models:kandinskylab/Kandinsky-ImageSR-2.0",
-   "source": "hf-models",
-   "title": "kandinskylab/Kandinsky-ImageSR-2.0",
-   "subtitle": "image-to-image",
-   "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
-   "value": 186,
-   "metric": "좋아요 1,009",
-   "topics": [
-    "vision"
-   ],
-   "likes": 1009,
-   "downloads": 10023,
-   "createdAt": "2026-11-24T08:51:19.000Z"
   },
   {
    "id": "hf-models:google/medgemma-2-E4B-it",
@@ -1861,46 +1849,14 @@
    "title": "google/medgemma-2-E4B-it",
    "subtitle": "any-to-any",
    "url": "https://huggingface.co/google/medgemma-2-E4B-it",
-   "value": 186,
-   "metric": "좋아요 289",
+   "value": 194,
+   "metric": "좋아요 309",
    "topics": [
     "research"
    ],
-   "likes": 289,
+   "likes": 309,
    "downloads": 4575,
    "createdAt": "2026-12-01T10:29:45.000Z"
-  },
-  {
-   "id": "hf-models:Lightricks/LTX-2.5",
-   "source": "hf-models",
-   "title": "Lightricks/LTX-2.5",
-   "subtitle": "image-to-video",
-   "url": "https://huggingface.co/Lightricks/LTX-2.5",
-   "value": 184.5,
-   "metric": "좋아요 14,440",
-   "topics": [
-    "vision",
-    "research"
-   ],
-   "likes": 14440,
-   "downloads": 3151674,
-   "createdAt": "2026-07-23T07:55:24.000Z"
-  },
-  {
-   "id": "hf-models:Qwen/Qwen4-35B-A3B-FP8",
-   "source": "hf-models",
-   "title": "Qwen/Qwen4-35B-A3B-FP8",
-   "subtitle": "image-text-to-text",
-   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
-   "value": 184,
-   "metric": "좋아요 539",
-   "topics": [
-    "llm",
-    "local-ai"
-   ],
-   "likes": 539,
-   "downloads": 62978,
-   "createdAt": "2026-12-03T02:46:44.000Z"
   },
   {
    "id": "hf-models:black-forest-labs/flung-8b",
@@ -1908,15 +1864,46 @@
    "title": "black-forest-labs/flung-8b",
    "subtitle": "text-generation",
    "url": "https://huggingface.co/black-forest-labs/flung-8b",
-   "value": 182,
-   "metric": "좋아요 249",
+   "value": 187,
+   "metric": "좋아요 254",
    "topics": [
     "llm",
     "research"
    ],
-   "likes": 249,
+   "likes": 254,
    "downloads": 1456,
    "createdAt": "2026-12-04T09:17:50.000Z"
+  },
+  {
+   "id": "hf-models:Lightricks/LTX-2.5",
+   "source": "hf-models",
+   "title": "Lightricks/LTX-2.5",
+   "subtitle": "image-to-video",
+   "url": "https://huggingface.co/Lightricks/LTX-2.5",
+   "value": 186,
+   "metric": "좋아요 14,458",
+   "topics": [
+    "vision",
+    "research"
+   ],
+   "likes": 14458,
+   "downloads": 3151674,
+   "createdAt": "2026-07-23T07:55:24.000Z"
+  },
+  {
+   "id": "hf-models:kandinskylab/Kandinsky-ImageSR-2.0",
+   "source": "hf-models",
+   "title": "kandinskylab/Kandinsky-ImageSR-2.0",
+   "subtitle": "image-to-image",
+   "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+   "value": 184.5,
+   "metric": "좋아요 1,129",
+   "topics": [
+    "vision"
+   ],
+   "likes": 1129,
+   "downloads": 10023,
+   "createdAt": "2026-11-24T08:51:19.000Z"
   },
   {
    "id": "hf-models:OpenUncensored/Qwen4-35B-A3B-Uncensored",
@@ -1924,14 +1911,32 @@
    "title": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
    "subtitle": "image-text-to-text",
    "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
-   "value": 169.39999999999998,
-   "metric": "좋아요 351",
+   "value": 175,
+   "metric": "좋아요 362",
    "topics": [
     "llm"
    ],
-   "likes": 351,
+   "likes": 362,
    "downloads": 4712,
    "createdAt": "2026-12-04T03:04:45.000Z"
+  },
+  {
+   "id": "hf-models:orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+   "source": "hf-models",
+   "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+   "subtitle": "text-generation",
+   "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+   "value": 172.5,
+   "metric": "좋아요 698",
+   "topics": [
+    "coding-agents",
+    "agents",
+    "llm",
+    "local-ai"
+   ],
+   "likes": 698,
+   "downloads": 228587,
+   "createdAt": "2026-12-04T05:56:38.000Z"
   }
  ],
  "papers": [
@@ -1966,6 +1971,18 @@
    "publishedAt": "2026-12-03T00:00:00.000Z"
   },
   {
+   "id": "papers:2612.05986",
+   "source": "papers",
+   "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+   "subtitle": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) i…",
+   "url": "https://huggingface.co/papers/2612.05986",
+   "value": 24,
+   "metric": "추천 24",
+   "topics": [],
+   "githubRepo": null,
+   "publishedAt": "2026-12-03T00:00:00.000Z"
+  },
+  {
    "id": "papers:2611.40817",
    "source": "papers",
    "title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning",
@@ -1980,18 +1997,6 @@
    ],
    "githubRepo": "https://github.com/Skywalker-yqz/CodingDINO",
    "publishedAt": "2026-11-30T00:00:00.000Z"
-  },
-  {
-   "id": "papers:2612.05986",
-   "source": "papers",
-   "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
-   "subtitle": "The next frontier for interactive world models is not visual realism, but worlds whose physical consequences can be relied upon - governed by an unbroken Chain of Causation (CoC) i…",
-   "url": "https://huggingface.co/papers/2612.05986",
-   "value": 23,
-   "metric": "추천 23",
-   "topics": [],
-   "githubRepo": null,
-   "publishedAt": "2026-12-03T00:00:00.000Z"
   },
   {
    "id": "papers:2612.05501",
@@ -2075,6 +2080,20 @@
    "publishedAt": "2026-12-01T00:00:00.000Z"
   },
   {
+   "id": "papers:2611.40816",
+   "source": "papers",
+   "title": "ZoomLynx: Learning to Zoom In on What Matters",
+   "subtitle": "Active reasoning matters. High-resolution visual tasks require models to seek local evidence and adapt their next move to what they observe. Yet base vision-language models may rep…",
+   "url": "https://huggingface.co/papers/2611.40816",
+   "value": 11,
+   "metric": "추천 11",
+   "topics": [
+    "llm"
+   ],
+   "githubRepo": "https://github.com/Skywalker-yqz/ZoomLynx",
+   "publishedAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
    "id": "papers:2612.04874",
    "source": "papers",
    "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
@@ -2104,18 +2123,16 @@
    "publishedAt": "2026-12-02T00:00:00.000Z"
   },
   {
-   "id": "papers:2611.40816",
+   "id": "papers:2612.06003",
    "source": "papers",
-   "title": "ZoomLynx: Learning to Zoom In on What Matters",
-   "subtitle": "Active reasoning matters. High-resolution visual tasks require models to seek local evidence and adapt their next move to what they observe. Yet base vision-language models may rep…",
-   "url": "https://huggingface.co/papers/2611.40816",
-   "value": 10,
-   "metric": "추천 10",
-   "topics": [
-    "llm"
-   ],
-   "githubRepo": "https://github.com/Skywalker-yqz/ZoomLynx",
-   "publishedAt": "2026-11-30T00:00:00.000Z"
+   "title": "Towards Training Your Language Flow Model from Scratch",
+   "subtitle": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a toke…",
+   "url": "https://huggingface.co/papers/2612.06003",
+   "value": 8,
+   "metric": "추천 8",
+   "topics": [],
+   "githubRepo": null,
+   "publishedAt": "2026-12-03T00:00:00.000Z"
   },
   {
    "id": "papers:2612.06207",
@@ -2129,18 +2146,6 @@
     "vision"
    ],
    "githubRepo": "https://github.com/phai-lab/ViewNext",
-   "publishedAt": "2026-12-03T00:00:00.000Z"
-  },
-  {
-   "id": "papers:2612.06003",
-   "source": "papers",
-   "title": "Towards Training Your Language Flow Model from Scratch",
-   "subtitle": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a toke…",
-   "url": "https://huggingface.co/papers/2612.06003",
-   "value": 7,
-   "metric": "추천 7",
-   "topics": [],
-   "githubRepo": null,
    "publishedAt": "2026-12-03T00:00:00.000Z"
   }
  ],
@@ -2195,6 +2200,180 @@
   }
  ],
  "fresh": [
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38489",
+   "source": "geeknews",
+   "title": "집중 공격받는 전자건강기록 플랫폼 OpenEMR",
+   "subtitle": "VulnCheck의 OpenEMR 카나리 인스턴스에서 데이터베이스 자격 증명 탈취, 웹셸 배포, 지속성 확보와 SSH 백도어를 갖춘 악성 프로그램 실행이 관측됨2026년 11월 8일 CVE가 할당된 취약점 가운데 5개는 24시간 안에 악용되기 시작했으며, 전체 관측에서는 12개 IP가 8개 CVE를 겨냥해 1,000건 넘는 공격을 수행함공격자는 임의 파일 읽기/쓰기와 SQL 삽입으로 데이터베이스 접속 정보와 사용자 자격 증명을 노렸으며, 한 공격에서는 자격 증명 탈취부터 웹셸 배포 확인까지 4분도 걸리지 않음명령어 삽입 공격에 사용된 드로퍼는 6개 …",
+   "url": "https://news.hada.io/topic?id=38489",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T05:40+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38488",
+   "source": "geeknews",
+   "title": "Mt. Gox, 12년이 지나도 채권자 상환을 끝내지 못함",
+   "subtitle": "Mt. Gox의 상환 기한이 네 번째로 연장돼 2027년 10월 31일로 바뀜. 거래소가 출금을 중단한 지 13년 이상 지난 시점까지 절차가 이어지게 됨2024년 7월 비트코인 상환이 시작된 뒤 1년 안에 보유 비트코인의 약 4분의 3이 지급됐지만, 나머지 자산은 이후 거의 움직이지 않음남은 상환은 거래소 계정 등록 미완료, 신원 확인 실패, 이체 문제 등으로 지연되고 있음. 필요한 서류 절차를 마친 채권자 대부분은 일찍 지급받음상환 재원은 도난당한 코인을 회수한 것이 아니라, 주로 잊혀 있던 지갑에서 찾은 비트코인과 이전 매각 대금…",
+   "url": "https://news.hada.io/topic?id=38488",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T05:37+09:00"
+  },
+  {
+   "id": "lobsters:https://serfatysylvia.github.io/AI-proofs-commentary/AI-proofs-commentary.pdf",
+   "source": "lobsters",
+   "title": "Expert commentaries on AI-generated mathematical proofs",
+   "subtitle": "Comments",
+   "url": "https://serfatysylvia.github.io/AI-proofs-commentary/AI-proofs-commentary.pdf",
+   "value": null,
+   "metric": "Lobsters",
+   "topics": [],
+   "publisher": "Lobsters",
+   "publishedAt": "2026-12-07T05:37+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38487",
+   "source": "geeknews",
+   "title": "Rust(게임), C#으로 재작성 중",
+   "subtitle": "Facepunch가 Rust를 자체 개발 전용 엔진으로 옮기고 있으며, Steam의 new-engine 브랜치에 서버 빌드를 공개함일부 대규모 공식 서버에 새 엔진을 적용한 테스트에서 기존 대비 약 10배의 서버 성능을 확인함. 클라이언트에서도 비슷한 성과를 기대하지만 아직 결과를 공개하지 않음새 렌더러는 GPU 주도 방식으로 설계됐으며, Vulkan만 지원하고 셰이더를 전면 재작성함. 거의 모든 부분에 .NET 11을 사용하고 적합한 곳에는 NativeAOT를 적용함별도의 네트워크 개선으로 RakNet의 수용 한계를 약 2배 높이고, 하드코딩된 1,024명 제…",
+   "url": "https://news.hada.io/topic?id=38487",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [
+    "rust",
+    "hardware"
+   ],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T04:50+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38486",
+   "source": "geeknews",
+   "title": "AI 주도 사기 경제: 설득 지식, 소비자 취약성과 역량 강화",
+   "subtitle": "온라인 사기는 빠르게 증가하며 디지털 시장 전반에서 소비자에게 상당한 피해를 주는 AI 기반 악의적 설득 시도임AI는 사기를 만들고 실행하기 쉽게 만드는 동시에 정교함과 규모를 높임소비자 취약성은 악의적 설득에 넘어갈 가능성을 높일 수 있으며, 사기 피해의 결과로 새롭게 발생하거나 심화될 수도 있음규제와 자율규제를 보완하려면 소비자가 사기에 대응할 수 있도록 역량 강화가 필요함대응 역량은 악의적 설득의 인식과 저항, 피해 신고, 시간에 따른 회복과 적응을 통한 회복탄력성에 초점을 맞춤AI가 바꾸는 온라인 사…",
+   "url": "https://news.hada.io/topic?id=38486",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T04:47+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38485",
+   "source": "geeknews",
+   "title": "Dario Amodei의 아내에 관한 정보 공유를 거부한 Claude",
+   "subtitle": "Dario Amodei의 아내에 관한 정보 공유를 거부한 Claude",
+   "url": "https://news.hada.io/topic?id=38485",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T04:44+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38484",
+   "source": "geeknews",
+   "title": "취리히 법률사무소 창문의 암호문 해독하기",
+   "subtitle": "취리히 Walder Wyss 법률사무소의 창문에 설치된 기호 패널 6개를 해독한 결과, Ovid의 『변신 이야기』 중 세계의 네 시대를 다룬 라틴어 시와 작품 제작 기록이 드러남기호를 모서리 위치와 선의 높이로 코드화하고 반복되는 단어를 분석해, 글자마다 고정된 기호를 대응시키는 단순 치환 암호일 가능성을 확인함모의 담금질과 4-그램 점수화로 문자 대응 관계를 탐색함. 독일어 통계로는 실패했지만 라틴어 통계로 바꾸자 대부분 같은 정답에 수렴함마지막 패널의 제작 기록은 작품이 2015년에 만들어졌으며, 제작자가 스위스 건축…",
+   "url": "https://news.hada.io/topic?id=38484",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T04:41+09:00"
+  },
+  {
+   "id": "lobsters:https://ryelang.org/blog/posts/filter-map-reduce-of-error-handling/",
+   "source": "lobsters",
+   "title": "What are the filter / map / reduce of error handling?",
+   "subtitle": "Comments",
+   "url": "https://ryelang.org/blog/posts/filter-map-reduce-of-error-handling/",
+   "value": null,
+   "metric": "Lobsters",
+   "topics": [],
+   "publisher": "Lobsters",
+   "publishedAt": "2026-12-07T03:51+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38483",
+   "source": "geeknews",
+   "title": "Show GN: Idiolect – 쓸수록 내 말귀를 알아듣는 1인용 로컬 macOS 음성 입력기 (Swift 6 + Rust + MLX)",
+   "subtitle": "클라우드 전송이나 구독료 없이 Apple Silicon 맥에서 오른쪽 Option 키를 누르고 평소처럼 말하면 커서에 바로 입력되는 로컬 macOS 음성 입력기입니다. (macOS 15+, MIT 라이선스)1. 한국어·한영 실사용에 맞춘 <1ms Rust 정제 (외부 크레이트 0개)추임새 제거 및 한영 조사 보존: \"어... 리액트로 풀리퀘스트 올릴게요\" → React로 PR 올릴게요자가 정정(Self-Repair) 반영: \"두 시 아니 세 시에 슬랙으로 말고 메일로 보내줘\" → 세 시에 메일로 보내줘의문사(\"뭐\" 등) 보존 및 문장부호 복원2. 쓸수록 내 말귀에 맞춰지는 3층 …",
+   "url": "https://news.hada.io/topic?id=38483",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [
+    "local-ai",
+    "rust"
+   ],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T03:43+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38482",
+   "source": "geeknews",
+   "title": "오픈소스 볼류메트릭 캡처 시스템",
+   "subtitle": "OpenVolCap은 사람의 퍼포먼스를 4차원 데이터로 기록하는 무료 오픈소스 볼류메트릭 캡처 시스템으로, DIY 카메라 기반의 촬영과 데이터 처리 파이프라인을 제공함Raspberry Pi 기반 카메라로 24 또는 30fps 동기화 PoE 캡처 시스템을 구성할 수 있으며, 모노/스테레오/RGB-D 구성을 지원함Apriltag 기반 자동 보정으로 촬영 단위 또는 프레임 단위의 카메라 보정이 가능하며, 빠른 설정과 희소 카메라 배열을 지원함한 번의 클릭으로 Postshot 또는 Instant NGP 형식의 데이터셋을 준비하며, 피사체 마스킹과 스테레오/단안 깊이 처…",
+   "url": "https://news.hada.io/topic?id=38482",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T03:40+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38481",
+   "source": "geeknews",
+   "title": "Minisign 2 출시, 양자내성 SLH-DSA 서명 지원",
+   "subtitle": "Minisign 2가 양자내성 서명인 SLH-DSA를 지원하며 출시됨. 장기간 유효하고 안전한 서명을 위해 기존 Ed25519 이후의 선택지를 도입함SLH-DSA는 보수적인 해시 기반 서명 방식으로, 알려진 양자 알고리듬 중 고전 알고리듬보다 효율적으로 이를 깨는 방법은 없음128비트 보안 수준의 공개키가 32바이트로 기존 Ed25519와 같음. 속도는 느리지만 주 용도인 소프트웨어 업데이트에서는 추가 비용이 실질적으로 미미함점진적 업데이트로 설계돼 기존 구현에서 SLH-DSA 구현을 활용할 수 있다면 변경량이 작음. 키와 서명 형식은 기존 구…",
+   "url": "https://news.hada.io/topic?id=38481",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T03:37+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38480",
+   "source": "geeknews",
+   "title": "OpenAI CFO, “광고 매출 연환산 30억 달러”는 단 하루 실적을 연간으로 환산한 수치라고 밝혀",
+   "subtitle": "게시물에 따르면 OpenAI CFO가 광고 매출 연환산 30억 달러를 단 하루 실적으로 계산했다고 밝힘연환산 30억 달러는 실제 연간 매출이 아니라 하루 실적을 연간으로 환산한 값임기준이 된 날은 사이버 먼데이(Cyber Monday) 였음이 수치는 WSJ에 전달됐던 수치임제공된 본문에는 CFO의 직접 인용문이나 별도 근거 링크, 구체적인 환산 계산식은 없음광고 매출 연환산 수치의 기준게시물에 따르면 OpenAI CFO가 WSJ에 전달한 광고 매출 연환산 30억 달러 수치가 단 하루 실적을 기준으로 계산됐다고 밝힘 그 하루는 사이버 먼데이였…",
+   "url": "https://news.hada.io/topic?id=38480",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T03:34+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38478",
+   "source": "geeknews",
+   "title": "운동은 주로 단백질 분해를 줄여 근육 크기를 키울 수도 있음",
+   "subtitle": "생쥐의 mTORC1 신호를 억제하자 지속적인 기계적 과부하에 따른 근원섬유 수와 굵기 증가가 크게 줄어들어, 근육 성장의 초미세구조 적응에서 이 신호의 역할을 확인함mTORC1은 단백질 합성을 촉진하기보다 단백질 분해를 제한해 축적을 허용할 수 있다는 모델을 제안함다만 이번 실험은 단백질 합성과 분해를 직접 측정하지 않았으며, 운동의 근육 성장 효과가 주로 분해 감소 때문이라는 해석은 아직 검증할 가설임FIM-ID 형광 영상법으로 근원섬유를 정량화하고 근절 길이와 부피를 비교해, 관찰된 굵기 증가가 조직 채취 과정의 인…",
+   "url": "https://news.hada.io/topic?id=38478",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T02:54+09:00"
+  },
+  {
+   "id": "geeknews:https://news.hada.io/topic?id=38477",
+   "source": "geeknews",
+   "title": "기본 하드웨어의 4MB Macintosh Plus에서 실행하는 Linux 7.3",
+   "subtitle": "Nugget Linux는 MMU가 없는 7.83MHz 68000 CPU와 RAM 4MB를 갖춘 Macintosh Plus에서 메인라인 Linux를 실행하며, 800KB 플로피로 부팅함단일 플로피 구성은 네트워크 없는 BusyBox 셸을, 플로피 2장 구성은 네트워크와 데스크톱을 제공함NADS는 Nano-X 기반 초경량 데스크톱으로, Mac/Lisa/NeXT 스타일을 결합하고 Plus용 창 관리자와 파일 관리자를 갖춤HFS 플로피 읽기/쓰기를 지원하며, 데스크톱 설정을 Mac 플로피에 저장했다가 해당 디스크를 넣으면 복원함배포용 2장 세트에는 FrogFind를 이용하는 FrogSurf 브라우저가 있지만…",
+   "url": "https://news.hada.io/topic?id=38477",
+   "value": null,
+   "metric": "GeekNews",
+   "topics": [],
+   "publisher": "GeekNews",
+   "publishedAt": "2026-12-07T02:51+09:00"
+  },
   {
    "id": "geeknews:https://news.hada.io/topic?id=38476",
    "source": "geeknews",
@@ -2318,18 +2497,6 @@
    "publishedAt": "2026-12-07T00:35+09:00"
   },
   {
-   "id": "geeknews:https://news.hada.io/topic?id=38468",
-   "source": "geeknews",
-   "title": "CDN 로그에서 다운로드와 앱 실행을 어떻게 구분할까",
-   "subtitle": "데스크톱 앱 배포 로그를 다운로드 페이지 요청, 정적 자산 요청이 동반된 방문, 설치 파일 요청, 이후 업데이트 확인으로 나눠 본 사례입니다. 206 응답이나 같은 IP의 후속 요청으로 각각 무엇을 추정할 수 있는지, 공용 IP와 캐시가 어떤 오차를 만드는지 정리했습니다. 제가 개발에 참여한 Blyck의 배포 로그를 사례로 사용했습니다.",
-   "url": "https://news.hada.io/topic?id=38468",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-07T00:15+09:00"
-  },
-  {
    "id": "lobsters:https://klauria.tech/for-random-numbers-on-the-gpu-encrypt-a-counter/",
    "source": "lobsters",
    "title": "For random numbers on the GPU, encrypt a counter",
@@ -2345,18 +2512,6 @@
    "publishedAt": "2026-12-07T00:03+09:00"
   },
   {
-   "id": "geeknews:https://news.hada.io/topic?id=38467",
-   "source": "geeknews",
-   "title": "Open Music Theory - 대학 음악이론 과정을 위한 무료 온라인 교재와 워크북",
-   "subtitle": "Open Music Theory Version 2(OMT2) 는 대학 학부 음악이론 교육과정의 주교재와 워크북으로 사용하도록 설계된 온라인 공개 교육 자료임기초 이론부터 반음계 화성, 음악 형식, 20세기 기법까지 전통적인 핵심 과정을 다루며, 재즈와 대중음악, 리듬, 대위법, 관현악법으로 학습 범위를 넓힘각 장에 영상 강의, 오디오, 재생 가능한 인터랙티브 악보, 짧은 퀴즈를 직접 삽입해 본문과 함께 이용할 수 있음버전 2에는 전체 교재에 대응하는 워크북이 추가됐으며, 거의 모든 장에서 해당 주제의 학습지 하나 이상을 제공함완전 무료이…",
-   "url": "https://news.hada.io/topic?id=38467",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T23:32+09:00"
-  },
-  {
    "id": "lobsters:https://discourse.nixos.org/t/100-of-bird-configuration-in-nix/81302",
    "source": "lobsters",
    "title": "Turning BIRD configuration language into NixOS modules through lexer and parser specifications",
@@ -2367,68 +2522,6 @@
    "topics": [],
    "publisher": "Lobsters",
    "publishedAt": "2026-12-06T23:27+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38466",
-   "source": "geeknews",
-   "title": "Gaia, 우리 은하와 그 너머의 별 20억 개를 담은 지도 공개",
-   "subtitle": "ESA가 Gaia Data Release 4(DR4) 로 66개월간 수집한 관측 자료를 공개함. 별과 기타 천체 28억 개에 대한 관측 1조 5,000억 건으로, 새 데이터 규모는 400TB를 넘음동반성의 미세한 흔들림으로 휴면 블랙홀 23개를 추가 발견함. 가장 무거운 휴면 블랙홀과 지구에서 가장 가까운 것으로 알려진 블랙홀이 포함됨외계행성 후보 수천 개를 확인했으며, 이 가운데 수백 개는 확정에 가까운 상태임. 목성보다 무거운 온화한 온도의 거대 행성을 포괄적으로 조사할 수 있는 자료임우리 은하의 별 약 20억 개의 특성과 주변 은하의 입체 구조…",
-   "url": "https://news.hada.io/topic?id=38466",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T22:32+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38464",
-   "source": "geeknews",
-   "title": "Nix를 위해 설계한 소프트웨어",
-   "subtitle": "Nix의 불변성과 빌드 시점에 확정된 의존성 정보를 소프트웨어 설계에 활용하면, 실행할 때마다 의존성을 탐색하고 캐시를 재검증하는 작업을 줄일 수 있음대부분의 Nixpkgs 패키지는 변경 가능한 파일시스템을 전제로 만들어졌으며, Nix 저장소에서 실행하기 위해 경로 수정과 래퍼 등의 호환 계층에 의존함Nixpkgs의 ansible은 111줄짜리 래퍼로 환경을 설정하고, Python 검색 경로에 site-packages 디렉터리 78개를 추가함버전 출력만 추적해도 jekyll은 존재하지 않는 파일을 8,167번 조회하고, aws --version은 바이트코드 캐시 …",
-   "url": "https://news.hada.io/topic?id=38464",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T22:01+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38463",
-   "source": "geeknews",
-   "title": "Show GN: 론칫 매출 성적표 - 배달앱·카드 정산 엑셀로 매출이 새는 요일·채널 찾기",
-   "subtitle": "식당·카페 사장님이 배민·쿠팡이츠·요기요 정산 엑셀이나 카드사 일별 매출 파일을 받아만 두고 안 보는 경우가 많아서 만들었습니다.파일을 올리면 '주문일시·결제금액' 같은 헤더를 자동으로 찾아 날짜와 금액을 읽고(엑셀 날짜 숫자, 취소건, 합계행 처리), 최근 4주를 기준으로 세 가지를 봅니다.특정 요일이 3주 연속 평균보다 낮은지채널 매출이 2주 새 20% 넘게 빠졌는지이번 주가 4주 평균보다 15% 넘게 떨어졌는지찾은 문제마다 금액 추정과 이번 주 할 일, 바로 쓸 소식 문구를 같이 줍니다. 플랫폼 비밀번호는 받지 않고…",
-   "url": "https://news.hada.io/topic?id=38463",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T21:57+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38462",
-   "source": "geeknews",
-   "title": "Show GN: mac-ops - 지운 걸 72시간 안에 되돌릴 수 있는 Mac 자동 정리 CLI",
-   "subtitle": "launchd가 매시간 오래된 캐시, 임시 파일, 로그를 정리하는 macOS CLI입니다. 지우지 않고 자체 휴지통에 72시간 두기 때문에, 항목 하나나 실행 한 번을 통째로 되돌릴 수 있습니다.기본 동작옮김: 설치돼 있지 않거나 실행 중이지 않은 앱의 30일 넘은 캐시, 오래된 임시 파일·크래시 리포트, 7일 넘은 로그, 지운 앱이 남긴 캐시보고만: 지운 앱의 설정·데이터 폴더꺼 둠: Homebrew, 개발 도구 캐시, 브라우저, Docker, 좀비·고아 프로세스안전장치mac-ops restore <path>, mac-ops restore --run <run-id>로 되돌리기열린 파…",
-   "url": "https://news.hada.io/topic?id=38462",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T21:57+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38461",
-   "source": "geeknews",
-   "title": "LLM이 제안한 노트 병합을 버그로 보고 프롬프트를 세 번 고쳤는데, 맞는 제안이었다",
-   "subtitle": "기사를 넣으면 LLM이 개념·인물별 노트를 만들고, 뒤이은 정리 단계에서 LLM이 비슷한 노트를 \"합치자\"고 제안하는 Obsidian 플러그인을 만들다가 겪은 일입니다.같은 기사에서 일부러 나눈 노트를 바로 다음 단계가 합치자고 하자, 두 단계의 기준이 어긋난 버그로 보고 AI 코딩 에이전트와 원인을 찾음노트 만드는 프롬프트를 세 번 고쳐 기사마다 3번씩 실측(LLM 호출 123번): 문제 노트가 15번 중 6 → 3 → 0 → 4번으로 줄었지만, 고칠 때마다 노트가 너무 굵어지거나 너무 잘게 쪼개지는 부작용이 생김\"기존 노트를 못 봐서\"라…",
-   "url": "https://news.hada.io/topic?id=38461",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [
-    "llm"
-   ],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T21:51+09:00"
   },
   {
    "id": "lobsters:https://www.youtube.com/watch?v=AVTuFuE55Pg",
@@ -2455,44 +2548,6 @@
    "publishedAt": "2026-12-06T20:46+09:00"
   },
   {
-   "id": "geeknews:https://news.hada.io/topic?id=38460",
-   "source": "geeknews",
-   "title": "OpenSSH, ML-DSA 87 / ECDSA p384 복합 서명 지원 추가",
-   "subtitle": "OpenSSH에 ML-DSA 87과 ECDSA p384를 결합한 복합 서명 지원이 추가됐으며, 아직 기본으로 활성화되지는 않음draft-ietf-sshm-composite-sigs-01을 기반으로 서명 유형 ssh-mldsa87-p384와 인증서 유형 ssh-mldsa87-p384-cert를 지원함ssh-keygen과 ssh-keyscan에 새 키 유형을 추가하고, 에이전트 키 등록과 클라이언트/서버의 호스트 키 처리에도 연결함새 키 구현 등록과 호스트 키 일괄 생성은 USE_MLDSA와 WITH_OPENSSL 빌드 조건에 따라 포함됨기존 ML-DSA 44 / Ed25519 구현의 복합 서명 메시지 구성 함수를 공용화하고, 입력…",
-   "url": "https://news.hada.io/topic?id=38460",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T20:32+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38459",
-   "source": "geeknews",
-   "title": "Show GN: HTML Review Bridge – AI 코딩 에이전트에게 브라우저 화면 피드백을 바로 넘기는 로컬 메뉴바 앱",
-   "subtitle": "AI 코딩 에이전트로 HTML 프로토타입이나 대시보드, 리포트를 만들다가 원치 않는 문장, 글, UI를 발견하면 어떻게 하나요? 클로드라면 아티팩트의 코멘트로 금세 해결할 수 있지만, 그렇지 않은 경우도 많죠. 특히 브라우저에서 미세한 레이아웃 깨짐을 발견할 때마다 스크린샷을 붙여 넣고 설명을 남기는 게 몹시 번거롭습니다.이 흐름을 줄이려고 macOS / Windows용 오픈소스 메뉴바 유틸리티 HTML Review Bridge를 만들었습니다.핵심 설계 포인트브라우저를 바꾸지 않는 2-Tier 하이브리드 캡처화면 오버레이 모드(기본): 평소 쓰…",
-   "url": "https://news.hada.io/topic?id=38459",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T19:44+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38458",
-   "source": "geeknews",
-   "title": "Claude에게 100달러짜리 드론과 몇 가지 지시를 줘봤다",
-   "subtitle": "Claude와 Ryze Tello 드론을 연결해, 참조 이미지로 주어진 벽의 그림을 찾아 카메라 중앙에 맞추도록 하는 기초적인 개념 증명을 진행함Claude는 직접 명령을 보내지 않고 도구를 호출하며, 하네스(harness) 가 깊이 추정과 충돌 방지 검사를 거쳐 이동 허용 여부를 판단함영상에서 판단까지 6초가 조금 넘게 걸리고 실제 이동까지 합치면 단계당 약 9초가 필요했으며, Claude의 판단 시간 5.6초가 가장 큰 비중을 차지함드론에는 실시간 제어와 크기/무게/전력 제약이 있어, 범용 로보틱스 모델을 활용하더라도 배포 과정에서는 더 …",
-   "url": "https://news.hada.io/topic?id=38458",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [
-    "agents"
-   ],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T19:33+09:00"
-  },
-  {
    "id": "lobsters:https://www.forester-notes.org/K9UX/",
    "source": "lobsters",
    "title": "How we sped up Forester by 10x",
@@ -2503,30 +2558,6 @@
    "topics": [],
    "publisher": "Lobsters",
    "publishedAt": "2026-12-06T19:25+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38457",
-   "source": "geeknews",
-   "title": "Show GN: foldmux - 접으면 pane 하나, 펼치면 tmux 분할 그대로 보이는 폴더블용 tmux 클라이언트",
-   "subtitle": "갤럭시 폴드로 서버 tmux에 붙어 코딩 에이전트를 지켜볼 일이 많은데, 기존 SSH 앱은 접고 펴는 걸 고려하지 않아서 커버 화면에선 글자가 너무 작고 펼치면 배치가 어긋났어요. 그래서 폴드에 맞춘 tmux 클라이언트를 만들었어요.접으면: 보고 있는 pane을 tmux에서 확대해 커버 화면 너비를 다 씁니다. 스와이프로 다음 창.펼치면: tmux 배치 그대로 모든 pane이 실시간으로 보이고, 경계를 끌어 크기를 바꿉니다.tmux control mode로 붙어서 화면 캡처가 아니라 pane마다 진짜 터미널로 그립니다.직접 SSH(비밀번호·키·Tailscale…",
-   "url": "https://news.hada.io/topic?id=38457",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T19:21+09:00"
-  },
-  {
-   "id": "geeknews:https://news.hada.io/topic?id=38456",
-   "source": "geeknews",
-   "title": "Show GN: Git Graph Plus - VS Code 안에서 쓰는 Git GUI",
-   "subtitle": "VS Code에서 Git 기록을 볼 때 많이 쓰던 Git Graph 확장은 2021년 이후 업데이트가 멈춰 있습니다. 커밋·푸시 이상의 Git 작업을 하려면 결국 별도 Git 클라이언트를 열어야 해서, 그래프 보기에 실제 Git 작업까지 할 수 있는 Git GUI를 VS Code 안에 만들었습니다.주요 기능브랜치·태그·stash 배지가 표시되는 커밋 그래프, 검색, 복잡한 merge 기록을 접어 주는 Simplify 보기대형 저장소 대응: 처음 열 때만 시간이 조금 걸리고, 그동안 Git의 commit-graph 인덱스를 백그라운드에서 만들어 둡니다. 이후에는 기록이 긴 저장소도…",
-   "url": "https://news.hada.io/topic?id=38456",
-   "value": null,
-   "metric": "GeekNews",
-   "topics": [],
-   "publisher": "GeekNews",
-   "publishedAt": "2026-12-06T18:52+09:00"
   },
   {
    "id": "lobsters:https://www.usenix.org/legacy/publications/library/proceedings/nsdi05/tech/full_papers/shieh/shieh_html/index.html",
@@ -2569,8 +2600,8 @@
   {
    "id": "announcements:https://simonwillison.net/2026/Dec/5/datasette-agent/",
    "source": "announcements",
-   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
-   "subtitle": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) A video introduction to Datasette Agent, the AI assistant for Datasette that can help analyze and explore data held in a SQLite database. This demo also shows Datasette Agent's integration with Datasette Charts, including asking the agent to add annotations to a chart to explain a gap in the visualized data. I …",
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+   "subtitle": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5) A video introduction to Datasette Agent, the AI assistant for Datasette that can help analyze and explore data held in a SQLite database. This demo also shows Datasette Agent's integration with Datasette Charts, including asking the agent to add annotations to a chart to explain a gap in the visualized data. I …",
    "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
    "value": null,
    "metric": "Simon Willison",
@@ -2682,30 +2713,6 @@
    ],
    "publisher": "Lobsters",
    "publishedAt": "2026-12-06T02:50+09:00"
-  },
-  {
-   "id": "lobsters:https://marewolf.me/posts/draupnir/26/realise-software-for-social-need.html",
-   "source": "lobsters",
-   "title": "Capitulation Address: Realise Software for Social Need",
-   "subtitle": "Comments",
-   "url": "https://marewolf.me/posts/draupnir/26/realise-software-for-social-need.html",
-   "value": null,
-   "metric": "Lobsters",
-   "topics": [],
-   "publisher": "Lobsters",
-   "publishedAt": "2026-12-06T02:09+09:00"
-  },
-  {
-   "id": "lobsters:https://blog.darlinghq.org/2026/12/03/steam-webkit-and-the-road-to-mac-os-9",
-   "source": "lobsters",
-   "title": "Steam, WebKit and the Road to Mac OS 9",
-   "subtitle": "Comments",
-   "url": "https://blog.darlinghq.org/2026/12/03/steam-webkit-and-the-road-to-mac-os-9",
-   "value": null,
-   "metric": "Lobsters",
-   "topics": [],
-   "publisher": "Lobsters",
-   "publishedAt": "2026-12-06T00:55+09:00"
   }
  ]
 }
