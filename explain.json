@@ -3614,7 +3614,63 @@
    "url": "https://news.hada.io/topic?id=38448",
    "generatedAt": "2026-12-06T17:30+09:00",
    "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38455": {
+   "name": "MAI Transcribe 2.5",
+   "oneLine": "회의나 통화 녹음에서 화자를 구분해 텍스트로 옮기는 음성 모델",
+   "what": "회의나 통화 녹음에서 누가 무슨 말을 했는지 구분해 텍스트로 변환하는 Microsoft의 음성 모델이에요. 전문 용어나 잡음이 있는 환경, 여러 사람이 참여하는 회의를 대상으로 설계되었어요.",
+   "whyGood": "키워드 바이어싱 기능을 통해 제품명이나 의약품명 같은 용어를 최대 1만 개까지 인식에 반영할 수 있어요. 또한 화자 분리 성능이 개선되어 회의 요약이나 상담 기록 작업에 유리해요.",
+   "whyHot": "사용자 중에는 성능과 가격 모두 인상적이라 앞으로 확실히 사용할 예정이라는 반응이 있어요. 다만 OpenRouter를 통해 이용할 경우 요청 한도에 걸리는 점이 답답하다는 의견도 있어요.",
+   "useCases": [
+    "회의 종료 즉시 회의록 작성",
+    "통화 직후 콜센터 분석",
+    "동영상 및 팟캐스트 자막 생성"
+   ],
+   "vsBefore": "이전 모델 대비 단어 오류율(WER)이 상대적으로 23% 줄어들었다고 해요. 만든 쪽은 Scribe v3보다 7.5배, GPT-Transcribe보다 8.7배, Gemini 3.5 Transcribe보다 3.7배 빠르다고 주장해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38455",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38455",
+   "generatedAt": "2026-12-06T20:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38452": {
+   "name": "CVE-2008-0166 취약 DKIM 키",
+   "oneLine": "20년 전 OpenSSL 결함으로 생성된 취약한 DKIM 키로 인한 메일 위조 위험",
+   "what": "발신 이메일의 정당성을 증명하는 DKIM 서명에 사용되는 키 중, 과거 Debian/Ubuntu의 난수 생성 결함으로 인해 생성 가능한 조합이 매우 적은 취약한 키를 말해요. 이 키를 사용하면 누구나 해당 도메인의 유효한 서명이 붙은 메일을 위조할 수 있어요.",
+   "whyGood": null,
+   "whyHot": "2024년에도 이 문제가 지적되었으나, DKIM 키 교체가 의무가 아니라서 여전히 취약한 키를 사용하는 도메인이 발견되고 있기 때문이에요.",
+   "useCases": [
+    "이메일 발신 도메인의 보안성 점검",
+    "badkeys를 이용한 DKIM 키 취약성 검사"
+   ],
+   "vsBefore": "과거 OpenSSL 결함이 있던 시기에 생성된 키는 아키텍처와 키 유형별로 생성 가능한 키가 32,768개에 불과해 공격자가 모든 키를 시도할 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38452",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38452",
+   "generatedAt": "2026-12-06T20:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38451": {
+   "name": "anyformat",
+   "oneLine": "Rust 기반의 Node.js/Python용 웹 파일 포맷 처리 라이브러리",
+   "what": "이미지, 오디오, 폰트, PDF 등 웹에서 쓰이는 다양한 파일 포맷을 네이티브 속도로 처리해요. Node.js와 Python 환경을 지원하며, 시스템 의존성 없이 패키지 설치만으로 바로 사용할 수 있어요.",
+   "whyGood": "시스템 라이브러리나 C 컴파일러를 맞출 필요 없이 미리 빌드된 바이너리를 사용해요. 만든 쪽은 이미지 디코딩 등을 Rust 코드로 직접 수행해 libpng나 Pillow 같은 외부 라이브러리 없이도 동작한다고 해요.",
+   "whyHot": "GeekNews에 올라온 이후 1P의 반응이 있어요.",
+   "useCases": [
+    "이미지 디코드, 인코드, 리사이즈, 크롭",
+    "오디오 파일의 길이, 샘플레이트, 태그 읽기",
+    "파일의 포맷, MIME 타입, 확장자 감지"
+   ],
+   "vsBefore": "만든 쪽은 기존 라이브러리 대비 이미지 비교나 디코드 속도가 훨씬 빠르다고 해요. 또한 시스템 의존성 없이 패키지만 설치하면 바로 동작하는 점이 다르다고 해요.",
+   "tryIt": "npm install 또는 pip install",
+   "id": "geeknews:https://news.hada.io/topic?id=38451",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38451",
+   "generatedAt": "2026-12-06T20:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-06T17:30+09:00"
+ "updatedAt": "2026-12-06T20:30+09:00"
 }
