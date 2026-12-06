@@ -3325,7 +3325,44 @@
    "url": "https://news.hada.io/topic?id=38425",
    "generatedAt": "2026-12-06T07:31+09:00",
    "basis": []
+  },
+  "hackernews:50772977": {
+   "name": "OpenSSH 키 타입 변경",
+   "oneLine": "OpenSSH의 기본 생성 키 타입이 ECDSA NISTP384로 변경돼요.",
+   "what": "ssh-keygen 시 생성되는 기본 키 타입을 ed25519에서 ecdsa로 바꾼 업데이트예요. ECDSA의 기본 비트 수도 256에서 384로 상향되었어요.",
+   "whyGood": "기본 키의 비트 수가 384로 늘어났어요.",
+   "whyHot": "Hacker News 518점, 댓글 263개를 기록했어요. 기존 Ed25519를 아쉬워하거나 RSA 4096을 언급하는 등 다양한 의견이 있어요.",
+   "useCases": [
+    "ssh-keygen을 이용한 SSH 키 생성"
+   ],
+   "vsBefore": "기존에는 ed25519가 기본이었지만, 이제는 ecdsa(NISTP384)가 기본이 돼요.",
+   "tryIt": null,
+   "id": "hackernews:50772977",
+   "source": "hackernews",
+   "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+   "generatedAt": "2026-12-06T09:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38435": {
+   "name": "ESLint 유지보수 전략",
+   "oneLine": "ESLint를 Rust로 재작성하지 않고 JavaScript를 최적화하는 이유",
+   "what": "ESLint 유지관리자가 도구를 Rust로 전면 재작성하는 대신 기존 JavaScript 코드의 성능을 개선하기로 결정한 내용이에요. V8 최적화 해제나 가비지 컬렉션 같은 병목 지점을 줄이는 데 집중해요.",
+   "whyGood": "기존 JavaScript 기반의 확장 생태계와 플러그인을 그대로 유지할 수 있고, 기여자들이 익숙한 언어로 참여하기 쉬워요.",
+   "whyHot": "댓글에서는 Oxlint나 Biome 같은 Rust 기반 도구들이 훨씬 빠르다는 점을 들어, 속도 개선이 핵심이라고 주장하며 비판적인 반응을 보여요.",
+   "useCases": [
+    "JavaScript/TypeScript 프로젝트의 코드 정적 분석",
+    "기존 ESLint 플러그인 및 규칙 생태계 활용"
+   ],
+   "vsBefore": "만든 쪽은 전면 재작성보다 JavaScript 최적화가 현실적이며, 새 AST 순회 방식으로 실행 시간을 9~10% 줄였다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38435",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38435",
+   "generatedAt": "2026-12-06T09:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-06T07:31+09:00"
+ "updatedAt": "2026-12-06T09:30+09:00"
 }
