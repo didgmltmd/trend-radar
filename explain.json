@@ -4045,7 +4045,85 @@
    "url": "https://news.hada.io/topic?id=38472",
    "generatedAt": "2026-12-07T03:30+09:00",
    "basis": []
+  },
+  "hackernews:50787332": {
+   "name": "Nvidia 칩 수출 조사 개입 의혹",
+   "oneLine": "Nvidia 칩의 중국 수출 조사를 상무부 고위직이 방해했다는 의혹",
+   "what": "상무부 조사관들이 Nvidia 칩의 중국 수출 관련 조사를 진행했으나, Lutnick 상무장관과 고위 관리들이 이를 방해했다는 내용이에요. 이로 인해 조사관들이 FBI에 사건을 넘기는 이례적인 조치를 취하기도 했어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 점수 110점, 댓글 38개를 기록했어요. 댓글에서는 정부가 compromised(침해)되었다거나, 정치적 이해관계가 얽혀 있다고 언급해요.",
+   "useCases": [
+    "미국 정부의 대중국 기술 수출 통제 조사",
+    "Nvidia 칩의 불법 밀수 여부 확인"
+   ],
+   "vsBefore": "조사관들은 법을 최대한 집행하려 했으나, 상무부 내부에서 사례들이 종결되거나 방해받았다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50787332",
+   "source": "hackernews",
+   "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+   "generatedAt": "2026-12-07T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50785466": {
+   "name": "Mid-conversation system instructions",
+   "oneLine": "대화 도중 캐시를 유지하며 시스템 지침과 도구를 변경하는 기능",
+   "what": "Gemini API의 Interactions API를 통해 대화 중간에 새로운 규칙이나 도구를 추가할 수 있어요. 기존 대화의 프롬프트 캐시를 깨뜨리지 않고도 에이전트의 권한이나 도구 목록을 실시간으로 조정할 수 있는 기능이에요.",
+   "whyGood": "대화 전체를 다시 읽을 필요가 없어 비용과 지연 시간을 줄일 수 있고, 시스템 지침이 사용자 메시지보다 더 높은 권한을 가져요.",
+   "whyHot": "Hacker News에서 69점을 받았으며, 캐시 무효화 비용을 고민하던 사용자들에게 흥미로운 기능이라는 반응이 있어요. 다만 Claude API에서는 이미 가능했던 기능이라는 의견과 광고 목적으로 악용될 수 있다는 우려도 있어요.",
+   "useCases": [
+    "대화 중 발생하는 세션별 제약 조건 적용",
+    "대화 흐름에 따른 동적 권한 및 모드 전환",
+    "운영 상황에 따른 실시간 도구 사용 제어",
+    "대규모 도구 목록을 필요할 때마다 추가"
+   ],
+   "vsBefore": "이전에는 지침을 바꾸려면 캐시가 무효화되어 전체 대화를 다시 처리해야 했거나, 사용자 메시지에 지침을 넣어 권한이 약해지는 문제가 있었어요.",
+   "tryIt": "from google import genai\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})",
+   "id": "hackernews:50785466",
+   "source": "hackernews",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "generatedAt": "2026-12-07T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38487": {
+   "name": "Rust 전용 자체 엔진",
+   "oneLine": "게임 Rust를 위해 Facepunch가 개발 중인 전용 엔진",
+   "what": "범용 엔진이 아닌 Rust만을 위해 새로 개발한 엔진이에요. .NET 11과 NativeAOT를 사용하며, 렌더러는 Vulkan 기반의 GPU 주도 방식으로 설계되었어요.",
+   "whyGood": "서버 테스트에서 기존 대비 약 10배의 성능 향상을 확인했다고 해요. 네트워크 처리량을 높여 플레이어 수용 한계를 약 2배 늘리고, 하드코딩된 1,024명 제한도 제거했어요.",
+   "whyHot": "서버 성능이 10배 빨라졌다는 점과 Vulkan만 지원하며 셰이더를 전면 재작성했다는 기술적 변화 때문이에요.",
+   "useCases": [
+    "Rust 게임 서버 운영",
+    "대규모 인원 수용이 필요한 게임 환경"
+   ],
+   "vsBefore": "기존 Unity 엔진 기반에서 벗어나 Rust 고유의 문제 해결에 집중했어요. NPC 경로 추적 로직은 합성 벤치마크에서 약 5배 빨라졌다고 해요.",
+   "tryIt": "Steam의 new-engine 브랜치에서 서버 빌드 이용 가능",
+   "id": "geeknews:https://news.hada.io/topic?id=38487",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38487",
+   "generatedAt": "2026-12-07T07:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38483": {
+   "name": "Idiolect",
+   "oneLine": "맥에서 바로 쓰는 개인화 로컬 음성 입력기",
+   "what": "Apple Silicon 맥에서 Option 키를 눌러 말하면 커서에 바로 입력되는 도구예요. 클라우드 전송 없이 로컬에서 작동하며, 한국어와 영어 혼용 환경에 맞춰 추임새를 제거하거나 자가 정정을 반영해요.",
+   "whyGood": "앱별 전문 용어를 자동으로 학습하는 개인화 사전 기능이 있어요. 블루투스 헤드폰 사용 시에도 음질 저하를 방지하는 디테일을 갖췄다고 해요.",
+   "whyHot": "null",
+   "useCases": [
+    "한국어와 영어를 섞어 쓰는 개발/업무 환경",
+    "개인화된 전문 용어 입력"
+   ],
+   "vsBefore": "클라우드 전송이나 구독료가 필요 없고, 블루투스 헤드폰 연결 시에도 음질 저하를 방지해요.",
+   "tryIt": "brew tap CREE1116/idiolect https://github.com/CREE1116/idiolect && brew install --cask idiolect",
+   "id": "geeknews:https://news.hada.io/topic?id=38483",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38483",
+   "generatedAt": "2026-12-07T07:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-07T03:30+09:00"
+ "updatedAt": "2026-12-07T07:30+09:00"
 }
