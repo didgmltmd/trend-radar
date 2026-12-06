@@ -3595,7 +3595,26 @@
    "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
    "generatedAt": "2026-12-06T16:30+09:00",
    "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38448": {
+   "name": "에이전트 원본 로그 검색 방식",
+   "oneLine": "미리 압축하지 않고 원본 로그를 직접 검색하는 에이전트 메모리 전략",
+   "what": "에이전트가 경험을 미리 요약하거나 압축하지 않고, 원본 이벤트 로그를 SQL과 FTS5로 직접 탐색하는 방식이에요. 미래 질문을 예측해 정보를 미리 압축하면 필요한 정보를 잃을 수 있기 때문에, 실제 질문이 들어올 때까지 압축을 미루고 필요한 정보를 직접 찾도록 설계해요.",
+   "whyGood": "만든 쪽은 정보를 미리 압축할 때 발생하는 정보 손실을 방지할 수 있고, 모델의 역량이 높을수록 검색 성능이 더 좋아진다고 해요.",
+   "whyHot": "DolphinBench 실험에서 Graphon이나 Mem0보다 높은 정확도와 낮은 비용을 기록했다는 결과 때문이에요. 댓글에서는 Claude의 자동 메모리가 잡음을 만든다며, 필요할 때 직접 검색하는 방식에 공감하는 반응이 있어요.",
+   "useCases": [
+    "세션 간 문맥 유지",
+    "과거 경험의 규칙을 새 상황에 적용",
+    "대화 이력에서 정보 찾기"
+   ],
+   "vsBefore": "사전 압축 방식은 미래 질문에 필요한 정보를 잃을 수 있지만, 이 방식은 질의 시점까지 압축을 미뤄 정보를 보존해요. Mem0와 비교했을 때 DolphinBench 기준 정확도는 더 높고 비용은 훨씬 낮았다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38448",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38448",
+   "generatedAt": "2026-12-06T17:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-06T16:30+09:00"
+ "updatedAt": "2026-12-06T17:30+09:00"
 }
