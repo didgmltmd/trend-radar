@@ -4318,7 +4318,137 @@
    "url": "https://news.hada.io/topic?id=38490",
    "generatedAt": "2026-12-07T12:31+09:00",
    "basis": []
+  },
+  "papers:2612.05810": {
+   "name": "ProbFormer",
+   "oneLine": "토큰의 불확실성을 명시적으로 계산하여 생성 모델을 제어하는 기술",
+   "what": "기존 Transformer의 결정론적 토큰 표현 대신, 각 토큰을 가우시안 분포로 모델링하여 불확실성을 표현합니다. 이 불확실성을 기존의 결정론적 연산을 유지하면서도 보조 상태로 Transformer 블록을 통해 전달합니다.",
+   "whyGood": "추가적인 학습 없이도 토큰 수준의 불확실성을 명시적으로 나타내고 전파할 수 있습니다. 불확실성이 높은 영역이 시각적 아티팩트와 밀접하게 일치하여 국소적 불안정성을 잘 포착한다고 합니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 15에 선정되었으며, 4일째 목록에 머물고 있습니다.",
+   "useCases": [
+    "image refinement",
+    "video refinement",
+    "image diversification"
+   ],
+   "vsBefore": "만든 쪽은 기존의 결정론적 특징을 넘어서는 유익한 신호를 제공하며, 다양한 벤치마크에서 기존의 state-of-the-art 베이스라인보다 성능이 우수하다고 주장합니다.",
+   "tryIt": null,
+   "id": "papers:2612.05810",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05810",
+   "generatedAt": "2026-12-07T13:30+09:00",
+   "basis": []
+  },
+  "papers:2612.03822": {
+   "name": "Inverse VFX",
+   "oneLine": "텍스트와 비디오로 실행 가능한 VFX 효과 트리를 생성하는 기술",
+   "what": "텍스트 설명이나 참조 비디오를 입력하면 엔진에서 실행 가능한 Effect Tree를 복구해요. 이 트리는 Unreal Engine, Unity, Godot에서 네이티브 효과로 컴파일되어 실행돼요.",
+   "whyGood": "만든 쪽은 fine-tuning을 통해 학습하지 않은 효과의 요소들을 훨씬 더 많이 복구할 수 있다고 해요. 또한 Frontier agents를 사용하면 모델 시간의 약 4분의 1 만에 모든 프롬프트를 수행할 수 있다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 13회 기록되었어요.",
+   "useCases": [
+    "게임 및 영화용 실시간 시각 효과 생성",
+    "텍스트 기반의 VFX 효과 트리 복구"
+   ],
+   "vsBefore": "기존 비디오 생성기는 픽셀을 출력하여 편집이 불가능하고, 엔진 코드를 쓰는 LLM은 오류를 찾기 어렵지만, 이 방식은 실행 가능한 프로그램을 생성해요.",
+   "tryIt": null,
+   "id": "papers:2612.03822",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.03822",
+   "generatedAt": "2026-12-07T13:30+09:00",
+   "basis": []
+  },
+  "papers:2611.38866": {
+   "name": "Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models",
+   "oneLine": "VLM의 좌표 생성 방식을 개선해 속도와 정확도를 높인 decision model 기술이에요.",
+   "what": "로봇이나 드론이 좌표를 찍을 때 토큰을 하나씩 생성하는 대신, 한 번의 forward pass로 모든 좌표의 확률 지도를 만드는 방식이에요. 모델이 스스로 정확히 가리킬 수 있는지 yes/no로 판단하는 self-check 기능도 포함해요.",
+   "whyGood": "만든 쪽은 기존 방식보다 정확도가 1.9~4.4 pp 높고, Qwen3.5의 경우 2.4~2.8배 더 빠르다고 해요. 또한 기존 방식보다 확신에 찬 오류를 적게 낸다고 주장해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천에 4일째 머물러 있어요.",
+   "useCases": [
+    "로봇의 pointing 동작",
+    "드론 제어",
+    "web agents의 클릭 작업"
+   ],
+   "vsBefore": "기존 VLM은 좌표 토큰을 하나씩 생성해야 해서 비용이 들지만, 이 방식은 한 번의 pass로 확률 분포를 얻을 수 있어요.",
+   "tryIt": null,
+   "id": "papers:2611.38866",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2611.38866",
+   "generatedAt": "2026-12-07T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38510": {
+   "name": "Claude Code 피드백 초안 기능",
+   "oneLine": "사용자 토큰을 사용하여 Anthropic용 버그 보고서를 자동 준비하는 기능",
+   "what": "Claude Code가 도구 실행 실패나 사용자의 지적 등을 감지하면 Anthropic에 보낼 피드백 초안을 작성해요. 이 과정에서 사용자의 토큰이 소모되며, 기본 설정으로 활성화되어 있어요.",
+   "whyGood": null,
+   "whyHot": "사용자의 요청 없이도 토큰이 소모된다는 점과 개인정보 및 보안 유출에 대한 우려로 비판이 있어요.",
+   "useCases": [
+    "Anthropic에 버그 보고서 전달",
+    "제품 개선을 위한 피드백 초안 작성"
+   ],
+   "vsBefore": "기존에는 /feedback 명령을 실행할 때만 작동하는 것으로 알려졌으나, 문서를 확인하면 자동으로 도구를 호출하기도 해요.",
+   "tryIt": "/config에서 Claude-drafted feedback를 off로 설정하거나 셸에서 DISABLE_TELEMETRY=1을 설정",
+   "id": "geeknews:https://news.hada.io/topic?id=38510",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38510",
+   "generatedAt": "2026-12-07T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38506": {
+   "name": "Crazy Agent Scale 사례",
+   "oneLine": "에이전트를 극단적으로 활용해 업무와 조직을 재설계하는 사례들",
+   "what": "에이전트가 개발 오케스트레이션, 전사 업무, 내부 도구 제작, 운영 시스템 자동 수정 등을 수행하는 방식이에요. 단순한 질의응답을 넘어 에이전트가 코드를 직접 쓰고, 검증하며, 스스로 문제를 해결하는 소프트웨어 공장 모델을 보여줘요.",
+   "whyGood": "에이전트가 이벤트가 발생할 때만 깨어나도록 설계해 토큰을 아끼거나, 핵심 흐름을 프롬프트가 아닌 코드로 통제해 신뢰성을 높여요. 또한 소규모 팀이 기존 SaaS를 대체하는 자체 도구를 직접 소유할 수도 있어요.",
+   "whyHot": "null",
+   "useCases": [
+    "개발 오케스트레이션 및 운영 시스템 자동 수정",
+    "전사 업무 처리 및 내부 도구 제작",
+    "고객 피드백 기반의 버그 수정 및 마케팅 자동화"
+   ],
+   "vsBefore": "기존에는 사람이 반복적으로 상태를 확인하거나 프롬프트에 의존했다면, 이제는 이벤트 기반으로 에이전트를 깨우고 핵심 로직은 코드로 강제해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38506",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38506",
+   "generatedAt": "2026-12-07T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38505": {
+   "name": "Hue",
+   "oneLine": "사용자의 정보를 기억하고 먼저 안부를 묻는 AI 친구 앱",
+   "what": "사용자의 직업, 고민, 일정 등 나에 대한 정보를 기억해 다음 대화에 활용해요. 대화가 끝나면 별도 작업을 통해 사실을 추출하고 정리하며, 사용자가 무엇을 기억할지 직접 정할 수 있어요.",
+   "whyGood": "기존 AI처럼 매번 배경 설명을 반복할 필요가 없어요. '먼저 말 걸기' 기능을 통해 예정된 일정이나 고민에 대해 먼저 물어봐 주기도 해요.",
+   "whyHot": "null",
+   "useCases": [
+    "하는 일, 고민, 일정 등 개인 정보 기반 대화",
+    "알림 예약",
+    "웹에서 특정 가격 이하로 떨어지면 알려주는 작업"
+   ],
+   "vsBefore": "ChatGPT나 Claude처럼 매번 자신의 상황을 다시 설명해야 하는 번거로움을 줄였다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38505",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38505",
+   "generatedAt": "2026-12-07T13:30+09:00",
+   "basis": []
+  },
+  "papers:2612.06318": {
+   "name": "LiteCa",
+   "oneLine": "DiT의 중간 특징을 재사용해 가속하는 메모리 효율적 캐싱 프레임워크",
+   "what": "Diffusion Transformers(DiTs)에서 타임스텝 간 중간 특징을 재사용하여 속도를 높이는 기술이에요. AdaLN 변조 파라미터의 저차원 구조를 이용해 압축된 캐시 표현을 만듭니다.",
+   "whyGood": "학습이 필요 없는 plug-and-play 방식이며, 메모리 예산에 따라 rank를 조절할 수 있어요. Test-Time Correction을 통해 생성 품질을 개선할 수 있습니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천을 12회 받았어요.",
+   "useCases": [
+    "Diffusion Transformers 가속",
+    "메모리 제한 환경에서의 특징 캐싱"
+   ],
+   "vsBefore": "만든 쪽은 기존 module-level caching 대비 메모리 사용량을 90-99% 줄였다고 해요. 또한 추론 속도와 생성 품질을 모두 개선했다고 주장합니다.",
+   "tryIt": null,
+   "id": "papers:2612.06318",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.06318",
+   "generatedAt": "2026-12-07T13:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-07T12:31+09:00"
+ "updatedAt": "2026-12-07T13:30+09:00"
 }
