@@ -44,7 +44,7 @@
  "watch": [
   {
    "name": "basalt v0.7.0 (12월 5일)·v0.7.1 (12월 6일)",
-   "text": "NVIDIA Blackwell(compute capability 12.0) 카드 전용 로컬 추론 엔진이 Qwen4-35B-A3B를 지원하기 시작했다. Windows x64 압축 파일이 있고, OpenAI·Anthropic 호환 API를 낸다. 16 GB 카드에서는 전문가 층(MoE expert)을 RAM에 두고 돌린다. 작성자가 RTX 5090에서 잰 값으로, 요청 하나일 때 대화 531 tok/s다. RTX 50 계열이 있을 때만 의미가 있고, 이 PC의 그래픽 카드로 되는지는 미확인이다. MIT, 오늘 +304.",
+   "text": "NVIDIA Blackwell(compute capability 12.0) 카드 전용 로컬 추론 엔진이 Qwen4-35B-A3B를 지원하기 시작했다. Windows x64 압축 파일이 있고, OpenAI·Anthropic 호환 API를 낸다. 16 GB 카드에서는 전문가 층(MoE expert)을 RAM에 두고 돌린다. 작성자가 RTX 5090에서 잰 값으로, 요청 하나일 때 대화 531 tok/s다. MIT, 오늘 +304.",
    "links": [
     "https://github.com/jesdga95/basalt/releases/tag/v0.7.0"
    ]
@@ -65,14 +65,14 @@
   },
   {
    "name": "The bitter lesson for agent memory (12월 2일, 이번 주말 HN 553점)",
-   "text": "따로 만든 메모리 시스템보다, 고치지 않는 이벤트 기록에 SQL과 SQLite FTS5 검색만 주는 쪽이 같거나 낫다는 주장이다. DolphinBench에서 원본 기록 방식은 85.7%·$4.73, Mem0는 70.7%·$96.21였다고 한다. 하지만 글쓴이 회사가 잰 값이고, 글 끝은 제품 홍보다. 보관함·메모리 구조를 정할 때 비교할 관점이다.",
+   "text": "따로 만든 메모리 시스템보다, 고치지 않는 이벤트 기록에 SQL과 SQLite FTS5 검색만 주는 쪽이 같거나 낫다는 주장이다. DolphinBench에서 원본 기록 방식은 85.7%·$4.73, Mem0는 70.7%·$96.21였다고 한다. 하지만 글쓴이 회사가 잰 값이고, 글 끝은 제품 홍보다.",
    "links": [
     "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
    ]
   },
   {
    "name": "icm-architect",
-   "text": "과정이나 문제를 설명하면, 폴더 구조로 에이전트 작업 공간을 짜 주는 스킬이다(폴더 구조 = 에이전트 구조라는 ICM 방식). 기존 폴더·저장소·보관함 정리도 맡긴다. Claude Code에서는 ~/.claude/skills/icm-architect/에 넣으면 된다. 저장소는 7월에 만들어졌고 마지막 푸시는 10월이라 새 기능은 아니지만, 오늘 트렌딩에서 늘어난 스타가 가장 많다(+2,723). 보관함·스킬 폴더 설계와 비교해 볼 만하다. MIT.",
+   "text": "과정이나 문제를 설명하면, 폴더 구조로 에이전트 작업 공간을 짜 주는 스킬이다(폴더 구조 = 에이전트 구조라는 ICM 방식). Claude Code에서는 ~/.claude/skills/icm-architect/에 넣으면 된다. 저장소는 7월에 만들어졌고 마지막 푸시는 10월이라 새 기능은 아니지만, 오늘 트렌딩에서 늘어난 스타가 가장 많다(+2,723). MIT.",
    "links": [
     "https://github.com/RinDig/icm-architect"
    ]
@@ -190,7 +190,7 @@
   "Meta AI 블로그: 열렸지만 최신 글이 7월 27일이었다. 페이지가 덜 받아졌는지, 새 글이 없는지는 구분하지 못했다.",
   "Anthropic 뉴스: 맨 위에 제목 없는 \"December 6, 2026 / Announcements\" 칸만 보여 내용을 확인하지 못했다. 그 밖의 새 글은 이미 다룬 12월 4일 연구 글과 12월 5일 공동 성명뿐이다.",
   "열렸지만 관련된 새 글이 없던 곳: OpenAI 뉴스(공동 성명 말고 최신 글은 12월 3일), Mistral 뉴스(최신 12월 3일), Google Developers 블로그(최신 12월 3일. Antigravity Eclipse 지원, 에이전트 토큰 오용 탐지).",
-  "Hugging Face: Daily Papers는 /papers와 날짜별 주소가 모두 \"Dec 4\" 목록을 돌려줘서, 12월 5~6일 목록이 따로 있는지 확인하지 못했다. 위쪽 논문은 GUI 위치 찾기·3D 방탈출 벤치 등이고, 주인 작업과 바로 닿는 것이 없어 넣지 않았다. Spaces 트렌딩은 이미지·영상 데모가 대부분이었다.",
+  "Hugging Face: Daily Papers는 /papers와 날짜별 주소가 모두 \"Dec 4\" 목록을 돌려줘서, 12월 5~6일 목록이 따로 있는지 확인하지 못했다. Spaces 트렌딩은 이미지·영상 데모가 대부분이었다.",
   "지난 7일 브리핑: 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06 네 개와 겹치는지 대조했다."
  ],
  "version": 1,
