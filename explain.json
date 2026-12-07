@@ -4885,7 +4885,187 @@
    "url": "https://www.producthunt.com/products/centaur-video",
    "generatedAt": "2026-12-07T21:30+09:00",
    "basis": []
+  },
+  "hackernews:50790743": {
+   "name": "Pelican Ride",
+   "oneLine": "단일 <pre> 태그 안에서 구동되는 3D ASCII 애니메이션",
+   "what": "자전거를 타는 3D ASCII 펠리컨을 보여주는 ASCII machine이에요. 48KB 크기의 HTML 파일 하나에 SDF raymarching 기술을 사용하여 <pre> 태그 안에 직접 렌더링해요.",
+   "whyGood": "별도의 canvas나 큰 JS 번들 없이 단일 파일로 작동하며, ASCII 문자로 깊이감이 느껴지는 렌더링을 구현했어요.",
+   "whyHot": "Hacker News에서 608점을 받았고 댓글이 136개 달렸어요. 사용자들이 인터랙티브한 요소와 미학적인 렌더링 방식에 반응하고 있어요.",
+   "useCases": [
+    "ASCII 기반의 3D 렌더링 구현"
+   ],
+   "vsBefore": "별도의 canvas fallback이나 거대한 JS bundle을 사용하는 대신, 48KB HTML 파일 하나로 구현했다는 점이 특징이에요.",
+   "tryIt": null,
+   "id": "hackernews:50790743",
+   "source": "hackernews",
+   "url": "https://chetaslua.github.io/pelican-ride/",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50785014": {
+   "name": "Zürich Cryptogram Cracking",
+   "oneLine": "취리히 사무소 창문의 암호문을 분석하고 해독하는 과정",
+   "what": "Google Street View에서 발견한 기호들을 분석하여 원래의 텍ext를 찾아내는 프로젝트예요. 기호를 특정 규칙에 따라 코드로 변환한 뒤, 알고리즘을 사용해 해독을 시도해요.",
+   "whyGood": "기호를 코드로 변환하는 체계적인 방식과 직접 해볼 수 있는 인터랙티브 도구를 제공해요.",
+   "whyHot": "Hacker News에서 585점을 받았어요. 댓글에서는 기술적인 글쓰기와 인터랙티브한 요소에 대한 호평이 있는 반면, AI를 활용한 해독 방식에 대해 아쉬움을 표하는 의견도 있어요.",
+   "useCases": [
+    "치환 암호(substitution cipher) 분석",
+    "기호 전사(transcription) 및 패턴 분석",
+    "Simulated annealing 알고리즘 실습"
+   ],
+   "vsBefore": "수동으로 해독하는 대신, quadgram scoring을 결합한 simulated annealing 알고리즘을 사용하여 계산적으로 해독을 진행해요.",
+   "tryIt": null,
+   "id": "hackernews:50785014",
+   "source": "hackernews",
+   "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50716851": {
+   "name": "Coconut Water Review Database",
+   "oneLine": "비살균 코코넛 워터의 맛과 브랜드를 기록한 리뷰 데이터베이스",
+   "what": "비살균(unpasteurized) 코코넛 워터의 맛과 브랜드 순위를 정리한 웹사이트예요. 작성자가 직접 리뷰한 30개 브랜드, 40개 이상의 제품 데이터를 공개하고 있어요.",
+   "whyGood": "비살균 제품은 산화로 인해 분홍색을 띠며, 일반 살균 제품보다 영양가가 높고 풍미가 다양하다고 해요.",
+   "whyHot": "Hacker News 515점, 댓글 324개를 기록했어요. 비살균 제품이 훨씬 맛있다는 의견과 함께 가격이 너무 비싸다는 반응이 있어요.",
+   "useCases": [
+    "비살균 코코넛 워터 브랜드 비교",
+    "코코넛 워터 맛의 차이 확인"
+   ],
+   "vsBefore": "작성자는 살균된 일반 코코넛 워터보다 비살균 제품이 맛과 풍미 면에서 훨씬 낫다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50716851",
+   "source": "hackernews",
+   "url": "https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50753954": {
+   "name": "Hardware Design Rules",
+   "oneLine": "실패 없는 하드웨어 제작을 위한 21가지 설계 규칙",
+   "what": "회로도, PCB 레이아웃, 전원, 펌웨어, 외관 설계 시 범하기 쉬운 실수와 해결책을 다룹니다. 인증 실패, 제품 반품, 배터리 화재 등을 방지하기 위한 가이드를 제공합니다.",
+   "whyGood": "설계 단계에서 놓치기 쉬운 세부 사항을 짚어주며, 각 규칙마다 대신 해야 할 구체적인 방법을 알려줍니다.",
+   "whyHot": "Hacker News 412점, 댓글 117개를 기록했습니다. 첫 하드웨어 제품을 출시하려는 사람들에게 유용하다는 반응과 함께, 일부 규칙이 너무 엄격하거나 소비자 권리를 침해한다는 비판도 있습니다.",
+   "useCases": [
+    "회로도 및 PCB 레이아웃 설계",
+    "배터리 기반 제품의 전력 관리",
+    "펌웨어 안정성 확보",
+    "양산용 테스트 포인트 설계"
+   ],
+   "vsBefore": "단순한 프로토타입 단계를 넘어 인증을 통과하고 양산 가능한 수준의 제품을 만들 때 필요한 지침을 제공합니다.",
+   "tryIt": null,
+   "id": "hackernews:50753954",
+   "source": "hackernews",
+   "url": "https://predictabledesigns.com/hardware-design-rules-never-break/",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "github:BitterSecurity/Decepticon": {
+   "name": "Decepticon",
+   "oneLine": "실제 공격 체인을 수행하는 자율형 Red Team 에이전트예요.",
+   "what": "단순한 스캔을 넘어 정찰, 취약점 공격, 권한 상승, 측면 이동 등을 수행하는 전문 에이전트예요. 16개의 전문 에이전트가 Kill Chain 단계별로 구성되어 있어요.",
+   "whyGood": "실제 공격 도구의 인터랙티브 쉘을 지원하고, Kali Linux 샌드박스 내에서 격리된 환경으로 명령을 실행해요.",
+   "whyHot": "오늘 하루에만 스타가 751개 늘어났고, 전체 스타는 8,273개를 기록하며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "Red Teaming",
+    "공격 체인 실행",
+    "취약점 연구"
+   ],
+   "vsBefore": "단순히 nmap을 돌리고 보고서를 쓰는 기존 AI 해커들과 달리, 실제 공격자처럼 적응하며 기술을 체이닝한다고 해요.",
+   "tryIt": "curl -fsSL https://decepticon.red/install | bash",
+   "id": "github:BitterSecurity/Decepticon",
+   "source": "github",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hackernews:50793983": {
+   "name": "TeamViewer RCE 취약점",
+   "oneLine": "네트워크를 통해 원격으로 코드를 실행할 수 있는 TeamViewer의 치명적 취약점",
+   "what": "TeamViewer 클라이언트에서 발생하는 취약점 체인입니다. 공격자가 네트워크를 통해 영향을 받는 장치에서 코드를 실행할 수 있게 합니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 244점, 댓글 58개가 달렸으며, 한 사용자는 이것이 큰 사건이 될 것이라고 언급했습니다.",
+   "useCases": [
+    "TeamViewer 클라이언트 사용 환경"
+   ],
+   "vsBefore": "TeamViewer 측은 위험을 줄이기 위해, 업데이트 전까지는 이전에 연결된 적이 있는 파트너의 연결만 허용하는 서버 측 보호 조치를 시행했습니다.",
+   "tryIt": null,
+   "id": "hackernews:50793983",
+   "source": "hackernews",
+   "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50792971": {
+   "name": "wasmdroid",
+   "oneLine": "브라우저 탭에서 실행되는 WebAssembly 기반 Android 17",
+   "what": "Linux 환경에서 unkernel 방식으로 컴파일된 Android 17을 브라우저 탭 내에서 구동하는 기술이에요. WebAssembly를 활용해 웹 브라우저 위에서 안드로이드를 실행할 수 있게 해줘요.",
+   "whyGood": "안드로이드 폰의 브라우저에서도 실행이 가능하며, 소프트웨어 보존 측면에서 초기 버전의 안드로이드를 실행하는 용도로 활용될 수 있어요.",
+   "whyHot": "Hacker News 123점, 댓글 29개를 기록했어요. unkernel 방식에 대한 관심과 함께, 네트워크 접근 불가나 GPU 미지원, 일일 무료 제한 등의 제약 사항에 대한 언급이 있어요.",
+   "useCases": [
+    "브라우저 탭에서 안드로이드 실행",
+    "초기 버전 안드로이드 소프트웨어 보존 및 아카이빙"
+   ],
+   "vsBefore": "null",
+   "tryIt": null,
+   "id": "hackernews:50792971",
+   "source": "hackernews",
+   "url": "https://wasmdroid.dev/",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50792703": {
+   "name": "Maxwell",
+   "oneLine": "LLM serving 성능을 최적화하는 코드 실행 모델",
+   "what": "DeepSeek-V4.1-Flash 모델의 serving을 위해 B200 하드웨어에 맞춰 최적화된 엔진이에요. 커널, 데이터 파이프라인, 비디오 모델 추론 등을 최적화하는 코드 실행 모델입니다.",
+   "whyGood": "만든 쪽은 Maxwell 엔진이 vLLM보다 3배 높은 피크 처리량을 내며, 128개 이상의 동시 세션에서도 사용자당 2배 빠른 속도를 제공한다고 해요. 또한 부하가 높아져도 성능이 일정하게 유지된다고 주장합니다.",
+   "whyHot": "Hacker News에서 61점을 받았으며, OpenRouter에서의 출시를 기대하는 반응이 있어요. 다만 Maxwell이 정확히 어떤 모델인지, 가중치를 공개하는지에 대한 의문도 있습니다.",
+   "useCases": [
+    "LLM serving stack 최적화",
+    "커널 및 데이터 파이프라인 최적화",
+    "비디오 모델 추론"
+   ],
+   "vsBefore": "vLLM이나 SGLang은 높은 동시 접속 시 크래시가 발생하거나 성능이 떨어지지만, Maxwell은 높은 부하에서도 하드웨어 최대 성능에 근접하게 유지된다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50792703",
+   "source": "hackernews",
+   "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.07628": {
+   "name": "PokéWorld",
+   "oneLine": "장시간의 게임 플레이 논리를 기억하고 반영하는 비디오 월드 모델",
+   "what": "상호작용 입력에 따라 비디오를 생성하는 모델입니다. 게임 플레이 중 과거에 내린 결정이 이후 화면이나 스토리 이벤트에 일관되게 반영되도록 학습합니다.",
+   "whyGood": "3단계 학습법을 통해 과거의 사실을 기억하거나 과거 플레이에 기반한 스토리 이벤트를 일관성 있게 생성할 수 있습니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 27건을 기록했습니다.",
+   "useCases": [
+    "장시간 플레이가 필요한 역할 수행 게임(Role-Playing Game) 환경 구축"
+   ],
+   "vsBefore": "기존의 표준 학습 방식은 긴 문맥의 게임 논리를 처리하는 데 실패하지만, PokéWorld는 파트너 포켓몬 기억률과 히스토리 점수를 높였다고 만든 쪽은 밝히고 있습니다.",
+   "tryIt": null,
+   "id": "papers:2612.07628",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.07628",
+   "generatedAt": "2026-12-08T00:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-07T21:30+09:00"
+ "updatedAt": "2026-12-08T00:30+09:00"
 }
