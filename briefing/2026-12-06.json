@@ -72,7 +72,7 @@
   },
   {
    "name": "Trail-Code",
-   "text": "Claude Code·Cursor·Codex에 코드 지도(함수와 그 함수를 부르는 곳)와 팀이 정한 것을 함께 준다. 배운 내용은 저장소의 .trail/에 커밋된다. trail init은 gh로 최근 병합된 PR 50개의 리뷰 댓글을 읽어 온다. 보관함과 메모리로 하는 일과 겹쳐 비교해 볼 만하다. 설치는 npm install -g @trailhq/trail-code && trail init이고 MIT, 오늘 +18이다.",
+   "text": "Claude Code·Cursor·Codex에 코드 지도(함수와 그 함수를 부르는 곳)와 팀이 정한 것을 함께 준다. 배운 내용은 저장소의 .trail/에 커밋된다. trail init은 gh로 최근 병합된 PR 50개의 리뷰 댓글을 읽어 온다. 설치는 npm install -g @trailhq/trail-code && trail init이고 MIT, 오늘 +18이다.",
    "links": [
     "https://github.com/trailhq/Trail-Code"
    ]
@@ -109,7 +109,7 @@
   },
   {
    "name": "i-have-adhd",
-   "text": "코딩 에이전트가 답부터 말하고 단계에 번호를 붙이게 만드는 출력 스킬이다. MIT, 오늘 +349. 주인의 \"짧게, 결론 먼저\" 지침과 겹치는지 대조해 볼 만하다.",
+   "text": "코딩 에이전트가 답부터 말하고 단계에 번호를 붙이게 만드는 출력 스킬이다. MIT, 오늘 +349.",
    "links": [
     "https://github.com/ayghri/i-have-adhd"
    ]
