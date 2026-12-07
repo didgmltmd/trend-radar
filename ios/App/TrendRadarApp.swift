@@ -1,125 +1,113 @@
 import SafariServices
 import SwiftUI
-import WidgetKit
+
+// 앱 시작점(명세 B절, H-4). 탭 4개, 앱 전체에서 하나뿐인 시트, 크기 종류·앞뒤 전환·딥링크를 여기서 모델에 넘긴다.
 
 @main
 struct TrendRadarApp: App {
     @StateObject private var model = AppModel()
-    @StateObject private var bookmarks = Bookmarks()
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(model)
-                .environmentObject(bookmarks)
-                .tint(Color("AccentColor"))
-                .onOpenURL { url in model.handle(url) }
+                .environmentObject(model.bookmarks)
+                .tint(Palette.accent)
+                .onOpenURL { url in
+                    model.handle(url)
+                }
         }
     }
-}
-
-@MainActor
-final class AppModel: ObservableObject {
-    @Published var snapshot: Snapshot = FeedStore.cached() ?? .empty
-    @Published var loading = false
-    @Published var tab: Tab = .today
-    @Published var reading: ReadingLink?
-    @Published var detail: DetailRequest?
-
-    enum Tab: Hashable { case today, hot, fresh, topics, saved }
-
-    func show(_ item: TrendItem, saved: Explanation? = nil) {
-        detail = DetailRequest(item: item, saved: saved)
-    }
-
-    /// 위젯에서 누른 원문 주소로 항목을 찾아 설명을 연다. 못 찾으면 원문을 연다.
-    private func item(forURL url: URL) -> TrendItem? {
-        guard let f = snapshot.feed else { return nil }
-        let all = f.hot + (f.github ?? []) + (f.hackernews ?? []) + (f.hfModels ?? []) + (f.papers ?? []) + (f.fresh ?? [])
-        return all.first { $0.url == url.absoluteString }
-    }
-
-    func refresh() async {
-        guard !loading else { return }
-        loading = true
-        let s = await FeedStore.load()
-        snapshot = s
-        loading = false
-        WidgetCenter.shared.reloadAllTimelines()
-    }
-
-    func handle(_ url: URL) {
-        if url.host == "today" {
-            tab = .today
-        } else if let target = DeepLink.target(from: url) {
-            tab = .hot
-            if let found = item(forURL: target) {
-                show(found)
-            } else {
-                reading = ReadingLink(url: target)
-            }
-        }
-    }
-
-    func open(_ raw: String) {
-        guard let u = URL(string: raw), ["https", "http"].contains(u.scheme ?? "") else { return }
-        reading = ReadingLink(url: u)
-    }
-}
-
-struct DetailRequest: Identifiable {
-    let item: TrendItem
-    let saved: Explanation?
-    var id: String { item.id }
-}
-
-struct ReadingLink: Identifiable {
-    let url: URL
-    var id: String { url.absoluteString }
 }
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var bookmarks: Bookmarks
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.scenePhase) private var scenePhase
+    /// 마지막 탭(처음 실행은 브리핑)
+    @SceneStorage("tab") private var storedTab: AppTab = .briefing
 
     var body: some View {
         TabView(selection: $model.tab) {
-            TodayView()
-                .tabItem { Label("오늘", systemImage: "sun.max.fill") }
-                .tag(AppModel.Tab.today)
-            HotView()
-                .tabItem { Label("지금 뜨는", systemImage: "flame.fill") }
-                .tag(AppModel.Tab.hot)
-            FreshView()
-                .tabItem { Label("새로 나온", systemImage: "newspaper.fill") }
-                .tag(AppModel.Tab.fresh)
-            TopicsView()
+            BriefingView()
+                .tabItem { Label("브리핑", systemImage: "sunrise") }
+                .tag(AppTab.briefing)
+                .badge(briefingBadge)
+            NewsView()
+                .tabItem { Label("소식", systemImage: "dot.radiowaves.left.and.right") }
+                .tag(AppTab.news)
+            TrendsView()
                 .tabItem { Label("추세", systemImage: "chart.line.uptrend.xyaxis") }
-                .tag(AppModel.Tab.topics)
+                .tag(AppTab.trends)
             SavedView()
-                .tabItem { Label("저장함", systemImage: "bookmark.fill") }
-                .tag(AppModel.Tab.saved)
+                .tabItem { Label("저장함", systemImage: "bookmark") }
+                .tag(AppTab.saved)
         }
-        .sheet(item: $model.detail) { req in
-            ItemDetail(item: req.item, saved: req.saved)
+        // 앱 전체에서 단 하나의 시트(B-2 2). 닫힌 뒤 대기 중인 딥링크를 처리한다.
+        .sheet(item: $model.sheet, onDismiss: {
+            model.sheetDidDismiss()
+        }) { sheet in
+            sheetContent(sheet)
                 .environmentObject(model)
                 .environmentObject(bookmarks)
-                .sheet(item: $model.reading) { link in
-                    SafariView(url: link.url).ignoresSafeArea()
+        }
+        .onAppear {
+            model.setRegular(sizeClass == .regular)
+            model.restoreTab(storedTab)
+        }
+        .onChange(of: sizeClass) { _, newValue in
+            model.setRegular(newValue == .regular)
+        }
+        .onChange(of: model.tab) { _, newValue in
+            storedTab = newValue
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .active:
+                model.refreshIfStale()
+            case .background:
+                // (c) 새로 나온 구간을 보던 중에 앱이 백그라운드로 갈 때(D-2-2)
+                if model.tab == .news, model.newsSegment == .fresh {
+                    model.markFreshSeen()
                 }
+                // 콜드 스타트 예외로 연 브리핑 탭을 본 채 나가면 예외를 굳힌다(위젯으로 돌아와도 탭이 바뀌지 않게).
+                model.sceneDidEnterBackground()
+            default:
+                break
+            }
         }
-        .sheet(item: Binding(get: { model.detail == nil ? model.reading : nil },
-                             set: { model.reading = $0 })) { link in
-            SafariView(url: link.url).ignoresSafeArea()
+        .task {
+            await model.refresh()
         }
-        .task { await model.refresh() }
+    }
+
+    /// 아직 열어 보지 않은 새 브리핑이 있으면 '새'
+    private var briefingBadge: Text? {
+        guard Features.briefingBadge, model.hasUnopenedBriefing else { return nil }
+        return Text("새")
+    }
+
+    @ViewBuilder
+    private func sheetContent(_ sheet: RootSheet) -> some View {
+        switch sheet {
+        case .safari(let url):
+            SafariView(url: url)
+                .ignoresSafeArea()
+        case .sources:
+            SourcesSheet()
+                .presentationDetents([.medium, .large])
+        }
     }
 }
 
+/// 앱 안 사파리
 struct SafariView: UIViewControllerRepresentable {
     let url: URL
+
     func makeUIViewController(context: Context) -> SFSafariViewController {
         SFSafariViewController(url: url)
     }
+
     func updateUIViewController(_ vc: SFSafariViewController, context: Context) {}
 }

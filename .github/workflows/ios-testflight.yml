@@ -6,6 +6,8 @@ name: iOS TestFlight 올리기
 #   ASC_KEY_ID      App Store Connect API 키의 키 ID
 #   ASC_ISSUER_ID   그 키의 Issuer ID
 #   ASC_KEY_P8      AuthKey_XXXX.p8 파일 내용 전체
+# 선택 비밀값:
+#   X_FEED_URL      소식 탭 X 구간의 x-feed.json 주소(테일넷 안에서만 열림). 없으면 앱에 X 구간이 없다.
 # 빌드 번호는 실행 번호(run_number)라 올릴 때마다 커진다.
 on:
   workflow_dispatch:
@@ -45,10 +47,13 @@ jobs:
       - run: brew install xcodegen
       - run: xcodegen generate
       - name: 서명해서 아카이브
+        env:
+          X_FEED: ${{ secrets.X_FEED_URL }}   # 비밀값을 run 글에 바로 펼치지 않고 환경 변수로 넘긴다
         run: |
           xcodebuild -project TrendRadar.xcodeproj -scheme TrendRadar -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/TrendRadar.xcarchive" archive \
             DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            X_FEED_URL="$X_FEED" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" \
             -authenticationKeyIssuerID "$ISSUER" \

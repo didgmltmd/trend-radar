@@ -1,0 +1,575 @@
+import Foundation
+
+// 기술 카드의 내용(명세 D-3, H-4). 화면 없이 값만 만든다(순수 함수 CardModel.make).
+// 원문에 없는 숫자·문장을 만들지 않는다. 글은 Clean으로 걸러 내고 자르기만 하며, 화면 문구는 D-7 표에서 가져온다.
+
+// MARK: - 카드에 들어오는 것
+
+/// 브리핑 항목 하나(써 볼 것 = pick, 지켜볼 것·참고할 것 = note)
+enum BriefingItem: Hashable {
+    case pick(BriefingPick)
+    case note(BriefingNote)
+
+    var name: String {
+        switch self {
+        case .pick(let p): return p.name
+        case .note(let n): return n.name
+        }
+    }
+
+    var links: [String] {
+        switch self {
+        case .pick(let p): return p.links
+        case .note(let n): return n.links
+        }
+    }
+}
+
+/// 기술 카드가 그릴 내용의 출처(AppModel.resolve·content가 만든다)
+enum DetailContent: Hashable {
+    case feed(TrendItem, Explanation?)
+    case past(Explanation)
+    case briefing(BriefingRef, BriefingItem, date: String?)
+    case saved(SavedEntry)
+}
+
+// MARK: - 카드 조각
+
+struct TopicChip: Hashable, Identifiable {
+    var id: String
+    var name: String
+}
+
+/// 누르면 앱 안 사파리로 여는 링크. note는 이름 옆의 작은 글(토론 줄의 "댓글 279").
+struct LinkItem: Hashable, Identifiable {
+    var id: String { url }
+    var label: String
+    var url: String
+    var note: String? = nil
+}
+
+/// 아래 띠의 주 버튼(원문 보기 / 릴리스 노트 보기 / 논문 보기)
+struct PrimaryAction: Hashable {
+    var title: String
+    var url: String
+}
+
+/// 질문 칸 하나. title이 없으면 머리말 없는 본문(브리핑 지켜볼 것·참고할 것).
+struct CardSection: Hashable, Identifiable {
+    enum Body: Hashable {
+        case text(String)
+        case list([String])
+        case code(String)
+        case prose(String)
+    }
+
+    /// 한 카드 안에서 칸 제목은 겹치지 않는다. 머리말 없는 본문은 하나뿐이다.
+    var id: String { title ?? "본문" }
+    var title: String?
+    var body: Body
+}
+
+// MARK: - CardModel
+
+/// 기술 카드 한 장의 모든 값(D-3 ①~⑭, 아래 띠). 화면은 이 값만 보고 그린다.
+struct CardModel: Hashable {
+    var source: String                  // 출처 키("github" …). 브리핑 항목은 CardModel.briefingSource
+    var sourceLine: String              // ① "GitHub · 2일째" / "써 볼 것 · 12월 6일 아침 브리핑"
+    var name: String                    // ②
+    var originalTitle: String?          // ③
+    var deck: String?                   // ④ 한 줄 설명
+    var noExplanation: Bool             // ④ 자리에 notice를 그린다
+    var explainFailed: Bool             // ④ 자리에 "설명을 받지 못했어요" + 다시 받기
+    var stats: [StatCell]               // ⑥
+    var statsCaption: String?           // ⑥ 아래 "오전 9:13 기준" / "12월 6일 저장할 때 값이에요"
+    var techLink: ItemRef?              // ⑤ 브리핑 항목 → 기술 카드
+    var briefingMention: BriefingMention?   // ⑦ 피드 항목 → 브리핑
+    var topics: [TopicChip]             // ⑧
+    var sections: [CardSection]         // ⑩ ⑪
+    var discussion: LinkItem?           // ⑫
+    var related: [LinkItem]             // ⑬
+    var basis: String?                  // ⑭
+    var primary: PrimaryAction?         // 아래 띠 주 버튼
+    var shareURL: URL?                  // 제목 막대 공유
+    var saveEntry: SavedEntry?          // 아래 띠 저장
+    var notice: String?                 // ④ 자리 안내 글(설명 없음·릴리스·못 찾음)
+
+    /// 브리핑 항목 카드의 source 값(출처 타일 대신 브리핑 표시를 그린다)
+    static let briefingSource = "briefing"
+
+    init(source: String, sourceLine: String, name: String) {
+        self.source = source
+        self.sourceLine = sourceLine
+        self.name = name
+        originalTitle = nil
+        deck = nil
+        noExplanation = false
+        explainFailed = false
+        stats = []
+        statsCaption = nil
+        techLink = nil
+        briefingMention = nil
+        topics = []
+        sections = []
+        discussion = nil
+        related = []
+        basis = nil
+        primary = nil
+        shareURL = nil
+        saveEntry = nil
+        notice = nil
+    }
+
+    var isBriefing: Bool { source == Self.briefingSource }
+
+    /// ⑤ "기술 설명 보기 · Strata"
+    var techLinkTitle: String {
+        guard let name = Clean.text(techLink?.title) else { return "기술 설명 보기" }
+        return "기술 설명 보기 · " + name
+    }
+
+    /// ⑦ "12월 6일 아침 브리핑에 실렸어요"
+    var briefingMentionTitle: String? {
+        guard let mention = briefingMention else { return nil }
+        guard let date = Clean.text(mention.date) else { return "아침 브리핑에 실렸어요" }
+        return TimeText.monthDay(date) + " 아침 브리핑에 실렸어요"
+    }
+
+    /// ⑨ 아래 구역(질문 칸·토론·관련 링크·근거)이 하나라도 있는지
+    var hasLowerBlocks: Bool {
+        !sections.isEmpty || discussion != nil || !related.isEmpty || basis != nil
+    }
+
+    // MARK: 만들기
+
+    /// D-3 표 전부. now는 상대 시각·"오전 9:13 기준"에 쓴다.
+    static func make(_ content: DetailContent, snapshot: Snapshot, now: Date) -> CardModel {
+        switch content {
+        case .feed(let item, let ex):
+            return feedCard(item: item, ex: ex, snapshot: snapshot, now: now, saved: nil)
+        case .past(let ex):
+            return pastCard(ex, saved: nil)
+        case .briefing(let ref, let item, let date):
+            return briefingCard(section: ref.section, item: item, date: date, snapshot: snapshot, saved: nil)
+        case .saved(let entry):
+            return savedCard(entry, snapshot: snapshot, now: now)
+        }
+    }
+
+    /// 딥링크로 온 항목을 끝내 찾지 못했을 때(D-3 '못 찾음'). url이 없으면 nil(빈 화면이 대신함).
+    static func missing(_ ref: ItemRef) -> CardModel? {
+        guard let raw = Clean.text(ref.url), let url = URL(string: raw) else { return nil }
+        let source = Clean.text(ref.source) ?? ""
+        var card = CardModel(source: source,
+                             sourceLine: source.isEmpty ? "" : SourceStyle.label(source),
+                             name: Clean.text(ref.title) ?? LinkText.label(raw))
+        card.noExplanation = true
+        card.notice = "지금 받아 둔 목록에서 빠진 소식이에요"
+        card.primary = PrimaryAction(title: "원문 보기", url: raw)
+        card.shareURL = url
+        return card
+    }
+
+    // MARK: 종류별
+
+    /// 피드 항목. saved가 있으면 저장본(지표는 지금 피드에 있으면 지금 값, 없으면 저장할 때 값).
+    private static func feedCard(item: TrendItem, ex: Explanation?, snapshot: Snapshot, now: Date,
+                                 saved: SavedEntry?) -> CardModel {
+        let explained = ItemText.isExplained(ex)
+        let isRelease = item.source == "releases"
+        let status = snapshot.status(of: item)
+        let name = (isRelease && !explained) ? releaseName(item) : ItemText.name(item, ex)
+        var card = CardModel(source: item.source,
+                             sourceLine: sourceLine(item: item, status: status, now: now),
+                             name: name)
+        card.originalTitle = (isRelease && !explained) ? ItemText.secondary(item, ex) : ItemText.originalTitle(item, ex)
+
+        if explained, let ex {
+            card.deck = ItemText.main(item, ex)
+            card.sections = qaSections(ex)
+        } else {
+            card.noExplanation = true
+            if isRelease {
+                card.notice = "릴리스 노트는 원문에서 볼 수 있어요"
+            } else {
+                card.notice = "이 소식은 한국어 설명이 없어요"
+                card.explainFailed = snapshot.explainFailure != nil
+            }
+            if let intro = introduction(item) {
+                card.sections = [CardSection(title: "원문 소개", body: .text(intro))]
+            }
+        }
+
+        // ⑥ 지표: 저장본은 지금 피드에 있으면 지금 값, 없으면 저장할 때 값
+        if let saved {
+            if let current = snapshot.findItem(id: item.id, url: item.url) {
+                card.stats = MetricText.stats(current, status: snapshot.status(of: current))
+                card.statsCaption = card.stats.isEmpty ? nil : feedClock(snapshot, now: now)
+            } else {
+                card.stats = MetricText.stats(item, status: nil)
+                card.statsCaption = card.stats.isEmpty
+                    ? nil
+                    : TimeText.monthDay(TimeText.kstDay(saved.savedAt)) + " 저장할 때 값이에요"
+            }
+        } else {
+            card.stats = MetricText.stats(item, status: status)
+            card.statsCaption = card.stats.isEmpty ? nil : feedClock(snapshot, now: now)
+        }
+
+        card.briefingMention = snapshot.briefingMention(url: item.url)
+        card.topics = topicChips(item.topics, snapshot: snapshot)
+
+        if let discuss = Clean.text(item.discussUrl) {
+            card.discussion = LinkItem(label: discussionLabel(discuss, source: item.source) + " 토론",
+                                       url: discuss,
+                                       note: item.comments.map { "댓글 " + DetailText.grouped($0) })
+        }
+
+        if explained, let ex {
+            card.basis = basisText(ex, hasStats: !card.stats.isEmpty)
+        }
+
+        if let url = Clean.text(item.url) {
+            card.primary = PrimaryAction(title: primaryTitle(item.source), url: url)
+            card.shareURL = URL(string: url)
+        }
+        card.saveEntry = saved ?? Bookmarks.entry(item: item, ex: ex, snapshot: snapshot)
+        return card
+    }
+
+    /// 피드에 없는 지난 설명(검색·딥링크). ① "GitHub · 12월 4일 정리", ⑥ 없음.
+    private static func pastCard(_ ex: Explanation, saved: SavedEntry?) -> CardModel {
+        let source = explanationSource(ex)
+        var line = source.isEmpty ? "" : SourceStyle.label(source)
+        if let on = explainedOn(ex.generatedAt) {
+            line = line.isEmpty ? on : line + " · " + on
+        }
+        var card = CardModel(source: source, sourceLine: line, name: Clean.text(ex.name) ?? shortName(fromID: ex.id))
+        if let one = Clean.text(ex.oneLine) {
+            card.deck = Clean.trimPeriod(one)
+        } else {
+            card.noExplanation = true
+            card.notice = "이 소식은 한국어 설명이 없어요"
+        }
+        card.sections = qaSections(ex)
+        card.basis = basisText(ex, hasStats: false)
+        if let url = Clean.text(ex.url) {
+            card.primary = PrimaryAction(title: primaryTitle(source), url: url)
+            card.shareURL = URL(string: url)
+        }
+        card.saveEntry = saved ?? Bookmarks.entry(past: ex)
+        return card
+    }
+
+    /// 브리핑 항목. 써 볼 것 = ④ summary + 무엇인가요·해 보기·메모, 지켜볼 것·참고할 것 = 머리말 없는 본문.
+    private static func briefingCard(section: BriefingSection, item: BriefingItem, date: String?,
+                                     snapshot: Snapshot, saved: SavedEntry?) -> CardModel {
+        let day = Clean.text(date)
+        let dayText = day.map { TimeText.monthDay($0) + " 아침 브리핑" } ?? "아침 브리핑"
+        var card = CardModel(source: briefingSource,
+                             sourceLine: section.title + " · " + dayText,
+                             name: item.name)
+
+        switch item {
+        case .pick(let pick):
+            card.deck = Clean.text(pick.summary)
+            var sections: [CardSection] = []
+            if let what = Clean.text(pick.what) {
+                sections.append(CardSection(title: "무엇인가요", body: .text(what)))
+            }
+            if let tryIt = Clean.text(pick.tryIt) {
+                sections.append(CardSection(title: "해 보기", body: tryBody(tryIt)))
+            }
+            if let note = Clean.note(pick.note) {
+                sections.append(CardSection(title: "메모", body: .text(note)))
+            }
+            card.sections = sections
+        case .note(let note):
+            if let text = Clean.text(note.text) {
+                card.sections = [CardSection(title: nil, body: .text(text))]
+            }
+        }
+
+        // 첫 링크는 아래 주 버튼, 나머지는 ⑬ 관련 링크(첫 링크는 목록에서 뺌)
+        let links = item.links.compactMap { Clean.text($0) }
+        let labels = LinkText.labels(links)
+        if let first = links.first {
+            card.primary = PrimaryAction(title: "원문 보기", url: first)
+            card.shareURL = URL(string: first)
+        }
+        card.related = zip(labels, links).dropFirst().map { pair in
+            LinkItem(label: pair.0, url: pair.1)
+        }
+
+        card.techLink = techLink(for: links, snapshot: snapshot)
+        card.basis = (day.map { TimeText.monthDay($0) + " 아침 브리핑" } ?? "아침 브리핑") + "에서 가져왔어요."
+
+        if let saved {
+            card.saveEntry = saved
+        } else {
+            var pick: BriefingPick?
+            var note: BriefingNote?
+            switch item {
+            case .pick(let p): pick = p
+            case .note(let n): note = n
+            }
+            card.saveEntry = SavedEntry(id: Bookmarks.briefingID(date: date, section: section, name: item.name),
+                                        kind: .briefingItem,
+                                        pick: pick,
+                                        note: note,
+                                        briefingDate: date,
+                                        briefingSection: section,
+                                        savedAt: Date())
+        }
+        return card
+    }
+
+    /// 저장본: 저장할 때 보관한 설명으로 그린다.
+    private static func savedCard(_ entry: SavedEntry, snapshot: Snapshot, now: Date) -> CardModel {
+        switch entry.kind {
+        case .briefingItem:
+            let briefingItem: BriefingItem?
+            if let pick = entry.pick {
+                briefingItem = BriefingItem.pick(pick)
+            } else if let note = entry.note {
+                briefingItem = BriefingItem.note(note)
+            } else {
+                briefingItem = nil
+            }
+            guard let item = briefingItem else { return fallbackCard(entry) }
+            let section = entry.briefingSection ?? (entry.pick != nil ? .tryNow : .watch)
+            return briefingCard(section: section, item: item, date: entry.briefingDate,
+                                snapshot: snapshot, saved: entry)
+        case .feedItem:
+            if let item = entry.item {
+                return feedCard(item: item, ex: entry.explanation ?? snapshot.explanation(item),
+                                snapshot: snapshot, now: now, saved: entry)
+            }
+            if let ex = entry.explanation {
+                return pastCard(ex, saved: entry)
+            }
+            return fallbackCard(entry)
+        }
+    }
+
+    private static func fallbackCard(_ entry: SavedEntry) -> CardModel {
+        var card = CardModel(source: "", sourceLine: "", name: entry.id)
+        card.saveEntry = entry
+        return card
+    }
+
+    // MARK: 도우미
+
+    /// ① 출처 이름 + " · " + 상태("오늘 처음"/"4일째") 또는 올라온 시각("52분 전")
+    private static func sourceLine(item: TrendItem, status: ItemStatus?, now: Date) -> String {
+        let label = SourceStyle.label(item.source, publisher: item.publisher)
+        if let status { return label + " · " + status.text }
+        let time = TimeText.relative(item.publishedAt ?? item.createdAt, now: now)
+        return time.isEmpty ? label : label + " · " + time
+    }
+
+    /// 릴리스 이름 = title + 버전(subtitle, 없으면 version). "claude-code v2.1.337"
+    private static func releaseName(_ item: TrendItem) -> String {
+        let title = item.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let version = Clean.text(item.subtitle) ?? Clean.text(item.version), !title.contains(version) else {
+            return title
+        }
+        return title.isEmpty ? version : title + " " + version
+    }
+
+    /// "원문 소개" 칸(설명 없는 피드 항목). 소개 글이 아닌 subtitle(HN 도메인, HF 작업 종류, 릴리스 버전,
+    /// Lobsters "Comments")은 쓰지 않는다.
+    private static func introduction(_ item: TrendItem) -> String? {
+        let notIntro: Set<String> = ["hackernews", "hf-models", "releases", "lobsters"]
+        guard !notIntro.contains(item.source) else { return nil }
+        return Clean.subtitle(item)
+    }
+
+    /// ⑩ 질문 칸: 무엇인가요 → 왜 좋은가요 → 왜 지금 반응이 좋은가요 → 어디에 쓰나요 → 전보다 무엇이 나은가요 → 해 보기
+    private static func qaSections(_ ex: Explanation) -> [CardSection] {
+        var result: [CardSection] = []
+        if let s = Clean.text(ex.what) {
+            result.append(CardSection(title: "무엇인가요", body: .text(s)))
+        }
+        if let s = Clean.text(ex.whyGood) {
+            result.append(CardSection(title: "왜 좋은가요", body: .text(s)))
+        }
+        if let s = Clean.text(ex.whyHot) {
+            result.append(CardSection(title: "왜 지금 반응이 좋은가요", body: .text(s)))
+        }
+        let uses = (ex.useCases ?? []).compactMap { Clean.text($0) }
+        if !uses.isEmpty {
+            result.append(CardSection(title: "어디에 쓰나요", body: .list(uses)))
+        }
+        if let s = Clean.text(ex.vsBefore) {
+            result.append(CardSection(title: "전보다 무엇이 나은가요", body: .text(s)))
+        }
+        if let s = Clean.text(ex.tryIt) {
+            result.append(CardSection(title: "해 보기", body: tryBody(s)))
+        }
+        return result
+    }
+
+    /// ⑪ 한글이 없거나 줄바꿈이 있으면 코드 칸, 한글 문장이면 글 칸
+    private static func tryBody(_ s: String) -> CardSection.Body {
+        if DetailText.hasHangul(s) && !s.contains("\n") { return .prose(s) }
+        return .code(s)
+    }
+
+    /// ⑭ "README·Hacker News 댓글을 읽고 12월 6일 오후 11:30에 정리했어요." / "제목과 소개 글만 보고 정리했어요."
+    /// 서버 basis의 출처 약어는 용어집 이름으로 읽는다(C-5: 약어 HN·PH를 쓰지 않음. "HN 댓글" → "Hacker News 댓글").
+    /// 지표 칸이 있으면 " 숫자는 그때 기준이라 위 지표와 다를 수 있어요."를 붙인다.
+    private static func basisText(_ ex: Explanation, hasStats: Bool) -> String {
+        let sources = (ex.basis ?? []).compactMap { Clean.text($0) }.map { DetailText.spellOutSource($0) }
+        var text: String
+        if sources.isEmpty {
+            text = "제목과 소개 글만 보고 정리했어요."
+        } else {
+            let joined = sources.joined(separator: "·")
+            let read = joined + DetailText.objectParticle(joined) + " 읽고"
+            if let date = TimeText.date(ex.generatedAt) {
+                text = read + " " + DetailText.dateTime(date) + "에 정리했어요."
+            } else {
+                text = read + " 정리했어요."
+            }
+        }
+        if hasStats {
+            text += " 숫자는 그때 기준이라 위 지표와 다를 수 있어요."
+        }
+        return text
+    }
+
+    /// ⑥ 캡션 "오전 9:13 기준"(피드 모은 시각)
+    private static func feedClock(_ snapshot: Snapshot, now: Date) -> String? {
+        guard let generated = TimeText.date(snapshot.feed?.generatedAt) else { return nil }
+        return TimeText.clock(generated, now: now) + " 기준"
+    }
+
+    /// ⑧ 주제 id → feed.topics 이름(못 찾으면 뺌, 겹침 뺌)
+    private static func topicChips(_ ids: [String]?, snapshot: Snapshot) -> [TopicChip] {
+        var seen = Set<String>()
+        var chips: [TopicChip] = []
+        for id in ids ?? [] where !seen.contains(id) {
+            seen.insert(id)
+            if let name = snapshot.topicName(id) {
+                chips.append(TopicChip(id: id, name: name))
+            }
+        }
+        return chips
+    }
+
+    /// ⑤ 브리핑 링크가 피드 항목이나 설명의 주소와 같으면 그 기술 카드로
+    private static func techLink(for links: [String], snapshot: Snapshot) -> ItemRef? {
+        for link in links {
+            if let hit = snapshot.findItem(id: nil, url: link) {
+                return ItemRef(item: hit, ex: snapshot.explanation(hit))
+            }
+            if let ex = snapshot.explain?.items.values.first(where: { Clean.text($0.url) == link }) {
+                return ItemRef(id: ex.id, url: ex.url, title: Clean.text(ex.name) ?? shortName(fromID: ex.id),
+                               source: explanationSource(ex))
+            }
+        }
+        return nil
+    }
+
+    /// ⑫ 토론 줄 이름: 토론 주소의 사이트 이름, 모르면 출처 이름
+    private static func discussionLabel(_ url: String, source: String) -> String {
+        let host = URL(string: url)?.host?.lowercased() ?? ""
+        if host.hasSuffix("ycombinator.com") { return SourceStyle.label("hackernews") }
+        if host.hasSuffix("lobste.rs") { return SourceStyle.label("lobsters") }
+        if host.hasSuffix("hada.io") { return SourceStyle.label("geeknews") }
+        return SourceStyle.label(source)
+    }
+
+    /// 주 버튼 이름: 릴리스 "릴리스 노트 보기", 논문 "논문 보기", 그 밖 "원문 보기"
+    private static func primaryTitle(_ source: String) -> String {
+        switch source {
+        case "releases": return "릴리스 노트 보기"
+        case "papers": return "논문 보기"
+        default: return "원문 보기"
+        }
+    }
+
+    /// 설명 generatedAt → "12월 4일 정리"
+    private static func explainedOn(_ raw: String?) -> String? {
+        guard let date = TimeText.date(raw) else { return nil }
+        return TimeText.monthDay(TimeText.kstDay(date)) + " 정리"
+    }
+
+    /// 설명의 출처: source 필드, 없으면 id 앞부분("github:owner/repo" → "github")
+    private static func explanationSource(_ ex: Explanation) -> String {
+        if let source = Clean.text(ex.source) { return source }
+        if let colon = ex.id.firstIndex(of: ":") { return String(ex.id[..<colon]) }
+        return ""
+    }
+
+    /// 이름이 없을 때 id에서 짧은 이름("github:owner/repo" → "repo")
+    private static func shortName(fromID id: String) -> String {
+        var rest = Substring(id)
+        if let colon = rest.firstIndex(of: ":") { rest = rest[rest.index(after: colon)...] }
+        if let slash = rest.lastIndex(of: "/") { rest = rest[rest.index(after: slash)...] }
+        return rest.isEmpty ? id : String(rest)
+    }
+}
+
+// MARK: - 글 도구(이 파일 안에서만)
+
+private enum DetailText {
+    private static let grouping: NumberFormatter = {
+        let f = NumberFormatter()
+        f.locale = Locale(identifier: "en_US")
+        f.numberStyle = .decimal
+        f.usesGroupingSeparator = true
+        f.groupingSeparator = ","
+        f.groupingSize = 3
+        f.maximumFractionDigits = 0
+        return f
+    }()
+
+    /// 279 → "279", 1402 → "1,402"
+    static func grouped(_ n: Int) -> String {
+        grouping.string(from: NSNumber(value: n)) ?? String(n)
+    }
+
+    private static let dateTimeFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "ko_KR")
+        f.calendar = Calendar(identifier: .gregorian)
+        f.timeZone = .autoupdatingCurrent
+        f.dateFormat = "M월 d일 a h:mm"
+        return f
+    }()
+
+    /// "12월 6일 오후 11:30"
+    static func dateTime(_ d: Date) -> String {
+        dateTimeFormatter.string(from: d)
+    }
+
+    /// 한글 음절·자모가 있는지
+    static func hasHangul(_ s: String) -> Bool {
+        let ranges: [ClosedRange<UInt32>] = [0xAC00...0xD7A3, 0x1100...0x11FF, 0x3130...0x318F]
+        return s.unicodeScalars.contains { scalar in
+            ranges.contains { $0.contains(scalar.value) }
+        }
+    }
+
+    /// 근거 낱말 맨 앞의 출처 약어를 출처 이름(SourceStyle.label)으로 바꾼다. 뒤 낱말은 그대로 둔다.
+    /// "HN 댓글" → "Hacker News 댓글", "README" → 그대로. 낱말 치환일 뿐 새 내용을 만들지 않는다.
+    static func spellOutSource(_ word: String) -> String {
+        let abbreviations: [String: String] = ["HN": "hackernews", "PH": "producthunt"]
+        let parts = word.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: true)
+        guard let head = parts.first, let key = abbreviations[String(head)] else { return word }
+        let name = SourceStyle.label(key)
+        return parts.count > 1 ? name + " " + String(parts[1]) : name
+    }
+
+    /// 목적격 조사: 끝 글자가 한글이면 받침으로 을/를, 그 밖(README 등 영문)은 "를"
+    static func objectParticle(_ word: String) -> String {
+        guard let last = word.unicodeScalars.last else { return "를" }
+        let v = last.value
+        if (0xAC00...0xD7A3).contains(v) {
+            return (v - 0xAC00) % 28 == 0 ? "를" : "을"
+        }
+        return "를"
+    }
+}

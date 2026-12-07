@@ -1,0 +1,165 @@
+import SwiftUI
+import UIKit
+
+// 기술 레이더의 디자인 토큰(명세 C절). 앱과 위젯이 같은 값을 쓰도록 여기서만 정한다.
+// 색은 코드 색이고 colorset을 늘리지 않는다. `Color`에 정적 색 상수를 더하지 않는다(에셋 심볼 생성과 충돌).
+
+extension Color {
+    /// 0xRRGGBB 형태의 sRGB 색.
+    init(rgb: UInt32, opacity: Double = 1) {
+        self.init(.sRGB,
+                  red: Double((rgb >> 16) & 0xFF) / 255,
+                  green: Double((rgb >> 8) & 0xFF) / 255,
+                  blue: Double(rgb & 0xFF) / 255,
+                  opacity: opacity)
+    }
+}
+
+extension UIColor {
+    /// 0xRRGGBB 형태의 sRGB 색.
+    convenience init(rgb: UInt32, alpha: CGFloat = 1) {
+        self.init(red: CGFloat((rgb >> 16) & 0xFF) / 255,
+                  green: CGFloat((rgb >> 8) & 0xFF) / 255,
+                  blue: CGFloat(rgb & 0xFF) / 255,
+                  alpha: alpha)
+    }
+}
+
+// MARK: - 색
+
+enum PaletteRole: CaseIterable {
+    case canvas, surface, surfacePressed, ink, ink2, ink3, inkDisabled, hairline,
+         accent, accentSoft, onAccent, warning
+}
+
+enum Palette {
+    /// 역할마다 라이트·다크 값.
+    private static func hex(_ role: PaletteRole) -> (light: UInt32, dark: UInt32) {
+        switch role {
+        case .canvas: return (0xFFFFFF, 0x0D1019)
+        case .surface: return (0xF3F4F7, 0x171B26)
+        case .surfacePressed: return (0xE9EBF0, 0x212634)
+        case .ink: return (0x14161C, 0xECEEF3)
+        case .ink2: return (0x4A505C, 0xB4BAC6)
+        case .ink3: return (0x646B78, 0x8C93A1)
+        case .inkDisabled: return (0x9AA0AB, 0x5E6573)
+        case .hairline: return (0xE3E5EA, 0x272C38)
+        case .accent: return (0x2E4BC9, 0x8DA2FF)
+        case .accentSoft: return (0xEDF0FC, 0x1E2747)
+        case .onAccent: return (0xFFFFFF, 0x0D1019)
+        case .warning: return (0xA35200, 0xF2A44A)
+        }
+    }
+
+    /// 색 체계를 직접 넘긴다. 위젯은 늘 이것을 쓴다.
+    static func color(_ role: PaletteRole, _ scheme: ColorScheme) -> Color {
+        let pair = hex(role)
+        return Color(rgb: scheme == .dark ? pair.dark : pair.light)
+    }
+
+    /// 라이트·다크를 저절로 따르는 색. 앱 전용.
+    static func dynamic(_ role: PaletteRole) -> Color {
+        let pair = hex(role)
+        return Color(uiColor: UIColor(dynamicProvider: { traits in
+            UIColor(rgb: traits.userInterfaceStyle == .dark ? pair.dark : pair.light)
+        }))
+    }
+
+    static var canvas: Color { dynamic(.canvas) }
+    static var surface: Color { dynamic(.surface) }
+    static var surfacePressed: Color { dynamic(.surfacePressed) }
+    static var ink: Color { dynamic(.ink) }
+    static var ink2: Color { dynamic(.ink2) }
+    static var ink3: Color { dynamic(.ink3) }
+    static var inkDisabled: Color { dynamic(.inkDisabled) }
+    static var hairline: Color { dynamic(.hairline) }
+    static var accent: Color { dynamic(.accent) }
+    static var accentSoft: Color { dynamic(.accentSoft) }
+    static var onAccent: Color { dynamic(.onAccent) }
+    static var warning: Color { dynamic(.warning) }
+
+    /// 고정색(라이트·다크 같음)
+    static let brandNavy = Color(rgb: 0x101A3C)
+    static let onBrandAccent = Color(rgb: 0x8DA2FF)
+    static let onBrandWarning = Color(rgb: 0xF2A44A)
+}
+
+// MARK: - 글자 (모두 Dynamic Type 글자 스타일)
+
+enum Typo {
+    // 앱
+    static let sectionTitle: Font = .title3.bold()
+    static let cardTitle: Font = .title2.bold()
+    static let deck: Font = .title3
+    static let stat: Font = .system(.title3, design: .rounded, weight: .bold).monospacedDigit()
+    static let numeral: Font = .system(.headline, design: .rounded, weight: .bold).monospacedDigit()
+    static let rowMain: Font = .headline
+    static let body: Font = .body
+    static let bodyLede: Font = .body.weight(.semibold)
+    static let rowSub: Font = .subheadline
+    static let qaLabel: Font = .subheadline.weight(.semibold)
+    static let eyebrow: Font = .footnote
+    static let eyebrowStrong: Font = .footnote.weight(.semibold)
+    static let meta: Font = .footnote.monospacedDigit()
+    static let fine: Font = .caption
+    static let code: Font = .system(.callout, design: .monospaced)
+
+    // 위젯
+    static let wHeader: Font = .caption.weight(.semibold)
+    static let wTime: Font = .caption2.monospacedDigit()
+    static let wEyebrow: Font = .caption2.weight(.semibold)
+    static let wMain: Font = .footnote.weight(.medium)
+    static let wLede: Font = .subheadline.weight(.semibold)
+    static let wFeatureName: Font = .title3.weight(.bold)
+    static let wSlotBody: Font = .footnote
+}
+
+// MARK: - 간격·모서리
+
+enum Space {
+    static let xs: CGFloat = 4, s: CGFloat = 8, m: CGFloat = 12, l: CGFloat = 16
+    static let gutter: CGFloat = 20, padGutter: CGFloat = 24, xl: CGFloat = 24, xxl: CGFloat = 32
+    static let readable: CGFloat = 680
+}
+
+enum Radius {
+    static let s: CGFloat = 8, m: CGFloat = 12, l: CGFloat = 16
+}
+
+// MARK: - 움직임 (모두 움직임 줄이기를 지킨다)
+
+enum Motion {
+    /// 누름. 움직임 줄이기면 크기 변화 없이 바탕·불투명도만 짧게 바뀐다.
+    static func press(reduce: Bool) -> Animation {
+        reduce ? .easeOut(duration: 0.12) : .spring(response: 0.3, dampingFraction: 0.8)
+    }
+
+    static let select: Animation = .snappy(duration: 0.28)
+    static let swap: Animation = .easeInOut(duration: 0.2)
+
+    /// 처음 데이터가 그려질 때 줄마다 0.03초씩(8줄까지) 늦게. 움직임 줄이기면 한꺼번에 0.2초.
+    static func appear(index: Int, reduce: Bool) -> Animation {
+        if reduce { return .easeOut(duration: 0.2) }
+        let step = Double(min(max(index, 0), 8))
+        return .easeOut(duration: 0.28).delay(0.03 * step)
+    }
+
+    static let disclose: Animation = .easeInOut(duration: 0.25)
+    static let highlightSeconds: Double = 1.2
+}
+
+// MARK: - 위젯 kind·기능 스위치
+
+enum WidgetKinds {
+    static let hot = "HotWidget", fresh = "FreshWidget", briefing = "BriefingWidget"
+}
+
+enum Features {                    // [선택] 항목 스위치. false면 그 기능만 사라지고 나머지는 그대로
+    static let search = true
+    static let seenDivider = true
+    static let savedDone = true
+    static let savedEditMode = true
+    static let briefingBadge = true
+    static let circularWidget = true
+    // FreshWidget은 스위치가 아니라 TrendWidgetBundle의 한 줄로 켜고 끕니다(WidgetBundleBuilder 제약)
+}
