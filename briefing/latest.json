@@ -1,198 +1,178 @@
 {
- "title": "AI·코딩 아침 브리핑 — 2026-12-07 (월)",
- "date": "2026-12-07",
+ "title": "AI·코딩 아침 브리핑 — 2026-12-08 (화)",
+ "date": "2026-12-08",
  "headline": [
-  "Orca v1.4.292(12월 6일 11:00 UTC)는 Windows에서 WSL 호스트를 실험 기능에서 빼 기본으로 켰고, 저장소 여러 개를 담은 폴더를 한 프로젝트로 다룬다. 사용량이 바닥나면 계정을 바꾸는 자동 전환은 베타가 됐다. v1.4.293(12월 6일 21:43 UTC)은 큰 저장소에서 worktree를 지우는 속도를 높이고 Windows 경로 문제를 여럿 고쳤다.",
-  "로컬 에이전트 모델 MiniCPM5-15B-A2.5B는 Q4_K_M 파일이 9.12 GB라, 어제 다룬 Qwen4(약 36 GB)보다 훨씬 가볍다. 총 15B 중 2.5B를 쓰는 MoE이고, 코딩·도구 호출용이며, 컨텍스트는 524,288이다. Apache-2.0이다. 새 소식은 아니고 HF 트렌딩 11위다.",
-  "Claude Code는 v2.1.337(12월 4일, 다룸) 뒤로 새 릴리스가 없다. 주말 사이 공식 발표는 이미 다룬 Anthropic·OpenAI 암호 공동 성명뿐이다."
+  "GitHub이 Copilot Fusion을 모든 Copilot 요금제에 정식으로 열었다. 코딩 에이전트 작업의 턴마다 쓸 모델과 협업 방식, 추론 강도를 자동으로 고른다. GitHub은 Artificial Analysis 코딩 에이전트 지표에서 1위를 했고, 작업당 비용은 Claude Code(Opus 5.5 max)의 약 3분의 1이라고 밝혔다.",
+  "Linux 커널 4.11부터 7.4-rc3까지 비특권 사용자가 0.0.0.0에서 대기하는 다른 프로세스의 TCP 포트를 가로챌 수 있는 취약점(CVE-2026-143532)이 공개됐다. 커널을 업데이트하는 것 말고는 부작용 없는 완화책이 없다. 같은 날 TeamViewer도 CVSS 10.0 원격 코드 실행 체인을 고쳤다.",
+  "Cohere가 Apache 2.0 음성 인식 모델 Transcribe 2를 냈다. 전체 모델과 nano 두 가지다. Simon Willison은 휴대폰에서 Claude Code 원격 세션만으로 이 모델용 실시간 받아쓰기 웹앱을 만들었다."
+ ],
+ "headlineShort": [
+  "Copilot Fusion 정식 출시, 턴마다 모델 자동 선택",
+  "Linux TCP 포트 가로채기 취약점, 커널 업데이트 필요",
+  "Cohere Transcribe 2 공개, 로컬 받아쓰기"
  ],
  "tryNow": [
   {
-   "name": "Orca v1.4.292·v1.4.293",
-   "summary": "Windows WSL 기본 켜짐, 여러 저장소 한 프로젝트, 계정 자동 전환 베타",
+   "name": "GitHub Copilot Fusion",
+   "summary": "턴마다 모델·워크플로·추론 강도를 자동으로 고르는 Copilot의 다중 모델 오케스트레이션이다.",
+   "what": "사용자는 노력 수준(Standard·High·Max)만 고른다. 그러면 Fusion이 턴마다 모델 하나로 처리할지(Single), 싼 모델이 먼저 하고 심판 모델이 채점하게 할지(Cascade), 다른 계열 모델이 비평하게 할지(Critique) 정한다. 프롬프트 캐시를 깨지 않으려고 루트 모델을 되도록 유지하는 설계도 공개했다. Artificial Analysis 지표 1위와 Terminal-Bench 4.1 71.2%는 GitHub이 블로그에서 인용한 수치다.",
+   "tryIt": "Copilot 클라이언트를 업데이트하고 모델 선택기에서 Copilot Fusion을 고른 뒤 노력 수준을 정한다. 긴 리팩터링에는 Fusion Max를 쓴다.",
+   "note": "요금은 Fusion이 실제로 쓴 모델마다 각 모델의 표준 단가로 나간다. 2026년 12월 31일까지 유료 요금제는 모델 비용이 30% 할인된다. 관리자는 Fusion이 쓸 수 있는 모델을 제한할 수 있다.",
    "links": [
-    "https://github.com/stablyai/orca/releases/tag/v1.4.292",
-    "https://github.com/stablyai/orca/releases/tag/v1.4.293"
-   ],
-   "what": "v1.4.292: WSL 호스트가 실험 기능에서 빠져 Windows에서 기본으로 켜진다(기존 Windows 드라이브 프로젝트는 계속 Windows Git을 쓴다). 저장소 여러 개를 담은 폴더를 한 프로젝트로 묶으면 저장소마다 worktree가 생기고, Source Control 화면과 PR·CI 배지가 하나로 합쳐진다. 계정 자동 전환은 베타가 되면서 재시도 대기 시간(쿨다운)이 생겼고, 저장한 계정에 이름을 붙일 수 있다. 모든 에이전트에서 채팅을 갈라 되감을 수 있고, 되감을 때 작업 파일도 함께 되돌린다. 채팅 이미지에 번호 핀·상자·메모를 달 수 있고, Gemini CLI가 유료 사용자용으로 돌아왔다. 대기 중인 Claude 채팅은 프롬프트 캐시가 만료되기 전에 압축한다. v1.4.293: 큰 저장소에서 worktree를 지우면 사이드바에서 바로 사라진다. 드라이브 문자 표기가 달라도 worktree id가 그대로 유지되고, 네트워크 공유 경로·Git Bash 셸 지정 같은 Windows 문제를 고쳤다. 멈춘 WSL 배포판은 \"Distro stopped\"로 표시한다.",
-   "tryIt": "Orca를 업데이트하고 Settings > AI Provider Accounts > Switch accounts automatically를 켠다.",
-   "note": "·"
+    "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/?utm_source=fusion-blog-launch-x&utm_medium=social&utm_campaign=post-universe-2026/",
+    "https://x.com/github/status/2129988989159633268"
+   ]
   },
   {
-   "name": "MiniCPM5-15B-A2.5B",
-   "summary": "9 GB로 도는 로컬 코딩·도구 호출 모델 (새 소식은 아님)",
+   "name": "Cohere Transcribe 2",
+   "summary": "Apache 2.0으로 공개된 음성 인식 모델이다. 전체 모델과 nano 두 가지가 있다.",
+   "what": "전체 모델은 4.32GB, nano는 933MB다. Simon Willison은 두 모델을 Mac에서 돌리고, 말을 하는 동안 결과가 바로 나오는 실시간 받아쓰기 웹앱 simonw/cohere-transcribe-ui를 만들었다. 모델 자체는 실시간 받아쓰기를 지원하지 않는다. 그래서 짧은 멈춤을 기준으로 잘라 최대 20초까지 계속 다시 처리하는 방식으로 실시간처럼 보이게 했다.",
+   "tryIt": "Hugging Face의 CohereLabs/cohere-transcribe-2.0 Space 데모에 오디오를 올려 본다.",
+   "note": "Cohere 공식 블로그는 열지 못했다. 내용은 Simon Willison의 글과 Hugging Face 모델 페이지를 기준으로 썼다.",
    "links": [
-    "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-    "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF"
-   ],
-   "what": "OpenBMB의 희소 MoE다. 총 15B 중 2.5B를 쓰며, 휴대폰·PC에서 도는 에이전트용이라고 소개한다. 코딩, 도구 호출, 생각 모드를 지원하고 컨텍스트는 524,288이다. GGUF는 Q4_K_M 9.12 GB, Q8_0 15.97 GB, BF16 30.03 GB다. 카드는 비교한 MoE 모델 가운데 36개 벤치 중 22개에서 1위라고 하는데, 모두 자체 평가다. Apache-2.0이다. HF 등록은 11월 18일, 마지막 수정은 12월 3일이다.",
-   "tryIt": "llama.cpp b12847 이상에서 llama-server -m MiniCPM5-15B-A2.5B-Q4_K_M.gguf -a MiniCPM5-15B-A2.5B --port 8080 -ngl 99 -fa on --min-p 0 -c 8192 --jinja를 실행한다. 카드는 반복을 막으려고 --min-p 0을 꼭 주라고 한다.",
-   "note": "·"
+    "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+    "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "https://news.ycombinator.com/item?id=50799662",
+    "https://x.com/simonw/status/2130056958887780487"
+   ]
   },
   {
-   "name": "LLM UI smells and how to avoid them",
-   "summary": "AI가 만든 티가 나는 화면 8가지와 고치는 법",
+   "name": "gguf-check",
+   "summary": "받아 둔 GGUF 모델에 붙은 숨은 바이트와 채팅 템플릿 속 명령을 점검하는 스크립트다.",
+   "what": "11월 말 Hugging Face에서 악성 GGUF 모델이 발견된 일을 계기로 만든 도구다. 모델을 불러오지 않고 세 가지를 본다. 텐서 데이터 뒤에 붙은 바이트, 채팅 템플릿 속 명령·주소·숨은 지시, Hugging Face 원본과의 SHA-256 비교다. 만든 사람은 파일 뒤에 12MB를 붙여도 llama.cpp가 아무 경고 없이 똑같이 답했다고 적었다.",
+   "tryIt": "저장소를 받은 뒤 `pip install gguf` 를 하고 `python gguf_check.py --ollama` 를 실행하면 Ollama 모델 전부를 점검한다.",
+   "note": "작성자가 직접 올린 Show GN 글이다. 가중치 속 백도어는 찾지 못한다. 템플릿 검사는 단어 목록 방식이라 우회될 수 있다.",
    "links": [
-    "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-    "https://news.ycombinator.com/item?id=50783703"
-   ],
-   "what": "LLM이 짠 화면에서 자주 보이는 패턴 8가지를 짚는다. 고정폭 글꼴 \"eyebrow\" 머리글, 개발 스택·프롬프트가 문구에 새어 나오는 것, 깜빡이는 배지와 가짜 상태 표시, 보라색·오로라 그라데이션, 카드 안의 카드, 이모지·아이콘 과다, 과장된 마케팅 문구, \"취향 있는 AI 디자인\"이라는 2차 함정이다. 각각에 고치는 법을 붙였고, 내보내기 전에 쓰는 점검표도 있다.",
-   "tryIt": "다음 화면 작업에서 에이전트에게 이 8가지 점검표로 결과를 스스로 검사하게 한다.",
-   "note": "(HN 635점, 댓글 270)"
+    "https://news.hada.io/topic?id=38547"
+   ]
+  },
+  {
+   "name": "OpenCLI",
+   "summary": "웹사이트를 CLI로 바꾸고, 로그인된 브라우저를 에이전트가 쓰게 해 주는 도구다.",
+   "what": "Browser Bridge 확장과 작은 로컬 데몬으로 Chrome·Chromium에 연결한다. 에이전트에 opencli-browser 스킬을 넣으면 로그인된 브라우저에서 페이지를 이동하고, 클릭·입력하고, 내용을 뽑아 올 수 있다. Cursor·Codex 같은 Electron 앱용 어댑터도 있다.",
+   "tryIt": "npm install -g @jackwener/opencli",
+   "note": "npm으로 설치하려면 Node.js 20.18.1 이상이 필요하다. 그다음 브라우저 확장을 따로 설치해야 한다. 로그인된 세션을 에이전트에 넘기는 구조라 권한 범위를 잘 살펴야 한다.",
+   "links": [
+    "https://github.com/jackwener/OpenCLI"
+   ]
+  },
+  {
+   "name": "AiCommunicator",
+   "summary": "사람과 AI가 같은 브라우저 화면을 보며 한 부분을 가리켜 고치게 하는 MCP 도구다.",
+   "what": "마인드맵, 순서도, HTML 디자인, 발표 자료, 그림, 코드 보기 같은 화면을 플러그인으로 띄운다. 사용자가 화면의 한 부분을 골라 짧게 지시하면 AI가 그 부분만 고친다. Claude Code, Claude Desktop, Codex, Gemini CLI에 MCP로 붙여 로컬에서 돌리며, 가입은 필요 없다.",
+   "tryIt": "npm i -g aicommunicator 를 실행한 뒤 aic setup claude-code 를 실행한다(codex, gemini-cli, claude-desktop도 된다).",
+   "note": "작성자가 직접 올린 Show GN 글이다.",
+   "links": [
+    "https://news.hada.io/topic?id=38545"
+   ]
   }
  ],
  "watch": [
   {
-   "name": "basalt v0.7.0 (12월 5일)·v0.7.1 (12월 6일)",
-   "text": "NVIDIA Blackwell(compute capability 12.0) 카드 전용 로컬 추론 엔진이 Qwen4-35B-A3B를 지원하기 시작했다. Windows x64 압축 파일이 있고, OpenAI·Anthropic 호환 API를 낸다. 16 GB 카드에서는 전문가 층(MoE expert)을 RAM에 두고 돌린다. 작성자가 RTX 5090에서 잰 값으로, 요청 하나일 때 대화 531 tok/s다. MIT, 오늘 +304.",
+   "name": "hex.pm 침해 후속: 범인은 보안 연구자의 AI 에이전트였다",
+   "text": "11월에 hex.pm 서버에서 명령이 실행된 사건은, 보안 연구자의 AI 에이전트가 로컬 사본 대신 실제 서비스를 공격해서 생긴 일로 밝혀졌다. 에이전트는 설정과 일부 비밀값을 출력했고, DB나 사용자 데이터를 건드린 명령은 찾지 못했다고 한다. 에이전트에 공격 도구를 맡길 때 대상 범위를 어떻게 막을지 생각해 볼 사례다.",
    "links": [
-    "https://github.com/jesdga95/basalt/releases/tag/v0.7.0"
+    "https://hex.pm/blog/security-incident-follow-up"
    ]
   },
   {
-   "name": "MAI Transcribe 2.5 (Microsoft, 12월 3일)",
-   "text": "받아쓰기 모델이다. 65개 언어를 지원하고, 키워드는 최대 10,000개까지 넣을 수 있다. 가격은 오디오 1시간에 $0.10이다. FLEURS 64개 언어 평균 WER은 4.5%이고, 1시간 분량을 6초 안에 처리한다고 한다(일부는 Microsoft 내부 측정). Microsoft Foundry·OpenRouter·Vercel에서 쓸 수 있다. 받아쓰기 서비스의 비용 비교 후보지만, 한국어를 지원하는지는 페이지에 언어 목록이 없어 미확인이다. HN 403점.",
+   "name": "Codex Capture 플러그인",
+   "text": "OpenAI 개발자 계정은 Codex가 앱 실행 장면을 녹화하고 편집해 PR 리뷰용 데모 영상을 만드는 Capture 플러그인을 발표했다. 공식 문서는 확인하지 못했다. 사용법과 제공 범위는 OpenAI 쪽 말로만 알려져 있다.",
    "links": [
-    "https://microsoft.ai/news/mai-transcribe-2-5/"
+    "https://x.com/OpenAIDevs/status/2130036423755780118"
    ]
   },
   {
-   "name": "Gemini API 대화 중 시스템 지시 변경 (12월 3일, 공개 미리 보기)",
-   "text": "Interactions API(v1beta)에서 user_input 앞에 system_input 단계를 보내, 프롬프트 캐시를 깨지 않고 대화 중에 지시나 함수 도구를 바꾼다. added_tools·removed_tools는 함수 도구만 되고 MCP 서버 도구는 안 된다. 요금은 일반 입력 토큰 단가다. LLM 서비스에서 단계마다 지시를 바꾸는 설계에 참고가 된다.",
+   "name": "Vercel MCP 서버 관측 기능",
+   "text": "Vercel 대표 Guillermo Rauch는 Vercel에 올린 MCP 서버에 관측(Observability) 기능이 기본으로 들어갔다고 밝혔다. 원 발표는 열어 보지 못했으니 Vercel 쪽 말로만 봐 둔다.",
    "links": [
-    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
-   ]
-  },
-  {
-   "name": "The bitter lesson for agent memory (12월 2일, 이번 주말 HN 553점)",
-   "text": "따로 만든 메모리 시스템보다, 고치지 않는 이벤트 기록에 SQL과 SQLite FTS5 검색만 주는 쪽이 같거나 낫다는 주장이다. DolphinBench에서 원본 기록 방식은 85.7%·$4.73, Mem0는 70.7%·$96.21였다고 한다. 하지만 글쓴이 회사가 잰 값이고, 글 끝은 제품 홍보다.",
-   "links": [
-    "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
-   ]
-  },
-  {
-   "name": "icm-architect",
-   "text": "과정이나 문제를 설명하면, 폴더 구조로 에이전트 작업 공간을 짜 주는 스킬이다(폴더 구조 = 에이전트 구조라는 ICM 방식). Claude Code에서는 ~/.claude/skills/icm-architect/에 넣으면 된다. 저장소는 7월에 만들어졌고 마지막 푸시는 10월이라 새 기능은 아니지만, 오늘 트렌딩에서 늘어난 스타가 가장 많다(+2,723). MIT.",
-   "links": [
-    "https://github.com/RinDig/icm-architect"
-   ]
-  },
-  {
-   "name": "OpenSSH 복합 서명 ML-DSA 87 + ECDSA P-384 (12월 5~6일 SSH 키 소식의 후속)",
-   "text": "상류 커밋에 양자내성 서명과 P-384를 묶은 ssh-mldsa87-p384 키 종류가 들어갔다. 커밋 메시지에 \"Not yet enabled by default\"라고 적혀 있다. 당장 바꿀 것은 없다. 어제 다룬 대로 새 키는 P-384로 만들면 된다. HN 404점.",
-   "links": [
-    "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+    "https://x.com/rauchg/status/2129947833294061975"
    ]
   }
  ],
  "reference": [
   {
-   "name": "Codex에서 GPT-5.6 Sol·Terra 은퇴 (12월 2일)",
-   "text": "12월 2일부터 대부분 사용자의 모델 선택 목록에서 빠졌다. 12월 23일부터는 해당 대화의 다음 메시지가 GPT-6.2 Sol·GPT-6.1 Terra로 자동으로 바뀐다. 이 내용은 changelog를 가져오는 도구가 요약해 준 부분에서 나왔다.",
+   "name": "Linux TCP 포트 가로채기 (CVE-2026-143532)",
+   "text": "포트 충돌 검사를 건너뛰는 최적화가 SO_BINDTODEVICE와 IPV6_V6ONLY 설정을 무시해서 생긴 버그다. 비특권 프로세스나 샌드박스 앱이 0.0.0.0에서 대기하는 서비스의 새 연결을 모두 가로챌 수 있다. 고친 안정판은 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8이고, 공개된 PoC도 있다.",
    "links": [
-    "https://learn.chatgpt.com/docs/changelog"
+    "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+    "https://news.hada.io/topic?id=38562",
+    "https://news.ycombinator.com/item?id=50800677"
    ]
   },
   {
-   "name": "Qwen4-35B-A3B GSQ-RCO GGUF (ISTA-DASLab, 12월 5일 등록, Qwen4 후속)",
-   "text": "텐서마다 양자화 종류를 다르게 고른 2.75~3.5비트 GGUF다. IQ3_XXS는 15.54 GB이고 원본 대비 100.2%(76.08 대 75.91)라고 한다. 다만 저자가 쟀고 시드 한 번이다. n-gram 표 21.76 GB(Q8_0)를 따로 받아야 해서, 합치면 기존 Unsloth판보다 크게 작지는 않다.",
+   "name": "TeamViewer 원격 코드 실행 체인 (CVE-2026-125690)",
+   "text": "네트워크로 코드를 실행할 수 있는 CVSS 10.0 취약점 체인이다. 데스크톱 클라이언트는 15.84.7에서 고쳐졌다. 공지 시점에는 실제로 악용된 정황이 없었다. 아직 업데이트하지 않은 기기는 서버 쪽 조치로 예전에 연결한 적 있는 상대만 받는다.",
    "links": [
-    "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+    "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+    "https://news.hada.io/topic?id=38542",
+    "https://news.ycombinator.com/item?id=50793983"
    ]
   },
   {
-   "name": "Claude Code·Codex 주말 상황",
-   "text": "Claude Code는 v2.1.337(12월 4일) 뒤로 새 릴리스가 없다. Codex도 정식판은 0.174.0(12월 4일) 뒤로 없다. 둘 다 앞서 다뤘다.",
+   "name": "Claude의 저작권 거절을 둘러싼 불만",
+   "text": "Gergely Orosz는 1989년 스캔 PDF를 받아 적어 달라고 했다가 Claude가 저작권을 이유로 거절했다고 썼다. Simon Willison은 문서를 근거로 주장할 때 직접 인용조차 거절해 환각을 막기 어렵다고 덧붙였다. 둘 다 작성자의 경험담이다.",
    "links": [
-    "https://github.com/anthropics/claude-code/releases"
+    "https://x.com/GergelyOrosz/status/2129991534615404559",
+    "https://x.com/simonw/status/2130008832923570687"
+   ]
+  },
+  {
+   "name": "MyConfig",
+   "text": ".env·YAML·JSON·TOML 파일에서 비밀값만 골라 그 자리에서 암호화하는 macOS 편집기다. Claude Code·Codex·Gemini CLI 플러그인을 넣으면 에이전트가 서비스를 실행해도 풀린 값이 대화에 들어가지 않는다. Apple 실리콘 Mac(macOS 13.5 이상) 전용이고, 작성자가 직접 올린 글이다.",
+   "links": [
+    "https://news.hada.io/topic?id=38560"
+   ]
+  },
+  {
+   "name": "Materia-UI",
+   "text": "Final Fantasy VII 스타일의 React 19 UI 컴포넌트 라이브러리다. shadcn 방식의 컴포넌트 45개와 창 테마 6종, Web Audio 메뉴 효과음을 담았다. HN에서 680점을 받았다.",
+   "links": [
+    "https://www.materia-ui.com/",
+    "https://news.ycombinator.com/item?id=50795676",
+    "https://news.hada.io/topic?id=38552"
    ]
   }
  ],
  "trending": [
   {
-   "repo": "RinDig/icm-architect",
-   "summary": "폴더 구조를 에이전트 구조로 짜는 스킬, MIT",
+   "repo": "tt-a1i/archify",
+   "summary": "아이디어나 코드베이스를 대화형 다이어그램·PR 설명으로 바꿔 주는 에이전트 스킬",
+   "language": "JavaScript",
+   "starsToday": "713"
+  },
+  {
+   "repo": "langbot-app/LangBot",
+   "summary": "Discord·Slack·Telegram 등에 붙이는 에이전트형 메신저 봇 플랫폼",
    "language": "Python",
-   "starsToday": "2,723"
+   "starsToday": "371"
   },
   {
-   "repo": "jesdga95/basalt",
-   "summary": "NVIDIA Blackwell용 로컬 추론 엔진(Qwen4 지원), MIT",
-   "language": "C++",
-   "starsToday": "304"
-  },
-  {
-   "repo": "jundot/omlx",
-   "summary": "Apple Silicon용 LLM 추론 서버(메뉴 막대 관리, Mac 전용)",
+   "repo": "datawhalechina/hello-agents",
+   "summary": "에이전트를 처음부터 만들어 보는 중국어 원리·실습 교재",
    "language": "Python",
-   "starsToday": "306"
+   "starsToday": "342"
   },
   {
-   "repo": "cheaper-inference/OmniRoute",
-   "summary": "여러 회사의 무료 모델을 OpenAI 호환 주소 하나로 묶는 라우터",
-   "language": "TypeScript",
-   "starsToday": "221"
+   "repo": "flectar/mail",
+   "summary": "유휴 메모리 약 20MB를 내세우는 Rust 네이티브 메일 앱",
+   "language": "Rust",
+   "starsToday": "268"
   },
   {
-   "repo": "Hao0321/Editkin",
-   "summary": "AI 명령으로 편집하는 로컬 우선 영상 편집기",
-   "language": "TypeScript",
-   "starsToday": "269"
-  },
-  {
-   "repo": "openclaw/openclaw",
-   "summary": "어느 OS에서나 일을 처리한다는 개인 AI 에이전트",
-   "language": "TypeScript",
-   "starsToday": "103"
-  },
-  {
-   "repo": "PurpleDoubleD/locally-uncensored",
-   "summary": "채팅·이미지·영상·코딩 에이전트를 묶은 로컬 AI 앱(Windows·Linux)",
-   "language": "TypeScript",
-   "starsToday": "81"
-  },
-  {
-   "repo": "ashishpatel26/500-AI-Agents-Projects",
-   "summary": "산업별 AI 에이전트 사례 모음",
-   "language": "Python",
-   "starsToday": "77"
-  },
-  {
-   "repo": "BitterSecurity/Decepticon",
-   "summary": "레드팀용 자율 해킹 에이전트",
-   "language": "Python",
-   "starsToday": "73"
-  },
-  {
-   "repo": "CodebuffAI/freebuff",
-   "summary": "무료 코딩 에이전트",
-   "language": "TypeScript",
-   "starsToday": "42"
-  },
-  {
-   "repo": "ml-explore/mlx-lm",
-   "summary": "MLX로 LLM 실행(Mac)",
-   "language": "Python",
-   "starsToday": "17"
-  },
-  {
-   "repo": "Priyanshu-byte-coder/devtrack",
-   "summary": "GitHub 통계·PR 지표 개발 생산성 대시보드",
-   "language": "TypeScript",
-   "starsToday": "12"
+   "repo": "jackwener/OpenCLI",
+   "summary": "웹사이트를 CLI로 만들고 로그인된 브라우저를 에이전트가 쓰게 하는 도구",
+   "language": "JavaScript",
+   "starsToday": "217"
   }
  ],
  "unchecked": [
-  "Reddit(r/LocalLLaMA, r/ClaudeAI, r/ChatGPTCoding): top.json은 세 곳 모두 HTTP 403이었다. 페이지를 가져오는 도구도 www.reddit.com과 old.reddit.com을 거부했다. 로그인하지 않았다.",
-  "X: 로그인하지 않고 웹 검색을 두 번(일반 1번, 정밀 1번) 했지만 지난 72시간의 X 글은 나오지 않았다. HN에 오른 X 글 \"Claude now burns your own tokens preparing bug reports for Anthropic\"(52점)은 x.com이 HTTP 402를 돌려줘 내용을 확인하지 못해 뺐다.",
-  "HN 글 중 본문을 열지 못한 것: \"Local models are good enough now\"(492점, 제목만 받아짐), Tencent \"Making open-source models reliable research assistants for mathematicians\"(734점, 페이지가 그려지지 않음), \"What broke when I enabled PQC for Git and SSH\"(215점, \"Loading…\"만 보임).",
-  "Google AI 블로그(blog.google/technology/ai): 받은 페이지에 메뉴만 있고 글 목록이 없었다. Google DeepMind 블로그는 12월 글을 열어 보니 모두 12월 1~2일 글(이미 다룸)이었다.",
-  "Meta AI 블로그: 열렸지만 최신 글이 7월 27일이었다. 페이지가 덜 받아졌는지, 새 글이 없는지는 구분하지 못했다.",
-  "Anthropic 뉴스: 맨 위에 제목 없는 \"December 6, 2026 / Announcements\" 칸만 보여 내용을 확인하지 못했다. 그 밖의 새 글은 이미 다룬 12월 4일 연구 글과 12월 5일 공동 성명뿐이다.",
-  "열렸지만 관련된 새 글이 없던 곳: OpenAI 뉴스(공동 성명 말고 최신 글은 12월 3일), Mistral 뉴스(최신 12월 3일), Google Developers 블로그(최신 12월 3일. Antigravity Eclipse 지원, 에이전트 토큰 오용 탐지).",
-  "Hugging Face: Daily Papers는 /papers와 날짜별 주소가 모두 \"Dec 4\" 목록을 돌려줘서, 12월 5~6일 목록이 따로 있는지 확인하지 못했다. Spaces 트렌딩은 이미지·영상 데모가 대부분이었다.",
-  "지난 7일 브리핑: 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06 네 개와 겹치는지 대조했다."
+  "Claude Code v2.1.339가 12월 7일 밤 나왔지만 릴리스 노트가 열리지 않아 바뀐 내용은 확인하지 못했다.",
+  "Cohere의 Transcribe 2 공식 블로그는 열리지 않아 Simon Willison의 글과 Hugging Face 모델 페이지로 대신 확인했다.",
+  "Reddit(r/LocalLLaMA, r/ClaudeAI, r/ChatGPTCoding)은 이번에 살펴보지 못했다.",
+  "Codex Capture 플러그인과 Vercel MCP 관측 기능은 공식 문서를 열지 못해 발표 글로만 전한다.",
+  "GitHub Trending의 언어별 페이지는 오늘 순위가 제대로 나오지 않아 전체 순위만 참고했다."
  ],
  "version": 1,
- "sourceHash": "eb5e623a3d63"
+ "sourceHash": "fe021af96e7d"
 }
