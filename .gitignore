@@ -5,3 +5,5 @@
 __pycache__/
 ios/*.xcodeproj/
 ios/build/
+# 이 PC 전용 선택 입력(공개 저장소에 올리지 않는다)
+private/
