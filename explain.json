@@ -5293,7 +5293,105 @@
    "url": "https://huggingface.co/papers/2612.05000",
    "generatedAt": "2026-12-08T06:30+09:00",
    "basis": []
+  },
+  "hackernews:50798828": {
+   "name": "Six Years of Mathematics",
+   "oneLine": "6년간 진행한 수학 학습 경험에 대한 회고록입니다.",
+   "what": "OU를 통해 6년 동안 수학을 공부한 경험을 다룬 글이에요. 원격으로 진행되는 과정에서 겪은 학습 과정과 경험을 공유하고 있어요.",
+   "whyGood": "가족이나 직장 등 다른 책임이 있는 상태에서도 원격으로 학습을 지속할 수 있어요.",
+   "whyHot": "Hacker News 481점, 댓글 65개를 기록했어요. 전문적인 경력 이후에 연구 학위를 시작하거나 자기 계발을 하려는 사람들에게 영감을 준다는 반응이에요.",
+   "useCases": [
+    "원격 수학 학습 경험 참고",
+    "자기 계발 및 학업 경로 탐색"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50798828",
+   "source": "hackernews",
+   "url": "https://news.ycombinator.com/item?id=50798828",
+   "generatedAt": "2026-12-08T08:33+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50799662": {
+   "name": "Cohere Transcribe 2",
+   "oneLine": "다양한 언어와 환경에 강한 오픈 웨이트 음성 인식 모델",
+   "what": "오디오를 텍스트로 변환하는 음성 인식(ASR) 모델이에요. 단어 단위 타임스탬프, 자동 언어 감지, 구어체(verbatim) 및 정제된(clean) 전사 모드를 지원해요.",
+   "whyGood": "만든 쪽은 Open ASR Leaderboard에서 가장 정확한 오픈 웨이트 모델이라고 해요. Nano 모델은 크기가 450M로 작지만 기존 모델 수준의 정확도를 보여요.",
+   "whyHot": "Hacker News에서 164점을 받았어요. 다만 댓글에서는 벤치마크 점수와 달리 실제 사용 시 환각(hallucination)이 발생하거나, Whisper v3보다 내부 성능이 떨어진다는 의견이 있어요.",
+   "useCases": [
+    "음성 받아쓰기 앱",
+    "온디바이스 실행",
+    "클라우드 환경 배포"
+   ],
+   "vsBefore": "만든 쪽은 기존 Cohere Transcribe보다 영어와 다국어 벤치마크에서 오류율(WER)을 낮췄다고 해요.",
+   "tryIt": "Hugging Face Space에서 테스트하거나 Hugging Face에서 가중치를 다운로드할 수 있어요.",
+   "id": "hackernews:50799662",
+   "source": "hackernews",
+   "url": "https://cohere.com/blog/transcribe-2",
+   "generatedAt": "2026-12-08T08:33+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50796504": {
+   "name": "AI Skill Debate",
+   "oneLine": "AI 활용 능력과 숙련도가 여전히 유효한지에 대한 논쟁",
+   "what": "AI를 도구로 사용할 때 사용자의 숙련도가 결과물에 어떤 영향을 미치는지 다룹니다. AI를 어디에 사용할지 결정하거나, 적절한 컨텍스트를 제공하고, 모델의 오류를 제어하는 능력을 논의합니다.",
+   "whyGood": "숙련된 개발자는 AI를 통해 이전에는 시도하지 못했을 일을 수행하거나 생산성을 높일 수 있습니다. 또한 약한 모델을 효율적으로 사용하기 위해 워크플로우를 구축하는 데 유용합니다.",
+   "whyHot": "Hacker News 점수 64점, 댓글 66개가 달렸습니다. 댓글에서는 AI를 도구로 보는 시각과 함께, 컨텍스트 제공 능력이나 프로세스 적용 능력이 핵심 기술이라는 의견이 있습니다.",
+   "useCases": [
+    "AI 활용 범위 결정",
+    "적절한 컨텍스트 큐레이션",
+    "AI 모델의 오류 제어",
+    "효율적인 워크플로우 및 오케스트레이션 구축"
+   ],
+   "vsBefore": "단순한 자동완성을 넘어, 숙련도에 따라 결과물의 질과 작업 속도에서 차이가 발생합니다.",
+   "tryIt": null,
+   "id": "hackernews:50796504",
+   "source": "hackernews",
+   "url": "https://news.ycombinator.com/item?id=50796504",
+   "generatedAt": "2026-12-08T08:33+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38562": {
+   "name": "CVE-2026-143532",
+   "oneLine": "비특권 사용자가 다른 프로세스의 TCP 포트를 가로채는 Linux 커널 취약점",
+   "what": "Linux 커널의 포트 충돌 검사 생략 최적화로 인해 발생하는 보안 문제입니다. 비특권 사용자나 샌드박스 앱이 0.0.0.0에서 수신 대기하는 다른 프로세스의 TCP 포트를 가로채고 새 연결을 모두 받을 수 있습니다.",
+   "whyGood": null,
+   "whyHot": "공개된 재현 코드가 별도 권한 없이 동작하며, 피해 서비스를 중단하지 않고도 데이터를 출력할 수 있기 때문입니다.",
+   "useCases": [
+    "0.0.0.0에서 수신 대기하는 TCP 서비스"
+   ],
+   "vsBefore": "기존에는 커널이 새 소켓과 기존 소켓을 비교해 충돌 시 바인딩을 거부했지만, 최적화 과정에서 특정 옵션 차이를 무시하여 충돌하는 소켓도 허용하게 되었습니다.",
+   "tryIt": "python3 test.py",
+   "id": "geeknews:https://news.hada.io/topic?id=38562",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38562",
+   "generatedAt": "2026-12-08T08:33+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/7/transcribe-2/": {
+   "name": "Cohere Transcribe 2",
+   "oneLine": "실시간 음성 전사가 가능한 Cohere의 새로운 STT 모델 제품군",
+   "what": "Cohere에서 출시한 speech-to-text 모델로, Full 사이즈와 Nano 변형 모델이 있어요. 오디오 파일을 업로드하거나 마이크로 녹음하여 텍스트로 변환할 수 있어요.",
+   "whyGood": "Apache 2.0 라이선스로 제공되며, 만든 쪽은 이 모델들이 Hugging Face OpenASR 리더보드에서 좋은 점수를 받았다고 해요.",
+   "whyHot": "null",
+   "useCases": [
+    "오디오 파일 업로드 후 전사",
+    "마이크를 이용한 실시간 전사"
+   ],
+   "vsBefore": "모델 자체는 실시간 전사를 직접 지원하지 않지만, 오디오의 짧은 일시 정지를 감지하고 재처리하는 방식으로 실시간 전사 기능을 구현했어요.",
+   "tryIt": null,
+   "id": "announcements:https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "generatedAt": "2026-12-08T08:33+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-08T06:30+09:00"
+ "updatedAt": "2026-12-08T08:33+09:00"
 }
