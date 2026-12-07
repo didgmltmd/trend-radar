@@ -1,0 +1,4 @@
+# 브리핑 생성기(tools/briefing_api.py) 전용 직접 의존성. 수집기·다른 도구는 표준 라이브러리만 쓴다.
+# 이 파일은 사람이 고치는 입력이고, 실제로 설치하는 것은 해시까지 잠근 tools/requirements-briefing.txt 다.
+# 갱신 방법은 requirements-briefing.txt 머리 주석을 본다.
+anthropic==2.17.0

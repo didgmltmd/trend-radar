@@ -4,8 +4,12 @@
     python tools/publish_briefing.py --dry-run       # 올리지 않고 JSON만 출력
     python tools/publish_briefing.py --file <md>     # 특정 파일
 
-브리핑은 Orca 자동 실행 '최신 기술 트렌드'가 매일 오전 9시에 보관함에 쓴다. 이 스크립트는 그 파일을 읽기만 한다.
-공개 주소에 올라가므로 주인 개인 사정을 적은 줄('왜 나한테')은 빼고 올린다.
+지금은 Actions '아침 브리핑'(tools/briefing_api.py, Claude API)이 브리핑을 만들어 올린다. 이 스크립트는 예전 방식으로
+되돌릴 때와, 매시간 작업(tools/tick.py)이 그날 API 브리핑을 못 올렸을 때 대신 올리는 받침으로 쓴다.
+보관함 브리핑은 Orca 자동 실행 '최신 기술 트렌드'가 매일 오전 9시에 쓴다. 이 스크립트는 그 파일을 읽기만 한다.
+공개 주소에 올라가므로 개인 사정을 적은 줄('왜 나한테')은 빼고, 개인 맥락 낱말(tools/privacy.py, 생성기와 같은 기준)이
+걸린 문장도 뺀다. 그래도 이름 등에 남으면 올리지 않는다(--dry-run 도 같은 검사를 하고 걸린 곳을 보여 준다).
+종료 코드: 0 올림(또는 바뀐 것 없음), 2 내용 때문에 올리지 않음(형식·개인 맥락), 1 그 밖의 실패(파일 없음·올리기 실패).
 올리기는 gh CLI의 로그인(이 PC의 키링)으로 GitHub Contents API를 부른다. 저장소를 꺼내 둘 필요가 없다.
 """
 
@@ -17,10 +21,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pages import put  # noqa: E402
+from pages import current, put  # noqa: E402
+from privacy import private_hits, scrub_briefing  # noqa: E402
 
 BRIEFING_DIR = Path(r"D:\orca\vault\_work\briefing")
 PRIVATE_LABELS = ("왜 나한테",)  # 공개하지 않는 줄
+REFUSED = 2  # 내용 때문에 올리지 않음(같은 파일로 다시 해도 같다). tools/tick.py 가 이 값으로 다시 시도할지 가린다
 URL_RE = re.compile(r"https?://[^\s\]\)>,]+")
 
 SECTIONS = [
@@ -137,15 +143,36 @@ def main():
     data = parse(md_path.read_text(encoding="utf-8"))
     if not data["date"] or not data["headline"]:
         print(f"{md_path.name}: 형식을 읽지 못해 올리지 않는다(날짜·오늘의 세 줄 없음)", file=sys.stderr)
-        return 1
+        return REFUSED
+    for path, sentence in scrub_briefing(data):
+        print(f"개인 맥락이라 뺌 {path}: {sentence[:120]}", file=sys.stderr)
+    hits = private_hits(data)
+    if hits:
+        for path, label, found in hits:
+            print(f"개인 맥락이 남음 {path} ({label}: '{found}')", file=sys.stderr)
+        print(f"{md_path.name}: 개인 맥락이 남아 올리지 않는다", file=sys.stderr)
+        return REFUSED
+    if not data["headline"]:
+        print(f"{md_path.name}: 개인 맥락을 빼고 나니 오늘의 세 줄이 비어 올리지 않는다", file=sys.stderr)
+        return REFUSED
     data["version"] = 1
-    data["sourceHash"] = hashlib.sha256(md_path.read_bytes()).hexdigest()[:12]
+    data["sourceHash"] = hashlib.sha256(md_path.read_bytes()).hexdigest()[:12]  # 보관함 원본 md 의 해시(내용 해시가 아니라서 tick 이 API 판과 가른다)
     text = json.dumps(data, ensure_ascii=False, indent=1)
     if a.dry_run:
         print(text)
         return 0
-    changed = put(f"briefing/{data['date']}.json", text, f"data: {data['date']} 브리핑")
-    changed |= put("briefing/latest.json", text, f"data: 최신 브리핑 {data['date']}")
+    try:
+        changed = put(f"briefing/{data['date']}.json", text, f"data: {data['date']} 브리핑")
+        _, latest = current("briefing/latest.json")
+        try:
+            latest_date = json.loads(latest).get("date") if latest else None
+        except ValueError:
+            latest_date = None
+        if not latest_date or latest_date <= data["date"]:  # 지난 날짜 파일로 최신 브리핑을 되돌리지 않는다
+            changed |= put("briefing/latest.json", text, f"data: 최신 브리핑 {data['date']}")
+    except RuntimeError as e:
+        print(f"올리기 실패: {e}", file=sys.stderr)
+        return 1
     print(f"{data['date']} 브리핑 {'올림' if changed else '바뀐 것 없음'}")
     return 0
 

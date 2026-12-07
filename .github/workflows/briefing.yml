@@ -1,0 +1,122 @@
+name: 아침 브리핑
+
+# Claude API로 AI·코딩 브리핑을 만들어 gh-pages 의 briefing/날짜.json · briefing/latest.json 에 올린다
+# (tools/briefing_api.py). 평소 아침 브리핑은 이 PC의 매시간 작업(tools/tick.py)이 08:30 에 직접 만든다. 이 워크플로는
+# 그 받침이라 예약 실행이 없다: tick.py 가 이 PC 경로가 API 를 쓰기 전에 실패했고 09:40 이 지나도 보관함 Orca 브리핑이
+# 없을 때만 직접 실행한다(하루 2번까지). 예약을 다시 넣으면 08:30 이 PC 실행과 겹쳐 하루 API 실행이 늘어난다.
+# 이 워크플로는 X 입력을 쓰지 않는다(briefing_api.py 가 GITHUB_ACTIONS 에서는 X 입력을 거부한다).
+# 상한(한 번 실행): 요청 8번(이어 보내기·고치기·다시 보내기 포함), 추정 비용 $6 — 다음 요청을 보내기 전에 보고 넘었으면
+# 멈추고 올리지 않는다(요청 하나 안에서는 넘을 수 있고, 그 요청의 결과가 검사를 통과하면 올린다). 검색·가져오기는 요청마다
+# 20번씩(max_uses 는 한 턴 단위이고, 동적 필터링 안의 호출은 이어 보낸 요청마다 다시 센다). 누적이 20번을 넘으면 마무리하라고
+# 지시하고, 상한의 1.5배(30번)를 넘었는데 더 이어 보내야 하면 멈추고 올리지 않는다. (저장소 변수로 조절)
+# 같은 날 브리핑이 이미 올라가 있으면 다시 만들지 않는다. 다시 만들려면 손으로 실행하면서 force 를 켠다.
+# tick.py 는 단계 이름 '비밀값 확인'·'브리핑 만들기'로 그날 실행이 API 를 썼는지 가린다. 이름을 바꾸면 tick.py 도 바꾼다.
+# 공개 저장소라 이 실행의 로그(토큰 수·추정 비용)와 응답 기록 아티팩트는 누구나 볼 수 있다(비밀값은 들어 있지 않다).
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "오늘 브리핑이 이미 있어도 다시 만든다(비용이 다시 든다)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# 브리핑끼리만 겹치지 않게 한다. 수집(pages-data)과 같은 그룹에 두면 대기 중인 실행이 서로를 취소할 수 있어 따로 둔다.
+# gh-pages 에 올릴 때 수집과 겹치면 받아서 다시 올린다.
+concurrency:
+  group: briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+
+      - name: 오늘 날짜, 이미 있는지
+        id: check
+        run: |
+          DATE=$(TZ=Asia/Seoul date +%F)
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          if [ -f "pages/briefing/$DATE.json" ] && [ "$FORCE" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "$DATE 브리핑이 이미 있어 건너뜁니다. 다시 만들려면 force 를 켜고 손으로 실행하세요." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 비밀값 확인
+        if: steps.check.outputs.skip != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            msg="저장소 비밀값 ANTHROPIC_API_KEY 가 없어 브리핑을 만들지 못했습니다. 저장소 Settings → Secrets and variables → Actions 에 ANTHROPIC_API_KEY 를 넣거나 'gh secret set ANTHROPIC_API_KEY -R ${{ github.repository }}' 로 넣은 뒤 이 워크플로를 다시 실행하세요."
+            echo "::error title=ANTHROPIC_API_KEY 없음::$msg"
+            echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: code/tools/requirements-briefing.txt
+
+      # 키를 쥔 단계라 하위 의존성까지 버전·해시를 잠근 파일만 설치한다(해시가 다르거나 빠진 패키지는 설치하지 않음)
+      - name: SDK 설치(브리핑 생성기 전용)
+        if: steps.check.outputs.skip != 'true'
+        run: pip install -q --require-hashes -r code/tools/requirements-briefing.txt
+
+      - name: 브리핑 만들기
+        if: steps.check.outputs.skip != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEFING_MODEL: ${{ vars.BRIEFING_MODEL }}
+          BRIEFING_EFFORT: ${{ vars.BRIEFING_EFFORT }}
+          BRIEFING_MAX_SEARCHES: ${{ vars.BRIEFING_MAX_SEARCHES }}
+          BRIEFING_MAX_FETCHES: ${{ vars.BRIEFING_MAX_FETCHES }}
+          BRIEFING_MAX_COST_USD: ${{ vars.BRIEFING_MAX_COST_USD }}
+        run: |
+          args=(--date "${{ steps.check.outputs.date }}" --pages-dir pages --save-response "$RUNNER_TEMP/briefing-run.json")
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          python -X utf8 code/tools/briefing_api.py "${args[@]}"
+
+      - name: gh-pages에 올리기
+        if: steps.check.outputs.skip != 'true'
+        working-directory: pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add briefing
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -q -m "data: ${{ steps.check.outputs.date }} 브리핑"
+          # 수집(트렌드 수집)과 겹치면 받아서 다시 올린다
+          for i in 1 2 3; do
+            git push -q origin HEAD:gh-pages && exit 0
+            git pull -q --rebase origin gh-pages
+          done
+          exit 1
+
+      # 응답 기록: --from-response 로 돈 안 들이고 후처리·검사를 다시 돌려 볼 수 있다.
+      # 공개 저장소라 로그인한 GitHub 사용자면 누구나 받을 수 있다(응답·가져온 공개 페이지 본문·usage, 비밀값 없음)
+      - name: 응답 기록 보관(7일)
+        if: always() && steps.check.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: briefing-run-${{ steps.check.outputs.date }}
+          path: ${{ runner.temp }}/briefing-run.json
+          retention-days: 7
+          if-no-files-found: ignore

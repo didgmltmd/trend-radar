@@ -6,17 +6,28 @@ import subprocess
 
 REPO = "didgmltmd/trend-radar"
 BRANCH = "gh-pages"
+TIMEOUT = 60  # 네트워크가 반쯤 끊겨 gh 가 멈춰도 매시간 작업 전체가 묶이지 않게
 
 
-def gh(*args, input_=None):
-    r = subprocess.run(["gh", *args], input=input_, capture_output=True, text=True, encoding="utf-8")
+def gh(*args, input_=None, timeout=TIMEOUT):
+    """(종료 코드, stdout, stderr). 시간 초과는 124, gh 를 못 찾으면 127."""
+    try:
+        r = subprocess.run(["gh", *args], input=input_, capture_output=True, text=True, encoding="utf-8",
+                           timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return 124, "", f"gh {args[0] if args else ''} 시간 초과({timeout}초)"
+    except OSError as e:
+        return 127, "", f"gh 를 실행하지 못함: {e}"
     return r.returncode, r.stdout, r.stderr
 
 
 def current(path):
-    code, out, _ = gh("api", f"repos/{REPO}/contents/{path}?ref={BRANCH}")
+    """(sha, 글) 또는 파일이 없으면 (None, None). 네트워크·로그인 오류는 '없음'으로 치지 않고 RuntimeError."""
+    code, out, err = gh("api", f"repos/{REPO}/contents/{path}?ref={BRANCH}")
     if code != 0:
-        return None, None
+        if "HTTP 404" in err or '"status":"404"' in out:
+            return None, None
+        raise RuntimeError(f"{path} 확인 실패: {(err or out).strip()[:300]}")
     d = json.loads(out)
     return d["sha"], base64.b64decode(d["content"]).decode("utf-8")
 
