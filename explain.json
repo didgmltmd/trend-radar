@@ -4707,7 +4707,185 @@
    "url": "https://www.producthunt.com/products/openbase-by-afterfault",
    "generatedAt": "2026-12-07T17:30+09:00",
    "basis": []
+  },
+  "github:lukasz-madon/awesome-remote-job": {
+   "name": "awesome-remote-job",
+   "oneLine": "원격 근무를 위한 채용 정보와 리소스를 모아둔 목록이에요.",
+   "what": "원격 근무에 필요한 다양한 리소스를 정리해둔 큐레이션 리스트예요. 채용 게시판, 관련 기사, 영상, 도서, 커뮤니티 등 원격 근무와 관련된 정보를 카테고리별로 제공해요.",
+   "whyGood": "원격 근무를 위한 도구, 법률, 금융 정보부터 인터뷰 팁까지 폭넓은 자료를 확인할 수 있어요.",
+   "whyHot": "오늘 하루 동안 스타가 1,076개 늘어났고, 전체 스타는 53,413개를 기록하며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "원격 근무 채용 공고 찾기",
+    "원격 근무 관련 아티클 및 영상 학습",
+    "원격 근무 팀을 위한 도구 탐색"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "github:lukasz-madon/awesome-remote-job",
+   "source": "github",
+   "url": "https://github.com/lukasz-madon/awesome-remote-job",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:tt-a1i/archify": {
+   "name": "Archify",
+   "oneLine": "아이디어와 코드를 인터랙티브한 다이어그램으로 바꾸는 AI 에이전트 스킬",
+   "what": "아이디어, 계획, 또는 코드베이스를 10가지 유형의 인터랙티브 다이어그램이나 한 페이지 분량의 답변으로 변환해요. Claude Code, Codex, Cursor 같은 AI 에이전트와 함께 사용할 수 있어요.",
+   "whyGood": "복잡한 시스템을 시각화하거나 아키텍처 진단을 할 수 있고, 결과물을 HTML 파일로 내보내 공유하기 쉬워요.",
+   "whyHot": "오늘 하루에만 스타가 713개 늘어났어요.",
+   "useCases": [
+    "웹 요청 흐름 다이어그램 만들기",
+    "코드베이스 기반 아키텍처 맵 생성",
+    "아키텍처 진단 및 의존성 분석",
+    "PR/MR 워크스루 영상 제작"
+   ],
+   "vsBefore": "만든 쪽은 단순한 답변을 넘어 결론을 먼저 보여주고, 다이어그램과 연동된 상세한 설명 페이지를 제공한다고 해요.",
+   "tryIt": "Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt",
+   "id": "github:tt-a1i/archify",
+   "source": "github",
+   "url": "https://github.com/tt-a1i/archify",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:trycua/cua": {
+   "name": "trycua/cua",
+   "oneLine": "AI 에이전트가 컴퓨터를 직접 조작하도록 돕는 자동화 및 샌드박스 도구",
+   "what": "AI 에이전트가 데스크톱 앱과 브라우저를 검사하고 조작할 수 있는 환경을 제공해요. macOS, Windows, Linux에서 작동하는 드라이버와 에이전트용 가상 데스크톱(Spaces), 로컬 VM(Lume) 등을 포함하고 있어요.",
+   "whyGood": "에이전트가 코드, API, 그래픽 인터페이스 사이를 자유롭게 이동하며 작업할 수 있는 환경을 구축할 수 있어요. 또한 에이전트의 성능을 평가하기 위한 벤치마크 도구도 제공해요.",
+   "whyHot": "오늘 하루에만 스타가 361개 늘어났으며, GitHub Trending의 Rust 부문에 올라와 있어요.",
+   "useCases": [
+    "AI 에이전트의 데스크톱 앱 조작 자동화",
+    "에이전트 학습을 위한 데이터 생성 및 평가",
+    "로컬 macOS/Linux VM 관리"
+   ],
+   "vsBefore": "만든 쪽은 에이전트가 코드와 API, 그래픽 인터페이스를 하나의 작업 안에서 넘나드는 'Computer-Use 2.0'을 구현할 수 있다고 해요.",
+   "tryIt": "curl -fsSL https://cua.ai/install.sh | sh",
+   "id": "github:trycua/cua",
+   "source": "github",
+   "url": "https://github.com/trycua/cua",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:datawhalechina/hello-agents": {
+   "name": "Hello-Agents",
+   "oneLine": "이론부터 실전까지 다루는 AI Agent 구축 가이드",
+   "what": "AI Agent의 원리와 설계를 배우고 직접 구현해보는 시스템적인 학습 튜토리얼이에요. 기초 이론부터 시작해 ReAct 같은 클래식 패러다임 구현, 그리고 다중 에이전트 애플리케이션 구축까지 단계별로 진행해요.",
+   "whyGood": "단순히 도구를 사용하는 것을 넘어, 직접 에이전트 프레임워크를 설계하고 LLM을 에이전트 방식으로 학습시키는 기술까지 배울 수 있어요.",
+   "whyHot": "오늘 하루에만 스타가 342개 늘어났고, GitHub Trending Python 목록에 올랐어요.",
+   "useCases": [
+    "AI 에이전트 시스템 설계 및 구현 학습",
+    "다중 에이전트 애플리케이션 개발",
+    "에이전트 관련 기술 면접 준비"
+   ],
+   "vsBefore": "기존의 Dify나 Coze 같은 소프트웨어 공학 중심의 에이전트와 달리, AI가 주도하는 AI Native Agent 구축에 집중해요.",
+   "tryIt": null,
+   "id": "github:datawhalechina/hello-agents",
+   "source": "github",
+   "url": "https://github.com/datawhalechina/hello-agents",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hf-models:Qwen/Qwen4-35B-A3B-FP8": {
+   "name": "Qwen4-35B-A3B-FP8",
+   "oneLine": "이미지와 텍스트를 처리하는 FP8 양자화 모델",
+   "what": "이미지와 텍스트를 입력받아 처리하는 Causal Language Model이에요. Qwen4 아키텍처를 사용하여 긴 문맥을 효율적으로 처리하도록 설계되었어요.",
+   "whyGood": "만든 쪽은 선형 attention과 sparse attention의 하이브리드 구조를 통해 긴 시퀀스에서도 빠른 추론과 줄어든 캐시 사용량을 제공한다고 해요. 또한 1,000,000 토큰의 컨텍스트 창을 지원해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라와 있으며 좋아요가 611개 기록되었어요.",
+   "useCases": [
+    "이미지 및 텍나 텍스트 기반 작업",
+    "프론트엔드 개발, 3D 모델링, 게임 개발 등 시각적/창의적 코딩",
+    "장기적인 작업 수행이 필요한 에이전트 애플리케이션"
+   ],
+   "vsBefore": "만든 쪽은 MTP 모듈 업데이트를 통해 출력 품질에 영향을 주지 않으면서 생성 속도를 개선했다고 해요.",
+   "tryIt": "pip install -U openai",
+   "id": "hf-models:Qwen/Qwen4-35B-A3B-FP8",
+   "source": "hf-models",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38534": {
+   "name": "SentriSend",
+   "oneLine": "AI 에이전트가 보낸 이메일에 확인 가능한 영수증을 붙이는 서비스",
+   "what": "AI 에이전트가 보낸 이메일에 Ed25519로 서명된 영수증을 발급하여 누구나 공개 페이지에서 확인할 수 있게 합니다. 발송 전 일회용 도메인이나 MX 레코드가 없는 주소 등을 검사하여 걸러내는 기능도 수행합니다.",
+   "whyGood": "에이전트가 실제로 무엇을 보냈는지 나중에 확인할 수 있고, 잘못된 주소로 인한 발송 평판 저하 문제를 방지할 수 있습니다.",
+   "whyHot": "2026-12-07에 GeekNews에 올라왔습니다.",
+   "useCases": [
+    "AI 에이전트의 이메일 주소 검사",
+    "AI 에이전트를 통한 이메일 발송",
+    "발송된 이메일의 서명 영수증 확인"
+   ],
+   "vsBefore": "AI 에이전트가 직접 이메일을 보낼 때 무엇을 보냈는지 확인하기 어려웠던 점을 보완합니다.",
+   "tryIt": "Claude: 커넥터 디렉터리에서 \"SentriSend\" 추가",
+   "id": "geeknews:https://news.hada.io/topic?id=38534",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38534",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38532": {
+   "name": "KinDesk",
+   "oneLine": "가족의 의료 기록을 Mac에서 로컬로 관리하는 오프라인 도우미",
+   "what": "흩어진 검사 PDF, X-ray, 처방전 등 가족의 의료 기록을 한곳에 모으는 macOS 앱이에요. Google MedGemma 2 모델을 사용하여 검사 수치의 변화를 추적하고 진료 시 필요한 요약본을 만들어줘요.",
+   "whyGood": "데이터를 외부로 보내지 않고 100% 로컬에서 처리하여 개인정보를 보호해요. Wi-Fi 없이도 작동하며, 검사 수치 정규화와 추세 계산을 위해 결정론적인 Python/SQLite 환경을 사용해요.",
+   "whyHot": "MedGemma 2 모델이 특정 벤치마크에서 높은 점수를 기록했다는 점이 언급되었어요. 다만, 작성된 요약문이 AI가 생성한 듯하여 읽기 어렵다는 비판도 있어요.",
+   "useCases": [
+    "가족별 의료 기록 보관",
+    "검사 수치 변화 추적",
+    "진료 전 요약 메모 준비"
+   ],
+   "vsBefore": "기존 방식과 달리 암호화된 PDF를 메모리에서 복호화하고, 88개 검사 지표를 표준 코드(HL7 FHIR R4)로 정규화하여 관리할 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38532",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38532",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38531": {
+   "name": "Brello",
+   "oneLine": "유저와 기능별로 AI API 비용을 추적하는 도구",
+   "what": "AI API 호출을 감싸는 SDK를 통해 유저 ID와 기능 이름을 태그하여 비용을 기록해요. 대시보드에서 30일간의 비용을 유저, 기능, 모델별로 나누어 볼 수 있어요.",
+   "whyGood": "프록시가 아니라서 요청이 제공사로 바로 가며, 프롬프트와 응답 본문은 앱 밖으로 나가지 않아요. 유저가 내는 금액과 실제 AI 비용을 비교해 마진이 마이너스인 유저를 찾을 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "유저별 AI API 사용 비용 추적",
+    "기능별 호출 단가 변화 모니터링",
+    "비용 임계값 초과 시 알림 받기"
+   ],
+   "vsBefore": "기존 청구서는 전체 금액만 보여주지만, Brello는 어떤 유저와 기능이 비용을 만들었는지 상세히 보여줘요.",
+   "tryIt": "npm @brello/sdk",
+   "id": "geeknews:https://news.hada.io/topic?id=38531",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38531",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/centaur-video": {
+   "name": "Centaur Video",
+   "oneLine": "AI harness를 활용해 더 인간적인 영상을 만드는 도구",
+   "what": "AI harness의 도움을 받아 더 인간적인 영상을 제작할 수 있게 해주는 도구예요.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "인간적인 영상 제작"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/centaur-video",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/centaur-video",
+   "generatedAt": "2026-12-07T21:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-07T17:30+09:00"
+ "updatedAt": "2026-12-07T21:30+09:00"
 }
