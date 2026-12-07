@@ -5065,7 +5065,180 @@
    "url": "https://huggingface.co/papers/2612.07628",
    "generatedAt": "2026-12-08T00:30+09:00",
    "basis": []
+  },
+  "hackernews:50787397": {
+   "name": "NSA의 AI 암호학 연구 제한 검토",
+   "oneLine": "NSA가 AI를 활용한 암호학 연구에 제한을 두는 방안을 검토하고 있어요.",
+   "what": "미국 국가안보국(NSA)이 AI와 암호학이 결합된 연구 분야에 규제를 적용할지 고민 중이에요. 이는 AI가 암호 체계의 취약점을 찾아내는 것을 통제하려는 움직임으로 보여요.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 445점을 받았고 댓글이 456개 달렸어요. 미국 연구자들의 연구를 막는 것은 국가 안보에 해롭고 적대국들에게 기회만 줄 것이라는 비판이 많아요.",
+   "useCases": [
+    "LLM과 암호학의 교차 연구",
+    "AI를 이용한 암호 해독 연구"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50787397",
+   "source": "hackernews",
+   "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+   "generatedAt": "2026-12-08T03:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50795676": {
+   "name": "materia-ui",
+   "oneLine": "Final Fantasy VII 스타일의 React UI 컴포넌트 라이브러리",
+   "what": "React를 위해 만들어진 UI 컴포넌트 라이브러리예요. 게임 Final Fantasy VII의 디자인을 구현한 것이 특징이에요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 420점, 댓글 90개를 기록했어요. 향수를 불러일으킨다는 반응과 자동 재생되는 음악이 불편하다는 의견이 있어요.",
+   "useCases": [
+    "React 프로젝트의 UI 구현"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50795676",
+   "source": "hackernews",
+   "url": "https://www.materia-ui.com/",
+   "generatedAt": "2026-12-08T03:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "github:langbot-app/LangBot": {
+   "name": "LangBot",
+   "oneLine": "다양한 메신저용 AI 에이전트를 만드는 오픈소스 플랫폼",
+   "what": "LLM을 Discord, Slack, Telegram 같은 채팅 플랫폼에 연결해 지능형 에이전트를 만드는 플랫폼이에요. 대화, 도구 호출, RAG(지식베이스) 기능을 갖추고 있으며 시각적 캔버스로 워크플로우를 설계할 수 있어요.",
+   "whyGood": "하나의 코드베이스로 여러 메신저를 지원하고, 웹 관리 패널을 통해 YAML 수정 없이 봇을 관리할 수 있어요. MCP 프로토콜을 지원해 코딩 에이전트가 직접 운영하거나 확장하기도 좋아요.",
+   "whyHot": "오늘 하루에만 스타가 371개 늘어났고, 전체 스타는 19,777개를 기록하며 GitHub Trending Python 목록에 올랐어요.",
+   "useCases": [
+    "지식베이스를 활용한 고객 지원 봇",
+    "업무 자동화를 위한 내부 도구 연결",
+    "커뮤니티 관리를 위한 AI 모더레이터"
+   ],
+   "vsBefore": "만든 쪽은 다양한 플랫폼을 지원하며, 웹 인터페이스를 통해 직관적인 관리가 가능하다고 해요.",
+   "tryIt": "curl -fsSL https://langbot.app/install.sh | bash",
+   "id": "github:langbot-app/LangBot",
+   "source": "github",
+   "url": "https://github.com/langbot-app/LangBot",
+   "generatedAt": "2026-12-08T03:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hackernews:50796259": {
+   "name": "ID Verification Data Security Probe",
+   "oneLine": "신원 확인 기업의 데이터 보안 및 개인정보 보유 관행 조사",
+   "what": "미국 상·하원 의원들이 주요 신원 확인 기업들의 데이터 보안과 개인정보 공유 및 보유 방식을 조사하고 있어요. 최근 IDScan.net에서 발생한 대규모 데이터 유출 사고가 계기가 되었어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 46점, 댓글 19개가 달렸어요. 기업들이 데이터를 삭제하기보다 기록으로 보관하는 구조적 문제와 보안 취약성에 대해 비판적인 반응이 있어요.",
+   "useCases": [
+    "신원 확인 서비스",
+    "키오스크 및 체크인 시스템",
+    "연령 확인 서비스"
+   ],
+   "vsBefore": "기존에는 스캔 데이터를 '예/아니오' 결정을 위한 일시적 입력값보다 보관해야 할 기록으로 취급하는 경향이 있었어요.",
+   "tryIt": null,
+   "id": "hackernews:50796259",
+   "source": "hackernews",
+   "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+   "generatedAt": "2026-12-08T03:31+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50797112": {
+   "name": "Exit Signs",
+   "oneLine": "주거용 프록시의 백홀 인프라를 분석하여 탐지 방법을 제시한 연구",
+   "what": "고객 트래픽을 사용자 기기(exit)로 전달하는 주거용 프록시(RESIP)의 백홀 서버 구조를 분석한 연구예요. 17개 제공업체를 역공학하여 exit가 백홀 인프라에 연결되는 방식을 파악하고, 3,900개의 고유 백홀 IP를 식별했어요.",
+   "whyGood": "백홀 IP 리스트를 통해 네트워크 흐름 데이터에서 exit를 탐지할 수 있는 실질적인 방법을 제공해요.",
+   "whyHot": "Hacker News 43점, 댓글 10개가 달렸어요. 댓글에서는 프록시를 이용한 공격 차단의 어려움이나 앱 스토어의 SDK 허용 문제, 백홀 주소 변경 빈도 등에 대해 논의하고 있어요.",
+   "useCases": [
+    "네트워크 운영자의 exit 탐지",
+    "주거용 프록시를 이용한 어뷰징(광고 사기, 크리덴셜 스터핑, 대규모 스크래핑 등) 대응"
+   ],
+   "vsBefore": "기존 연구는 고객 측면이나 exit 측면만 연구했지만, 이 연구는 네트워크 운영자가 탐지 신호를 가질 수 있도록 백홀 인프라를 분석했다는 점이 달라요.",
+   "tryIt": null,
+   "id": "hackernews:50797112",
+   "source": "hackernews",
+   "url": "https://arxiv.org/abs/2612.07426",
+   "generatedAt": "2026-12-08T03:31+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38548": {
+   "name": "wasmdroid",
+   "oneLine": "브라우저 탭 안에서 Android 17을 실행하는 기술이에요.",
+   "what": "WebAssembly로 컴파일된 Linux(unkernel)를 기반으로 Android를 브라우저 내에서 구동합니다. 스냅샷 기능을 사용하면 실행 중인 상태를 저장했다가 수초 안에 그대로 복원할 수 있어요.",
+   "whyGood": "스냅샷을 통해 실행 상태를 빠르게 복원할 수 있고, 컴퓨터 사양에 따라 최대 8개의 CPU를 활용할 수 있어요.",
+   "whyHot": "Android 휴대폰 브라우저에서도 실행된다는 점이 놀랍다는 반응이에요. 다만 배터리 소모가 매우 빠르다는 의견도 있어요.",
+   "useCases": [
+    "브라우저 내 Android 환경 실행",
+    "초기 Android 및 iOS 버전의 소프트웨어 아카이빙 및 보존"
+   ],
+   "vsBefore": "스냅샷 기능을 통해 새로 부팅하는 대신 저장된 상태를 수초 안에 복원할 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38548",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38548",
+   "generatedAt": "2026-12-08T03:31+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38547": {
+   "name": "gguf-check",
+   "oneLine": "내 PC의 GGUF 모델에 숨은 프로그램과 명령을 점검하는 스크립트예요.",
+   "what": "모델을 직접 실행하지 않고 텐서 데이터 뒤에 붙은 바이트, 채팅 템플릿 속 명령이나 주소, Hugging Face 원본과의 SHA-256 일치 여부를 확인해요.",
+   "whyGood": "모델을 불러오거나 템플릿을 실행하지 않고도 세 가지 항목을 점검할 수 있어요.",
+   "whyHot": "null",
+   "useCases": [
+    "내 PC에 받아 둔 GGUF 모델의 안전성 점검",
+    "Ollama 모델 전체 점검"
+   ],
+   "vsBefore": "모델을 직접 실행하지 않고도 텐서 데이터 끝에 붙은 바이트나 템플릿 속 숨은 지시를 확인할 수 있어요.",
+   "tryIt": "pip install gguf 후 python gguf_check.py --ollama",
+   "id": "geeknews:https://news.hada.io/topic?id=38547",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38547",
+   "generatedAt": "2026-12-08T03:31+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38541": {
+   "name": "처음부터 만드는 임베디드 Rust",
+   "oneLine": "외부 도움 없이 Rust로 임베디드 환경을 직접 구축하는 가이드",
+   "what": "ARM Cortex-M0+ 마이크로컨트롤러에서 외부 런타임이나 HAL에 의존하지 않고 Rust 애플리케이션을 구성하는 방법을 다룹니다. no_std와 링커 스크립트를 사용해 메모리 배치부터 부팅, GPIO, 인터럽트까지 베어메탈 실행 환경을 직접 구현합니다.",
+   "whyGood": "unsafe한 하드웨어 레지스터 접근을 소유권과 배타적 참조로 감싸 안전한 API로 만들 수 있습니다. 또한 단순 반복 대기를 SysTick이나 인터럽트 대기로 교체해 효율적인 제어가 가능합니다.",
+   "whyHot": "GeekNews에 2026-12-07에 올라왔습니다.",
+   "useCases": [
+    "마이크로컨트롤러용 Rust 애플리케이션 개발",
+    "임베디드 시스템의 베어메탈 환경 구축 학습"
+   ],
+   "vsBefore": "기존 런타임이나 HAL, 자동 생성된 PAC을 사용하는 대신 직접 구현 범위를 줄여가며 밑바닥부터 제어할 수 있습니다.",
+   "tryIt": "cargo build --target thumbv6m-none-eabi",
+   "id": "geeknews:https://news.hada.io/topic?id=38541",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38541",
+   "generatedAt": "2026-12-08T03:31+09:00",
+   "basis": []
+  },
+  "papers:2612.05699": {
+   "name": "VLM-VLA",
+   "oneLine": "VLM의 능력이 로봇 제어 성능(VLA)에 미치는 영향을 분석하는 프레임워크예요.",
+   "what": "시각-언어 모델(VLM)의 능력이 로봇 조작을 위한 시각-언어-행동(VLA) 모델의 성능과 어떤 상관관계가 있는지 연구해요. VLM의 능력이 모델 적응 후에도 유지되어 행동 예측에 영향을 주는지 분석하는 체계를 다뤄요.",
+   "whyGood": "만든 쪽은 VLM 벤치마크 점수가 높으면 하위 작업인 VLA의 폐루프 성공률도 높을 수 있다고 해요. 또한 VLM의 특정 기능이 VLA의 행동 예측을 형성하는 메커니즘을 보여줘요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 21회예요.",
+   "useCases": [
+    "로봇 조작을 위한 VLA 정책 개발",
+    "VLM 능력이 VLA 성능에 미치는 영향 분석"
+   ],
+   "vsBefore": "기존에는 VLM의 능력이 VLA 성능으로 이어지는지 명확하지 않았으나, 이 연구는 그 연결 고리를 체계적으로 분석해요.",
+   "tryIt": null,
+   "id": "papers:2612.05699",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05699",
+   "generatedAt": "2026-12-08T03:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-08T00:30+09:00"
+ "updatedAt": "2026-12-08T03:31+09:00"
 }
