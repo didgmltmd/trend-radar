@@ -1,0 +1,198 @@
+{
+ "title": "AI·코딩 아침 브리핑 — 2026-12-07 (월)",
+ "date": "2026-12-07",
+ "headline": [
+  "Orca v1.4.292(12월 6일 11:00 UTC)는 Windows에서 WSL 호스트를 실험 기능에서 빼 기본으로 켰고, 저장소 여러 개를 담은 폴더를 한 프로젝트로 다룬다. 사용량이 바닥나면 계정을 바꾸는 자동 전환은 베타가 됐다. v1.4.293(12월 6일 21:43 UTC)은 큰 저장소에서 worktree를 지우는 속도를 높이고 Windows 경로 문제를 여럿 고쳤다.",
+  "로컬 에이전트 모델 MiniCPM5-15B-A2.5B는 Q4_K_M 파일이 9.12 GB라, 어제 다룬 Qwen4(약 36 GB)보다 훨씬 가볍다. 총 15B 중 2.5B를 쓰는 MoE이고, 코딩·도구 호출용이며, 컨텍스트는 524,288이다. Apache-2.0이다. 새 소식은 아니고 HF 트렌딩 11위다.",
+  "Claude Code는 v2.1.337(12월 4일, 다룸) 뒤로 새 릴리스가 없다. 주말 사이 공식 발표는 이미 다룬 Anthropic·OpenAI 암호 공동 성명뿐이다."
+ ],
+ "tryNow": [
+  {
+   "name": "Orca v1.4.292·v1.4.293",
+   "summary": "Windows WSL 기본 켜짐, 여러 저장소 한 프로젝트, 계정 자동 전환 베타",
+   "links": [
+    "https://github.com/stablyai/orca/releases/tag/v1.4.292",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.293"
+   ],
+   "what": "v1.4.292: WSL 호스트가 실험 기능에서 빠져 Windows에서 기본으로 켜진다(기존 Windows 드라이브 프로젝트는 계속 Windows Git을 쓴다). 저장소 여러 개를 담은 폴더를 한 프로젝트로 묶으면 저장소마다 worktree가 생기고, Source Control 화면과 PR·CI 배지가 하나로 합쳐진다. 계정 자동 전환은 베타가 되면서 재시도 대기 시간(쿨다운)이 생겼고, 저장한 계정에 이름을 붙일 수 있다. 모든 에이전트에서 채팅을 갈라 되감을 수 있고, 되감을 때 작업 파일도 함께 되돌린다. 채팅 이미지에 번호 핀·상자·메모를 달 수 있고, Gemini CLI가 유료 사용자용으로 돌아왔다. 대기 중인 Claude 채팅은 프롬프트 캐시가 만료되기 전에 압축한다. v1.4.293: 큰 저장소에서 worktree를 지우면 사이드바에서 바로 사라진다. 드라이브 문자 표기가 달라도 worktree id가 그대로 유지되고, 네트워크 공유 경로·Git Bash 셸 지정 같은 Windows 문제를 고쳤다. 멈춘 WSL 배포판은 \"Distro stopped\"로 표시한다.",
+   "tryIt": "Orca를 업데이트하고 Settings > AI Provider Accounts > Switch accounts automatically를 켠다.",
+   "note": "·"
+  },
+  {
+   "name": "MiniCPM5-15B-A2.5B",
+   "summary": "9 GB로 도는 로컬 코딩·도구 호출 모델 (새 소식은 아님)",
+   "links": [
+    "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF"
+   ],
+   "what": "OpenBMB의 희소 MoE다. 총 15B 중 2.5B를 쓰며, 휴대폰·PC에서 도는 에이전트용이라고 소개한다. 코딩, 도구 호출, 생각 모드를 지원하고 컨텍스트는 524,288이다. GGUF는 Q4_K_M 9.12 GB, Q8_0 15.97 GB, BF16 30.03 GB다. 카드는 비교한 MoE 모델 가운데 36개 벤치 중 22개에서 1위라고 하는데, 모두 자체 평가다. Apache-2.0이다. HF 등록은 11월 18일, 마지막 수정은 12월 3일이다.",
+   "tryIt": "llama.cpp b12847 이상에서 llama-server -m MiniCPM5-15B-A2.5B-Q4_K_M.gguf -a MiniCPM5-15B-A2.5B --port 8080 -ngl 99 -fa on --min-p 0 -c 8192 --jinja를 실행한다. 카드는 반복을 막으려고 --min-p 0을 꼭 주라고 한다.",
+   "note": "·"
+  },
+  {
+   "name": "LLM UI smells and how to avoid them",
+   "summary": "AI가 만든 티가 나는 화면 8가지와 고치는 법",
+   "links": [
+    "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+    "https://news.ycombinator.com/item?id=50783703"
+   ],
+   "what": "LLM이 짠 화면에서 자주 보이는 패턴 8가지를 짚는다. 고정폭 글꼴 \"eyebrow\" 머리글, 개발 스택·프롬프트가 문구에 새어 나오는 것, 깜빡이는 배지와 가짜 상태 표시, 보라색·오로라 그라데이션, 카드 안의 카드, 이모지·아이콘 과다, 과장된 마케팅 문구, \"취향 있는 AI 디자인\"이라는 2차 함정이다. 각각에 고치는 법을 붙였고, 내보내기 전에 쓰는 점검표도 있다.",
+   "tryIt": "다음 화면 작업에서 에이전트에게 이 8가지 점검표로 결과를 스스로 검사하게 한다.",
+   "note": "(HN 635점, 댓글 270)"
+  }
+ ],
+ "watch": [
+  {
+   "name": "basalt v0.7.0 (12월 5일)·v0.7.1 (12월 6일)",
+   "text": "NVIDIA Blackwell(compute capability 12.0) 카드 전용 로컬 추론 엔진이 Qwen4-35B-A3B를 지원하기 시작했다. Windows x64 압축 파일이 있고, OpenAI·Anthropic 호환 API를 낸다. 16 GB 카드에서는 전문가 층(MoE expert)을 RAM에 두고 돌린다. 작성자가 RTX 5090에서 잰 값으로, 요청 하나일 때 대화 531 tok/s다. RTX 50 계열이 있을 때만 의미가 있고, 이 PC의 그래픽 카드로 되는지는 미확인이다. MIT, 오늘 +304.",
+   "links": [
+    "https://github.com/jesdga95/basalt/releases/tag/v0.7.0"
+   ]
+  },
+  {
+   "name": "MAI Transcribe 2.5 (Microsoft, 12월 3일)",
+   "text": "받아쓰기 모델이다. 65개 언어를 지원하고, 키워드는 최대 10,000개까지 넣을 수 있다. 가격은 오디오 1시간에 $0.10이다. FLEURS 64개 언어 평균 WER은 4.5%이고, 1시간 분량을 6초 안에 처리한다고 한다(일부는 Microsoft 내부 측정). Microsoft Foundry·OpenRouter·Vercel에서 쓸 수 있다. 받아쓰기 서비스의 비용 비교 후보지만, 한국어를 지원하는지는 페이지에 언어 목록이 없어 미확인이다. HN 403점.",
+   "links": [
+    "https://microsoft.ai/news/mai-transcribe-2-5/"
+   ]
+  },
+  {
+   "name": "Gemini API 대화 중 시스템 지시 변경 (12월 3일, 공개 미리 보기)",
+   "text": "Interactions API(v1beta)에서 user_input 앞에 system_input 단계를 보내, 프롬프트 캐시를 깨지 않고 대화 중에 지시나 함수 도구를 바꾼다. added_tools·removed_tools는 함수 도구만 되고 MCP 서버 도구는 안 된다. 요금은 일반 입력 토큰 단가다. LLM 서비스에서 단계마다 지시를 바꾸는 설계에 참고가 된다.",
+   "links": [
+    "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+   ]
+  },
+  {
+   "name": "The bitter lesson for agent memory (12월 2일, 이번 주말 HN 553점)",
+   "text": "따로 만든 메모리 시스템보다, 고치지 않는 이벤트 기록에 SQL과 SQLite FTS5 검색만 주는 쪽이 같거나 낫다는 주장이다. DolphinBench에서 원본 기록 방식은 85.7%·$4.73, Mem0는 70.7%·$96.21였다고 한다. 하지만 글쓴이 회사가 잰 값이고, 글 끝은 제품 홍보다. 보관함·메모리 구조를 정할 때 비교할 관점이다.",
+   "links": [
+    "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+   ]
+  },
+  {
+   "name": "icm-architect",
+   "text": "과정이나 문제를 설명하면, 폴더 구조로 에이전트 작업 공간을 짜 주는 스킬이다(폴더 구조 = 에이전트 구조라는 ICM 방식). 기존 폴더·저장소·보관함 정리도 맡긴다. Claude Code에서는 ~/.claude/skills/icm-architect/에 넣으면 된다. 저장소는 7월에 만들어졌고 마지막 푸시는 10월이라 새 기능은 아니지만, 오늘 트렌딩에서 늘어난 스타가 가장 많다(+2,723). 보관함·스킬 폴더 설계와 비교해 볼 만하다. MIT.",
+   "links": [
+    "https://github.com/RinDig/icm-architect"
+   ]
+  },
+  {
+   "name": "OpenSSH 복합 서명 ML-DSA 87 + ECDSA P-384 (12월 5~6일 SSH 키 소식의 후속)",
+   "text": "상류 커밋에 양자내성 서명과 P-384를 묶은 ssh-mldsa87-p384 키 종류가 들어갔다. 커밋 메시지에 \"Not yet enabled by default\"라고 적혀 있다. 당장 바꿀 것은 없다. 어제 다룬 대로 새 키는 P-384로 만들면 된다. HN 404점.",
+   "links": [
+    "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+   ]
+  }
+ ],
+ "reference": [
+  {
+   "name": "Codex에서 GPT-5.6 Sol·Terra 은퇴 (12월 2일)",
+   "text": "12월 2일부터 대부분 사용자의 모델 선택 목록에서 빠졌다. 12월 23일부터는 해당 대화의 다음 메시지가 GPT-6.2 Sol·GPT-6.1 Terra로 자동으로 바뀐다. 이 내용은 changelog를 가져오는 도구가 요약해 준 부분에서 나왔다.",
+   "links": [
+    "https://learn.chatgpt.com/docs/changelog"
+   ]
+  },
+  {
+   "name": "Qwen4-35B-A3B GSQ-RCO GGUF (ISTA-DASLab, 12월 5일 등록, Qwen4 후속)",
+   "text": "텐서마다 양자화 종류를 다르게 고른 2.75~3.5비트 GGUF다. IQ3_XXS는 15.54 GB이고 원본 대비 100.2%(76.08 대 75.91)라고 한다. 다만 저자가 쟀고 시드 한 번이다. n-gram 표 21.76 GB(Q8_0)를 따로 받아야 해서, 합치면 기존 Unsloth판보다 크게 작지는 않다.",
+   "links": [
+    "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+   ]
+  },
+  {
+   "name": "Claude Code·Codex 주말 상황",
+   "text": "Claude Code는 v2.1.337(12월 4일) 뒤로 새 릴리스가 없다. Codex도 정식판은 0.174.0(12월 4일) 뒤로 없다. 둘 다 앞서 다뤘다.",
+   "links": [
+    "https://github.com/anthropics/claude-code/releases"
+   ]
+  }
+ ],
+ "trending": [
+  {
+   "repo": "RinDig/icm-architect",
+   "summary": "폴더 구조를 에이전트 구조로 짜는 스킬, MIT",
+   "language": "Python",
+   "starsToday": "2,723"
+  },
+  {
+   "repo": "jesdga95/basalt",
+   "summary": "NVIDIA Blackwell용 로컬 추론 엔진(Qwen4 지원), MIT",
+   "language": "C++",
+   "starsToday": "304"
+  },
+  {
+   "repo": "jundot/omlx",
+   "summary": "Apple Silicon용 LLM 추론 서버(메뉴 막대 관리, Mac 전용)",
+   "language": "Python",
+   "starsToday": "306"
+  },
+  {
+   "repo": "cheaper-inference/OmniRoute",
+   "summary": "여러 회사의 무료 모델을 OpenAI 호환 주소 하나로 묶는 라우터",
+   "language": "TypeScript",
+   "starsToday": "221"
+  },
+  {
+   "repo": "Hao0321/Editkin",
+   "summary": "AI 명령으로 편집하는 로컬 우선 영상 편집기",
+   "language": "TypeScript",
+   "starsToday": "269"
+  },
+  {
+   "repo": "openclaw/openclaw",
+   "summary": "어느 OS에서나 일을 처리한다는 개인 AI 에이전트",
+   "language": "TypeScript",
+   "starsToday": "103"
+  },
+  {
+   "repo": "PurpleDoubleD/locally-uncensored",
+   "summary": "채팅·이미지·영상·코딩 에이전트를 묶은 로컬 AI 앱(Windows·Linux)",
+   "language": "TypeScript",
+   "starsToday": "81"
+  },
+  {
+   "repo": "ashishpatel26/500-AI-Agents-Projects",
+   "summary": "산업별 AI 에이전트 사례 모음",
+   "language": "Python",
+   "starsToday": "77"
+  },
+  {
+   "repo": "BitterSecurity/Decepticon",
+   "summary": "레드팀용 자율 해킹 에이전트",
+   "language": "Python",
+   "starsToday": "73"
+  },
+  {
+   "repo": "CodebuffAI/freebuff",
+   "summary": "무료 코딩 에이전트",
+   "language": "TypeScript",
+   "starsToday": "42"
+  },
+  {
+   "repo": "ml-explore/mlx-lm",
+   "summary": "MLX로 LLM 실행(Mac)",
+   "language": "Python",
+   "starsToday": "17"
+  },
+  {
+   "repo": "Priyanshu-byte-coder/devtrack",
+   "summary": "GitHub 통계·PR 지표 개발 생산성 대시보드",
+   "language": "TypeScript",
+   "starsToday": "12"
+  }
+ ],
+ "unchecked": [
+  "Reddit(r/LocalLLaMA, r/ClaudeAI, r/ChatGPTCoding): top.json은 세 곳 모두 HTTP 403이었다. 페이지를 가져오는 도구도 www.reddit.com과 old.reddit.com을 거부했다. 로그인하지 않았다.",
+  "X: 로그인하지 않고 웹 검색을 두 번(일반 1번, 정밀 1번) 했지만 지난 72시간의 X 글은 나오지 않았다. HN에 오른 X 글 \"Claude now burns your own tokens preparing bug reports for Anthropic\"(52점)은 x.com이 HTTP 402를 돌려줘 내용을 확인하지 못해 뺐다.",
+  "HN 글 중 본문을 열지 못한 것: \"Local models are good enough now\"(492점, 제목만 받아짐), Tencent \"Making open-source models reliable research assistants for mathematicians\"(734점, 페이지가 그려지지 않음), \"What broke when I enabled PQC for Git and SSH\"(215점, \"Loading…\"만 보임).",
+  "Google AI 블로그(blog.google/technology/ai): 받은 페이지에 메뉴만 있고 글 목록이 없었다. Google DeepMind 블로그는 12월 글을 열어 보니 모두 12월 1~2일 글(이미 다룸)이었다.",
+  "Meta AI 블로그: 열렸지만 최신 글이 7월 27일이었다. 페이지가 덜 받아졌는지, 새 글이 없는지는 구분하지 못했다.",
+  "Anthropic 뉴스: 맨 위에 제목 없는 \"December 6, 2026 / Announcements\" 칸만 보여 내용을 확인하지 못했다. 그 밖의 새 글은 이미 다룬 12월 4일 연구 글과 12월 5일 공동 성명뿐이다.",
+  "열렸지만 관련된 새 글이 없던 곳: OpenAI 뉴스(공동 성명 말고 최신 글은 12월 3일), Mistral 뉴스(최신 12월 3일), Google Developers 블로그(최신 12월 3일. Antigravity Eclipse 지원, 에이전트 토큰 오용 탐지).",
+  "Hugging Face: Daily Papers는 /papers와 날짜별 주소가 모두 \"Dec 4\" 목록을 돌려줘서, 12월 5~6일 목록이 따로 있는지 확인하지 못했다. 위쪽 논문은 GUI 위치 찾기·3D 방탈출 벤치 등이고, 주인 작업과 바로 닿는 것이 없어 넣지 않았다. Spaces 트렌딩은 이미지·영상 데모가 대부분이었다.",
+  "지난 7일 브리핑: 2026-12-03, 2026-12-04, 2026-12-05, 2026-12-06 네 개와 겹치는지 대조했다."
+ ],
+ "version": 1,
+ "sourceHash": "eb5e623a3d63"
+}
