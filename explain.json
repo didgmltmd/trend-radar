@@ -4597,7 +4597,117 @@
    "url": "https://news.hada.io/topic?id=38514",
    "generatedAt": "2026-12-07T16:30+09:00",
    "basis": []
+  },
+  "papers:2611.35062": {
+   "name": "Zoooo-WM",
+   "oneLine": "자율 캐릭터가 관계를 맺고 이야기를 만드는 사회적 월드 모델",
+   "what": "자율적인 캐릭터들이 경험을 쌓고 관계를 발전시키며 이야기를 만들어가는 가상 사회를 구축합니다. 장기적인 사회적 진화와 명시적인 상태 제어, 다중 에이전트 간의 상호작용을 지원합니다.",
+   "whyGood": "사용자가 이야기에 참여하여 영향을 미칠 수 있으며, 캐릭터 중심의 스토리 개발과 시각화가 가능합니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 25를 기록했습니다.",
+   "useCases": [
+    "영화 제작을 위한 캐릭터 중심 스토리 개발 및 시각화",
+    "게임에서의 진화하는 사회적 만남과 제어 가능한 경험",
+    "관객이 이야기에 참여해 흐름을 바꾸는 인터랙티브 시네마"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "papers:2611.35062",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2611.35062",
+   "generatedAt": "2026-12-07T17:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38530": {
+   "name": "Errand",
+   "oneLine": "AI 에이전트가 현장 상태를 확인하도록 사람을 연결하는 MCP 서버예요.",
+   "what": "에이전트가 직접 가볼 수 없는 현장의 실시간 상태를 확인하는 도구예요. 반경 내 워커에게 요청을 보내 사진, GPS, 촬영 시각, AI 판정 결과를 돌려받아요.",
+   "whyGood": "인앱 카메라만 허용하고 위치와 시각을 하드체크하여 증거 위조를 방지해요. 지출이 발생하는 도구를 분리하여 명시적 동의 후 발주하도록 설계되었어요.",
+   "whyHot": null,
+   "useCases": [
+    "매장 영업 여부 확인",
+    "대기줄 확인",
+    "신제품 매대 진열 상태 확인",
+    "간판 및 공실 상태 확인"
+   ],
+   "vsBefore": "에이전트가 스스로 파악하기 어려운 현장의 실제 상태를 실제 워커를 통해 보완할 수 있어요.",
+   "tryIt": "/plugin marketplace add ChloePark85/errand-plugin → /plugin install errand@errand",
+   "id": "geeknews:https://news.hada.io/topic?id=38530",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38530",
+   "generatedAt": "2026-12-07T17:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38526": {
+   "name": "lean-harness",
+   "oneLine": "기존 하네스를 획기적으로 줄인 lean-harness",
+   "what": "모델의 성능 발전에 맞춰 기존의 무거운 하네스를 얇게 만든 도구예요. 4만 8천 줄 규모의 기존 하네스를 683줄 규모로 줄여서 만들었어요.",
+   "whyGood": "만든 쪽은 기존 하네스보다 비용을 줄이면서도 결함 검출률을 높일 수 있다고 해요. 프롬프트 규칙만으로도 세션 간 연속성 등을 재현할 수 있다고 설명해요.",
+   "whyHot": "GeekNews에 올라왔으며, 댓글에서는 글이 너무 AI 덩어리라 눈에 들어오지 않는다는 반응이 있어요.",
+   "useCases": [
+    "모델 성능에 맞춘 하네스 다이어트",
+    "비용 효율적인 에이전트 환경 구축"
+   ],
+   "vsBefore": "기존 하네스보다 비용은 낮추면서 결함 검출률을 높였다고 해요. 기존 하네스 출력의 약 80%가 실제 코드가 아닌 개발 절차에 사용되었다는 점을 개선했어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38526",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38526",
+   "generatedAt": "2026-12-07T17:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/hippo-3": {
+   "name": "HippO",
+   "oneLine": "워크스테이션을 위한 AI 코딩 에이전트",
+   "what": "워크스테이션에서 동작하는 AI 코딩 에이전트예요. 사용자의 주머니 속에 있는 것처럼 활용할 수 있다고 해요.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "AI 코딩 에이전트 활용"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/hippo-3",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/hippo-3",
+   "generatedAt": "2026-12-07T17:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/rudel": {
+   "name": "Opaline",
+   "oneLine": "Claude Code 등을 위한 로컬 분석 도구입니다.",
+   "what": "Claude Code, Codex, Antigravity Discussion을 위한 로컬 분석 도구입니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "Claude Code 분석",
+    "Codex 분석",
+    "Antigravity Discussion 분석"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/rudel",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/rudel",
+   "generatedAt": "2026-12-07T17:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/openbase-by-afterfault": {
+   "name": "OpenBase",
+   "oneLine": "AI agent를 위한 브라우저 인프라스트럭처",
+   "what": "AI agent가 사용할 수 있는 브라우저 인프라를 제공합니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "AI agent 개발"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/openbase-by-afterfault",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/openbase-by-afterfault",
+   "generatedAt": "2026-12-07T17:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-07T16:30+09:00"
+ "updatedAt": "2026-12-07T17:30+09:00"
 }
