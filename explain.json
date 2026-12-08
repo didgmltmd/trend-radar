@@ -5545,7 +5545,121 @@
    "url": "https://huggingface.co/papers/2612.04855",
    "generatedAt": "2026-12-08T12:30+09:00",
    "basis": []
+  },
+  "papers:2612.05429": {
+   "name": "Vidu S3",
+   "oneLine": "캐릭터 상호작용, 비디오 편집, 코드 기반 게임을 지원하는 모델 제품군이에요.",
+   "what": "캐릭터 상호작용, 비디오 편집, 코드 기반 게임을 수행하는 모델 시리즈예요. mixture-of-experts 백본을 사용해 소비자용 GPU에서 1080p 영상을 실시간으로 생성해요.",
+   "whyGood": "만든 쪽은 캐릭터가 움직이거나 옷을 갈아입는 등의 상호작용이 가능하고, 게임 설명을 플레이 가능한 세계로 바꿀 수 있다고 해요. 또한 좌우 눈의 시점을 동기화하여 공간적 상호작용을 지원해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 113건을 기록했어요.",
+   "useCases": [
+    "음성이나 텍스트로 캐릭터 영상 생성",
+    "비디오 스트림의 스타일 변환 및 배경 교체",
+    "게임 설명을 플레이 가능한 세계로 변환"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "papers:2612.05429",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05429",
+   "generatedAt": "2026-12-08T15:30+09:00",
+   "basis": []
+  },
+  "hackernews:50800677": {
+   "name": "CVE-2026-143532",
+   "oneLine": "Linux 커널에서 권한 없는 사용자가 TCP 포트를 탈취하는 취약점",
+   "what": "권한이 없는 사용자나 프로세스가 다른 프로세스가 사용 중인 TCP 포트를 가로채서 해당 트래픽을 모두 가져갈 수 있는 문제입니다. 0.0.0.0에서 리스닝 중인 TCP 포트가 대상이 됩니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 501점, 댓글 116개가 달렸습니다. 취약점이 2017년에 도입되었다는 점과 패치해야 할 보안 이슈가 너무 자주 발생한다는 반응이 있습니다.",
+   "useCases": [
+    "공유 시스템(bastion, jump box 등) 보안 점검",
+    "비권한 사용자의 포트 바인딩 제한 설정"
+   ],
+   "vsBefore": "기존에는 성능 최적화를 위해 특정 상황에서 충돌 체크를 건너뛰었으나, 이로 인해 공격자가 트래픽을 가로챌 수 있게 되었습니다.",
+   "tryIt": "python3 poc.py",
+   "id": "hackernews:50800677",
+   "source": "hackernews",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+   "generatedAt": "2026-12-08T15:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50802686": {
+   "name": "typescript-riemann-hypothesis",
+   "oneLine": "TypeScript 타입 시스템으로 리만 가설을 증명하는 프로젝트",
+   "what": "TypeScript의 타입 시스템을 활용해 수학적 정리를 검증하는 프로젝트예요. LEAN 스타일의 커널을 순수 TypeScript 타입으로 구현하여 리만 가설의 증명을 체크할 수 있어요.",
+   "whyGood": "TypeScript가 Turing complete하다는 점을 이용해 수학적 증명까지 가능하게 만들었어요. LEAN 증명을 TypeScript로 변환하는 도구도 포함되어 있어요.",
+   "whyHot": "Hacker News에서 53점을 받았어요. 댓글에서는 TSC의 재귀 제한을 패치하며 커널을 돌리는 방식이 '저주받았다(cursed)'거나 '천재적이다'라는 반응이 있어요.",
+   "useCases": [
+    "TypeScript 타입 시스템을 이용한 수학적 증명 검증",
+    "LEAN 증명을 TypeScript 타입으로 변환"
+   ],
+   "vsBefore": "만든 쪽은 Lean으로 동일한 증명을 체크할 때보다 약 두 자릿수 정도 느리다고 해요.",
+   "tryIt": "git clone https://github.com/FrickHazard/typescript-riemann-hypothesis.git\ncd typescript-riemann-hypothesis\nnpm install\nnpm run inflate\nnpm run verify",
+   "id": "hackernews:50802686",
+   "source": "hackernews",
+   "url": "https://github.com/FrickHazard/typescript-riemann-hypothesis",
+   "generatedAt": "2026-12-08T15:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38583": {
+   "name": "CVE-2026-139281",
+   "oneLine": "조작된 IPv6 패킷으로 Linux 방화벽을 우회하는 커널 결함",
+   "what": "IPv6 확장 헤더 체인이 길어질 때 발생하는 오프셋 오버플로를 이용한 취약점이에요. 이를 통해 연결 추적 모듈이 인식하는 정보와 커널이 실제 전달하는 정보의 불일치를 만들어 차단된 서비스에 접근할 수 있어요.",
+   "whyGood": null,
+   "whyHot": "심각도가 CVSS 9.1로 매우 높고, 인증이나 경쟁 상태 없이 결정적으로 공격할 수 있기 때문이에요.",
+   "useCases": [
+    "Linux 서버",
+    "VM",
+    "컨테이너"
+   ],
+   "vsBefore": "기존의 상태 기반 iptables/nftables 규칙을 우회하여 차단된 서비스에 접근할 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38583",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38583",
+   "generatedAt": "2026-12-08T15:30+09:00",
+   "basis": []
+  },
+  "papers:2612.05701": {
+   "name": "Levels of Embodied Intelligence (LoEI)",
+   "oneLine": "로봇 시스템의 능력 습득과 유지 과정을 설명하는 6단계 프레임워크예요.",
+   "what": "배포된 로봇 시스템이 어떻게 능력을 얻고 유지하는지 기술하는 프레임워크예요. 프로그래밍된 제어부터 학습 과정 자체를 개선하는 단계까지 6단계로 구분해요.",
+   "whyGood": "모델 가중치가 고정되어 있어도 습득한 기술을 통해 나중의 동작을 개선할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 44건을 기록했어요.",
+   "useCases": [
+    "로봇 시스템의 학습 자율성 및 작업 범위 측정",
+    "운영 경험에 따른 정책, 기술, 메모리 변화 추적"
+   ],
+   "vsBefore": "기존 시스템과 비교하여 업데이트된 가중치, 기술, 메모리의 효과를 추정할 수 있는 평가 프로토콜을 제공해요.",
+   "tryIt": null,
+   "id": "papers:2612.05701",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05701",
+   "generatedAt": "2026-12-08T15:30+09:00",
+   "basis": []
+  },
+  "papers:2612.07585": {
+   "name": "UniGaussianGPT",
+   "oneLine": "객체 인식을 병행하며 3D Gaussian scene을 단계별로 구축하는 모델",
+   "what": "기존의 diffusion 방식과 달리 Autoregressive 모델을 사용하여 3D Gaussian scene을 단계별로 구축합니다. 각 셀이 객체 파편을 보유하며, 콘텐츠를 인식하면서 동시에 구성 가능한 3D Gaussian scene을 만듭니다.",
+   "whyGood": "3D attribute supervision을 통해 렌더링 시 보이지 않는 가려진 표면까지 채워 객체가 비어 있는 것을 방지합니다. 또한 추가 토큰 없이 카테고리를 예측할 수 있습니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 16을 받았습니다.",
+   "useCases": [
+    "3D Gaussian scene 구축",
+    "3D semantic segmentation"
+   ],
+   "vsBefore": "만든 쪽은 기존의 3D 및 multi-view segmenter보다 3D-FRONT 데이터셋에서 semantic segmentation, visual fidelity, layout coherence 측면에서 더 나은 성능을 보인다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.07585",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.07585",
+   "generatedAt": "2026-12-08T15:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-08T12:30+09:00"
+ "updatedAt": "2026-12-08T15:30+09:00"
 }
