@@ -55,6 +55,9 @@ targets:
         X_FEED_URL: "https://didgmltmd.github.io/trend-radar/x/feed.json"
         # 열쇠(base64로 적은 32바이트)는 xcodebuild 명령줄로만 넘긴다. 저장소에 값을 두지 않는다(빌드된 앱 Info.plist에는 평문으로 들어간다).
         X_FEED_KEY: ""
+        # 기기 번역(Translation, iOS 17.4+)은 배포 대상(iOS 17.0)보다 늦게 나와 약하게 연결한다(17.0~17.3에서도 앱이 켜지게).
+        # 쓰는 곳은 모두 #available로 막는다(App/XPostView.swift).
+        OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "Translation"]
     dependencies:
       - target: TrendRadarWidget
   TrendRadarWidget:

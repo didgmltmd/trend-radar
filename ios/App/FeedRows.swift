@@ -64,7 +64,7 @@ struct FeedRow: View {
     /// 주인공 = 한국어 한 줄 요약, 보조 = 작성자 · @계정 · 올린 시각.
     /// 요약이 없으면 같은 자리·같은 크기에 "이 글은 한국어 요약이 없어요"(ink3). 원문 전문은 앱에 없다.
     /// 작성자를 모르면 보조 줄에는 올린 시각만, 둘 다 없으면 보조 줄을 그리지 않는다.
-    init(post: XPost) {
+    init(post: XPost, isSelected: Bool = false) {
         let summary = XText.summary(post)
         let time = TimeText.relative(post.createdAt)
         let end: RowDisplay.Trailing
@@ -82,7 +82,7 @@ struct FeedRow: View {
                              isSaved: false,
                              secondaryTail: time.isEmpty ? nil : time,
                              mainMuted: summary == nil)
-        isSelected = false
+        self.isSelected = isSelected
     }
 
     var body: some View {
@@ -90,7 +90,7 @@ struct FeedRow: View {
     }
 }
 
-/// FeedRow를 누를 수 있게 감싼 것: 누르면 기술 카드(open(.item, origin: 이 칸)), 꾹 누르면 저장·원문 열기(X 주소면 X에서 열기)·공유.
+/// FeedRow를 누를 수 있게 감싼 것: 누르면 기술 카드(open(.item, origin: 이 칸)), 꾹 누르면 저장·원문 열기(X 글 주소면 앱 안 X 글 보기)·공유.
 /// 저장 표시·고른 줄 표시·상태("오늘 처음"/"N일째")를 모델에서 읽는다. 소식·검색·주제 상세가 같이 쓴다.
 struct FeedRowButton: View {
     @EnvironmentObject private var model: AppModel
@@ -122,31 +122,31 @@ struct FeedRowButton: View {
     }
 }
 
-/// X 글 줄을 누를 수 있게 감싼 것: 누르면 X 원문을 연다(model.openURL → LinkRouting: X 앱, 없으면 사파리. 기술 카드 없음).
-/// 꾹 누르면 "X에서 열기" · "공유". 저장은 피드 항목만 된다.
+/// X 글 줄을 누를 수 있게 감싼 것: 누르면 앱 안 X 글 화면(Route.xPost → XPostView, 본문·번역·사진)을 이 칸 규칙대로 연다
+/// (아이패드 왼쪽 칸이면 오른쪽 칸에). X 앱·사파리로 넘기지 않는다. 꾹 누르면 "공유". 저장은 피드 항목만 된다.
 struct XRowButton: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.navOrigin) private var origin
+    @Environment(\.appTab) private var tab
     private let post: XPost
 
     init(post: XPost) {
         self.post = post
     }
 
+    private var route: Route {
+        .xPost(XPostRef(post: post))
+    }
+
     var body: some View {
         Button {
-            if let raw = Clean.text(post.url) { model.openURL(raw) }
+            model.open(route, origin: origin)
         } label: {
-            FeedRow(post: post)
+            FeedRow(post: post, isSelected: model.isSelected(route, in: tab))
         }
         .buttonStyle(RowPressStyle())
-        .accessibilityAddTraits(.isLink)
         .contextMenu {
             if let raw = Clean.text(post.url), let url = URL(string: raw) {
-                Button {
-                    model.openURL(raw)
-                } label: {
-                    Label(LinkRouting.xMenuTitle, systemImage: "arrow.up.right")
-                }
                 ShareLink(item: url) {
                     Label("공유", systemImage: "square.and.arrow.up")
                 }
@@ -155,10 +155,11 @@ struct XRowButton: View {
     }
 }
 
-/// 꾹 누르기 메뉴(D-2-1): "저장"/"저장 취소" · "원문 열기"(주소가 X면 "X에서 열기", LinkRouting.menuTitle) · "공유"
+/// 꾹 누르기 메뉴(D-2-1): "저장"/"저장 취소" · "원문 열기"(주소가 X 글이면 앱 안 "X 글 보기", LinkRouting.menuTitle) · "공유"
 struct FeedRowMenu: ViewModifier {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var bookmarks: Bookmarks
+    @Environment(\.navOrigin) private var origin
     private let item: TrendItem
     private let ex: Explanation?
 
@@ -179,9 +180,9 @@ struct FeedRowMenu: ViewModifier {
                 }
             }
             Button {
-                model.openURL(item.url)
+                model.openURL(item.url, origin: origin)
             } label: {
-                Label(LinkRouting.menuTitle(item.url), systemImage: "arrow.up.right")
+                Label(LinkRouting.menuTitle(item.url), systemImage: LinkRouting.menuSymbol(item.url))
             }
             if let url = URL(string: item.url) {
                 ShareLink(item: url) {

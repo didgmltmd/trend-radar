@@ -3,15 +3,18 @@ name: iOS 빌드 확인
 # 서명 없이 시뮬레이터용으로 컴파일만 한다. 맥이 없으니 Swift 코드가 맞는지는 여기서만 알 수 있다.
 # X 피드 봉인 형식(PC 쪽 파이썬이 잠그고 앱이 CryptoKit으로 푸는 것)도 진짜 CryptoKit으로 여기서만 확인한다.
 # 설명 한 줄 다듬기(파이썬 tools/explain.py 와 앱 Shared/OneLineText.swift)가 같은 견본 표를 같게 내는지도 본다.
+# 앱 안 X 글 화면의 받기·읽기(Shared/XPostContent.swift)와 X 주소 규칙(Shared/LinkRouting.swift)도 지어낸 견본 표로 본다.
 # 공개 저장소라 맥 러너도 사용 시간이 들지 않는다.
 on:
   push:
     branches: [main]
     paths: ["ios/**", ".github/workflows/ios-build.yml", "tools/tests/seal_check.swift", "tools/tests/fixtures/x-feed-seal-vector.json",
-            "tools/tests/oneline_check.swift", "tools/tests/fixtures/oneline-cases.json"]
+            "tools/tests/oneline_check.swift", "tools/tests/fixtures/oneline-cases.json",
+            "tools/tests/xpost_check.swift", "tools/tests/fixtures/xpost-cases.json"]
   pull_request:
     paths: ["ios/**", "tools/tests/seal_check.swift", "tools/tests/fixtures/x-feed-seal-vector.json",
-            "tools/tests/oneline_check.swift", "tools/tests/fixtures/oneline-cases.json"]
+            "tools/tests/oneline_check.swift", "tools/tests/fixtures/oneline-cases.json",
+            "tools/tests/xpost_check.swift", "tools/tests/fixtures/xpost-cases.json"]
   workflow_dispatch:
 
 concurrency:
@@ -33,7 +36,7 @@ jobs:
       - name: 시뮬레이터용 빌드
         run: |
           xcodebuild -project TrendRadar.xcodeproj -scheme TrendRadar -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build \
             | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*(deprecated|unused)|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
       # 앱의 풀기 코드(Shared/XFeedSeal.swift)를 확인 프로그램과 함께 맥용으로 컴파일해, 파이썬이 만든 시험 벡터를 풀고
@@ -52,3 +55,29 @@ jobs:
           xcrun --sdk macosx swiftc -swift-version 5 -parse-as-library \
             Shared/OneLineText.swift ../tools/tests/oneline_check.swift -o "$RUNNER_TEMP/oneline_check"
           "$RUNNER_TEMP/oneline_check" ../tools/tests/fixtures/oneline-cases.json
+      # 기기 번역(Translation, iOS 17.4+)은 배포 대상 iOS 17.0보다 늦게 나왔다. 강하게 연결되면 17.0~17.3 기기에서 앱이 켜지자마자
+      # 꺼지므로, 빌드된 앱 바이너리(디버그 dylib 포함)의 Translation 계열 연결이 모두 약한 연결(LC_LOAD_WEAK_DYLIB)인지 본다.
+      - name: 기기 번역 약한 연결 확인
+        if: ${{ !cancelled() }}
+        run: |
+          app="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/TrendRadar.app"
+          if [ ! -d "$app" ]; then echo "::error::빌드된 앱을 찾지 못했다: $app"; exit 1; fi
+          strong=0
+          for bin in "$app/TrendRadar" "$app"/*.debug.dylib; do
+            [ -f "$bin" ] || continue
+            echo "== ${bin##*/}"
+            otool -l "$bin" | awk '/cmd LC_LOAD_WEAK_DYLIB/{getline; getline; print "약함:", $2}' | grep -i translation || true
+            if otool -l "$bin" | awk '/cmd LC_LOAD_DYLIB$/{getline; getline; print $2}' | grep -i translation; then
+              echo "::error::${bin##*/} 이(가) Translation 계열을 강하게 연결한다(iOS 17.0~17.3에서 꺼짐)"
+              strong=1
+            fi
+          done
+          exit $strong
+      # 앱 안 X 글 화면: 받기 주소 token(JavaScript와 같은 값), X 글 주소 → 글 번호·여는 곳, 받은 JSON 읽기(본문 t.co·HTML 낱자,
+      # 사진·영상·인용 글·아티클·긴 글·지운 글)를 지어낸 견본 표로 본다(X 원문을 저장소에 두지 않음).
+      - name: X 글 읽기 확인
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun --sdk macosx swiftc -swift-version 5 -parse-as-library \
+            Shared/XPostContent.swift Shared/LinkRouting.swift ../tools/tests/xpost_check.swift -o "$RUNNER_TEMP/xpost_check"
+          "$RUNNER_TEMP/xpost_check" ../tools/tests/fixtures/xpost-cases.json

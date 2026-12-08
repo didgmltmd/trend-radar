@@ -78,7 +78,7 @@ enum Clean {
 
 // MARK: - 숫자·주소 도구(이 파일 안에서만)
 
-private enum NumberText {
+enum NumberText {
     private static let grouping: NumberFormatter = {
         let f = NumberFormatter()
         f.locale = Locale(identifier: "en_US")

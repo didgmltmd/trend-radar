@@ -12,7 +12,7 @@ enum AppTab: String, Hashable, CaseIterable {
 }
 
 /// 앱 전체에서 하나뿐인 시트(RootView의 .sheet). 시트 위에 시트가 생길 수 없다.
-/// safari는 앱 안 사파리로 여는 주소(X 주소는 시트 없이 시스템에 넘긴다: AppModel.openURL, LinkRouting).
+/// safari는 앱 안 사파리로 여는 주소(X 글 주소는 시트가 아니라 앱 안 X 글 화면 Route.xPost로 연다: AppModel.openURL, LinkRouting).
 enum RootSheet: Identifiable {
     case safari(URL), sources
 
@@ -60,6 +60,17 @@ struct BriefingRef: Hashable {
     var index: Int
 }
 
+/// 앱 안 X 글 화면으로 가는 참조. id는 글 번호, url은 공유·피드 요약 찾기에 쓰는 원래 주소.
+struct XPostRef: Hashable {
+    var id: String
+    var url: String?
+
+    init(id: String, url: String? = nil) {
+        self.id = id
+        self.url = url
+    }
+}
+
 struct SavedRef: Hashable {
     var id: String
     var scope: PagingScope?
@@ -76,6 +87,7 @@ enum Route: Hashable {
     case saved(SavedRef)
     case topic(String)            // topic id
     case referenceList
+    case xPost(XPostRef)          // 앱 안 X 글 화면(XPostView)
 
     /// 상세(아이패드 오른쪽 칸에 여는 것)인지. 참고할 것 목록만 왼쪽 칸에 쌓는다.
     var isDetail: Bool {
@@ -424,6 +436,8 @@ final class AppModel: ObservableObject {
         xLoading = false
         xRefreshedThisLaunch = true
         xSnapshot = result
+        // 아이패드 X 구간: 받은 목록으로 오른쪽 칸 자동 선택을 맞춘다(소식 받기 뒤 refreshAutoSelection과 같은 규칙)
+        if isRegular, newsSegment == .x { refreshAutoSelection(.news) }
     }
 
     private func performRefresh(quiet: Bool) async {
@@ -645,6 +659,8 @@ final class AppModel: ObservableObject {
             return false
         case let (.saved(x), .saved(y)):
             return x.id == y.id
+        case let (.xPost(x), .xPost(y)):
+            return x.id == y.id
         default:
             return a == b
         }
@@ -740,6 +756,11 @@ final class AppModel: ObservableObject {
     private func firstRoute(for tab: AppTab) -> Route? {
         switch tab {
         case .news:
+            if newsSegment == .x {
+                // X 구간: 첫 X 글(목록과 같은 순서·같은 id 겹침 처리)
+                guard let post = XPostList.unique(xSnapshot.feed?.items ?? []).first else { return nil }
+                return .xPost(XPostRef(post: post))
+            }
             let items = newsFilter.items(in: snapshot, segment: newsSegment)
             guard let first = items.first else { return nil }
             let scope = PagingScope(label: newsFilter.scopeLabel(segment: newsSegment), ids: items.map { $0.id })
@@ -776,7 +797,7 @@ final class AppModel: ObservableObject {
     }
 
     /// 자동으로 고른 소식 줄은 구간·칩이 바뀌면 새 목록의 첫 줄로 다시 고른다(사용자가 고른 줄은 그대로).
-    /// 고른 것이 없으면(앞 목록이 비었거나 X 구간이었음) 새 목록의 첫 줄을 고른다. 오른쪽 칸이 빈 채로 남지 않게.
+    /// 고른 것이 없으면(앞 목록이 비었음) 새 목록의 첫 줄을 고른다. 오른쪽 칸이 빈 채로 남지 않게. X 구간은 첫 X 글.
     private func reselectAutoNews() {
         guard isRegular else { return }
         if nav.autoSelected.contains(.news) {
@@ -801,19 +822,16 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// 앱의 모든 바깥 링크가 지나는 곳. http(s)만 연다. 어디서 열지는 LinkRouting 규칙 하나가 정한다:
-    /// X(트위터) 주소는 시스템에 넘기고(유니버설 링크 → X 앱, 없으면 사파리. 앱 안 사파리는 X 로그인 벽에 막힌다),
-    /// 그 밖은 앱 안 사파리 시트로 연다. 시스템이 열지 못하면 앱 안 사파리로 대신 연다.
-    func openURL(_ raw: String) {
+    /// 앱의 모든 바깥 링크가 지나는 곳. http(s)만 연다. 어디서 열지는 LinkRouting 규칙 하나가 정한다.
+    /// 모두 앱 안에서 끝낸다: X 글 주소는 앱 안 X 글 화면(Route.xPost)을 상세로 열고(origin: 누른 칸, B-2 여는 곳 규칙),
+    /// 그 밖은 앱 안 사파리 시트로 연다. X 앱·시스템 사파리로 넘기지 않는다.
+    func openURL(_ raw: String, origin: NavOrigin = .detail) {
         guard let url = LinkRouting.webURL(raw) else { return }
         switch LinkRouting.destination(url) {
         case .inApp:
             sheet = .safari(url)
-        case .system:
-            Task { [weak self] in
-                let opened = await UIApplication.shared.open(url)
-                if !opened { self?.sheet = .safari(url) }
-            }
+        case .xPost(let id):
+            open(.xPost(XPostRef(id: id, url: url.absoluteString)), origin: origin)
         }
     }
 

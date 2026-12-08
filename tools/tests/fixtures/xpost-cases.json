@@ -1,0 +1,456 @@
+{
+ "tokens": [
+  {
+   "id": "20",
+   "token": "6dq1a2xwd93"
+  },
+  {
+   "id": "1",
+   "token": "bhi2ay3f28n"
+  },
+  {
+   "id": "999",
+   "token": "8uqo9xs4uzm"
+  },
+  {
+   "id": "1234567890",
+   "token": "6iio5bzbwyw"
+  },
+  {
+   "id": "1500000000000000000",
+   "token": "3mwe49oefy"
+  },
+  {
+   "id": "1866208914372030464",
+   "token": "4iuv97gki6q"
+  },
+  {
+   "id": "1999999999999999999",
+   "token": "4uj6o5owj98"
+  },
+  {
+   "id": "1700000000000000001",
+   "token": "44cpgxmyurn"
+  },
+  {
+   "id": "1600000000000012345",
+   "token": "3vmjqiybmou"
+  },
+  {
+   "id": "1987654321098765432",
+   "token": "4tgeeoc83v9"
+  },
+  {
+   "id": "1311111111111111111",
+   "token": "36ez68j4jw"
+  },
+  {
+   "id": "1888888888888888888",
+   "token": "4ku4atdiq6s"
+  },
+  {
+   "id": "1900000000000000001",
+   "token": "4ltxr9b3f"
+  },
+  {
+   "id": "1234500000000000000",
+   "token": "2zqansa4hsg"
+  }
+ ],
+ "routes": [
+  {
+   "url": "https://x.com/exampledev/status/1900000000000000001",
+   "id": "1900000000000000001"
+  },
+  {
+   "url": "https://twitter.com/exampledev/status/1900000000000000001?s=20",
+   "id": "1900000000000000001"
+  },
+  {
+   "url": "https://mobile.x.com/i/web/status/1900000000000000001/photo/1",
+   "id": "1900000000000000001"
+  },
+  {
+   "url": "https://x.com/i/status/1900000000000000001",
+   "id": "1900000000000000001"
+  },
+  {
+   "url": "https://x.com/exampledev",
+   "id": null
+  },
+  {
+   "url": "https://x.com/i/article/1900000000000000001",
+   "id": null
+  },
+  {
+   "url": "https://example.com/exampledev/status/1900000000000000001",
+   "id": null
+  },
+  {
+   "url": "https://x.com/exampledev/status/abc",
+   "id": null
+  }
+ ],
+ "posts": [
+  {
+   "name": "링크·사진 t.co 처리, HTML 낱자, display_text_range",
+   "json": {
+    "__typename": "Tweet",
+    "id_str": "1900000000000000001",
+    "lang": "en",
+    "created_at": "2026-12-07T20:27:12.000Z",
+    "favorite_count": 1200,
+    "conversation_count": 34,
+    "user": {
+     "id_str": "11",
+     "name": "Example Dev",
+     "screen_name": "exampledev",
+     "profile_image_url_https": "https://pbs.twimg.com/profile_images/1/a_normal.jpg"
+    },
+    "text": "New release: faster builds &amp; smaller apps https://t.co/AAAAAAAAAA https://t.co/MMMMMMMMMM",
+    "display_text_range": [
+     0,
+     70
+    ],
+    "entities": {
+     "urls": [
+      {
+       "url": "https://t.co/AAAAAAAAAA",
+       "display_url": "example.com/release",
+       "expanded_url": "https://example.com/release/notes"
+      }
+     ],
+     "media": [
+      {
+       "url": "https://t.co/MMMMMMMMMM"
+      }
+     ]
+    },
+    "photos": [
+     {
+      "url": "https://pbs.twimg.com/media/sample1.jpg",
+      "width": 1200,
+      "height": 800
+     }
+    ]
+   },
+   "expect": {
+    "kind": "post",
+    "text": "New release: faster builds & smaller apps example.com/release",
+    "lang": "en",
+    "author": [
+     "Example Dev",
+     "exampledev",
+     "https://pbs.twimg.com/profile_images/1/a_bigger.jpg"
+    ],
+    "photos": 1,
+    "video": null,
+    "links": [
+     "https://example.com/release/notes"
+    ],
+    "quoted": null,
+    "truncated": false,
+    "likes": 1200,
+    "replies": 34
+   }
+  },
+  {
+   "name": "답글 앞 @멘션은 display_text_range로 빠지고, 이모지(스칼라 단위)도 맞게 자른다",
+   "json": {
+    "__typename": "Tweet",
+    "id_str": "1900000000000000002",
+    "lang": "ja",
+    "user": {
+     "id_str": "11",
+     "name": "Example Dev",
+     "screen_name": "exampledev",
+     "profile_image_url_https": "https://pbs.twimg.com/profile_images/1/a_normal.jpg"
+    },
+    "text": "@someone @other 🚀 新しいツールを試した",
+    "display_text_range": [
+     16,
+     28
+    ],
+    "entities": {}
+   },
+   "expect": {
+    "kind": "post",
+    "text": "🚀 新しいツールを試した",
+    "lang": "ja",
+    "photos": 0,
+    "video": null,
+    "links": [],
+    "quoted": null,
+    "truncated": false
+   }
+  },
+  {
+   "name": "영상: HLS가 있으면 HLS, 비율·대표 사진",
+   "json": {
+    "__typename": "Tweet",
+    "id_str": "1900000000000000003",
+    "lang": "en",
+    "user": {
+     "id_str": "11",
+     "name": "Example Dev",
+     "screen_name": "exampledev",
+     "profile_image_url_https": "https://pbs.twimg.com/profile_images/1/a_normal.jpg"
+    },
+    "text": "Demo video https://t.co/VVVVVVVVVV",
+    "display_text_range": [
+     0,
+     10
+    ],
+    "entities": {
+     "media": [
+      {
+       "url": "https://t.co/VVVVVVVVVV"
+      }
+     ]
+    },
+    "mediaDetails": [
+     {
+      "type": "video",
+      "media_url_https": "https://pbs.twimg.com/thumb/v.jpg",
+      "video_info": {
+       "aspect_ratio": [
+        16,
+        9
+       ],
+       "variants": [
+        {
+         "content_type": "video/mp4",
+         "bitrate": 832000,
+         "url": "https://video.twimg.com/v/low.mp4"
+        },
+        {
+         "content_type": "application/x-mpegURL",
+         "url": "https://video.twimg.com/v/pl.m3u8"
+        },
+        {
+         "content_type": "video/mp4",
+         "bitrate": 2176000,
+         "url": "https://video.twimg.com/v/high.mp4"
+        }
+       ]
+      }
+     }
+    ],
+    "video": {
+     "poster": "https://pbs.twimg.com/poster/v.jpg",
+     "aspectRatio": [
+      16,
+      9
+     ],
+     "variants": [
+      {
+       "type": "video/mp4",
+       "src": "https://video.twimg.com/v/low.mp4"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "kind": "post",
+    "text": "Demo video",
+    "photos": 0,
+    "video": {
+     "stream": "https://video.twimg.com/v/pl.m3u8",
+     "poster": "https://pbs.twimg.com/poster/v.jpg",
+     "aspect": 1.7778,
+     "gif": false
+    },
+    "links": [],
+    "quoted": null,
+    "truncated": false
+   }
+  },
+  {
+   "name": "움직이는 그림: mp4 중 가장 높은 비트레이트",
+   "json": {
+    "__typename": "Tweet",
+    "id_str": "1900000000000000004",
+    "lang": "zxx",
+    "user": {
+     "id_str": "11",
+     "name": "Example Dev",
+     "screen_name": "exampledev",
+     "profile_image_url_https": "https://pbs.twimg.com/profile_images/1/a_normal.jpg"
+    },
+    "text": "https://t.co/GGGGGGGGGG",
+    "display_text_range": [
+     0,
+     0
+    ],
+    "entities": {
+     "media": [
+      {
+       "url": "https://t.co/GGGGGGGGGG"
+      }
+     ]
+    },
+    "mediaDetails": [
+     {
+      "type": "animated_gif",
+      "media_url_https": "https://pbs.twimg.com/tweet_video_thumb/g.jpg",
+      "video_info": {
+       "aspect_ratio": [
+        1,
+        1
+       ],
+       "variants": [
+        {
+         "content_type": "video/mp4",
+         "bitrate": 0,
+         "url": "https://video.twimg.com/g/a.mp4"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "expect": {
+    "kind": "post",
+    "text": "",
+    "lang": null,
+    "photos": 0,
+    "video": {
+     "stream": "https://video.twimg.com/g/a.mp4",
+     "poster": "https://pbs.twimg.com/tweet_video_thumb/g.jpg",
+     "aspect": 1.0,
+     "gif": true
+    },
+    "links": [],
+    "quoted": null,
+    "truncated": false,
+    "rawLang": "zxx"
+   }
+  },
+  {
+   "name": "인용 글 + 아티클, 인용 글로 가는 X 주소는 링크에서 뺀다",
+   "json": {
+    "__typename": "Tweet",
+    "id_str": "1900000000000000005",
+    "lang": "en",
+    "user": {
+     "id_str": "11",
+     "name": "Example Dev",
+     "screen_name": "exampledev",
+     "profile_image_url_https": "https://pbs.twimg.com/profile_images/1/a_normal.jpg"
+    },
+    "text": "Worth reading https://t.co/QQQQQQQQQQ",
+    "display_text_range": [
+     0,
+     37
+    ],
+    "entities": {
+     "urls": [
+      {
+       "url": "https://t.co/QQQQQQQQQQ",
+       "display_url": "x.com/writer/status/19…",
+       "expanded_url": "https://x.com/writer/status/1900000000000000099"
+      }
+     ]
+    },
+    "quoted_tweet": {
+     "id_str": "1900000000000000099",
+     "lang": "en",
+     "text": "My long essay on compilers",
+     "user": {
+      "name": "Writer",
+      "screen_name": "writer"
+     },
+     "article": {
+      "title": "Compilers, briefly",
+      "preview_text": "Why &amp; how they work",
+      "cover_media": {
+       "media_info": {
+        "original_img_url": "https://pbs.twimg.com/media/cover.jpg"
+       }
+      }
+     }
+    }
+   },
+   "expect": {
+    "kind": "post",
+    "text": "Worth reading",
+    "photos": 0,
+    "video": null,
+    "links": [],
+    "quoted": {
+     "id": "1900000000000000099",
+     "text": "My long essay on compilers",
+     "handle": "writer",
+     "article": [
+      "Compilers, briefly",
+      "Why & how they work",
+      "https://pbs.twimg.com/media/cover.jpg"
+     ]
+    },
+    "truncated": false
+   }
+  },
+  {
+   "name": "긴 글(note_tweet)은 앞부분만: isTruncated, mediaDetails에만 사진",
+   "json": {
+    "__typename": "Tweet",
+    "id_str": "1900000000000000006",
+    "lang": "en",
+    "user": {
+     "id_str": "11",
+     "name": "Example Dev",
+     "screen_name": "exampledev",
+     "profile_image_url_https": "https://pbs.twimg.com/profile_images/1/a_normal.jpg"
+    },
+    "text": "Thread start…",
+    "note_tweet": {
+     "id": "Tm90ZVR3ZWV0OjE="
+    },
+    "mediaDetails": [
+     {
+      "type": "photo",
+      "media_url_https": "https://pbs.twimg.com/media/p.jpg",
+      "original_info": {
+       "width": 600,
+       "height": 900
+      },
+      "ext_alt_text": "Benchmark chart"
+     }
+    ]
+   },
+   "expect": {
+    "kind": "post",
+    "text": "Thread start…",
+    "photos": 1,
+    "video": null,
+    "links": [],
+    "quoted": null,
+    "truncated": true,
+    "alts": [
+     "Benchmark chart"
+    ]
+   }
+  },
+  {
+   "name": "지운 글",
+   "json": {
+    "__typename": "TweetTombstone",
+    "tombstone": {
+     "text": {
+      "text": "This Post is unavailable."
+     }
+    }
+   },
+   "expect": {
+    "kind": "unavailable"
+   }
+  },
+  {
+   "name": "빈 객체(token 없음 등)",
+   "json": {},
+   "expect": {
+    "kind": "invalid"
+   }
+  }
+ ]
+}

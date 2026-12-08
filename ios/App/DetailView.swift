@@ -118,7 +118,7 @@ struct DetailView: View {
                 return .card(CardModel.make(.saved(entry), snapshot: snapshot, now: Date()), itemID: entry.id)
             }
             return .notFound
-        case .topic, .referenceList:
+        case .topic, .referenceList, .xPost:
             return .notFound
         }
     }
@@ -219,7 +219,7 @@ struct DetailView: View {
                 ? Route.briefingItem(BriefingRef(section: ref.section, index: ref.index + 1)) : nil
             return Paging(label: ref.section.title, position: ref.index, count: count,
                           previous: previous, next: next)
-        case .topic, .referenceList:
+        case .topic, .referenceList, .xPost:
             return nil
         }
     }
@@ -1072,8 +1072,8 @@ struct TopicChips: View {
 
 // MARK: - 아래 고정 띠
 
-/// 불투명 canvas + 위 구분선. [저장](폭 112) + [원문 보기](남은 폭, X 주소면 "X에서 보기": PrimaryAction).
-/// 링크가 없으면 저장이 전체 폭, AX 크기에서는 세로. 주 버튼은 AppModel.openURL로 연다(X는 X 앱, 그 밖은 앱 안 사파리).
+/// 불투명 canvas + 위 구분선. [저장](폭 112) + [원문 보기](남은 폭, X 글 주소면 "X 글 보기": PrimaryAction).
+/// 링크가 없으면 저장이 전체 폭, AX 크기에서는 세로. 주 버튼은 AppModel.openURL로 연다(X 글은 앱 안 X 글 화면, 그 밖은 앱 안 사파리).
 /// enabled == false면(찾는 중) 두 버튼을 흐리게 두고 누를 수 없다.
 struct ActionBar: View {
     @EnvironmentObject private var model: AppModel

@@ -4,8 +4,8 @@ import SwiftUI
 // 목록(맨 위 정렬 기준 한 줄 → 줄들) → 끝 문구. 고정 머리 높이는 세 구간 모두 같다.
 // 검색(D-2-3)과 '지난번에 여기까지' 구분선(D-2-2)은 Features 스위치로 켜고 끈다.
 // X 구간(2026-12-08 결정): 하루 한 번 새로 만드는 X 피드(x-feed.json)의 글을 한국어 한 줄 요약으로 보인다. 칩이 없고,
-// 줄을 누르면 X 원문을 X 앱(없으면 사파리)으로 연다(AppModel.openURL → LinkRouting. 앱 안 사파리는 X 로그인 벽에 막힘.
-// 원문 전문은 앱에 없음). X 주소가 없는 빌드에서는 구간 자체가 없다.
+// 줄을 누르면 앱 안 X 글 화면(Route.xPost → XPostView)을 연다: 앱이 X 공개 임베드 주소에서 본문·사진을 받아 기기에서 번역한다
+// (X 앱·사파리로 넘기지 않음, 같은 날 주인 결정). 아이패드는 오른쪽 칸에 첫 글을 자동으로 고른다. X 주소가 없는 빌드에서는 구간 자체가 없다.
 // '지난번에 여기까지' 기준 갱신은 AppModel·RootView가 정해진 세 시점에만 한다(이 화면은 읽기만 함).
 
 struct NewsView: View {
@@ -413,7 +413,7 @@ private struct NewsListBody: View {
 
 // MARK: - X 구간 목록
 
-/// X 글 목록(서버 순서 = 반응이 큰 순서). 줄은 FeedRow 뼈대이고, 누르면 X 원문을 X 앱(없으면 사파리)으로 연다(LinkRouting).
+/// X 글 목록(서버 순서 = 반응이 큰 순서). 줄은 FeedRow 뼈대이고, 누르면 앱 안 X 글 화면을 연다(XRowButton).
 /// 받은 것이 없으면 회색 자리(받는 중) 또는 원인별 빈 화면 하나. 받은 것이 있으면 받기에 실패해도 그대로 보인다
 /// (실패는 상태 줄이 한 문장과 '다시 받기'로 알림).
 private struct XListBody: View {
@@ -508,9 +508,7 @@ private struct XEntry: Identifiable {
     var id: String { post.id }
 
     static func make(_ posts: [XPost]) -> [XEntry] {
-        var seen = Set<String>()
-        let unique = posts.filter { seen.insert($0.id).inserted }
-        return unique.enumerated().map { XEntry(post: $0.element, index: $0.offset) }
+        XPostList.unique(posts).enumerated().map { XEntry(post: $0.element, index: $0.offset) }
     }
 }
 
@@ -681,7 +679,7 @@ struct SearchResultsView: View {
         .id(NewsAnchor.past(ex.id))
     }
 
-    /// 꾹 누르기: 저장/저장 취소 · 원문 열기(주소가 X면 "X에서 열기", LinkRouting.menuTitle) · 공유
+    /// 꾹 누르기: 저장/저장 취소 · 원문 열기(주소가 X 글이면 앱 안 "X 글 보기", LinkRouting.menuTitle) · 공유
     @ViewBuilder
     private func pastMenu(_ ex: Explanation) -> some View {
         Button {
@@ -695,9 +693,9 @@ struct SearchResultsView: View {
         }
         if let raw = Clean.text(ex.url), let url = URL(string: raw) {
             Button {
-                model.openURL(raw)
+                model.openURL(raw, origin: origin)
             } label: {
-                Label(LinkRouting.menuTitle(raw), systemImage: "arrow.up.right")
+                Label(LinkRouting.menuTitle(raw), systemImage: LinkRouting.menuSymbol(raw))
             }
             ShareLink(item: url) {
                 Label("공유", systemImage: "square.and.arrow.up")

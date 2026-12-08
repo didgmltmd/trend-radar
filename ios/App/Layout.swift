@@ -230,7 +230,8 @@ private struct TabRootTitle: ViewModifier {
 
 // MARK: - RouteView
 
-/// 경로 하나를 화면으로. 기술 카드(.item/.briefingItem/.saved) → DetailView, 주제 → TopicDetailView, 참고 목록 → ReferenceListView.
+/// 경로 하나를 화면으로. 기술 카드(.item/.briefingItem/.saved) → DetailView, 주제 → TopicDetailView, 참고 목록 → ReferenceListView,
+/// X 글 → XPostView(앱 안 X 글 화면).
 /// 주제 상세는 허브 화면이라 회색 바탕(grouped), 나머지(기술 카드·참고 목록)는 흰 바탕이다.
 struct RouteView: View {
     let route: Route
@@ -244,6 +245,8 @@ struct RouteView: View {
                 TopicDetailView(topicID: id)
             case .referenceList:
                 ReferenceListView()
+            case .xPost(let ref):
+                XPostView(ref: ref)
             }
         }
         .screenChrome(grouped: grouped)

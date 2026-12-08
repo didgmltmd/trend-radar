@@ -101,7 +101,7 @@ struct RootView: View {
     }
 }
 
-/// 앱 안 사파리. X(트위터) 주소는 여기로 오지 않고 시스템에 넘어간다(AppModel.openURL → LinkRouting).
+/// 앱 안 사파리. X 글 주소는 여기로 오지 않고 앱 안 X 글 화면으로 간다(AppModel.openURL → LinkRouting, X 로그인 벽 때문).
 struct SafariView: UIViewControllerRepresentable {
     let url: URL
 

@@ -40,7 +40,7 @@ struct TopicChip: Hashable, Identifiable {
     var name: String
 }
 
-/// 누르면 AppModel.openURL로 여는 링크(앱 안 사파리, X 주소는 시스템 → X 앱). note는 이름 옆의 작은 글(토론 줄의 "댓글 279").
+/// 누르면 AppModel.openURL로 여는 링크(앱 안 사파리, X 글 주소는 앱 안 X 글 화면). note는 이름 옆의 작은 글(토론 줄의 "댓글 279").
 /// 위 지표 칸에 같은 댓글 수가 있으면 note를 비운다(한 화면에 같은 숫자를 두 번 두지 않음).
 /// source는 관련 링크 칩의 출처 타일 키(LinkText.sourceKey). 아는 출처가 아니면 nil(화면이 "web"으로 그린다).
 struct LinkItem: Hashable, Identifiable {
@@ -51,19 +51,19 @@ struct LinkItem: Hashable, Identifiable {
     var source: String? = nil
 }
 
-/// 아래 띠의 주 버튼(원문 보기 / 릴리스 노트 보기 / 논문 보기 / X에서 보기)
+/// 아래 띠의 주 버튼(원문 보기 / 릴리스 노트 보기 / 논문 보기 / X 글 보기)
 struct PrimaryAction: Hashable {
     var title: String
     var url: String
 
-    /// 주소가 X(트위터) 글이면 이름을 "X에서 보기"로 바꾼다. 누르면 앱 안 사파리가 아니라 X 앱(없으면 사파리)으로 가므로
-    /// 이름이 가는 곳을 말한다(어디서 열지는 AppModel.openURL과 같은 규칙 LinkRouting).
+    /// 주소가 X 글이면 이름을 "X 글 보기"로 바꾼다. 누르면 앱 안 X 글 화면(본문·기기 번역)으로 가므로 이름이 그것을 말한다
+    /// (어디서 열지는 AppModel.openURL과 같은 규칙 LinkRouting).
     init(title: String, url: String) {
-        self.title = LinkRouting.isX(url) ? Self.xTitle : title
+        self.title = LinkRouting.xStatusID(url) != nil ? Self.xTitle : title
         self.url = url
     }
 
-    static let xTitle = LinkRouting.xButtonTitle
+    static let xTitle = LinkRouting.xPostTitle
 }
 
 /// 질문 칸 하나. title이 없으면 머리말 없는 본문(브리핑 지켜볼 것·참고할 것).
@@ -548,7 +548,7 @@ struct CardModel: Hashable {
         return SourceStyle.label(source)
     }
 
-    /// 주 버튼 이름: 릴리스 "릴리스 노트 보기", 논문 "논문 보기", 그 밖 "원문 보기". 주소가 X면 PrimaryAction이 "X에서 보기"로 바꾼다.
+    /// 주 버튼 이름: 릴리스 "릴리스 노트 보기", 논문 "논문 보기", 그 밖 "원문 보기". 주소가 X 글이면 PrimaryAction이 "X 글 보기"로 바꾼다.
     private static func primaryTitle(_ source: String) -> String {
         switch source {
         case "releases": return "릴리스 노트 보기"
