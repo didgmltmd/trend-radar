@@ -1,0 +1,87 @@
+name: iOS 화면 찍기
+
+# App Store 미리보기용 실제 앱 화면을 시뮬레이터에서 찍는다(앱에 넣지 않음, 결과는 아티팩트 'screens').
+#   아이폰(6.9″ Pro Max): 정지 화면 7장 + 둘러보기 영상 / 아이패드(13″, 가로): 정지 화면 7장
+# 시각 9:41·배터리 가득·라이트 모드·한국어. 화면 내용은 그날 공개 피드(gh-pages)를 앱이 실제로 받은 것.
+# X 열쇠를 넣지 않아 X 구간은 없다(다른 사람에게 나누는 앱과 같은 화면).
+on:
+  workflow_dispatch:
+  push:
+    branches: [screenshots]
+
+concurrency:
+  group: ios-screenshots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+        shell: bash -eo pipefail {0}
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: 찍을 항목 고르기(그날 피드)
+        run: |
+          curl -fsSL https://didgmltmd.github.io/trend-radar/feed.json -o "$RUNNER_TEMP/feed.json"
+          python3 - "$RUNNER_TEMP/feed.json" >> "$GITHUB_ENV" <<'PY'
+          import json, sys
+          f = json.load(open(sys.argv[1], encoding="utf-8"))
+          print("ITEM_ID=" + f["hot"][0]["id"])
+          topics = f.get("topics") or []
+          up = [t for t in topics if (t.get("today") or 0) > (t.get("average") or 0)]
+          print("TOPIC=" + (up or topics)[0]["name"])
+          PY
+      - name: 시뮬레이터 고르기
+        run: |
+          xcrun simctl list devices available
+          phone=$(xcrun simctl list devices available | grep -E "iPhone 1[6-9] Pro Max \(" | tail -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
+          pad=$(xcrun simctl list devices available | grep -E "iPad Pro 13-inch" | tail -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
+          if [ -z "$phone" ] || [ -z "$pad" ]; then echo "::error::시뮬레이터를 찾지 못했다"; exit 1; fi
+          echo "PHONE=$phone" >> "$GITHUB_ENV"; echo "PAD=$pad" >> "$GITHUB_ENV"
+      - name: 테스트용 빌드
+        run: |
+          xcodebuild build-for-testing -project TrendRadar.xcodeproj -scheme TrendRadar \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO \
+            | tail -n 20
+      - name: 정지 화면 찍기
+        run: |
+          shoot() {
+            udid="$1"; tag="$2"; orient="$3"
+            xcrun simctl boot "$udid" || true
+            xcrun simctl bootstatus "$udid" -b
+            xcrun simctl ui "$udid" appearance light
+            xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+              --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+            TEST_RUNNER_SHOT_ITEM_ID="$ITEM_ID" TEST_RUNNER_SHOT_TOPIC="$TOPIC" TEST_RUNNER_SHOT_ORIENTATION="$orient" \
+              xcodebuild test-without-building -project TrendRadar.xcodeproj -scheme TrendRadar -destination "id=$udid" \
+              -derivedDataPath "$RUNNER_TEMP/dd" -only-testing:TrendRadarUITests/ScreenshotTests/testCapture \
+              -resultBundlePath "$RUNNER_TEMP/$tag.xcresult" | tail -n 25 || true
+            mkdir -p "$RUNNER_TEMP/out/$tag"
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$tag.xcresult" --output-path "$RUNNER_TEMP/out/$tag"
+            ls -la "$RUNNER_TEMP/out/$tag"
+          }
+          shoot "$PHONE" iphone portrait
+          shoot "$PAD" ipad landscape
+      - name: 둘러보기 영상 찍기(아이폰)
+        run: |
+          xcrun simctl io "$PHONE" recordVideo --codec=h264 --force "$RUNNER_TEMP/out/walkthrough-iphone.mp4" &
+          rec=$!
+          sleep 2
+          TEST_RUNNER_SHOT_ITEM_ID="$ITEM_ID" TEST_RUNNER_SHOT_TOPIC="$TOPIC" \
+            xcodebuild test-without-building -project TrendRadar.xcodeproj -scheme TrendRadar -destination "id=$PHONE" \
+            -derivedDataPath "$RUNNER_TEMP/dd" -only-testing:TrendRadarUITests/ScreenshotTests/testWalkthrough \
+            -resultBundlePath "$RUNNER_TEMP/walk.xcresult" | tail -n 15 || true
+          sleep 1
+          kill -INT "$rec"; wait "$rec" || true
+          ls -la "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: screens
+          path: ${{ runner.temp }}/out
+          retention-days: 7

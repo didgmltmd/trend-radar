@@ -75,9 +75,25 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.didgmltmd.trendradar.widget
         SKIP_INSTALL: YES
+  # App Store 미리보기용 실제 화면 찍기(.github/workflows/ios-screenshots.yml). 앱에는 들어가지 않는다.
+  TrendRadarUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: TrendRadar
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.didgmltmd.trendradar.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: TrendRadar
 schemes:
   TrendRadar:
     build:
       targets:
         TrendRadar: all
         TrendRadarWidget: all
+    test:
+      targets:
+        - TrendRadarUITests
