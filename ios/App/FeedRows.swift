@@ -4,7 +4,9 @@ import SwiftUI
 // Rows.swift에서 옮겼다(가독성 명세 2-6). 이후 소식 묶음(N)이 고친다.
 // 모든 줄은 좌우 여백(screenGutter)을 스스로 넣고, 고른 줄·누른 줄 바탕은 모서리 12·좌우 8 들임이다.
 // 화면은 줄을 가장자리까지 붙여 두고 줄 사이에 Hairline().screenGutter()를 둔다.
-// 줄 수는 lineLimit(n, reservesSpace: true)로 예약해 글 길이·설명 유무와 상관없이 높이가 같다.
+// 글 줄은 lineLimit(n)으로 상한만 두고 자리를 예약하지 않는다(자연 높이). 한 줄짜리 제목 아래에 빈 줄이 생기지 않아
+// 제목과 보조 줄이 붙어 있고, 줄마다 위아래 안쪽 여백(12)은 같다. 높이를 고정하는 것은 내용이 한 칸에서 갈아 끼워지는
+// 머리 줄(지표·시각·빈 칸, 최소 22)뿐이다.
 // 받는 중 자리(스켈레톤)는 줄과 같은 파일에 둔다. 줄 모양을 바꾸면 스켈레톤도 같은 글자 스타일·줄 수·안쪽 여백으로 맞춘다.
 
 // MARK: - FeedRow
@@ -16,7 +18,7 @@ enum FeedRowTrailing {
     case explainedAt(String)    // 설명 generatedAt → "12월 4일 정리"
 }
 
-/// 소식·검색·주제 상세 공용 줄. 머리(출처 · 상태 | 지표) / 주인공 한국어 2줄 / 보조 1줄.
+/// 소식·검색·주제 상세 공용 줄. 머리(출처 · 상태 | 지표) / 주인공 한국어 최대 2줄 / 보조 최대 1줄.
 struct FeedRow: View {
     private let display: RowDisplay
     private let isSelected: Bool
@@ -61,6 +63,7 @@ struct FeedRow: View {
     /// X 글(소식 탭 X 구간). 머리 = X | 반응 수("좋아요 1,234 · 리포스트 56", 숫자만 크게),
     /// 주인공 = 한국어 한 줄 요약, 보조 = 작성자 · @계정 · 올린 시각.
     /// 요약이 없으면 같은 자리·같은 크기에 "이 글은 한국어 요약이 없어요"(ink3). 원문 전문은 앱에 없다.
+    /// 작성자를 모르면 보조 줄에는 올린 시각만, 둘 다 없으면 보조 줄을 그리지 않는다.
     init(post: XPost) {
         let summary = XText.summary(post)
         let time = TimeText.relative(post.createdAt)
@@ -87,7 +90,7 @@ struct FeedRow: View {
     }
 }
 
-/// FeedRow를 누를 수 있게 감싼 것: 누르면 기술 카드(open(.item, origin: 이 칸)), 꾹 누르면 저장·원문 열기·공유.
+/// FeedRow를 누를 수 있게 감싼 것: 누르면 기술 카드(open(.item, origin: 이 칸)), 꾹 누르면 저장·원문 열기(X 주소면 X에서 열기)·공유.
 /// 저장 표시·고른 줄 표시·상태("오늘 처음"/"N일째")를 모델에서 읽는다. 소식·검색·주제 상세가 같이 쓴다.
 struct FeedRowButton: View {
     @EnvironmentObject private var model: AppModel
@@ -119,8 +122,8 @@ struct FeedRowButton: View {
     }
 }
 
-/// X 글 줄을 누를 수 있게 감싼 것: 누르면 X 원문을 앱 안 사파리로 연다(RootSheet.safari, 기술 카드 없음).
-/// 꾹 누르면 "원문 열기" · "공유". 저장은 피드 항목만 된다.
+/// X 글 줄을 누를 수 있게 감싼 것: 누르면 X 원문을 연다(model.openURL → LinkRouting: X 앱, 없으면 사파리. 기술 카드 없음).
+/// 꾹 누르면 "X에서 열기" · "공유". 저장은 피드 항목만 된다.
 struct XRowButton: View {
     @EnvironmentObject private var model: AppModel
     private let post: XPost
@@ -142,7 +145,7 @@ struct XRowButton: View {
                 Button {
                     model.openURL(raw)
                 } label: {
-                    Label("원문 열기", systemImage: "arrow.up.right")
+                    Label(LinkRouting.xMenuTitle, systemImage: "arrow.up.right")
                 }
                 ShareLink(item: url) {
                     Label("공유", systemImage: "square.and.arrow.up")
@@ -152,7 +155,7 @@ struct XRowButton: View {
     }
 }
 
-/// 꾹 누르기 메뉴(D-2-1): "저장"/"저장 취소" · "원문 열기" · "공유"
+/// 꾹 누르기 메뉴(D-2-1): "저장"/"저장 취소" · "원문 열기"(주소가 X면 "X에서 열기", LinkRouting.menuTitle) · "공유"
 struct FeedRowMenu: ViewModifier {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var bookmarks: Bookmarks
@@ -178,7 +181,7 @@ struct FeedRowMenu: ViewModifier {
             Button {
                 model.openURL(item.url)
             } label: {
-                Label("원문 열기", systemImage: "arrow.up.right")
+                Label(LinkRouting.menuTitle(item.url), systemImage: "arrow.up.right")
             }
             if let url = URL(string: item.url) {
                 ShareLink(item: url) {
@@ -197,7 +200,7 @@ extension View {
 
 // MARK: - SavedRow
 
-/// 저장함 줄(D-5). FeedRow 뼈대: 머리(표시 + 출처 | "12월 6일 저장") / 주인공 2줄 / 보조 1줄.
+/// 저장함 줄(D-5). FeedRow 뼈대: 머리(표시 + 출처 | "12월 6일 저장") / 주인공 최대 2줄 / 보조 최대 1줄(없으면 그리지 않음).
 struct SavedRow: View {
     private let display: RowDisplay
     private let isSelected: Bool
@@ -266,9 +269,11 @@ private struct RowDisplay {
     }
 }
 
-/// 줄 뼈대(가독성 명세 3-3): 위아래 12 / 머리(최소 22 = 지표 숫자 줄 높이) / 6 / 주인공 rowMain 2줄 / 2 / 보조 rowSub 1줄.
-/// 머리 높이는 지표·시각·빈 칸 어느 경우에도 같다. 큰 글씨(AX)는 머리 두 줄이고 둘째 줄도 숫자 한 줄 높이를 예약한다.
-/// 받는 중 자리(FeedRowSkeleton)가 같은 치수를 쓴다. 여기 치수를 바꾸면 스켈레톤도 함께 바꾼다.
+/// 줄 뼈대(가독성 명세 3-3): 위아래 12 / 머리(최소 22 = 지표 숫자 줄 높이) / 6 / 주인공 rowMain 최대 2줄(AX 3줄)
+/// / 2 / 보조 rowSub 최대 1줄(AX 2줄). 주인공·보조는 자리를 예약하지 않는다(자연 높이, 보조가 없으면 그 줄과 위 2를 뺀다).
+/// 머리 높이는 지표·시각·빈 칸 어느 경우에도 같다(지표는 늘 머리 첫 줄 오른쪽, 숫자 기준선 맞춤).
+/// 큰 글씨(AX)는 머리 두 줄이고 둘째 줄도 숫자 한 줄 높이를 예약한다.
+/// 받는 중 자리(FeedRowSkeleton)가 같은 치수(흔한 모양: 주인공 2줄 + 보조 1줄)를 쓴다. 여기 치수를 바꾸면 스켈레톤도 함께 바꾼다.
 private struct RowLayout: View {
     private let display: RowDisplay
     private let isSelected: Bool
@@ -289,12 +294,14 @@ private struct RowLayout: View {
             Text(display.main)
                 .font(Typo.rowMain)
                 .foregroundStyle(display.mainMuted ? Palette.ink3 : Palette.ink)
-                .lineLimit(large ? 3 : 2, reservesSpace: true)
+                .lineLimit(large ? 3 : 2)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 6)
-            secondaryLine
-                .padding(.top, 2)
+            if hasSecondary {
+                secondaryLine
+                    .padding(.top, 2)
+            }
         }
         .padding(.vertical, Space.m)
         .screenGutter()
@@ -312,15 +319,28 @@ private struct RowLayout: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    /// 보조 줄(rowSub ink2, 1줄 · 큰 글씨 2줄 예약). 끝 글(secondaryTail)이 있으면 앞 글만 줄이고 끝 글은 늘 보인다.
+    /// 보조 글(빈 글은 없는 것으로 본다)
+    private var secondaryText: String? {
+        guard let text = display.secondary, !text.isEmpty else { return nil }
+        return text
+    }
+
+    /// 보조 줄을 그릴지: 보조 글이나 끝 글 중 하나라도 있을 때만(빈 줄을 예약하지 않는다)
+    private var hasSecondary: Bool {
+        secondaryText != nil || display.secondaryTail != nil
+    }
+
+    /// 보조 줄(rowSub ink2, 최대 1줄 · 큰 글씨 최대 2줄). 끝 글(secondaryTail)이 있으면 앞 글만 줄이고 끝 글은 늘 보인다.
     @ViewBuilder
     private var secondaryLine: some View {
         if let tail = display.secondaryTail {
             HStack(alignment: .firstTextBaseline, spacing: 0) {
-                Text(display.secondary ?? " ")
-                    .lineLimit(large ? 2 : 1, reservesSpace: true)
-                    .multilineTextAlignment(.leading)
-                Text(display.secondary == nil ? tail : " · " + tail)
+                if let secondary = secondaryText {
+                    Text(secondary)
+                        .lineLimit(large ? 2 : 1)
+                        .multilineTextAlignment(.leading)
+                }
+                Text(secondaryText == nil ? tail : " · " + tail)
                     .lineLimit(1)
                     .fixedSize()
                     .layoutPriority(1)
@@ -329,10 +349,10 @@ private struct RowLayout: View {
             .font(Typo.rowSub)
             .foregroundStyle(Palette.ink2)
         } else {
-            Text(display.secondary ?? " ")
+            Text(secondaryText ?? "")
                 .font(Typo.rowSub)
                 .foregroundStyle(Palette.ink2)
-                .lineLimit(large ? 2 : 1, reservesSpace: true)
+                .lineLimit(large ? 2 : 1)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -522,7 +542,7 @@ private enum RowText {
     static func pastDisplay(_ ex: Explanation, isSaved: Bool) -> RowDisplay {
         let sourceKey = Self.source(of: ex)
         let shortName = Self.name(of: ex)
-        let mainLine = Clean.text(ex.oneLine).map(Clean.trimPeriod) ?? shortName
+        let mainLine = Clean.oneLine(ex.oneLine) ?? shortName
         let end: RowDisplay.Trailing
         if let on = Self.explainedOn(ex.generatedAt) {
             end = .text(on)
@@ -575,6 +595,7 @@ private enum RowText {
 ///   머리 = 기본 최소 22(@ScaledMetric .headline, RowLayout headMinHeight) /
 ///          AX 두 줄 = [eyebrowStrong 1줄, 최소 18(출처 타일)] 2 [numeral 1줄(RowLayout이 숫자 한 줄을 예약)]
 ///   6 / 주인공 rowMain 2줄(AX 3줄) / 2 / 보조 rowSub 1줄(AX 2줄), 위아래 12.
+/// 줄은 자연 높이라 받은 뒤 높이가 글 길이에 따라 다르다. 스켈레톤은 가장 흔한 모양(주인공 상한 줄 수 + 보조 한 줄)을 그린다.
 /// SkeletonRows(.feedRow)·TopicDetailSkeleton이 부른다.
 struct FeedRowSkeleton: View {
     @Environment(\.dynamicTypeSize) private var typeSize

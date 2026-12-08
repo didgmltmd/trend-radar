@@ -68,8 +68,7 @@ private struct BriefingScreen: View {
                 await scrollToTopIfReset(proxy)
             }
         }
-        .navigationTitle("브리핑")
-        .navigationBarTitleDisplayMode(.large)
+        .tabRootTitle("브리핑")
     }
 
     // MARK: 상태별 화면

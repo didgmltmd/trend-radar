@@ -25,7 +25,7 @@ struct DetailView: View {
     var body: some View {
         let phase = currentPhase
         let paging = pagingInfo(phase)
-        phaseView(phase)
+        phaseView(phase, titleLabel: paging?.shownLabel)
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(sizeClass == .compact ? .hidden : .automatic, for: .tabBar)
@@ -36,7 +36,7 @@ struct DetailView: View {
                             .font(Typo.meta)
                             .foregroundStyle(Palette.ink2)
                             .lineLimit(1)
-                            .accessibilityLabel("\(paging.count)개 중 \(paging.position + 1)번째")
+                            .accessibilityLabel(paging.spokenTitle)
                     }
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -179,6 +179,17 @@ struct DetailView: View {
             let place = "\(position + 1)/\(count)"
             return label.isEmpty ? place : label + " · " + place
         }
+
+        /// VoiceOver: "써 볼 것, 5개 중 1번째". 범위 이름은 카드 출처 줄에서 빠질 수 있으므로 여기서 읽는다.
+        var spokenTitle: String {
+            let place = "\(count)개 중 \(position + 1)번째"
+            return label.isEmpty ? place : label + ", " + place
+        }
+
+        /// 제목 막대에 보이는 범위 이름(넘길 것이 2개 이상일 때만 보인다). 비었으면 nil.
+        var shownLabel: String? {
+            count > 1 && !label.isEmpty ? label : nil
+        }
     }
 
     private func pagingInfo(_ phase: Phase) -> Paging? {
@@ -251,13 +262,14 @@ struct DetailView: View {
 
     // MARK: 그리기
 
+    /// titleLabel: 제목 막대에 보이는 넘기기 범위 이름("써 볼 것"). 카드 출처 줄이 같은 이름을 되풀이하지 않게 넘긴다.
     @ViewBuilder
-    private func phaseView(_ phase: Phase) -> some View {
+    private func phaseView(_ phase: Phase, titleLabel: String?) -> some View {
         switch phase {
         case .card(let card, _):
             ScrollView {
                 ReadableColumn {
-                    DetailCardBody(card: card)
+                    DetailCardBody(card: card, titleLabel: titleLabel)
                 }
                 .opacity(swapOpacity)
             }
@@ -293,15 +305,18 @@ private enum DetailSwap {
 
 private struct DetailCardBody: View {
     let card: CardModel
+    /// 제목 막대에 보이는 넘기기 범위 이름(없으면 nil). 브리핑 구간 이름과 같으면 ① 출처 줄에서 뺀다.
+    let titleLabel: String?
     @EnvironmentObject private var model: AppModel
 
     var body: some View {
+        let sourceLine = card.sourceLine(titleLabel: titleLabel)
         VStack(alignment: .leading, spacing: 0) {
             // ① 출처 줄
-            if !card.sourceLine.isEmpty {
+            if !sourceLine.isEmpty {
                 HStack(spacing: 6) {
                     mark
-                    Text(card.sourceLine)
+                    Text(sourceLine)
                         .font(Typo.eyebrowStrong)
                         .foregroundStyle(Palette.ink2)
                         .lineLimit(2)
@@ -547,6 +562,7 @@ struct StatGrid: View {
 /// 칸 제목(rowMain 17 semibold ink, 오른쪽에 stamp fine ink3) → 8 → 본문. 제목이 없으면 본문만.
 /// 본문(가독성 명세 3-4): 1문장 = 한 문단, 2문장 이상 = 문장마다 단락(점 없음, 사이 12),
 /// 어디에 쓰나요 = 점 목록. 모두 body ink2, 줄 간격 4, 고를 수 있음. 칸 사이 28은 화면이 둔다.
+/// 해 보기(명령 칸·문장 칸)는 TryItSection이 그린다: 제목 줄 오른쪽에 [보내기][복사], 상자에는 글만.
 struct QASection: View {
     private let title: String?
     private let stamp: String?
@@ -560,15 +576,34 @@ struct QASection: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s) {
-            if let title {
-                titleRow(title)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityAddTraits(.isHeader)
+        switch content {
+        case .code(let code):
+            TryItSection(title: title, copyText: code, sharesText: true) {
+                CodeBlock(code)
             }
-            contentView
+        case .prose(let text, let commands):
+            // 백틱 명령이 있으면 복사·보내기는 명령만(줄마다), 없으면 [복사]가 문장 전체
+            if commands.isEmpty {
+                TryItSection(title: title, copyText: text, sharesText: false) {
+                    ProseBlock(text, commands: commands)
+                }
+            } else {
+                TryItSection(title: title, copyText: commands.joined(separator: "\n"), sharesText: true,
+                             commandsOnly: true) {
+                    ProseBlock(text, commands: commands)
+                }
+            }
+        case .text, .sentences, .list:
+            VStack(alignment: .leading, spacing: Space.s) {
+                if let title {
+                    titleRow(title)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                contentView
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// 제목 | stamp(오른쪽 끝, 제목 기준선). 큰 글씨(AX)에서는 둘이 한 줄에서 서로 밀리지 않게 stamp를 제목 아래로 내린다.
@@ -601,6 +636,7 @@ struct QASection: View {
         }
     }
 
+    /// 글 칸 본문(해 보기 칸은 body에서 TryItSection으로 갈라 여기 오지 않는다)
     @ViewBuilder
     private var contentView: some View {
         switch content {
@@ -610,17 +646,15 @@ struct QASection: View {
             SentenceStack(sentences, style: .paragraphs, selectable: true)
         case .list(let items):
             SentenceStack(items, style: .bullets, selectable: true)
-        case .code(let code):
-            CodeBlock(code)
-        case .prose(let text, let commands):
-            ProseBlock(text, commands: commands)
+        case .code, .prose:
+            EmptyView()
         }
     }
 }
 
 // MARK: - ⑪ 해 보기 칸
 
-/// 명령어 칸: 가로 스크롤(원문 줄 유지), 오른쪽 위 [보내기] [복사]
+/// 명령 칸의 글: 가로 스크롤(원문 줄 유지). 상자·[보내기][복사]는 TryItSection이 둘러싼다.
 struct CodeBlock: View {
     private let code: String
 
@@ -629,22 +663,19 @@ struct CodeBlock: View {
     }
 
     var body: some View {
-        DetailCopyBox(text: code, sharesText: true) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                Text(code)
-                    .font(Typo.code)
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: true, vertical: true)
-                    .textSelection(.enabled)
-            }
+        ScrollView(.horizontal, showsIndicators: false) {
+            Text(code)
+                .font(Typo.code)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: true, vertical: true)
+                .textSelection(.enabled)
         }
     }
 }
 
-/// 한글 문장인 해 보기: 원문 문장을 그대로 한 상자에 보인다(가독성 명세 3-4).
+/// 한글 문장인 해 보기의 글: 원문 문장을 그대로 보인다(가독성 명세 3-4). 상자·[보내기][복사]는 TryItSection이 둘러싼다.
 /// 문장 글자는 다른 칸 본문과 같은 body ink2다. 백틱 명령(commands)이 있으면 그 토막만 코드 글꼴 + ink + hairline 바탕
-/// (백틱 글자는 안 보임)이라, 복사·보내기가 다룰 명령이 문장 사이에서 한눈에 보인다.
-/// 오른쪽 위 [보내기][복사]는 명령만(줄마다) 다룬다. 명령을 두 번 보이지 않는다. 명령이 없으면 [복사]가 문장 전체.
+/// (백틱 글자는 안 보임)이라, 복사·보내기가 다룰 명령이 문장 사이에서 한눈에 보인다. 명령을 두 번 보이지 않는다.
 struct ProseBlock: View {
     private let text: String
     private let commands: [String]
@@ -655,18 +686,6 @@ struct ProseBlock: View {
     }
 
     var body: some View {
-        if commands.isEmpty {
-            DetailCopyBox(text: text, sharesText: false) {
-                prose
-            }
-        } else {
-            DetailCopyBox(text: commands.joined(separator: "\n"), sharesText: true, commandsOnly: true) {
-                prose
-            }
-        }
-    }
-
-    private var prose: some View {
         Text(TryItText.attributed(text, text: Palette.ink2, code: Palette.ink))
             .font(Typo.body)
             .lineSpacing(4)
@@ -677,19 +696,27 @@ struct ProseBlock: View {
     }
 }
 
-/// surface + hairline 테두리, 모서리 12, 안쪽 12. [복사] → 1.5초 "복사했어요" + 촉감 + VoiceOver 알림.
+/// 해 보기 칸 한 벌: 제목 줄("해 보기" rowMain ink | 오른쪽 끝 [보내기] [복사], 제목 기준선) → 8 → 글 상자.
+/// 상자 = surface + hairline 테두리, 모서리 12, 안쪽 12. 상자 안에는 글만 둔다(버튼이 상자 첫 줄을 차지하지 않게).
+/// [복사] → 1.5초 "복사했어요" + 촉감 + VoiceOver 알림. '복사' → '복사했어요'로 바뀌어도 옆 [보내기]가 밀리지 않게 폭을 잡아 둔다.
 /// commandsOnly면 복사·보내기가 상자 안 문장이 아니라 명령만 다룬다(VoiceOver "명령 복사"·"명령 보내기").
-private struct DetailCopyBox<Content: View>: View {
-    private let text: String
+/// 큰 글씨(AX)에서는 제목과 버튼이 한 줄에서 서로 밀리지 않게 버튼을 제목 아래 줄로 내린다(QASection.titleRow와 같은 규칙).
+/// 제목이 없으면 버튼만 오른쪽 끝에 둔다.
+private struct TryItSection<Content: View>: View {
+    private let title: String?
+    private let copyText: String
     private let sharesText: Bool
     private let commandsOnly: Bool
     private let content: Content
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var copied = false
     @State private var copyCount = 0
 
-    init(text: String, sharesText: Bool, commandsOnly: Bool = false, @ViewBuilder content: () -> Content) {
-        self.text = text
+    init(title: String?, copyText: String, sharesText: Bool, commandsOnly: Bool = false,
+         @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.copyText = copyText
         self.sharesText = sharesText
         self.commandsOnly = commandsOnly
         self.content = content()
@@ -703,46 +730,17 @@ private struct DetailCopyBox<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s) {
-            // 글자 버튼은 보이는 높이를 그대로 두고 누르는 영역만 넓힌다(C-3 최소 44).
-            HStack(spacing: Space.l) {
-                Spacer(minLength: 0)
-                if sharesText {
-                    ShareLink(item: text) {
-                        Text("보내기")
-                            .font(Typo.eyebrowStrong)
-                            .foregroundStyle(Palette.accent)
-                            .hitArea(vertical: 14, horizontal: 6)
-                    }
-                    .accessibilityLabel(commandsOnly ? "명령 보내기" : "보내기")
-                }
-                Button {
-                    copy()
-                } label: {
-                    // '복사' → '복사했어요'로 바뀌어도 옆 '보내기'가 밀리지 않게 긴 글로 폭을 잡아 둔다.
-                    ZStack(alignment: .trailing) {
-                        Text("복사했어요")
-                            .hidden()
-                            .accessibilityHidden(true)
-                        Text(copied ? "복사했어요" : "복사")
-                            .contentTransition(.opacity)
-                    }
-                    .font(Typo.eyebrowStrong)
-                    .foregroundStyle(Palette.accent)
-                    .lineLimit(1)
-                    .hitArea(vertical: 14, horizontal: 6)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(copyLabel)
-            }
+            header
             content
+                .padding(Space.m)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
+                        .strokeBorder(Palette.hairline, lineWidth: 1 / max(displayScale, 1))
+                }
         }
-        .padding(Space.m)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
-                .strokeBorder(Palette.hairline, lineWidth: 1 / max(displayScale, 1))
-        }
         .sensoryFeedback(.success, trigger: copyCount)
         .task(id: copyCount) {
             guard copyCount > 0 else { return }
@@ -755,8 +753,71 @@ private struct DetailCopyBox<Content: View>: View {
         }
     }
 
+    @ViewBuilder
+    private var header: some View {
+        if let title {
+            let titleText = Text(title)
+                .font(Typo.rowMain)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    titleText
+                    actions
+                }
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                    titleText
+                    Spacer(minLength: Space.s)
+                    actions
+                }
+            }
+        } else {
+            HStack(spacing: 0) {
+                Spacer(minLength: 0)
+                actions
+            }
+        }
+    }
+
+    /// [보내기] [복사]. 글자 버튼은 보이는 높이를 그대로 두고 누르는 영역만 넓힌다(C-3 최소 44).
+    private var actions: some View {
+        HStack(spacing: Space.l) {
+            if sharesText {
+                ShareLink(item: copyText) {
+                    Text("보내기")
+                        .font(Typo.eyebrowStrong)
+                        .foregroundStyle(Palette.accent)
+                        .lineLimit(1)
+                        .hitArea(vertical: 14, horizontal: 6)
+                }
+                .accessibilityLabel(commandsOnly ? "명령 보내기" : "보내기")
+            }
+            Button {
+                copy()
+            } label: {
+                // '복사' → '복사했어요'로 바뀌어도 옆 '보내기'가 밀리지 않게 긴 글로 폭을 잡아 둔다.
+                ZStack(alignment: .trailing) {
+                    Text("복사했어요")
+                        .hidden()
+                        .accessibilityHidden(true)
+                    Text(copied ? "복사했어요" : "복사")
+                        .contentTransition(.opacity)
+                }
+                .font(Typo.eyebrowStrong)
+                .foregroundStyle(Palette.accent)
+                .lineLimit(1)
+                .hitArea(vertical: 14, horizontal: 6)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(copyLabel)
+        }
+        .fixedSize()
+    }
+
     private func copy() {
-        UIPasteboard.general.string = text
+        UIPasteboard.general.string = copyText
         copied = true
         copyCount += 1
         // VoiceOver에 "복사했어요"를 알린다(D-10)
@@ -1011,7 +1072,8 @@ struct TopicChips: View {
 
 // MARK: - 아래 고정 띠
 
-/// 불투명 canvas + 위 구분선. [저장](폭 112) + [원문 보기](남은 폭). 링크가 없으면 저장이 전체 폭, AX 크기에서는 세로.
+/// 불투명 canvas + 위 구분선. [저장](폭 112) + [원문 보기](남은 폭, X 주소면 "X에서 보기": PrimaryAction).
+/// 링크가 없으면 저장이 전체 폭, AX 크기에서는 세로. 주 버튼은 AppModel.openURL로 연다(X는 X 앱, 그 밖은 앱 안 사파리).
 /// enabled == false면(찾는 중) 두 버튼을 흐리게 두고 누를 수 없다.
 struct ActionBar: View {
     @EnvironmentObject private var model: AppModel

@@ -39,8 +39,7 @@ private struct TrendsListContent: View {
         .refreshable {
             await model.refresh(force: true, quiet: true)
         }
-        .navigationTitle("추세")
-        .navigationBarTitleDisplayMode(.large)
+        .tabRootTitle("추세")
     }
 
     // MARK: 상태별
@@ -102,14 +101,14 @@ private struct TrendsListContent: View {
         return parts.filter { !$0.2.isEmpty }.map { TopicGroup(id: $0.0, title: $0.1, topics: $0.2) }
     }
 
-    /// 구역 하나 = 카드 하나(머리 "평소보다 늘었어요 ··· 오늘"). 첫 카드는 상태 줄 아래 12, 카드 사이 12.
+    /// 구역 하나 = 카드 하나(머리는 구역 이름만, 예: "평소보다 늘었어요"). 첫 카드는 상태 줄 아래 12, 카드 사이 12.
     /// 한 덩어리(VStack)로 돌려줘 상태가 바뀔 때 회색 자리와 겹쳐 투명도로 바뀐다.
     private func topicList(_ topics: [Topic]) -> some View {
         let groups = Self.groups(topics)
         return VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: Space.m) {
                 ForEach(Array(groups.enumerated()), id: \.element.id) { groupIndex, group in
-                    SectionCard(group.title, trailing: "오늘") {
+                    SectionCard(group.title) {
                         ForEach(Array(group.topics.enumerated()), id: \.element.id) { i, topic in
                             if i > 0 {
                                 Hairline()
@@ -257,7 +256,8 @@ private struct TopicDetailBody: View {
         }
     }
 
-    /// 대표 숫자 줄: "22" figure ink + "건" fine ink3 · DeltaLabel ··· "평소 19건" meta ink3.
+    /// 대표 숫자 줄: "22" figure ink + "건" fine ink3 · DeltaLabel ··· [점선 견본] "평소 19건" meta ink3.
+    /// 오른쪽 "평소 19건"은 아래 그래프 점선의 범례다(견본 점선은 그래프 평소 선과 같은 ink3·[4, 3] 점선).
     /// 기록이 하루뿐이면 DeltaLabel·평소 대신 "오늘 처음 셌어요"(meta ink3). 높이는 figure 한 줄로 같다.
     /// 큰 글씨(AX)에서는 건수·DeltaLabel이 줄 폭을 거의 다 써 오른쪽 글이 잘리므로, 그 글을 [건수 · DeltaLabel] 아래
     /// 줄로 내리고 줄바꿈을 허용한다(QASection.titleRow와 같은 규칙, TopicDetailSkeleton이 같은 줄 수를 둔다).
@@ -304,20 +304,30 @@ private struct TopicDetailBody: View {
         .fixedSize()
     }
 
-    /// 늘고 준 정도(기록이 하루뿐이면 없음)
+    /// 늘고 준 정도(기록이 하루뿐이거나 평소와 비슷하면 없음. 비슷함은 오른쪽 "평소 N건"과 건수가 이미 말한다)
     @ViewBuilder
     private var figureDelta: some View {
-        if hasHistory {
+        if hasHistory && DeltaLabel.shows(trend) {
             DeltaLabel(trend)
                 .padding(.leading, Space.xs)
         }
     }
 
-    /// "평소 19건" / "오늘 처음 셌어요"(meta ink3)
+    /// "평소 19건"(앞에 그래프 평소 선의 견본 점선) / "오늘 처음 셌어요"(meta ink3). 견본은 그래프에 평소 선이 있을 때만 둔다.
     private var figureTrailing: some View {
-        Text(trailingText)
-            .font(Typo.meta)
-            .foregroundStyle(Palette.ink3)
+        HStack(alignment: .firstTextBaseline, spacing: Space.xs) {
+            if showsUsualLegend {
+                UsualLineSwatch()
+            }
+            Text(trailingText)
+                .font(Typo.meta)
+                .foregroundStyle(Palette.ink3)
+        }
+    }
+
+    /// 그래프가 평소 선을 긋는지(TopicBarChart.usual과 같은 조건: 기록 이틀 이상 + 평균 있음 + 그래프 있음)
+    private var showsUsualLegend: Bool {
+        hasHistory && TopicMath.usual(topic) != nil && !topic.series.isEmpty
     }
 
     /// "평소 19건" / "오늘 처음 셌어요"
@@ -359,7 +369,8 @@ private struct TopicDetailBody: View {
 
 // MARK: - 주제 막대 그래프 (Swift Charts)
 
-/// 높이 160. 오늘 막대 accent, 나머지 accent 35%. 평소 점선(ink3) + 오른쪽 끝 이름 "평소"(숫자 없음). y축 숨김, 0부터.
+/// 높이 160. 오늘 막대 accent, 나머지 accent 35%. 평소 점선(ink3, [4, 3]) — 선 위 이름은 두지 않는다(오늘 막대와 겹침).
+/// 이름은 대표 숫자 줄의 범례(UsualLineSwatch + "평소 N건")가 맡는다. y축 숨김, 0부터.
 /// 막대 위 값 표시는 두지 않는다: 바로 위 대표 숫자 줄이 오늘 건수와 평소 건수를 이미 말한다(같은 숫자 두 번 금지).
 /// x축은 "12/3" … "오늘"(점이 7개를 넘으면 2~3칸마다). 축 글자만 accessibility2까지 키운다.
 struct TopicBarChart: View {
@@ -414,12 +425,7 @@ struct TopicBarChart: View {
             if let usualValue {
                 RuleMark(y: .value("평소", usualValue))
                     .foregroundStyle(Palette.ink3)
-                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                    .annotation(position: .top, alignment: .trailing) {
-                        Text("평소")
-                            .font(Typo.fine)
-                            .foregroundStyle(Palette.ink3)
-                    }
+                    .lineStyle(UsualLineSwatch.stroke)
             }
         }
         .chartYAxis(.hidden)
@@ -447,5 +453,35 @@ struct TopicBarChart: View {
         let parts = day.split(separator: "-")
         guard parts.count == 3, let month = Int(parts[1]), let date = Int(parts[2]) else { return day }
         return "\(month)/\(date)"
+    }
+}
+
+/// 평소 선 견본(주제 상세 대표 숫자 줄의 "평소 N건" 앞). 그래프 평소 선과 같은 점선을 가로 18(4·3·4·3·4)로 그린다.
+/// 투명 글자(meta)로 줄 높이와 기준선을 가져 HStack(alignment: .firstTextBaseline)에 그대로 둔다(DotBullet과 같은 방식).
+/// 장식이라 VoiceOver에서 숨긴다(대표 숫자 줄·그래프 라벨이 "평소 N건"을 읽는다).
+private struct UsualLineSwatch: View {
+    /// 그래프 평소 선과 견본이 함께 쓰는 선 모양
+    static let stroke = StrokeStyle(lineWidth: 1, dash: [4, 3])
+
+    var body: some View {
+        Text(" ")
+            .font(Typo.meta)
+            .frame(width: 18)
+            .hidden()
+            .overlay {
+                SwatchLine()
+                    .stroke(Palette.ink3, style: Self.stroke)
+                    .frame(height: 1)
+            }
+            .accessibilityHidden(true)
+    }
+
+    private struct SwatchLine: Shape {
+        func path(in rect: CGRect) -> Path {
+            var path = Path()
+            path.move(to: CGPoint(x: rect.minX, y: rect.midY))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+            return path
+        }
     }
 }

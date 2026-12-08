@@ -4,7 +4,8 @@ import SwiftUI
 // 목록(맨 위 정렬 기준 한 줄 → 줄들) → 끝 문구. 고정 머리 높이는 세 구간 모두 같다.
 // 검색(D-2-3)과 '지난번에 여기까지' 구분선(D-2-2)은 Features 스위치로 켜고 끈다.
 // X 구간(2026-12-08 결정): 하루 한 번 새로 만드는 X 피드(x-feed.json)의 글을 한국어 한 줄 요약으로 보인다. 칩이 없고,
-// 줄을 누르면 X 원문을 앱 안 사파리로 연다(원문 전문은 앱에 없음). X 주소가 없는 빌드에서는 구간 자체가 없다.
+// 줄을 누르면 X 원문을 X 앱(없으면 사파리)으로 연다(AppModel.openURL → LinkRouting. 앱 안 사파리는 X 로그인 벽에 막힘.
+// 원문 전문은 앱에 없음). X 주소가 없는 빌드에서는 구간 자체가 없다.
 // '지난번에 여기까지' 기준 갱신은 AppModel·RootView가 정해진 세 시점에만 한다(이 화면은 읽기만 함).
 
 struct NewsView: View {
@@ -21,78 +22,100 @@ struct NewsView: View {
 private struct NewsScreen: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var query = ""
     /// 마지막으로 맨 위로 올린 goToNews 번호(다른 탭에 있을 때 온 것도 나타날 때 처리)
     @State private var handledResetToken = 0
 
     var body: some View {
         ScrollViewReader { proxy in
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
-                    Color.clear
-                        .frame(height: 0)
-                        .id(NewsAnchor.top)
-                    if showsStatus {
-                        // ① 상태 줄(제목 아래 4). X 구간에서는 X 소식의 모은 시각·받기 실패를 보인다.
-                        StatusLine(kind: showsX ? .x : .feed)
-                            .screenGutter()
-                            .padding(.top, Space.xs)
-                    }
-                    if !searchText.isEmpty {
-                        // 검색하는 동안은 고정 머리를 숨기고 상태 줄만 남긴다.
-                        SearchResultsView(query: searchText)
-                    } else if showsX {
-                        // X 구간은 피드가 없어도 머리(구간 선택)를 두고 목록 자리에서 상태를 보인다.
-                        Section {
-                            XListBody()
-                        } header: {
-                            NewsHeader()
+            VStack(spacing: 0) {
+                if showsInlineSearch {
+                    // 아이패드(제목 막대를 숨김): 목록 여백에 맞춘 화면 안 검색 칸. 아이폰은 막대의 .searchable.
+                    // 목록 밖(스크롤 위)에 고정한다: 결과와 함께 밀려 올라가지 않고, 멀리 내려도 칸이 재사용되며 커서를 잃지 않는다
+                    // (저장함 inlineBar와 같은 자리). 고정 머리(NewsHeader)는 스크롤 영역 맨 위, 곧 이 칸 바로 아래에 붙는다.
+                    // 칸 위는 tabRootTitle의 8(탭 막대 아래 간격)이 그대로 준다.
+                    // 아래 12: 상태 줄의 넓힌 누르는 영역(위 16)이 검색 칸에 겹치지 않게(12 + 상태 줄 위 4 = 16).
+                    SearchField(text: $query, prompt: NewsSearch.prompt)
+                        .screenGutter()
+                        .padding(.bottom, Space.m)
+                }
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
+                        Color.clear
+                            .frame(height: 0)
+                            .id(NewsAnchor.top)
+                        if showsStatus {
+                            // ① 상태 줄(제목·검색 칸 아래 4). X 구간에서는 X 소식의 모은 시각·받기 실패를 보인다.
+                            StatusLine(kind: showsX ? .x : .feed)
+                                .screenGutter()
+                                .padding(.top, Space.xs)
                         }
-                    } else if model.snapshot.feed == nil && !isWaiting {
-                        noFeedState
-                            .containerRelativeFrame(.vertical)
+                        if !searchText.isEmpty {
+                            // 검색하는 동안은 고정 머리를 숨기고 상태 줄만 남긴다.
+                            SearchResultsView(query: searchText)
+                        } else if showsX {
+                            // X 구간은 피드가 없어도 머리(구간 선택)를 두고 목록 자리에서 상태를 보인다.
+                            Section {
+                                XListBody()
+                            } header: {
+                                NewsHeader()
+                            }
+                        } else if model.snapshot.feed == nil && !isWaiting {
+                            noFeedState
+                                .containerRelativeFrame(.vertical)
+                        } else {
+                            Section {
+                                NewsListBody()
+                            } header: {
+                                NewsHeader()
+                            }
+                        }
+                    }
+                }
+                .refreshable { [showsX] in
+                    if showsX {
+                        await model.refreshX(quiet: true)
                     } else {
-                        Section {
-                            NewsListBody()
-                        } header: {
-                            NewsHeader()
-                        }
+                        await model.refresh(force: true, quiet: true)
                     }
                 }
-            }
-            .refreshable { [showsX] in
-                if showsX {
-                    await model.refreshX(quiet: true)
-                } else {
-                    await model.refresh(force: true, quiet: true)
+                // X 구간이 보일 때 받는다(이번 실행에서 처음이거나, 지난번에 실패했거나, 10분이 넘었으면).
+                .task(id: model.newsSegment) {
+                    if model.newsSegment == .x { model.refreshXIfStale() }
                 }
-            }
-            // X 구간이 보일 때 받는다(이번 실행에서 처음이거나, 지난번에 실패했거나, 10분이 넘었으면).
-            .task(id: model.newsSegment) {
-                if model.newsSegment == .x { model.refreshXIfStale() }
-            }
-            // goToNews(위젯 머리·끝맺음 상자·원형 위젯)마다 맨 위로. 화면이 나타날 때와 번호가 바뀔 때 본다.
-            .task(id: model.newsResetToken) {
-                await scrollToTopIfReset(proxy)
-            }
-            // 구간·칩을 바꾸면 새 목록의 첫 줄부터
-            .onChange(of: model.newsSegment) { _, _ in
-                proxy.scrollTo(NewsAnchor.top, anchor: .top)
-            }
-            .onChange(of: model.newsFilter) { _, _ in
-                proxy.scrollTo(NewsAnchor.top, anchor: .top)
-            }
-            // 아이패드: 카드의 위·아래 버튼으로 선택이 옮겨 가면 왼쪽 목록도 그 줄까지
-            .onChange(of: selectedItemID) { _, id in
-                guard let id else { return }
-                withAnimation(reduceMotion ? nil : Motion.swap) {
-                    proxy.scrollTo(NewsAnchor.item(id), anchor: nil)
+                // goToNews(위젯 머리·끝맺음 상자·원형 위젯)마다 맨 위로. 화면이 나타날 때와 번호가 바뀔 때 본다.
+                .task(id: model.newsResetToken) {
+                    await scrollToTopIfReset(proxy)
+                }
+                // 구간·칩을 바꾸면 새 목록의 첫 줄부터
+                .onChange(of: model.newsSegment) { _, _ in
+                    proxy.scrollTo(NewsAnchor.top, anchor: .top)
+                }
+                .onChange(of: model.newsFilter) { _, _ in
+                    proxy.scrollTo(NewsAnchor.top, anchor: .top)
+                }
+                // 아이패드: 카드의 위·아래 버튼으로 선택이 옮겨 가면 왼쪽 목록도 그 줄까지
+                .onChange(of: selectedItemID) { _, id in
+                    guard let id else { return }
+                    withAnimation(reduceMotion ? nil : Motion.swap) {
+                        proxy.scrollTo(NewsAnchor.item(id), anchor: nil)
+                    }
                 }
             }
         }
-        .navigationTitle("소식")
-        .navigationBarTitleDisplayMode(.large)
-        .modifier(NewsSearchField(query: $query))
+        .tabRootTitle("소식")
+        .modifier(NewsSearch(query: $query, inline: inlineSearch))
+    }
+
+    /// 검색 칸을 화면 안에 두는지(아이패드에서 제목 막대를 숨길 때. 규칙은 TabRootChrome 한 곳)
+    private var inlineSearch: Bool {
+        Features.search && TabRootChrome.hidesBar(sizeClass)
+    }
+
+    /// 화면 안 검색 칸을 그리는지. 소식이 없고 받기도 끝난 빈 화면에서는 상태 줄처럼 숨긴다(검색 중이면 남긴다).
+    private var showsInlineSearch: Bool {
+        inlineSearch && (showsStatus || !query.isEmpty)
     }
 
     /// 첫 받기 전이거나 받는 중(캐시 없음)
@@ -175,13 +198,17 @@ private enum NewsList {
 }
 
 /// 검색 필드[선택]. Features.search가 꺼지면 붙이지 않는다.
-private struct NewsSearchField: ViewModifier {
+/// 아이폰은 막대의 .searchable, 아이패드(inline)는 NewsScreen이 목록 맨 위에 SearchField를 둔다(같은 query·같은 거르기).
+private struct NewsSearch: ViewModifier {
+    static let prompt = "기술 이름이나 설명으로 찾기"
+
     @Binding var query: String
+    let inline: Bool
 
     @ViewBuilder
     func body(content: Content) -> some View {
-        if Features.search {
-            content.searchable(text: $query, prompt: "기술 이름이나 설명으로 찾기")
+        if Features.search && !inline {
+            content.searchable(text: $query, prompt: Self.prompt)
         } else {
             content
         }
@@ -386,7 +413,7 @@ private struct NewsListBody: View {
 
 // MARK: - X 구간 목록
 
-/// X 글 목록(서버 순서 = 반응이 큰 순서). 줄은 FeedRow 뼈대이고, 누르면 X 원문을 앱 안 사파리로 연다.
+/// X 글 목록(서버 순서 = 반응이 큰 순서). 줄은 FeedRow 뼈대이고, 누르면 X 원문을 X 앱(없으면 사파리)으로 연다(LinkRouting).
 /// 받은 것이 없으면 회색 자리(받는 중) 또는 원인별 빈 화면 하나. 받은 것이 있으면 받기에 실패해도 그대로 보인다
 /// (실패는 상태 줄이 한 문장과 '다시 받기'로 알림).
 private struct XListBody: View {
@@ -654,7 +681,7 @@ struct SearchResultsView: View {
         .id(NewsAnchor.past(ex.id))
     }
 
-    /// 꾹 누르기: 저장/저장 취소 · 원문 열기 · 공유
+    /// 꾹 누르기: 저장/저장 취소 · 원문 열기(주소가 X면 "X에서 열기", LinkRouting.menuTitle) · 공유
     @ViewBuilder
     private func pastMenu(_ ex: Explanation) -> some View {
         Button {
@@ -670,7 +697,7 @@ struct SearchResultsView: View {
             Button {
                 model.openURL(raw)
             } label: {
-                Label("원문 열기", systemImage: "arrow.up.right")
+                Label(LinkRouting.menuTitle(raw), systemImage: "arrow.up.right")
             }
             ShareLink(item: url) {
                 Label("공유", systemImage: "square.and.arrow.up")

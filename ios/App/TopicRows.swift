@@ -4,15 +4,15 @@ import SwiftUI
 // Rows.swift에서 옮겼다(가독성 명세 2-6). 이후 추세 묶음(T)이 고친다.
 // 모든 줄은 좌우 여백(screenGutter)을 스스로 넣고, 고른 줄·누른 줄 바탕은 모서리 12·좌우 8 들임이다.
 // 화면은 줄을 가장자리까지 붙여 두고 줄 사이에 Hairline().screenGutter()를 둔다.
-// 줄 수는 lineLimit(n, reservesSpace: true)로 예약해 글 길이·설명 유무와 상관없이 높이가 같다.
+// 줄 높이는 글 길이를 따른다(lineLimit(n), 빈 줄을 예약하지 않음). 위아래 안쪽 여백은 줄마다 같다.
 // 받는 중 자리(스켈레톤)는 줄과 같은 파일에 둔다. 줄 모양을 바꾸면 스켈레톤도 같은 글자 스타일·줄 수·안쪽 여백으로 맞춘다.
 
 // MARK: - TopicRow
 
 /// 추세 줄(가독성 명세 3-7): 증권 시세표처럼 왼쪽 이름 rowMain 1줄 · 가운데 Sparkline 72×28 ·
-/// 오른쪽 칸(폭 64, @ScaledMetric .title3)에 "22" stat + "건" fine 그 아래 DeltaLabel(오른쪽 정렬).
+/// 오른쪽 칸(폭 64, @ScaledMetric .title3)에 "22" stat + "건" fine 그 아래 DeltaLabel(오른쪽 정렬, 비슷함이면 보이지 않고 자리만 지킴).
 /// 위아래 12, 최소 높이 없음(줄 약 69). "평소보다 N건 많아요" 문장은 화면에 두지 않는다(구역 제목이 이미 말함, VoiceOver만 읽음).
-/// 큰 글씨(AX)는 그래프를 숨기고 이름 2줄 아래에 건수 + DeltaLabel 한 줄.
+/// 큰 글씨(AX)는 그래프를 숨기고 이름(2줄까지, 짧으면 1줄) 아래에 건수 + DeltaLabel 한 줄(비슷함이면 건수만).
 /// 받는 중 자리(TopicSkeleton)가 같은 글자 스타일·줄 수·안쪽 여백을 쓴다.
 struct TopicRow: View {
     private let topic: Topic
@@ -64,11 +64,13 @@ struct TopicRow: View {
                 Text(topic.name)
                     .font(Typo.rowMain)
                     .foregroundStyle(Palette.ink)
-                    .lineLimit(2, reservesSpace: true)
+                    .lineLimit(2)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(alignment: .firstTextBaseline, spacing: Space.s) {
                     count
-                    DeltaLabel(trend)
+                    if DeltaLabel.shows(trend) {
+                        DeltaLabel(trend)
+                    }
                 }
             }
         } else {
@@ -185,9 +187,9 @@ private struct SparkShape: Shape {
 
 // MARK: - 스켈레톤
 
-/// 추세 탭 첫 받기 자리(가독성 명세 2-3). 상태 줄 아래 12에서 [카드: 머리 + count × 줄].
+/// 추세 탭 첫 받기 자리(가독성 명세 2-3). 상태 줄 아래 12에서 [카드: 머리(제목만) + count × 줄].
 /// 줄 = 이름 rowMain 1줄(폭 45%) | 오른쪽 폭 64(@ScaledMetric .title3)에 stat 1줄 + meta 1줄, 위아래 12, 최소 높이 없음.
-/// 큰 글씨(AX)는 이름 2줄 아래 건수 줄(그래프 없음). 머리의 "오늘"은 AX에서 제목 아래 줄이다(SectionHeader).
+/// 큰 글씨(AX)는 이름 1줄(주제 이름은 대개 짧다) 아래 건수 줄(그래프 없음).
 struct TopicSkeleton: View {
     private let count: Int
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -201,7 +203,7 @@ struct TopicSkeleton: View {
 
     var body: some View {
         SectionCard {
-            SkeletonCardHeader(width: 120, trailing: true)
+            SkeletonCardHeader(width: 120)
             ForEach(0..<max(count, 0), id: \.self) { i in
                 if i > 0 { Hairline().screenGutter() }
                 row
@@ -214,7 +216,7 @@ struct TopicSkeleton: View {
         Group {
             if large {
                 VStack(alignment: .leading, spacing: Space.xs) {
-                    SkeletonText(font: Typo.rowMain, lines: 2, widths: [.fraction(0.7), .fraction(0.4)])
+                    SkeletonText(font: Typo.rowMain, lines: 1, widths: [.fraction(0.5)])
                     SkeletonText(font: Typo.stat, lines: 1, widths: [.fixed(80)])
                 }
             } else {

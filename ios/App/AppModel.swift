@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import WidgetKit
 
 // 앱 뼈대의 상태(명세 B절, H-4). 탭·시트·경로·딥링크·새로 받기를 여기서만 바꾼다.
@@ -11,6 +12,7 @@ enum AppTab: String, Hashable, CaseIterable {
 }
 
 /// 앱 전체에서 하나뿐인 시트(RootView의 .sheet). 시트 위에 시트가 생길 수 없다.
+/// safari는 앱 안 사파리로 여는 주소(X 주소는 시트 없이 시스템에 넘긴다: AppModel.openURL, LinkRouting).
 enum RootSheet: Identifiable {
     case safari(URL), sources
 
@@ -135,12 +137,12 @@ enum HighlightTarget: Hashable {
 enum NewsSegment: String, Hashable, CaseIterable {
     case hot, fresh, x
 
-    /// "지금 뜨는" / "새로 나온" / "X"
+    /// "지금 뜨는" / "새로 나온" / "X 화제"(그냥 "X"는 닫기 기호처럼 보여서 낱말을 붙인다)
     var title: String {
         switch self {
         case .hot: return "지금 뜨는"
         case .fresh: return "새로 나온"
-        case .x: return "X"
+        case .x: return "X 화제"
         }
     }
 
@@ -799,12 +801,20 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// http(s)만 앱 안 사파리로 연다.
+    /// 앱의 모든 바깥 링크가 지나는 곳. http(s)만 연다. 어디서 열지는 LinkRouting 규칙 하나가 정한다:
+    /// X(트위터) 주소는 시스템에 넘기고(유니버설 링크 → X 앱, 없으면 사파리. 앱 안 사파리는 X 로그인 벽에 막힌다),
+    /// 그 밖은 앱 안 사파리 시트로 연다. 시스템이 열지 못하면 앱 안 사파리로 대신 연다.
     func openURL(_ raw: String) {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let url = URL(string: trimmed), let scheme = url.scheme?.lowercased(),
-              scheme == "http" || scheme == "https" else { return }
-        sheet = .safari(url)
+        guard let url = LinkRouting.webURL(raw) else { return }
+        switch LinkRouting.destination(url) {
+        case .inApp:
+            sheet = .safari(url)
+        case .system:
+            Task { [weak self] in
+                let opened = await UIApplication.shared.open(url)
+                if !opened { self?.sheet = .safari(url) }
+            }
+        }
     }
 
     func showSources() {

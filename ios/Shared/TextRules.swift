@@ -49,6 +49,15 @@ enum Clean {
         return t
     }
 
+    // MARK: 설명 한 줄(oneLine)
+    // 끝 서술격 조사 다듬기(normalizedOneLine)는 Foundation만 쓰는 OneLineText.swift 에 있다(맥 CI가 따로 떼어 확인).
+
+    /// 화면에 내는 설명 한 줄: 명사로 끝나는 이름표("…도구예요." → "…도구"). 끝 "." 하나도 지운다. 비면 nil.
+    static func oneLine(_ s: String?) -> String? {
+        guard let t = text(s) else { return nil }
+        return text(trimPeriod(normalizedOneLine(t)))
+    }
+
     /// 첫 "("가 마지막 ")"에서 닫히는지.
     private static func isWhollyWrapped(_ t: String) -> Bool {
         guard t.count >= 2, t.first == "(", t.last == ")" else { return false }
@@ -141,10 +150,10 @@ enum ItemText {
         return Clean.text(String(item.title[..<slash]))
     }
 
-    /// 한국어 설명이 있는지(oneLine이 비어 있지 않음).
+    /// 한국어 설명이 있는지(다듬은 oneLine이 비어 있지 않음).
     static func isExplained(_ ex: Explanation?) -> Bool {
         guard let ex else { return false }
-        return Clean.text(ex.oneLine) != nil
+        return Clean.oneLine(ex.oneLine) != nil
     }
 
     /// 이름: 설명의 name, 없으면 짧은 이름.
@@ -152,10 +161,10 @@ enum ItemText {
         Clean.text(ex?.name) ?? title(item)
     }
 
-    /// 주인공 줄: 설명의 한 줄(끝 "." 하나 지움). 설명이 없으면 원문 제목(릴리스는 제목 + 버전).
+    /// 주인공 줄: 설명의 한 줄(Clean.oneLine — 끝 서술격 조사·"." 하나 지움). 설명이 없으면 원문 제목(릴리스는 제목 + 버전).
     static func main(_ item: TrendItem, _ ex: Explanation?) -> String {
-        if let ex, let one = Clean.text(ex.oneLine) {
-            return Clean.trimPeriod(one)
+        if let ex, let one = Clean.oneLine(ex.oneLine) {
+            return one
         }
         let raw = item.title.trimmingCharacters(in: .whitespacesAndNewlines)
         if item.source == "releases", let version = Clean.text(item.subtitle) ?? Clean.text(item.version),

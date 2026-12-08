@@ -2,13 +2,16 @@ name: iOS 빌드 확인
 
 # 서명 없이 시뮬레이터용으로 컴파일만 한다. 맥이 없으니 Swift 코드가 맞는지는 여기서만 알 수 있다.
 # X 피드 봉인 형식(PC 쪽 파이썬이 잠그고 앱이 CryptoKit으로 푸는 것)도 진짜 CryptoKit으로 여기서만 확인한다.
+# 설명 한 줄 다듬기(파이썬 tools/explain.py 와 앱 Shared/OneLineText.swift)가 같은 견본 표를 같게 내는지도 본다.
 # 공개 저장소라 맥 러너도 사용 시간이 들지 않는다.
 on:
   push:
     branches: [main]
-    paths: ["ios/**", ".github/workflows/ios-build.yml", "tools/tests/seal_check.swift", "tools/tests/fixtures/x-feed-seal-vector.json"]
+    paths: ["ios/**", ".github/workflows/ios-build.yml", "tools/tests/seal_check.swift", "tools/tests/fixtures/x-feed-seal-vector.json",
+            "tools/tests/oneline_check.swift", "tools/tests/fixtures/oneline-cases.json"]
   pull_request:
-    paths: ["ios/**", "tools/tests/seal_check.swift", "tools/tests/fixtures/x-feed-seal-vector.json"]
+    paths: ["ios/**", "tools/tests/seal_check.swift", "tools/tests/fixtures/x-feed-seal-vector.json",
+            "tools/tests/oneline_check.swift", "tools/tests/fixtures/oneline-cases.json"]
   workflow_dispatch:
 
 concurrency:
@@ -41,3 +44,11 @@ jobs:
           xcrun --sdk macosx swiftc -swift-version 5 -parse-as-library \
             Shared/XFeedSeal.swift ../tools/tests/seal_check.swift -o "$RUNNER_TEMP/seal_check"
           "$RUNNER_TEMP/seal_check" ../tools/tests/fixtures/x-feed-seal-vector.json
+      # 앱의 한 줄 다듬기(Shared/OneLineText.swift, Foundation만 씀)를 확인 프로그램과 함께 맥용으로 컴파일해,
+      # 파이썬 시험과 같은 견본 표(tools/tests/fixtures/oneline-cases.json)를 돌린다. 빌드가 실패해도 따로 결과를 보이게 끝까지 돈다.
+      - name: 설명 한 줄 다듬기 확인
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun --sdk macosx swiftc -swift-version 5 -parse-as-library \
+            Shared/OneLineText.swift ../tools/tests/oneline_check.swift -o "$RUNNER_TEMP/oneline_check"
+          "$RUNNER_TEMP/oneline_check" ../tools/tests/fixtures/oneline-cases.json

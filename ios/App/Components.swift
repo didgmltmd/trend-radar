@@ -301,7 +301,7 @@ extension StatusLineState {
 // MARK: - 구역 제목
 
 /// 구역 제목(sectionTitle ink). symbol은 제목 앞 accent 기호(면·타일 없음, 브리핑 구역 머리에만 쓴다).
-/// trailing은 오른쪽 끝 작은 글(fine ink3, 예: 추세 탭의 "오늘").
+/// trailing은 오른쪽 끝 작은 글(fine ink3, 예: 참고할 것·관련 소식의 "N개").
 /// 위·아래 간격은 화면(또는 SectionCard)이 정한다. 좌우 여백은 넣지 않는다.
 /// 큰 글씨(AX)에서는 제목이 잘리지 않게 줄을 바꾸고, trailing은 제목 아래 줄로 내린다(QASection.titleRow와 같은 규칙).
 /// 카드 머리는 구역을 서로 구별하는 유일한 글이라(늘었어요·비슷해요·줄었어요) 끝 낱말이 잘리면 안 된다.
@@ -481,13 +481,21 @@ struct SentenceStack: View {
 // MARK: - 늘고 준 정도 (가독성 명세 2-3)
 
 /// 평소 대비 늘고 준 정도: 늘었음 arrow.up.right "+3"(accent) / 줄었음 arrow.down.right "−9"(ink2, U+2212) /
-/// 비슷함 equal "0"(ink2) / 기록 하루 "처음"(ink3, 자리를 지켜 줄 높이가 같다). meta semibold 1줄.
+/// 기록 하루 "처음"(ink3). meta semibold 1줄.
+/// 비슷함(flat)은 보이는 글이 없다("= 0"은 말할 것이 없는 기호라 지웠다). 세로로 쌓는 자리(추세 줄 오른쪽 칸: 건수 아래)에서는
+/// 투명한 자리만 지켜 건수 위치·줄 높이가 다른 줄과 같다. 가로로 붙이는 자리(주제 상세 대표 숫자 줄, 큰 글씨 추세 줄)는
+/// DeltaLabel.shows로 빼고 그린다(빈 간격이 남지 않게).
 /// 추세 줄과 주제 상세가 쓴다. 장식이라 VoiceOver에서 숨긴다(줄 라벨이 문장으로 읽는다).
 struct DeltaLabel: View {
     private let trend: TopicTrend
 
     init(_ trend: TopicTrend) {
         self.trend = trend
+    }
+
+    /// 보이는 글이 있는지(비슷함이면 false)
+    static func shows(_ trend: TopicTrend) -> Bool {
+        trend != .flat
     }
 
     var body: some View {
@@ -501,6 +509,7 @@ struct DeltaLabel: View {
         .foregroundStyle(tone)
         .lineLimit(1)
         .fixedSize()
+        .opacity(Self.shows(trend) ? 1 : 0)
         .accessibilityHidden(true)
     }
 
@@ -508,7 +517,7 @@ struct DeltaLabel: View {
         switch trend {
         case .up: return "arrow.up.right"
         case .down: return "arrow.down.right"
-        case .flat: return "equal"
+        case .flat: return nil
         case .noHistory: return nil
         }
     }
@@ -517,7 +526,7 @@ struct DeltaLabel: View {
         switch trend {
         case .up(let n): return "+\(n)"
         case .down(let n): return "\u{2212}\(n)"
-        case .flat: return "0"
+        case .flat: return "0"    // 보이지 않는 자리 글(높이만 잡음)
         case .noHistory: return "처음"
         }
     }
@@ -763,7 +772,7 @@ struct SkeletonRows: View {
 
 /// 카드 모양 스켈레톤의 머리 자리. SectionCard(nil) { … } 첫 줄로 두면 SectionCard(제목)의 머리와 높이·위치가 같다
 /// (제목 없는 카드가 더하는 위 4 + 여기 위 12 = 머리 위 16, 아래 4). symbol이면 제목 앞 기호 자리도 둔다.
-/// trailing이면(받은 머리에 "오늘"·"N개"가 있으면) 큰 글씨(AX)에서 SectionHeader처럼 제목 아래 2에 fine 1줄 자리를 둔다.
+/// trailing이면(받은 머리에 "N개"가 있으면) 큰 글씨(AX)에서 SectionHeader처럼 제목 아래 2에 fine 1줄 자리를 둔다.
 struct SkeletonCardHeader: View {
     private let width: CGFloat
     private let symbol: Bool

@@ -40,7 +40,8 @@ struct TopicChip: Hashable, Identifiable {
     var name: String
 }
 
-/// 누르면 앱 안 사파리로 여는 링크. note는 이름 옆의 작은 글(토론 줄의 "댓글 279").
+/// 누르면 AppModel.openURL로 여는 링크(앱 안 사파리, X 주소는 시스템 → X 앱). note는 이름 옆의 작은 글(토론 줄의 "댓글 279").
+/// 위 지표 칸에 같은 댓글 수가 있으면 note를 비운다(한 화면에 같은 숫자를 두 번 두지 않음).
 /// source는 관련 링크 칩의 출처 타일 키(LinkText.sourceKey). 아는 출처가 아니면 nil(화면이 "web"으로 그린다).
 struct LinkItem: Hashable, Identifiable {
     var id: String { url }
@@ -50,10 +51,19 @@ struct LinkItem: Hashable, Identifiable {
     var source: String? = nil
 }
 
-/// 아래 띠의 주 버튼(원문 보기 / 릴리스 노트 보기 / 논문 보기)
+/// 아래 띠의 주 버튼(원문 보기 / 릴리스 노트 보기 / 논문 보기 / X에서 보기)
 struct PrimaryAction: Hashable {
     var title: String
     var url: String
+
+    /// 주소가 X(트위터) 글이면 이름을 "X에서 보기"로 바꾼다. 누르면 앱 안 사파리가 아니라 X 앱(없으면 사파리)으로 가므로
+    /// 이름이 가는 곳을 말한다(어디서 열지는 AppModel.openURL과 같은 규칙 LinkRouting).
+    init(title: String, url: String) {
+        self.title = LinkRouting.isX(url) ? Self.xTitle : title
+        self.url = url
+    }
+
+    static let xTitle = LinkRouting.xButtonTitle
 }
 
 /// 질문 칸 하나. title이 없으면 머리말 없는 본문(브리핑 지켜볼 것·참고할 것).
@@ -79,7 +89,8 @@ struct CardSection: Hashable, Identifiable {
 /// 기술 카드 한 장의 모든 값(D-3 ①~⑭, 아래 띠). 화면은 이 값만 보고 그린다.
 struct CardModel: Hashable {
     var source: String                  // 출처 키("github" …). 브리핑 항목은 CardModel.briefingSource
-    var sourceLine: String              // ① "GitHub · 2일째" / "써 볼 것 · 12월 6일 아침 브리핑"
+    var sourceLine: String              // ① "GitHub · Niko1221" / "Hacker News · 52분 전" / "써 볼 것 · 12월 6일 아침 브리핑"
+    var sourceSection: String?          // ① 맨 앞의 브리핑 구간 이름("써 볼 것"). 제목 막대가 같은 이름을 보이면 화면이 뺀다
     var name: String                    // ②
     var originalTitle: String?          // ③
     var deck: String?                   // ④ 한 줄 설명
@@ -106,6 +117,7 @@ struct CardModel: Hashable {
         self.source = source
         self.sourceLine = sourceLine
         self.name = name
+        sourceSection = nil
         originalTitle = nil
         deck = nil
         noExplanation = false
@@ -126,6 +138,16 @@ struct CardModel: Hashable {
     }
 
     var isBriefing: Bool { source == Self.briefingSource }
+
+    /// ① 출처 줄. 제목 막대가 이미 브리핑 구간 이름을 보이면(위·아래 넘기기 "써 볼 것 · 1/5") 그 이름을 뺀다
+    /// ("써 볼 것 · 12월 8일 아침 브리핑" → "12월 8일 아침 브리핑"). titleLabel이 nil이거나 다른 이름이면 그대로.
+    func sourceLine(titleLabel: String?) -> String {
+        let line = self.sourceLine
+        guard let section = sourceSection, let titleLabel, titleLabel == section else { return line }
+        let prefix = section + " · "
+        guard line.hasPrefix(prefix) else { return line }
+        return String(line.dropFirst(prefix.count))
+    }
 
     /// ⑤ "기술 설명 보기 · Strata"
     var techLinkTitle: String {
@@ -193,9 +215,8 @@ struct CardModel: Hashable {
         let isRelease = item.source == "releases"
         let status = snapshot.status(of: item)
         let name = (isRelease && !explained) ? releaseName(item) : ItemText.name(item, ex)
-        var card = CardModel(source: item.source,
-                             sourceLine: sourceLine(item: item, status: status, now: now),
-                             name: name)
+        // ① 출처 줄은 지표 칸을 채운 뒤 정한다(상태가 지표 칸에 있으면 출처 줄에서 뺀다)
+        var card = CardModel(source: item.source, sourceLine: "", name: name)
         card.originalTitle = (isRelease && !explained) ? ItemText.secondary(item, ex) : ItemText.originalTitle(item, ex)
 
         // ⑥ 지표: 저장본은 지금 피드에 있으면 지금 값, 없으면 저장할 때 값
@@ -213,6 +234,9 @@ struct CardModel: Hashable {
             card.stats = MetricText.stats(item, status: status)
             card.statsCaption = card.stats.isEmpty ? nil : feedClock(snapshot, now: now)
         }
+        // 한 화면에 같은 숫자를 두 번 두지 않는다: "4일째"가 지표 칸(지금 뜨는 목록에)에 있으면 출처 줄에서 뺀다.
+        let statusInStats = status.map { s in card.stats.contains { $0.value == s.text } } ?? false
+        card.sourceLine = sourceLine(item: item, status: status, statusInStats: statusInStats, now: now)
 
         // ⑩ 질문 칸. 지표 칸이 있으면 반응 칸 머리에 설명을 정리한 때("오전 3:30 기준")를 단다(지표 캡션과 같은 꼴).
         if explained, let ex {
@@ -235,13 +259,17 @@ struct CardModel: Hashable {
         card.topics = topicChips(item.topics, snapshot: snapshot)
 
         if let discuss = Clean.text(item.discussUrl) {
+            // 지표 칸에 댓글 수가 있으면(Hacker News) 토론 줄에는 되풀이하지 않는다.
+            let commentsInStats = card.stats.contains { $0.caption == "댓글" }
             card.discussion = LinkItem(label: discussionLabel(discuss, source: item.source) + " 토론",
                                        url: discuss,
-                                       note: item.comments.map { "댓글 " + DetailText.grouped($0) })
+                                       note: commentsInStats ? nil : item.comments.map { "댓글 " + DetailText.grouped($0) })
         }
 
         if explained, let ex {
-            card.basis = basisText(ex)
+            // 반응 칸 머리가 정리한 때("오전 3:30 기준")를 이미 보이면 근거 줄에서 시각을 되풀이하지 않는다.
+            let stamped = card.sections.contains { $0.stamp != nil }
+            card.basis = basisText(ex, withTime: !stamped)
         }
 
         if let url = Clean.text(item.url) {
@@ -256,18 +284,20 @@ struct CardModel: Hashable {
     private static func pastCard(_ ex: Explanation, saved: SavedEntry?) -> CardModel {
         let source = explanationSource(ex)
         var line = source.isEmpty ? "" : SourceStyle.label(source)
-        if let on = explainedOn(ex.generatedAt) {
+        let on = explainedOn(ex.generatedAt)
+        if let on {
             line = line.isEmpty ? on : line + " · " + on
         }
         var card = CardModel(source: source, sourceLine: line, name: Clean.text(ex.name) ?? shortName(fromID: ex.id))
-        if let one = Clean.text(ex.oneLine) {
-            card.deck = Clean.trimPeriod(one)
+        if let one = Clean.oneLine(ex.oneLine) {
+            card.deck = one
         } else {
             card.noExplanation = true
             card.notice = "이 소식은 한국어 설명이 없어요"
         }
         card.sections = qaSections(ex, reactionStamp: nil)
-        card.basis = basisText(ex)
+        // 출처 줄이 "12월 4일 정리"를 보이면 근거 줄에서 날짜·시각을 되풀이하지 않는다.
+        card.basis = basisText(ex, withTime: on == nil)
         if let url = Clean.text(ex.url) {
             card.primary = PrimaryAction(title: primaryTitle(source), url: url)
             card.shareURL = URL(string: url)
@@ -278,6 +308,7 @@ struct CardModel: Hashable {
 
     /// 브리핑 항목. 써 볼 것 = ④ summary + 해 보기 → 무엇인가요 → 메모(바로 해 볼 것이 먼저),
     /// 지켜볼 것·참고할 것 = 머리말 없는 본문. 2문장 이상 글은 문장마다 단락(body).
+    /// ① "써 볼 것 · 12월 6일 아침 브리핑"이 어느 브리핑에서 왔는지 말하므로 ⑭ 근거 줄은 두지 않는다(같은 날짜를 되풀이하지 않음).
     private static func briefingCard(section: BriefingSection, item: BriefingItem, date: String?,
                                      snapshot: Snapshot, saved: SavedEntry?) -> CardModel {
         let day = Clean.text(date)
@@ -285,6 +316,7 @@ struct CardModel: Hashable {
         var card = CardModel(source: briefingSource,
                              sourceLine: section.title + " · " + dayText,
                              name: item.name)
+        card.sourceSection = section.title
 
         switch item {
         case .pick(let pick):
@@ -318,7 +350,6 @@ struct CardModel: Hashable {
         }
 
         card.techLink = techLink(for: links, snapshot: snapshot)
-        card.basis = (day.map { TimeText.monthDay($0) + " 아침 브리핑" } ?? "아침 브리핑") + "에서 가져왔어요."
 
         if let saved {
             card.saveEntry = saved
@@ -378,12 +409,13 @@ struct CardModel: Hashable {
 
     /// ① 출처 이름 (+ " · " + owner: github·hf) + " · " + 상태("오늘 처음"/"4일째") 또는 올라온 시각("52분 전").
     /// "GitHub · Niko1221 · 4일째". owner를 여기서 말하므로 ③ 원문 제목 "Niko1221/Strata"는 ItemText.originalTitle이 뺀다.
-    private static func sourceLine(item: TrendItem, status: ItemStatus?, now: Date) -> String {
+    /// 상태가 ⑥ 지표 칸(지금 뜨는 목록에)에 있으면(statusInStats) 상태도 시각도 붙이지 않는다: "GitHub · Niko1221".
+    private static func sourceLine(item: TrendItem, status: ItemStatus?, statusInStats: Bool, now: Date) -> String {
         var label = SourceStyle.label(item.source, publisher: item.publisher)
         if let owner = ItemText.owner(item) {
             label += " · " + owner
         }
-        if let status { return label + " · " + status.text }
+        if let status { return statusInStats ? label : label + " · " + status.text }
         let time = TimeText.relative(item.publishedAt ?? item.createdAt, now: now)
         return time.isEmpty ? label : label + " · " + time
     }
@@ -456,12 +488,13 @@ struct CardModel: Hashable {
     /// ⑭ "README·Hacker News 댓글을 읽고 12월 6일 오후 11:30에 정리했어요." / "제목과 소개 글만 보고 정리했어요."
     /// 서버 basis의 출처 약어는 용어집 이름으로 읽는다(C-5: 약어 HN·PH를 쓰지 않음. "HN 댓글" → "Hacker News 댓글").
     /// 위 지표와 다른 때의 숫자라는 것은 반응 칸 머리의 "… 기준"이 밝힌다(여기서 되풀이하지 않음).
-    private static func basisText(_ ex: Explanation) -> String {
+    /// withTime == false면(정리한 때를 반응 칸 머리나 ① 출처 줄이 이미 보임) 시각 없이 "README를 읽고 정리했어요."
+    private static func basisText(_ ex: Explanation, withTime: Bool) -> String {
         let sources = (ex.basis ?? []).compactMap { Clean.text($0) }.map { DetailText.spellOutSource($0) }
         guard !sources.isEmpty else { return "제목과 소개 글만 보고 정리했어요." }
         let joined = sources.joined(separator: "·")
         let read = joined + DetailText.objectParticle(joined) + " 읽고"
-        if let date = TimeText.date(ex.generatedAt) {
+        if withTime, let date = TimeText.date(ex.generatedAt) {
             return read + " " + DetailText.dateTime(date) + "에 정리했어요."
         }
         return read + " 정리했어요."
@@ -515,7 +548,7 @@ struct CardModel: Hashable {
         return SourceStyle.label(source)
     }
 
-    /// 주 버튼 이름: 릴리스 "릴리스 노트 보기", 논문 "논문 보기", 그 밖 "원문 보기"
+    /// 주 버튼 이름: 릴리스 "릴리스 노트 보기", 논문 "논문 보기", 그 밖 "원문 보기". 주소가 X면 PrimaryAction이 "X에서 보기"로 바꾼다.
     private static func primaryTitle(_ source: String) -> String {
         switch source {
         case "releases": return "릴리스 노트 보기"
