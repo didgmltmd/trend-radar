@@ -5391,7 +5391,161 @@
    "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
    "generatedAt": "2026-12-08T08:33+09:00",
    "basis": []
+  },
+  "hackernews:50797510": {
+   "name": "vibecoding",
+   "oneLine": "AI 에이전트를 활용해 현장 전문가가 직접 소프트웨어를 만드는 방식",
+   "what": "코딩 지식이 없는 현장 전문가들이 AI 에이전트를 사용하여 자신들의 문제를 해결할 소프트웨어를 직접 구축하는 현상이에요. 예를 들어 해양 생태학자가 GoPro 영상 분석을 위해 GitHub의 모델을 가져와 사용하는 식이에요.",
+   "whyGood": "전통적인 개발 프로세스 없이도 특정 문제를 해결하기 위한 맞춤형 도구를 빠르게 만들 수 있어요.",
+   "whyHot": "Hacker News 451점, 댓글 263개를 기록했어요. 댓글에서는 AI를 통해 억눌려 있던 창의성이 해방되고 있으며, 소규모 사용자 대상의 소프트웨어 개발이 가능해졌다는 반응이 있어요.",
+   "useCases": [
+    "산호 건강 추적을 위한 커스텀 태깅 및 주석 시스템",
+    "활동 지원을 위한 모금 및 머천다이징 사이트",
+    "특정 직업군(교사 등)의 행정 문제 해결용 SaaS"
+   ],
+   "vsBefore": "git이나 패키지 관리 경험이 없어도 AI를 통해 소프트웨어를 구현할 수 있고, 엔지니어를 거치지 않고 현장 실무자가 직접 개발 루프를 가질 수 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50797510",
+   "source": "hackernews",
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "generatedAt": "2026-12-08T12:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50800830": {
+   "name": "CVE-2026-139281",
+   "oneLine": "IPv6 패킷 조작으로 방화벽을 우회하는 Linux 커널 취약점",
+   "what": "Netfilter의 IPv6 단편화 재조립 코드에서 발생하는 문제입니다. IPv6 확장 헤더 체인으로 인해 오프셋 값이 0으로 돌아가면서, 방화벽이 실제 전달되는 패킷과 다른 정보를 기록하게 만듭니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 165점, 댓글 45개가 달렸습니다. 댓글에서는 IPv6의 단편화 방식이나 확장 헤더 구조에 대한 비판적인 의견들이 보입니다.",
+   "useCases": [
+    "IPv6를 사용하는 Linux 서버",
+    "VM 및 컨테이너 환경",
+    "stateful iptables 또는 nftables를 사용하는 네트워크"
+   ],
+   "vsBefore": "기존의 stateful 방화벽 규칙을 우회하여 차단된 서비스나 내부 네트워크 엔드포인트에 접근할 수 있습니다.",
+   "tryIt": null,
+   "id": "hackernews:50800830",
+   "source": "hackernews",
+   "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+   "generatedAt": "2026-12-08T12:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50779738": {
+   "name": "OpenRouter 모델 매핑 이슈",
+   "oneLine": "OpenRouter의 특정 모델 엔드포인트가 실제와 다르게 동작하는 현상",
+   "what": "OpenRouter에서 GPT-4와 GPT-3.5라는 이름으로 제공되는 엔드포인트가 실제로는 GPT-4.1 mini나 4o로 연결되는 문제입니다. Astra를 통해 이 사실이 확인되었습니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 103점, 댓글 47개가 달렸습니다. 모델의 신뢰성 문제와 연구 재현 불가능성에 대한 우려, 서비스 신뢰도에 대한 비판이 있습니다.",
+   "useCases": [
+    "GPT-4 또는 GPT-3.5를 사용해 연구를 진행하는 경우"
+   ],
+   "vsBefore": "기존에는 GPT-4나 GPT-3.5 모델을 사용해 연구 결과를 재현할 수 있었으나, 이제는 불가능해졌습니다.",
+   "tryIt": null,
+   "id": "hackernews:50779738",
+   "source": "hackernews",
+   "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d",
+   "generatedAt": "2026-12-08T12:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38580": {
+   "name": "awesome-happywan-prompts",
+   "oneLine": "45초 단일 생성 AI 영상 사례와 프롬프트를 모은 오픈소스 아카이브",
+   "what": "HappyWan 모델로 만든 45초 이상의 AI 영상 사례 150개 이상과 크리에이터의 원본 프롬프트를 모아둔 저장소예요. 장르별 프롬프트와 일관성 유지를 위한 패턴을 확인할 수 있어요.",
+   "whyGood": "45초 단일 생성 시 캐릭터나 공간의 일관성을 유지하기 위한 프롬프트 패턴과 물리 제약 고정 방식 등을 알 수 있어요.",
+   "whyHot": "null",
+   "useCases": [
+    "45초 AI 영상 프롬프트 엔지니어링 연구",
+    "장르별(SF VFX, 스톱모션 등) AI 영상 제작 참고"
+   ],
+   "vsBefore": "5~10초 클립을 이어 붙이는 방식과 달리, 45초 단일 생성에서 발생하는 일관성 유지 문제를 해결하는 데 도움을 줘요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38580",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38580",
+   "generatedAt": "2026-12-08T12:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/7/llm/": {
+   "name": "LLM CLI tool",
+   "oneLine": "reasoning 지원과 OpenAI 호환 엔드포인트를 지원하는 CLI 도구예요.",
+   "what": "터미널에서 LLM을 사용할 수 있는 도구예요. 모델의 reasoning tokens를 표준 에러에 회색 텍스트로 표시하고, OpenAI와 호환되는 모든 API 엔드포인트에 프롬프트를 실행할 수 있어요.",
+   "whyGood": "reasoning tokens를 로그로 남기거나 Python API로 사용할 수 있어요. 또한 uvx를 사용하면 LLM을 먼저 설치하지 않고도 바로 실행할 수 있어요.",
+   "whyHot": "null",
+   "useCases": [
+    "OpenAI 호환 API 엔드포인트에 프롬프트 실행하기",
+    "모델의 reasoning tokens 확인하기"
+   ],
+   "vsBefore": "LLM 0.32 버전부터 reasoning support와 OpenAI endpoint 명령어가 추가되었어요.",
+   "tryIt": "uvx llm openai endpoint http://localhost:8080/v1 --model Qwen4-35B-A3B 'describe this photo' -a pelicans.jpg --responses",
+   "id": "announcements:https://simonwillison.net/2026/Dec/7/llm/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/7/llm/",
+   "generatedAt": "2026-12-08T12:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38563": {
+   "name": "Cohere Transcribe 2 & Nano",
+   "oneLine": "한국어를 포함한 14개 언어를 지원하는 고성능 음성 인식 모델",
+   "what": "음성을 텍스트로 변환하는 모델이에요. 단어 단위 타임스탬프와 자동 언어 감지를 지원하며, 원문 그대로의 전사(verbatim) 또는 정리된 출력(clean) 모드를 선택할 수 있어요.",
+   "whyGood": "만든 쪽은 Transcribe 2가 영어와 다국어 평가에서 가중치 공개 모델 중 1위를 기록했다고 해요. Nano는 기존 모델의 약 4분의 1 크기이면서도 비슷한 정확도를 달성했다고 해요.",
+   "whyHot": "Hugging Face Open ASR Leaderboard에서 높은 순위를 기록했다는 점과, 기기 내 실행이 가능하다는 점이 주목받고 있어요. 다만 일부 사용자는 최근 모델들이 벤치마크 점수에만 과도하게 최적화되어 실제 성능은 Whisper v3 등에 뒤처질 수 있다는 우려를 보이기도 해요.",
+   "useCases": [
+    "기기 내 로컬 음성 인식",
+    "자체 클라우드 배포",
+    "영상 보관 자료 색인",
+    "회의록 작성"
+   ],
+   "vsBefore": "만든 쪽은 Transcribe 2가 기존 Transcribe보다 영어 오류율(WER)을 1.87%포인트 낮췄다고 해요. Nano는 기존 모델보다 크기는 작지만 비슷한 정확도를 보여준다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38563",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38563",
+   "generatedAt": "2026-12-08T12:30+09:00",
+   "basis": []
+  },
+  "papers:2612.06392": {
+   "name": "VideoPkg",
+   "oneLine": "비디오 에이전트가 Python 코드로 증거를 찾고 계산하게 돕는 기술",
+   "what": "비디오 에이전트가 비디오 클립 추출이나 프레임 크롭 같은 작업을 위해 직접 코드를 짜는 부담을 줄여줘요. 가져다 쓸 수 있는 Python 패키지 형태의 비디오 처리 및 인지 도우미를 제공해요.",
+   "whyGood": "만든 쪽은 이 프레임워크가 추가 학습 없이도 대형 사전 학습 모델의 성능을 개선한다고 해요. 또한 2B 모델이 SFT와 RL을 거치면 베이스 모델보다 긴 비디오 이해와 비디오 딥 리서치 성능이 더 좋다고 주장해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 19회 기록되었어요.",
+   "useCases": [
+    "비디오 이해",
+    "비디오 딥 리서치"
+   ],
+   "vsBefore": "기존의 작은 모델들은 비디오 작업을 위한 신뢰할 수 있는 Python 코드를 쓰는 데 어려움을 겪었어요. VideoPkg를 사용하면 Python만 사용할 때보다 작은 모델이 코드 기반 워크플로우를 더 효과적으로 학습한다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.06392",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.06392",
+   "generatedAt": "2026-12-08T12:30+09:00",
+   "basis": []
+  },
+  "papers:2612.04855": {
+   "name": "BLIP-3D",
+   "oneLine": "텍스트, 이미지, 다중 뷰를 활용해 3D 에셋을 만드는 통합 모델이에요.",
+   "what": "텍스트-to-3D, 이미지-to-3D, multi-view-to-3D 생성을 하나로 통합한 모델이에요. 시각-언어 표현과 밀집 시각 표현을 공유하는 3D 생성기에 조건으로 사용해요.",
+   "whyGood": "만든 쪽은 이 모델이 이미지-to-3D에서 기하학적 구조와 재질 지표를 개선하고, 텍스트-to-3D에서 참조 객체와 가장 유사하다고 주장해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천을 16회 받았어요.",
+   "useCases": [
+    "텍스트를 이용한 3D 에셋 생성",
+    "이미지를 이용한 3D 에셋 생성",
+    "다중 뷰 이미지를 이용한 3D 에셋 생성"
+   ],
+   "vsBefore": "만든 쪽은 기존 모델들이 특정 입력 방식에만 특화된 것과 달리, BLIP-3D는 여러 방식을 통합하면서도 품질을 유지한다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.04855",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.04855",
+   "generatedAt": "2026-12-08T12:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-08T08:33+09:00"
+ "updatedAt": "2026-12-08T12:30+09:00"
 }
