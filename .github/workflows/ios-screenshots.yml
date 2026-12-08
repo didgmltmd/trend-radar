@@ -41,14 +41,23 @@ jobs:
           xcodebuild build-for-testing -project TrendRadar.xcodeproj -scheme TrendRadar \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO \
             | tail -n 20
-      - name: 시뮬레이터 고르기(이 빌드가 돌 수 있는 것만)
+      - name: 시뮬레이터 만들기(빌드 SDK와 같은 iOS 런타임)
         run: |
-          dests=$(xcodebuild -showdestinations -project TrendRadar.xcodeproj -scheme TrendRadar 2>/dev/null | grep "platform:iOS Simulator" || true)
-          echo "$dests"
-          pick() { echo "$dests" | grep -E "$1" | grep -oE "id:[0-9A-F-]{36}" | head -1 | cut -d: -f2; }
-          phone=$(pick "name:iPhone 1[6-9] Pro Max")
-          pad=$(pick "name:iPad Pro 13-inch")
-          if [ -z "$phone" ] || [ -z "$pad" ]; then echo "::error::시뮬레이터를 찾지 못했다"; exit 1; fi
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          xcrun simctl list runtimes
+          runtime=$(xcrun simctl list runtimes -j | python3 -c '
+          import json, sys
+          sdk = sys.argv[1]
+          rs = [r for r in json.load(sys.stdin)["runtimes"] if r.get("platform") == "iOS" and r.get("isAvailable")]
+          same = [r for r in rs if r["version"].startswith(sdk)] or [r for r in rs if r["version"].split(".")[0] == sdk.split(".")[0]]
+          print(sorted(same or rs, key=lambda r: [int(x) for x in r["version"].split(".")])[-1]["identifier"])' "$sdk")
+          echo "SDK $sdk → $runtime"
+          xcrun simctl list devicetypes | grep -E "iPhone 1[6-9] Pro Max|iPad Pro 13-inch" || true
+          ptype=$(xcrun simctl list devicetypes | grep -E "iPhone 1[6-9] Pro Max" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+          dtype=$(xcrun simctl list devicetypes | grep -E "iPad Pro 13-inch" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+          phone=$(xcrun simctl create shot-phone "$ptype" "$runtime")
+          pad=$(xcrun simctl create shot-pad "$dtype" "$runtime")
+          echo "phone $ptype $phone / pad $dtype $pad"
           echo "PHONE=$phone" >> "$GITHUB_ENV"; echo "PAD=$pad" >> "$GITHUB_ENV"
       - name: 정지 화면 찍기
         run: |
