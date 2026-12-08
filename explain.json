@@ -6097,7 +6097,68 @@
    "url": "https://openai.com/index/millennium-expands-openai-access",
    "generatedAt": "2026-12-09T00:30+09:00",
    "basis": []
+  },
+  "hackernews:50807594": {
+   "name": "HashiCorp CI Security Update",
+   "oneLine": "HashiCorp CI 시스템 내 잠재적 악성 활동에 대한 보안 업데이트",
+   "what": "HashiCorp의 지속적 통합(CI) 시스템에서 발생한 잠재적인 악성 활동에 대한 보안 공지예요. 소프트웨어 빌드, 서명, 배포 프로세스에 사용되는 자격 증명에 대한 무단 접근 가능성을 조사하고 있어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 636점, 댓글 242개를 기록하며 2일째 목록에 있어요. 정보가 균일하게 배포되지 않아 취약한 시스템이 남을 수 있다는 우려 섞인 의견이 있어요.",
+   "useCases": [
+    "Terraform 의존성 핀 고정",
+    "공식 배포 채널 사용",
+    "Terraform 및 관련 소프트웨어의 자동 업그레이드 일시 중단"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50807594",
+   "source": "hackernews",
+   "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+   "generatedAt": "2026-12-09T03:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50802246": {
+   "name": "Frostbyte",
+   "oneLine": "코딩 에이전트와 함께 사용하는 프로젝트 트래커",
+   "what": "에이전트로 구축된 소프트웨어를 위한 프로젝트 관리 도구예요. 아이디어, 버그, 릴리스를 한곳에 모아 관리하며, 모든 에이전트가 이 계획을 읽고 직접 업데이트할 수 있어요.",
+   "whyGood": "에이전트가 작업 상태를 업데이트하고 요약을 저장할 수 있어 진행 상황을 파악하기 쉬워요.",
+   "whyHot": "Hacker News 점수 50점과 댓글 35개를 기록했어요. 디자인이 세련되었다는 의견이 있지만, 기능이 부족하거나 직접 만들 수 있다는 비판도 있어요.",
+   "useCases": [
+    "에이전트 기반 소프트웨어 프로젝트 관리",
+    "버그 및 기능 요청 트래킹",
+    "릴리스 계획 및 로드맵 관리"
+   ],
+   "vsBefore": "만든 쪽은 Linear의 가벼운 대안이라고 설명해요. 하지만 댓글에서는 Jira나 Trello보다 기능이 적다는 의견이 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50802246",
+   "source": "hackernews",
+   "url": "https://getfrostbyte.dev/?via=hn",
+   "generatedAt": "2026-12-09T03:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.06732": {
+   "name": "Unified Continuous Diffusion",
+   "oneLine": "텍스트와 이미지를 모두 continuous diffusion으로 생성하는 모델",
+   "what": "언어는 autoregressive, 비전은 continuous diffusion으로 처리하던 기존 방식과 달리, 두 양식 모두 continuous diffusion을 사용하여 생성합니다. 이를 통해 언어와 비전의 그래디언트를 정렬하고 공동 최적화를 수행합니다.",
+   "whyGood": "만든 쪽은 이 방식이 공동 최적화를 용이하게 하고, 비전 생성 성능을 높인다고 해요. 또한 긴 캡션 생성 시 반복을 줄이고 시각적 디테일을 채우는 데 유리하다고 합니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 31회",
+   "useCases": [
+    "VQA(Visual Question Answering)",
+    "시각 중심 벤치마크 작업",
+    "긴 캡션 생성"
+   ],
+   "vsBefore": "기존 autoregressive 방식보다 비전 생성 성능이 높고, 긴 캡션 생성 시 반복 현상이 적다고 해요. 다만 언어 생성, 짧은 캡션, OCR 작업은 autoregressive 방식이 더 우수하다고 합니다.",
+   "tryIt": null,
+   "id": "papers:2612.06732",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.06732",
+   "generatedAt": "2026-12-09T03:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-09T00:30+09:00"
+ "updatedAt": "2026-12-09T03:30+09:00"
 }
