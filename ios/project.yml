@@ -39,9 +39,12 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         FeedBaseURL: https://didgmltmd.github.io/trend-radar/
-        # X 소식 주소(테일넷 안에서만 열리는 비공개 주소). 공개 저장소라 값은 여기 두지 않고 빌드 설정으로만 넣는다.
-        # 비어 있으면 앱에 X 구간이 없다('iOS 빌드 확인'은 빈 값, 'iOS TestFlight 올리기'는 비밀값 X_FEED_URL).
+        # X 소식: PC 쪽 도구가 x-feed.json을 AES-256-GCM으로 잠가 공개 주소(gh-pages x/feed.json)에 올리고 앱이 열쇠로 푼다
+        # (형식은 Shared/XFeedSeal.swift). 주소는 공개라 아래 빌드 설정 기본값에 두고, 열쇠는 비밀값으로만 넣는다.
+        # 저장소에는 없지만 빌드 결과물(앱 번들 Info.plist XFeedKey)에는 평문으로 들어가므로 빌드는 내부 테스터 밖으로 나누지 않는다.
+        # 주소나 열쇠가 비어 있으면 앱에 X 구간이 없다('iOS 빌드 확인'은 열쇠가 빈 값, 'iOS TestFlight 올리기'는 비밀값 X_FEED_KEY).
         XFeedURL: $(X_FEED_URL)
+        XFeedKey: $(X_FEED_KEY)
         CFBundleURLTypes:
           - CFBundleURLName: com.didgmltmd.trendradar
             CFBundleURLSchemes: [trendradar]
@@ -49,7 +52,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.didgmltmd.trendradar
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        X_FEED_URL: ""
+        X_FEED_URL: "https://didgmltmd.github.io/trend-radar/x/feed.json"
+        # 열쇠(base64로 적은 32바이트)는 xcodebuild 명령줄로만 넘긴다. 저장소에 값을 두지 않는다(빌드된 앱 Info.plist에는 평문으로 들어간다).
+        X_FEED_KEY: ""
     dependencies:
       - target: TrendRadarWidget
   TrendRadarWidget:

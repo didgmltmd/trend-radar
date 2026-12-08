@@ -144,7 +144,7 @@ enum NewsSegment: String, Hashable, CaseIterable {
         }
     }
 
-    /// 구간 Picker에 보이는 구간. X 주소가 없는 빌드(빌드 설정 X_FEED_URL이 빈 값)에서는 X를 아예 뺀다.
+    /// 구간 Picker에 보이는 구간. X 주소나 열쇠가 없는 빌드(빌드 설정 X_FEED_KEY가 빈 값 등)에서는 X를 아예 뺀다.
     static var shown: [NewsSegment] {
         XFeedStore.isEnabled ? allCases : allCases.filter { $0 != .x }
     }
@@ -315,7 +315,7 @@ final class AppModel: ObservableObject {
     @Published private var openedBriefingDate: String? = SeenMarks.lastOpenedBriefingDate
     private(set) var refreshTask: Task<Void, Never>?
 
-    /// X 소식(소식 탭 X 구간). 피드와 따로 받고 따로 캐시한다. 주소가 없는 빌드에서는 늘 비어 있다.
+    /// X 소식(소식 탭 X 구간). 피드와 따로 받고 따로 캐시한다. 주소나 열쇠가 없는 빌드에서는 늘 비어 있다.
     @Published private(set) var xSnapshot: XSnapshot = XFeedStore.cached() ?? .empty
     /// X를 받는 중(당겨서 새로고침은 quiet라 바꾸지 않음)
     @Published private(set) var xLoading: Bool = false
@@ -381,7 +381,7 @@ final class AppModel: ObservableObject {
     }
 
     /// 앞으로 올 때(scenePhase .active) 마지막으로 받은 지 10분이 넘었으면 새로 받는다.
-    /// 소식 탭 X 구간을 보던 중이면 X도 같은 규칙으로 본다(실패한 뒤면 바로 다시 받음: Tailscale을 켜고 돌아온 경우).
+    /// 소식 탭 X 구간을 보던 중이면 X도 같은 규칙으로 본다(실패한 뒤면 바로 다시 받음: 인터넷이 다시 연결되어 돌아온 경우).
     func refreshIfStale(now: Date = Date()) {
         if tab == .news, newsSegment == .x { refreshXIfStale(now: now) }
         guard refreshTask == nil else { return }

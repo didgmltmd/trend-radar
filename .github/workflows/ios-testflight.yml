@@ -7,7 +7,9 @@ name: iOS TestFlight 올리기
 #   ASC_ISSUER_ID   그 키의 Issuer ID
 #   ASC_KEY_P8      AuthKey_XXXX.p8 파일 내용 전체
 # 선택 비밀값:
-#   X_FEED_URL      소식 탭 X 구간의 x-feed.json 주소(테일넷 안에서만 열림). 없으면 앱에 X 구간이 없다.
+#   X_FEED_KEY      소식 탭 X 구간의 봉인을 푸는 열쇠(base64로 적은 32바이트, PC의 .env X_FEED_KEY와 같은 값).
+#                   주소는 공개(gh-pages x/feed.json)라 ios/project.yml 기본값에 있다. 열쇠가 없으면 앱에 X 구간이 없다.
+#                   올린 빌드의 Info.plist(XFeedKey)에는 열쇠가 평문으로 들어가므로 TestFlight 외부 테스터에게 나누지 않는다.
 # 빌드 번호는 실행 번호(run_number)라 올릴 때마다 커진다.
 on:
   workflow_dispatch:
@@ -48,12 +50,20 @@ jobs:
       - run: xcodegen generate
       - name: 서명해서 아카이브
         env:
-          X_FEED: ${{ secrets.X_FEED_URL }}   # 비밀값을 run 글에 바로 펼치지 않고 환경 변수로 넘긴다
+          X_KEY: ${{ secrets.X_FEED_KEY }}   # 비밀값을 run 글에 바로 펼치지 않고 환경 변수로 넘긴다
         run: |
+          # 붙여 넣을 때 딸려 온 공백·줄바꿈은 걷어 낸다(base64에는 공백이 없다).
+          # 열쇠가 없거나 32바이트 base64가 아니면 앱에 X 구간 없이 올라간다(값은 찍지 않고 길이만 본다).
+          X_KEY="$(printf '%s' "$X_KEY" | tr -d ' \t\r\n')"
+          if [ -z "$X_KEY" ]; then
+            echo "::warning::X_FEED_KEY 비밀값이 없어 앱에 X 구간이 없다"
+          elif [ "$(printf '%s' "$X_KEY" | base64 --decode 2>/dev/null | wc -c | tr -d ' ')" != "32" ]; then
+            echo "::warning::X_FEED_KEY가 32바이트 base64가 아니라 앱에 X 구간이 없다"
+          fi
           xcodebuild -project TrendRadar.xcodeproj -scheme TrendRadar -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/TrendRadar.xcarchive" archive \
             DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION=${{ github.run_number }} \
-            X_FEED_URL="$X_FEED" \
+            X_FEED_KEY="$X_KEY" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" \
             -authenticationKeyIssuerID "$ISSUER" \

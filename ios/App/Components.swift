@@ -266,7 +266,7 @@ private struct StatusLineState {
 extension StatusLineState {
     /// X 소식 줄. 서버가 하루 한 번 모으는 소식이라 시간이 지나도 경고색을 쓰지 않는다(경고색은 받기 실패에만).
     /// - 받는 중: "X 소식을 받는 중이에요"(처음) / "새 X 소식을 받는 중이에요"
-    /// - 받은 것 있음 + 실패: 테일넷 연결 실패면 "Tailscale을 켜면 새 X 소식이 보여요", 그 밖은 "X 소식을 새로 받지 못했어요" + 다시 받기
+    /// - 받은 것 있음 + 실패: 연결 실패면 "인터넷에 연결되지 않았어요", 그 밖(풀지 못함 포함)은 "X 소식을 새로 받지 못했어요" + 다시 받기
     /// - 받은 것 있음: "오전 8:40에 모은 X 소식이에요"(하루 반이 넘으면 clock 기호)
     /// - 받은 것 없음 + 받기 끝: 빈 줄(목록 자리의 빈 화면이 한 문장과 행동을 맡음)
     static func x(_ snap: XSnapshot, loading: Bool, now: Date) -> StatusLineState {
@@ -281,7 +281,7 @@ extension StatusLineState {
         }
         if let failure = snap.failure {
             let offline = failure == .offline
-            let text = offline ? "Tailscale을 켜면 새 X 소식이 보여요" : "X 소식을 새로 받지 못했어요"
+            let text = offline ? "인터넷에 연결되지 않았어요" : "X 소식을 새로 받지 못했어요"
             return StatusLineState(main: text, suffix: nil, short: text, tone: .warning, suffixTone: .warning,
                                    symbol: offline ? "wifi.slash" : "exclamationmark.circle", loading: false,
                                    retry: true, opensSources: false)
@@ -431,11 +431,12 @@ extension EmptyState {
 }
 
 extension EmptyState {
-    /// X 소식을 한 번도 받지 못했을 때(소식 탭 X 구간). 주소가 테일넷 안에서만 열리므로 연결 실패는 Tailscale이 꺼진 경우다.
+    /// X 소식을 한 번도 받지 못했을 때(소식 탭 X 구간). 연결 실패는 소식(feedFailure)과 같은 말로, 풀지 못함(열쇠가 다름·
+    /// 형식이 바뀜)은 읽기 실패(decode)와 같은 말로 보인다.
     static func xFailure(_ failure: LoadFailure?, retry: EmptyAction) -> EmptyState {
         switch failure {
         case .offline?:
-            return EmptyState(title: "Tailscale을 켜면 X 소식이 보여요", action: retry)
+            return EmptyState(title: "인터넷에 연결되지 않았어요", message: "연결되면 X 소식을 받아 올게요", action: retry)
         case .notFound?:
             return EmptyState(title: "아직 올라온 X 소식이 없어요", message: "올라오면 여기에 보여 드려요", action: retry)
         case .decode?:

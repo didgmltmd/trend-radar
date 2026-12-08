@@ -4,6 +4,10 @@
    브리핑 입력(x-briefing-input.json, local-only)을 새로 만든다. 실패하거나 사람 확인이 필요해 멈춰도(종료 코드 1·2)
    다음 단계로 간다. 화면 출력(계정 이름이 섞임)은 기록하지 않고 종료 코드와 collect.log 의 마지막 줄(원문·계정 이름
    없음)만 남긴다.
+   앱용 X 피드: 매 실행(08:30 실행은 X 수집 바로 뒤) 아직 안 올린 새 x-feed.json 이 있으면(평문 해시·열쇠 확인값을 올린
+   기록과 견줌, 표준 라이브러리만) 브리핑 전용 가상 환경의 파이썬으로 tools/seal_x_feed.py 를 돌려 봉인(AES-256-GCM)해
+   gh-pages x/feed.json 에 올린다(시스템 파이썬에는 cryptography 가 없다). 가상 환경이 없으면 건너뛰고 한 줄 남긴다.
+   실패해도 다음 단계로 간다.
 1. 아침 브리핑: 이 PC 가 만든다.
    - 오늘(한국 시각) 브리핑이 gh-pages 에 있고 briefing_api.py 가 만든 판(sourceHash 가 sourceHash 를 뺀 JSON 의 해시와
      같음)이면 보관함 D:\\orca\\vault\\_work\\briefing\\날짜.md 로 사람이 읽기 좋은 마크다운 사본을 남긴다. 같은 날 Orca
@@ -51,6 +55,7 @@ sys.path.insert(0, str(HERE))
 from briefing_md import MARKER_PREFIX, render  # noqa: E402
 from pages import REPO, current, gh, put  # noqa: E402
 from privacy import private_hits  # noqa: E402
+import seal_x_feed  # noqa: E402  (pending() 만 쓴다. 봉인은 브리핑 전용 파이썬으로 따로 돌린다)
 
 PY = sys.executable
 STALE_HOURS = 2.75  # 매시간 확인이라 3시간 딱 맞을 때 놓치지 않게
@@ -73,6 +78,10 @@ X_LOG = LOCAL_DIR / "x" / "collect.log"
 MORNING_AT = dt.time(8, 25)       # 이 시각부터 이 PC 가 브리핑을 만든다(매시 30분 실행이라 08:30 부터)
 X_UNTIL = dt.time(9, 25)          # X 입력은 아침 08:30 실행 한 번만. 늦게 시작한 08:30 실행까지 받는다
 X_TIMEOUT = 900                   # 수집 1~3분 + 요약 최대 8분
+X_FEED_SRC = seal_x_feed.SOURCE   # 앱용 X 피드(private/x_collect.py 가 씀, 원문 없음)
+X_FEED_STATE = seal_x_feed.STATE  # 올린 기록(평문 해시·열쇠 확인값만)
+X_FEED_ENV = seal_x_feed.ENV_FILE
+X_FEED_TIMEOUT = 150              # 봉인은 1초 안. gh 두 번(각 60초 상한)
 LOCAL_TIMEOUT = 2100              # 이 PC 브리핑 한 번(보통 5~15분)
 LOCAL_MIN_LEFT = dt.timedelta(minutes=15)   # 이번 시간에 이만큼 안 남았으면 다음 시간에 만든다
 MAX_LOCAL_PER_DAY = 2             # 이 PC 실행. 두 번째는 첫 번째가 API 를 쓰기 전에 실패했을 때만
@@ -83,14 +92,22 @@ TICK_BUDGET = dt.timedelta(minutes=50)   # 작업 스케줄러 상한(55분) 안
 
 
 def run(args, timeout=1800):
+    """명령을 돌려 → (종료 코드, 출력). 표준 오류를 표준 출력에 합쳐 나온 차례대로 받는다(따로 받아 뒤에 이어 붙이면 경고가
+    '브리핑 올림' 뒤에 찍히고 마지막 줄 요약이 경고로 바뀐다). 파이썬 자식은 파이프에서 표준 출력을 모아 두었다 내보내
+    차례가 뒤섞이므로 PYTHONUNBUFFERED 로 버퍼를 끈다."""
     try:
-        r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        r = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                           errors="replace", timeout=timeout, env=dict(os.environ, PYTHONUNBUFFERED="1"))
     except subprocess.TimeoutExpired:
         return 124, f"{Path(args[0]).name} 시간 초과({timeout}초)"
     except OSError as e:
         return 127, f"{Path(args[0]).name} 를 실행하지 못함: {type(e).__name__}"
-    out = ((r.stdout or "") + (r.stderr or "")).strip()
-    return r.returncode, out
+    return r.returncode, (r.stdout or "").strip()
+
+
+def summary_line(rows):
+    """출력 줄 목록에서 결과 요약으로 쓸 마지막 줄('경고:' 로 시작하는 줄은 건너뜀, 모두 경고면 마지막 줄)."""
+    return next((x for x in reversed(rows) if not x.startswith("경고:")), rows[-1] if rows else "")
 
 
 def feed_age_hours():
@@ -153,6 +170,20 @@ def x_step(now):
     except (OSError, IndexError):
         pass
     return line
+
+
+def x_feed_step():
+    """앱용 X 피드를 봉인해 gh-pages x/feed.json 에 올린다. 아직 안 올린 새 x-feed.json 이 있을 때만(매 실행 확인).
+    → 기록할 한 줄 또는 None(올릴 것 없음). 봉인 출력은 평문·열쇠를 찍지 않으므로 마지막 줄을 그대로 남긴다."""
+    why = seal_x_feed.pending(X_FEED_SRC, X_FEED_STATE, X_FEED_ENV)
+    if why is None:
+        return None
+    if not BRIEFING_PY.exists():
+        return f"{why}, 브리핑 전용 파이썬이 없어 건너뜀({BRIEFING_PY}, tools/requirements-briefing.txt 로 만든다)"
+    code, out = run([str(BRIEFING_PY), "-X", "utf8", str(HERE / "seal_x_feed.py"), "--in", str(X_FEED_SRC),
+                     "--state", str(X_FEED_STATE)], timeout=X_FEED_TIMEOUT)
+    last = summary_line([x.strip() for x in out.splitlines() if x.strip()])
+    return f"종료 코드 {code}: {last[:300] or '출력 없음'}"
 
 
 # ---------------------------------------------------------------- 브리핑
@@ -344,7 +375,7 @@ def publish_vault_md(today, reason, state, deadline=None):
     if left < 60:
         return f"{reason}; 남은 시간이 모자라 보관함 브리핑 {md.name} 은 다음 시간에 대신 올림"
     code, out = run([PY, "-X", "utf8", str(HERE / "publish_briefing.py"), "--file", str(md)], timeout=min(300, left))
-    last = out.splitlines()[-1] if out else str(code)
+    last = summary_line([x.strip() for x in out.splitlines() if x.strip()]) or str(code)
     if code != 0:
         if code == VAULT_REFUSED:  # 내용 때문(개인 맥락 등): 파일이 바뀌기 전에는 다시 해도 같다
             day["vaultFailed"] = digest
@@ -383,7 +414,7 @@ def local_briefing(today, attempt, timeout):
     rows = [x.strip() for x in out.splitlines() if x.strip()]
     cost = next((x for x in reversed(rows) if x.startswith("비용:")), "")
     fail = next((x for x in rows if x.startswith("실패(올리지 않음)")), "")
-    end = fail or (rows[-1] if rows else "")
+    end = fail or summary_line(rows)
     return code, " · ".join(x[:300] for x in (end, cost) if x) or "출력 없음"
 
 
@@ -492,6 +523,13 @@ def steps(now, deadline):
         print(" X 수집 건너뜀:", e)
     except Exception as e:  # 한 단계가 실패해도 다음 단계는 돈다
         print(" X 수집 실패:", type(e).__name__)
+
+    try:   # X 수집 바로 뒤, 그리고 매 실행: 아직 안 올린 새 앱용 X 피드가 있으면 봉인해 올린다
+        line = x_feed_step()
+        if line:
+            print(" X 피드:", line)
+    except Exception as e:
+        print(" X 피드 실패:", type(e).__name__)
 
     try:
         print(" 브리핑:", briefing_step(dt.datetime.now(KST), deadline))

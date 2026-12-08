@@ -8,6 +8,7 @@ import datetime as dt
 import hashlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -48,7 +49,12 @@ class TickBase(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.saved = {k: getattr(t, k) for k in ("STATE", "LOCK", "RUNS_DIR", "X_LOG", "X_COLLECT", "BRIEFING_PY",
                                                   "BRIEFING_DIR", "current", "put", "todays_runs", "run",
-                                                  "feed_age_hours")}
+                                                  "feed_age_hours", "X_FEED_SRC", "X_FEED_STATE", "X_FEED_ENV")}
+        # 앱용 X 피드: 진짜 x-feed.json·올린 기록·저장소 .env(열쇠)를 읽지 않게 임시 폴더로(파일이 없으면 올릴 것 없음)
+        t.X_FEED_SRC = self.tmp / "x-feed.json"
+        t.X_FEED_STATE = self.tmp / "x-feed-sealed.json"
+        t.X_FEED_ENV = self.tmp / ".env"
+        self.saved_key = os.environ.pop("X_FEED_KEY", None)
         t.STATE = self.tmp / "tick-state.json"
         t.LOCK = self.tmp / "tick.lock"
         t.RUNS_DIR = self.tmp / "runs"
@@ -101,6 +107,8 @@ class TickBase(unittest.TestCase):
     def tearDown(self):
         for k, v in self.saved.items():
             setattr(t, k, v)
+        if self.saved_key is not None:
+            os.environ["X_FEED_KEY"] = self.saved_key
 
     def at(self, h, m):
         return dt.datetime(2026, 12, 8, h, m, tzinfo=KST)
@@ -321,6 +329,128 @@ class LockTest(TickBase):
         gh = [c for c in self.calls if c[0][0] == "gh"]
         self.assertEqual(len(gh), 1)
         self.assertLessEqual(gh[0][1], 120)
+
+
+class RunOutputTest(unittest.TestCase):
+    """run() 은 표준 출력과 표준 오류를 나온 차례대로 합친다(로그·한 줄 요약이 경고로 뒤바뀌지 않게)."""
+
+    def test_stdout_and_stderr_in_order(self):
+        code = ("import sys\nprint('하나')\nprint(' 경고: 둘', file=sys.stderr)\nprint('셋')\n"
+                "print(' 경고: 넷', file=sys.stderr)\nprint('2026-12-08 브리핑 올림')\nsys.exit(3)")
+        rc, out = t.run([sys.executable, "-X", "utf8", "-c", code], timeout=60)
+        self.assertEqual(rc, 3)
+        self.assertEqual(out.splitlines(), ["하나", " 경고: 둘", "셋", " 경고: 넷", "2026-12-08 브리핑 올림"])
+
+    def test_summary_line_skips_warnings(self):
+        self.assertEqual(t.summary_line(["결과: a", "2026-12-08 브리핑 올림", "경고: 늦게 찍힌 경고"]),
+                         "2026-12-08 브리핑 올림")
+        self.assertEqual(t.summary_line(["경고: 하나뿐"]), "경고: 하나뿐")
+        self.assertEqual(t.summary_line([]), "")
+
+
+class LocalSummaryTest(TickBase):
+    def test_local_summary_not_replaced_by_warning(self):
+        t.run = lambda args, timeout=1800: (0, (
+            " 비용: 요청 1번 → 추정 $0.88\n 결과: 견본\n2026-12-08 브리핑 올림\n"
+            " 경고: 릴리스 노트 받기 실패(sample-org/agent-cli v1.2.3): HTTPError HTTP Error 403 — 건너뜀"))
+        code, line = t.local_briefing(TODAY, 1, 600)
+        self.assertEqual(code, 0)
+        self.assertTrue(line.startswith("2026-12-08 브리핑 올림"), line)
+        self.assertIn("비용:", line)
+
+
+class XFeedStepTest(TickBase):
+    """앱용 X 피드 봉인·올리기 연동(봉인 CLI 는 가짜 run, 시험용 열쇠만)."""
+
+    KEY = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="   # 시험용(진짜 열쇠 아님)
+    FEED = json.dumps({"generatedAt": "2026-12-08T08:30:00+09:00", "count": 1,
+                       "items": [{"id": "1", "summary": "지어낸 견본 요약"}]}, ensure_ascii=False).encode("utf-8")
+
+    def setUp(self):
+        super().setUp()
+        t.X_FEED_ENV.write_text(f"X_FEED_KEY={self.KEY}\n", encoding="utf-8")
+        self.full = []            # 봉인 CLI 를 부른 전체 인자
+        self.seal_out = (0, "X 피드 봉인해 올림(올린 기록 없음): 평문 1바이트 · 항목 1개 → x/feed.json")
+        base_run = t.run
+
+        def run(args, timeout=1800):
+            names = [Path(str(a)).name for a in args]
+            if "seal_x_feed.py" in names:
+                self.calls.append((names, timeout))
+                self.full.append(([str(a) for a in args], timeout))
+                return self.seal_out
+            if "x_collect.py" in names:
+                t.X_FEED_SRC.write_bytes(self.FEED)      # 수집이 앱용 피드를 새로 쓴다
+            return base_run(args, timeout)
+        t.run = run
+
+    def test_nothing_without_feed(self):
+        self.assertIsNone(t.x_feed_step())
+        self.assertEqual(self.calls, [])
+
+    def test_new_feed_sealed_with_briefing_python(self):
+        t.X_FEED_SRC.write_bytes(self.FEED)
+        line = t.x_feed_step()
+        self.assertEqual(line, "종료 코드 0: " + self.seal_out[1])
+        self.assertEqual(len(self.full), 1)
+        args, timeout = self.full[0]
+        self.assertEqual(args[0], str(t.BRIEFING_PY))           # 시스템 파이썬(cryptography 없음)이 아니라
+        self.assertEqual(Path(args[3]).name, "seal_x_feed.py")
+        self.assertEqual(args[4:], ["--in", str(t.X_FEED_SRC), "--state", str(t.X_FEED_STATE)])
+        self.assertLessEqual(timeout, 180)
+
+    def test_already_uploaded_is_skipped(self):
+        t.X_FEED_SRC.write_bytes(self.FEED)
+        t.seal_x_feed.write_state(t.X_FEED_STATE, self.FEED, t.seal_x_feed.parse_key(self.KEY))
+        self.assertIsNone(t.x_feed_step())
+        self.assertEqual(self.calls, [])
+        t.X_FEED_SRC.write_bytes(self.FEED + b" ")               # 바뀌면 다시 올린다
+        self.assertIsNotNone(t.x_feed_step())
+        self.assertEqual(len(self.full), 1)
+
+    def test_missing_briefing_python_skips_with_line(self):
+        t.X_FEED_SRC.write_bytes(self.FEED)
+        t.BRIEFING_PY.unlink()
+        line = t.x_feed_step()
+        self.assertIn("브리핑 전용 파이썬이 없어 건너뜀", line)
+        self.assertEqual(self.calls, [])
+
+    def test_after_morning_collect_and_failure_does_not_stop_others(self):
+        self.seal_out = (2, "실패(올리지 않음): 열쇠 X_FEED_KEY 가 없음(환경 변수나 저장소 .env 에 둔다)")
+        t.feed_age_hours = lambda: 1.0
+        real_step = t.briefing_step
+        t.briefing_step = lambda now, deadline: "견본"
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                t.steps(self.at(8, 30), dt.datetime.now(KST) + dt.timedelta(minutes=50))
+        finally:
+            t.briefing_step = real_step
+        names = [c[0] for c in self.calls]
+        self.assertIn("x_collect.py", names[0])                              # X 수집이 먼저
+        self.assertIn("seal_x_feed.py", names[1])                            # 바로 뒤에 봉인
+        out = buf.getvalue()
+        self.assertIn(" X 피드: 종료 코드 2: 실패(올리지 않음)", out)
+        self.assertIn(" 브리핑: 견본", out)                                   # 다른 단계는 계속
+        self.assertIn(" 설명:", out)
+
+    def test_step_exception_does_not_stop_others(self):
+        real_step, real_pending = t.briefing_step, t.seal_x_feed.pending
+        t.briefing_step = lambda now, deadline: "견본"
+        t.feed_age_hours = lambda: 1.0
+
+        def broken(*a, **k):
+            raise OSError("디스크")
+        t.seal_x_feed.pending = broken
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                t.steps(self.at(10, 30), dt.datetime.now(KST) + dt.timedelta(minutes=50))
+        finally:
+            t.briefing_step, t.seal_x_feed.pending = real_step, real_pending
+        out = buf.getvalue()
+        self.assertIn(" X 피드 실패: OSError", out)
+        self.assertIn(" 브리핑: 견본", out)
 
 
 if __name__ == "__main__":

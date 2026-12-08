@@ -1,13 +1,14 @@
 name: iOS 빌드 확인
 
 # 서명 없이 시뮬레이터용으로 컴파일만 한다. 맥이 없으니 Swift 코드가 맞는지는 여기서만 알 수 있다.
+# X 피드 봉인 형식(PC 쪽 파이썬이 잠그고 앱이 CryptoKit으로 푸는 것)도 진짜 CryptoKit으로 여기서만 확인한다.
 # 공개 저장소라 맥 러너도 사용 시간이 들지 않는다.
 on:
   push:
     branches: [main]
-    paths: ["ios/**", ".github/workflows/ios-build.yml"]
+    paths: ["ios/**", ".github/workflows/ios-build.yml", "tools/tests/seal_check.swift", "tools/tests/fixtures/x-feed-seal-vector.json"]
   pull_request:
-    paths: ["ios/**"]
+    paths: ["ios/**", "tools/tests/seal_check.swift", "tools/tests/fixtures/x-feed-seal-vector.json"]
   workflow_dispatch:
 
 concurrency:
@@ -32,3 +33,11 @@ jobs:
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build \
             | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*(deprecated|unused)|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
+      # 앱의 풀기 코드(Shared/XFeedSeal.swift)를 확인 프로그램과 함께 맥용으로 컴파일해, 파이썬이 만든 시험 벡터를 풀고
+      # 평문과 같은지·한 바이트만 바꿔도 풀리지 않는지 본다. 빌드가 실패해도 따로 결과를 보이게 끝까지 돈다.
+      - name: X 피드 봉인 형식 확인
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun --sdk macosx swiftc -swift-version 5 -parse-as-library \
+            Shared/XFeedSeal.swift ../tools/tests/seal_check.swift -o "$RUNNER_TEMP/seal_check"
+          "$RUNNER_TEMP/seal_check" ../tools/tests/fixtures/x-feed-seal-vector.json

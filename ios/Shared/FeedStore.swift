@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 /// 한 번에 받는 세 부분. 위젯은 필요한 것만 받는다(브리핑 위젯은 explain을 받지 않음).
 enum FeedPart: String, Hashable, CaseIterable {
@@ -120,9 +121,9 @@ enum FeedStore {
         await get(url: baseURL.appendingPathComponent(path))
     }
 
-    /// 실패 분류: 연결 문제(offlineCodes) → offline, HTTP 404 → notFound, 그 밖 HTTP·전송 → server, 읽기 → decode
-    fileprivate static func get<T: Decodable>(url: URL, offlineCodes: Set<URLError.Code> = FeedStore.offlineCodes)
-        async -> Fetched<T> {
+    /// 실패 분류: 연결 문제(offlineCodes) → offline, HTTP 404 → notFound, 그 밖 HTTP·전송 → server,
+    /// 풀기(opening, X 소식의 봉인 풀기)·읽기 → decode
+    fileprivate static func get<T: Decodable>(url: URL, opening: ((Data) throws -> Data)? = nil) async -> Fetched<T> {
         var req = URLRequest(url: url)
         req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
 
@@ -139,15 +140,16 @@ enum FeedStore {
         if http.statusCode == 404 { return .failed(.notFound) }
         guard http.statusCode == 200 else { return .failed(.server) }
         do {
-            let value = try decoder.decode(T.self, from: response.0)
+            let body = try opening?(response.0) ?? response.0
+            let value = try decoder.decode(T.self, from: body)
             return .ok(value)
         } catch {
             return .failed(.decode)
         }
     }
 
-    /// 연결 문제로 보는 오류(소식·브리핑·설명, 위젯도 같음)
-    fileprivate static let offlineCodes: Set<URLError.Code> = [
+    /// 연결 문제로 보는 오류(소식·브리핑·설명·X 소식, 위젯도 같음)
+    private static let offlineCodes: Set<URLError.Code> = [
         .notConnectedToInternet, .networkConnectionLost, .timedOut, .cannotFindHost, .dataNotAllowed,
     ]
 
@@ -157,9 +159,14 @@ enum FeedStore {
 
 // MARK: - X 소식
 
-/// X 소식(x-feed.json). 테일넷 안에서만 열리는 비공개 주소라 공개 저장소의 코드에 주소를 두지 않는다.
-/// 빌드 설정 X_FEED_URL → Info.plist XFeedURL로 받고, 비어 있으면(시뮬레이터 빌드 확인 등) X 구간을 아예 보이지 않는다.
-/// 받는 방식은 FeedStore와 같다: 성공하면 캐시에 쓰고, 실패하면 마지막으로 받은 것과 실패 이유를 돌려준다.
+/// X 소식(x-feed.json). PC 쪽 도구가 AES-256-GCM으로 잠가 공개 주소(gh-pages x/feed.json)에 올리고, 앱이 열쇠로 푼다
+/// (형식은 XFeedSeal). 주소는 빌드 설정 X_FEED_URL → Info.plist XFeedURL(기본값이 공개 주소),
+/// 열쇠는 빌드 설정 X_FEED_KEY → Info.plist XFeedKey(공개 저장소라 비밀값으로만 넣는다)로 받는다.
+/// 저장소에는 없지만 빌드된 앱 번들의 Info.plist에는 평문으로 들어가 앱 파일(.ipa)을 가진 사람은 꺼낼 수 있다.
+/// 그래서 빌드는 내부 테스터 밖으로 나누지 않는다(열쇠가 새면 gh-pages 기록 속 지난 봉인본도 풀린다).
+/// 둘 중 하나라도 없으면(시뮬레이터 빌드 확인 등) X 구간을 아예 보이지 않는다.
+/// 받는 방식은 FeedStore와 같다: 성공하면 캐시(푼 것)에 쓰고, 실패하면 마지막으로 받은 것과 실패 이유를 돌려준다.
+/// 풀지 못하면(열쇠가 다름·형식이 바뀜·변조) 읽기 실패(decode)와 같게 다룬다.
 /// 서버는 하루 한 번 새로 모은다. 위젯은 X를 쓰지 않는다(위젯 Info.plist에는 키가 없어 늘 꺼짐).
 enum XFeedStore {
     /// https 주소만 받는다. 펼쳐지지 않은 "$(X_FEED_URL)"이나 빈 값이면 nil.
@@ -171,19 +178,18 @@ enum XFeedStore {
         return url
     }()
 
-    static var isEnabled: Bool { url != nil }
+    /// 봉인을 푸는 열쇠. base64로 적은 32바이트가 아니면(빈 값·펼쳐지지 않은 "$(X_FEED_KEY)" 포함) nil.
+    static let key: SymmetricKey? = XFeedSeal.key(from: Bundle.main.object(forInfoDictionaryKey: "XFeedKey") as? String)
 
-    /// 연결 문제로 보는 오류: 피드와 같은 것 + 주소를 찾지 못함(dnsLookupFailed)·붙지 못함(cannotConnectToHost).
-    /// 테일넷 안에서만 열리는 주소라 Tailscale이 꺼져 있으면 이렇게 실패한다 → "Tailscale을 켜면 X 소식이 보여요".
-    private static let offlineCodes: Set<URLError.Code> =
-        FeedStore.offlineCodes.union([.dnsLookupFailed, .cannotConnectToHost])
+    /// 주소와 열쇠가 모두 있을 때만 X 구간을 보인다.
+    static var isEnabled: Bool { url != nil && key != nil }
 
     private static var cacheURL: URL {
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         return dir.appendingPathComponent("x-feed-v1.json")
     }
 
-    /// 주소가 없는 빌드에서는 옛 캐시도 쓰지 않는다.
+    /// 주소나 열쇠가 없는 빌드에서는 옛 캐시도 쓰지 않는다.
     static func cached() -> XSnapshot? {
         guard isEnabled, let data = try? Data(contentsOf: cacheURL) else { return nil }
         return try? decoder.decode(XSnapshot.self, from: data)
@@ -193,8 +199,10 @@ enum XFeedStore {
     /// 앱이 들고 있는 것을 넘기면 그사이 시스템이 캐시 폴더를 비웠어도 보던 목록이 사라지지 않는다.
     static func load(keeping current: XSnapshot? = nil) async -> XSnapshot {
         var snap = current ?? cached() ?? .empty
-        guard let url else { return snap }
-        let result: FeedStore.Fetched<XFeed> = await FeedStore.get(url: url, offlineCodes: offlineCodes)
+        guard let url, let key else { return snap }
+        let result: FeedStore.Fetched<XFeed> = await FeedStore.get(url: url, opening: { sealed in
+            try XFeedSeal.open(sealed, using: key)
+        })
         switch result {
         case .skipped:
             break

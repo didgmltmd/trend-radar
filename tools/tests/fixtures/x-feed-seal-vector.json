@@ -1,0 +1,10 @@
+{
+ "keyB64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+ "aad": "trend-radar/x-feed/v1",
+ "plaintext": "{\"generatedAt\":\"2026-12-08T08:30:00+09:00\",\"window\":{\"hours\":24,\"from\":\"2026-12-07T08:30:00+09:00\",\"to\":\"2026-12-08T08:30:00+09:00\"},\"count\":1,\"items\":[{\"id\":\"1\",\"url\":\"https://x.com/example/status/1\",\"authorName\":\"견본 계정\",\"handle\":\"example\",\"createdAt\":\"2026-12-07T23:00:00Z\",\"summary\":\"시험용 견본 요약이에요(실제 글 아님).\",\"likes\":12,\"reposts\":3,\"links\":[\"https://example.com/\"]}]}",
+ "sealed": {
+  "v": 1,
+  "alg": "A256GCM",
+  "data": "oKGio6SlpqeoqaqrnTobSCuucN4WAOOSc1j6/EKcaya/hnBBrDZytkeRRjHoRnfUnxtpDW++KOp+E+2dKGxkchnychE0LHh8nkKxnJba9wBdh97CxtLNLqL//pf9PP+U/fuqStRFDrGBo3ekv6YHiXfBraG86TZis6XcGglgWfruDaEPH/XulJ9ly3f1IZIC/2DjeEI3iqkoe7304a3IBs3ywNeG79SRjf0WGuQ0PcTEBmIsoGJfVh+hjM5YXtP7bQuBW/rjG0kw5zAkQFc4vBP+is/ffyG6PUxdxxyIiY0dWfpSX22zVuXmMNTsvZK0m0H7V6HSJjMnKXpdbsWjUvk+FaVHj84YAFJc93N+vaXV7pDQVJV6tFUWXORsIzlqi4r5Gsg9NPbAw/FA9ik02wI4XyFu8aO7a0Mc9/j9bPng1XuDnjr5QQAwWZ5hMoRAEu+hP39Tz+U3mPRNw0Om/QPK3HvANrroRBioJCp20XLsABp02LNm7BzQZ73v1j19p1Frrs93byqGxbudXrvSANpt83sZNdQEToPLpHLIPsWsZvi0DrJvHdIChmdXBNpSFt2c"
+ }
+}

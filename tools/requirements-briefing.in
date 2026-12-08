@@ -1,4 +1,6 @@
-# 브리핑 생성기(tools/briefing_api.py) 전용 직접 의존성. 수집기·다른 도구는 표준 라이브러리만 쓴다.
+# 브리핑 생성기(tools/briefing_api.py)와 X 피드 봉인(tools/seal_x_feed.py) 전용 직접 의존성. 수집기·다른 도구는 표준 라이브러리만 쓴다.
 # 이 파일은 사람이 고치는 입력이고, 실제로 설치하는 것은 해시까지 잠근 tools/requirements-briefing.txt 다.
 # 갱신 방법은 requirements-briefing.txt 머리 주석을 본다.
 anthropic==2.17.0
+# AES-256-GCM(앱 '소식' 탭 X 구간 봉인). 이 PC 의 브리핑 전용 가상 환경에서만 쓴다(매시간 작업의 시스템 파이썬에는 없다)
+cryptography==50.0.2
