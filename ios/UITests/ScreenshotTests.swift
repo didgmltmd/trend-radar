@@ -26,10 +26,12 @@ final class ScreenshotTests: XCTestCase {
     func testCapture() {
         pause(7)                                   // 첫 받기(소식·브리핑·설명)
         tab("브리핑"); pause(2.5); snap("01-briefing")
-        app.swipeUp(velocity: .slow); pause(2); snap("02-briefing-more")
+        note("01-briefing-tree")                   // 큰 제목이 그려지는지 확인용(접근성 트리)
+        scroll(0.35); pause(2); snap("02-briefing-more")
         tab("소식"); pause(2.5); snap("03-news")
         openItem(); pause(3); snap("04-detail")
-        app.swipeUp(velocity: .slow); pause(2); snap("05-detail-more")
+        scroll(0.4); pause(2); snap("05-detail-more")
+        back(); pause(1.5)
         tab("추세"); pause(3); snap("06-trends")
         if openTopic() { pause(3); snap("07-topic") }
     }
@@ -38,11 +40,12 @@ final class ScreenshotTests: XCTestCase {
     func testWalkthrough() {
         pause(7)
         tab("브리핑"); pause(3)
-        app.swipeUp(velocity: .slow); pause(2.2)
-        app.swipeDown(velocity: .slow); pause(1.2)
+        scroll(0.3); pause(2.2)
+        scroll(-0.3); pause(1.2)
         tab("소식"); pause(2.6)
         openItem(); pause(3)
-        app.swipeUp(velocity: .slow); pause(2.2)
+        scroll(0.35); pause(2.2)
+        back(); pause(1.2)
         tab("추세"); pause(2.8)
         if openTopic() { pause(3.2) }
         pause(1)
@@ -52,6 +55,27 @@ final class ScreenshotTests: XCTestCase {
 
     private func pause(_ seconds: Double) {
         RunLoop.current.run(until: Date().addingTimeInterval(seconds))
+    }
+
+    /// 화면을 손가락으로 천천히 끌어 넘긴다(양수: 위로 = 아래 내용 보기). 화면 높이에 대한 비율.
+    private func scroll(_ amount: Double) {
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: amount > 0 ? 0.72 : 0.3))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: amount > 0 ? 0.72 - amount : 0.3 - amount))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: 600, thenHoldForDuration: 0.3)
+    }
+
+    /// 밀어 넣은 화면에서 뒤로(기술 카드는 탭 막대를 숨기므로 탭을 바꾸기 전에 돌아간다)
+    private func back() {
+        let button = app.navigationBars.buttons.element(boundBy: 0)
+        if button.waitForExistence(timeout: 2) { button.tap() }
+    }
+
+    /// 접근성 트리를 글로 남긴다(화면에 무엇이 그려졌는지 확인용)
+    private func note(_ name: String) {
+        let tree = XCTAttachment(string: app.debugDescription)
+        tree.name = name
+        tree.lifetime = .keepAlways
+        add(tree)
     }
 
     private func snap(_ name: String) {

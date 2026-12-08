@@ -36,18 +36,20 @@ jobs:
           up = [t for t in topics if (t.get("today") or 0) > (t.get("average") or 0)]
           print("TOPIC=" + (up or topics)[0]["name"])
           PY
-      - name: 시뮬레이터 고르기
-        run: |
-          xcrun simctl list devices available
-          phone=$(xcrun simctl list devices available | grep -E "iPhone 1[6-9] Pro Max \(" | tail -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
-          pad=$(xcrun simctl list devices available | grep -E "iPad Pro 13-inch" | tail -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
-          if [ -z "$phone" ] || [ -z "$pad" ]; then echo "::error::시뮬레이터를 찾지 못했다"; exit 1; fi
-          echo "PHONE=$phone" >> "$GITHUB_ENV"; echo "PAD=$pad" >> "$GITHUB_ENV"
       - name: 테스트용 빌드
         run: |
           xcodebuild build-for-testing -project TrendRadar.xcodeproj -scheme TrendRadar \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO \
             | tail -n 20
+      - name: 시뮬레이터 고르기(이 빌드가 돌 수 있는 것만)
+        run: |
+          dests=$(xcodebuild -showdestinations -project TrendRadar.xcodeproj -scheme TrendRadar 2>/dev/null | grep "platform:iOS Simulator" || true)
+          echo "$dests"
+          pick() { echo "$dests" | grep -E "$1" | grep -oE "id:[0-9A-F-]{36}" | head -1 | cut -d: -f2; }
+          phone=$(pick "name:iPhone 1[6-9] Pro Max")
+          pad=$(pick "name:iPad Pro 13-inch")
+          if [ -z "$phone" ] || [ -z "$pad" ]; then echo "::error::시뮬레이터를 찾지 못했다"; exit 1; fi
+          echo "PHONE=$phone" >> "$GITHUB_ENV"; echo "PAD=$pad" >> "$GITHUB_ENV"
       - name: 정지 화면 찍기
         run: |
           shoot() {
