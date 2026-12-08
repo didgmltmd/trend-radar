@@ -75,6 +75,24 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.didgmltmd.trendradar.widget
         SKIP_INSTALL: YES
+  # 위젯 찍기 앱(.github/workflows/ios-screenshots.yml이 GalleryWidget/ 사본을 만든 뒤에만 생성). 배포하지 않는다.
+  WidgetGallery:
+    type: application
+    platform: iOS
+    sources:
+      - WidgetGalleryApp
+      - GalleryWidget
+      - Shared
+    info:
+      path: WidgetGalleryApp/Info.plist
+      properties:
+        CFBundleDisplayName: 위젯 갤러리
+        CFBundleDevelopmentRegion: ko
+        UILaunchScreen: {}
+        FeedBaseURL: https://didgmltmd.github.io/trend-radar/
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.didgmltmd.trendradar.gallery
   # App Store 미리보기용 실제 화면 찍기(.github/workflows/ios-screenshots.yml). 앱에는 들어가지 않는다.
   TrendRadarUITests:
     type: bundle.ui-testing
@@ -94,6 +112,7 @@ schemes:
       targets:
         TrendRadar: all
         TrendRadarWidget: all
+        WidgetGallery: all
     test:
       targets:
         - TrendRadarUITests

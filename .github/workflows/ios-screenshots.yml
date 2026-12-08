@@ -24,6 +24,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
+      # 위젯 찍기 앱(WidgetGallery)이 쓸 위젯 코드 사본: @main 묶음을 빼고, 앱에서 정할 수 없는 \.widgetFamily 를 \.galleryFamily 로
+      - name: 위젯 코드 사본 만들기
+        run: |
+          mkdir -p GalleryWidget
+          cp Widget/*.swift GalleryWidget/
+          rm GalleryWidget/TrendWidget.swift
+          sed -i '' 's/\\\.widgetFamily/\\.galleryFamily/g' GalleryWidget/*.swift
+          grep -c "galleryFamily" GalleryWidget/*.swift || true
+          if grep -q '\\.widgetFamily' GalleryWidget/*.swift; then echo "::error::widgetFamily가 남았다"; exit 1; fi
       - run: xcodegen generate
       - name: 찍을 항목 고르기(그날 피드)
         run: |
@@ -78,6 +87,17 @@ jobs:
           }
           shoot "$PHONE" iphone portrait
           shoot "$PAD" ipad landscape
+      - name: 위젯 찍기(아이폰, 위젯 코드 그대로 + 그날 피드)
+        run: |
+          xcrun simctl install "$PHONE" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/WidgetGallery.app"
+          for page in 1 2; do
+            TEST_RUNNER_SHOT_PAGE="$page" \
+              xcodebuild test-without-building -project TrendRadar.xcodeproj -scheme TrendRadar -destination "id=$PHONE" \
+              -derivedDataPath "$RUNNER_TEMP/dd" -only-testing:TrendRadarUITests/ScreenshotTests/testWidgets \
+              -resultBundlePath "$RUNNER_TEMP/widgets$page.xcresult" | tail -n 15 || true
+            mkdir -p "$RUNNER_TEMP/out/widgets$page"
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/widgets$page.xcresult" --output-path "$RUNNER_TEMP/out/widgets$page"
+          done
       - name: 둘러보기 영상 찍기(아이폰)
         run: |
           xcrun simctl io "$PHONE" recordVideo --codec=h264 --force "$RUNNER_TEMP/out/walkthrough-iphone.mp4" &

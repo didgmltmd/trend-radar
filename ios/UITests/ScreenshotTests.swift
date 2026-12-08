@@ -51,6 +51,22 @@ final class ScreenshotTests: XCTestCase {
         pause(1)
     }
 
+    /// 위젯 찍기 앱(WidgetGallery, 위젯 코드 그대로)을 띄워 위젯들을 찍는다. SHOT_PAGE=2면 큰 위젯 쪽.
+    /// 위젯마다 자리(접근성 식별자 w-…의 frame)를 트리 글로 남겨 잘라 쓸 수 있게 한다.
+    func testWidgets() {
+        app.terminate()
+        let gallery = XCUIApplication(bundleIdentifier: "com.didgmltmd.trendradar.gallery")
+        gallery.launchArguments = env["SHOT_PAGE"] == "2" ? ["-page2"] : []
+        gallery.launch()
+        pause(9)
+        let page = env["SHOT_PAGE"] ?? "1"
+        snap("widgets-\(page)")
+        let tree = XCTAttachment(string: gallery.debugDescription)
+        tree.name = "widgets-\(page)-tree"
+        tree.lifetime = .keepAlways
+        add(tree)
+    }
+
     // MARK: 도구
 
     private func pause(_ seconds: Double) {
