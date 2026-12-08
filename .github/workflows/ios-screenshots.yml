@@ -49,7 +49,8 @@ jobs:
         run: |
           xcodebuild build-for-testing -project TrendRadar.xcodeproj -scheme TrendRadar \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO \
-            | tail -n 20
+            > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -40; tail -n 30 "$RUNNER_TEMP/build.log"; exit 1; }
+          tail -n 5 "$RUNNER_TEMP/build.log"
       - name: 시뮬레이터 만들기(빌드 SDK와 같은 iOS 런타임)
         run: |
           sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)

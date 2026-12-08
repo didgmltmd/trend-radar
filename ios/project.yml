@@ -93,6 +93,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.didgmltmd.trendradar.gallery
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
+        ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: NO
   # App Store 미리보기용 실제 화면 찍기(.github/workflows/ios-screenshots.yml). 앱에는 들어가지 않는다.
   TrendRadarUITests:
     type: bundle.ui-testing
