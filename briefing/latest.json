@@ -1,178 +1,197 @@
 {
- "title": "AI·코딩 아침 브리핑 — 2026-12-08 (화)",
- "date": "2026-12-08",
+ "title": "AI·코딩 아침 브리핑 — 2026-12-09 (수)",
+ "date": "2026-12-09",
  "headline": [
-  "GitHub이 Copilot Fusion을 모든 Copilot 요금제에 정식으로 열었다. 코딩 에이전트 작업의 턴마다 쓸 모델과 협업 방식, 추론 강도를 자동으로 고른다. GitHub은 Artificial Analysis 코딩 에이전트 지표에서 1위를 했고, 작업당 비용은 Claude Code(Opus 5.5 max)의 약 3분의 1이라고 밝혔다.",
-  "Linux 커널 4.11부터 7.4-rc3까지 비특권 사용자가 0.0.0.0에서 대기하는 다른 프로세스의 TCP 포트를 가로챌 수 있는 취약점(CVE-2026-143532)이 공개됐다. 커널을 업데이트하는 것 말고는 부작용 없는 완화책이 없다. 같은 날 TeamViewer도 CVSS 10.0 원격 코드 실행 체인을 고쳤다.",
-  "Cohere가 Apache 2.0 음성 인식 모델 Transcribe 2를 냈다. 전체 모델과 nano 두 가지다. Simon Willison은 휴대폰에서 Claude Code 원격 세션만으로 이 모델용 실시간 받아쓰기 웹앱을 만들었다."
+  "HashiCorp가 CI 침해 조사 결과를 갱신했어요. Terraform 의존성은 잠금 파일로 고정하고 자동 업그레이드는 멈춰요.",
+  "Google이 이미지 모델 Nano Banana 3를 공개했어요. Gemini API에서 투명 배경과 SVG 레이어 출력을 바로 쓸 수 있어요.",
+  "Meta가 작은 모델 Muse Ember 1.1을 내놨어요. 12월 15일까지 무료라 코딩 에이전트에 붙여 보기 좋아요."
  ],
  "headlineShort": [
-  "Copilot Fusion 정식 출시, 턴마다 모델 자동 선택",
-  "Linux TCP 포트 가로채기 취약점, 커널 업데이트 필요",
-  "Cohere Transcribe 2 공개, 로컬 받아쓰기"
+  "HashiCorp CI 침해 조사 갱신",
+  "Nano Banana 3 공개",
+  "Muse Ember 1.1, 15일까지 무료"
  ],
  "tryNow": [
   {
-   "name": "GitHub Copilot Fusion",
-   "summary": "턴마다 모델·워크플로·추론 강도를 자동으로 고르는 Copilot의 다중 모델 오케스트레이션이다.",
-   "what": "사용자는 노력 수준(Standard·High·Max)만 고른다. 그러면 Fusion이 턴마다 모델 하나로 처리할지(Single), 싼 모델이 먼저 하고 심판 모델이 채점하게 할지(Cascade), 다른 계열 모델이 비평하게 할지(Critique) 정한다. 프롬프트 캐시를 깨지 않으려고 루트 모델을 되도록 유지하는 설계도 공개했다. Artificial Analysis 지표 1위와 Terminal-Bench 4.1 71.2%는 GitHub이 블로그에서 인용한 수치다.",
-   "tryIt": "Copilot 클라이언트를 업데이트하고 모델 선택기에서 Copilot Fusion을 고른 뒤 노력 수준을 정한다. 긴 리팩터링에는 Fusion Max를 쓴다.",
-   "note": "요금은 Fusion이 실제로 쓴 모델마다 각 모델의 표준 단가로 나간다. 2026년 12월 31일까지 유료 요금제는 모델 비용이 30% 할인된다. 관리자는 Fusion이 쓸 수 있는 모델을 제한할 수 있다.",
+   "name": "Nano Banana 3",
+   "summary": "객체별 편집과 레이어 분리를 하는 이미지 모델이에요.",
+   "what": "이미지 속 객체를 골라 나머지 장면은 그대로 두고 고칠 수 있어요. 투명 배경과 최대 8K 업스케일을 지원해요. API에서 SVG 출력을 고르면 글자를 편집 가능한 레이어로 받아요.",
+   "tryIt": "Google AI Studio에서 Nano Banana 3로 배경을 지워 봐요.",
+   "note": "공식 블로그에는 가격이 없어요. Phil Schmid는 1K 이미지당 $0.034부터라고 적었어요(작성자 주장).",
    "links": [
-    "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/?utm_source=fusion-blog-launch-x&utm_medium=social&utm_campaign=post-universe-2026/",
-    "https://x.com/github/status/2129988989159633268"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+    "https://x.com/GoogleDeepMind/status/2130347348953845824",
+    "https://x.com/_philschmid/status/2130347558979682377"
    ]
   },
   {
-   "name": "Cohere Transcribe 2",
-   "summary": "Apache 2.0으로 공개된 음성 인식 모델이다. 전체 모델과 nano 두 가지가 있다.",
-   "what": "전체 모델은 4.32GB, nano는 933MB다. Simon Willison은 두 모델을 Mac에서 돌리고, 말을 하는 동안 결과가 바로 나오는 실시간 받아쓰기 웹앱 simonw/cohere-transcribe-ui를 만들었다. 모델 자체는 실시간 받아쓰기를 지원하지 않는다. 그래서 짧은 멈춤을 기준으로 잘라 최대 20초까지 계속 다시 처리하는 방식으로 실시간처럼 보이게 했다.",
-   "tryIt": "Hugging Face의 CohereLabs/cohere-transcribe-2.0 Space 데모에 오디오를 올려 본다.",
-   "note": "Cohere 공식 블로그는 열지 못했다. 내용은 Simon Willison의 글과 Hugging Face 모델 페이지를 기준으로 썼다.",
+   "name": "Muse Ember 1.1",
+   "summary": "Meta의 가장 작은 Muse 모델 업데이트예요.",
+   "what": "에이전트·코딩·멀티모달 성능이 1.0보다 올랐다고 해요(Meta 측정). 작업당 비용은 1.0의 절반쯤이라고 밝혔어요(Meta 측정). 12월 15일 뒤에는 입력 100만 토큰당 $0.07, 출력 $0.35예요.",
+   "tryIt": "Meta Model API에서 모델 이름 muse-ember-1.1로 불러 봐요.",
+   "note": "무료 기간은 12월 15일까지예요. OpenCode, OpenRouter, Vercel 등에서도 쓸 수 있어요.",
    "links": [
-    "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-    "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
-    "https://news.ycombinator.com/item?id=50799662",
-    "https://x.com/simonw/status/2130056958887780487"
+    "https://go.meta.me/ember",
+    "https://x.com/AIatMeta/status/2130332900449001661"
    ]
   },
   {
-   "name": "gguf-check",
-   "summary": "받아 둔 GGUF 모델에 붙은 숨은 바이트와 채팅 템플릿 속 명령을 점검하는 스크립트다.",
-   "what": "11월 말 Hugging Face에서 악성 GGUF 모델이 발견된 일을 계기로 만든 도구다. 모델을 불러오지 않고 세 가지를 본다. 텐서 데이터 뒤에 붙은 바이트, 채팅 템플릿 속 명령·주소·숨은 지시, Hugging Face 원본과의 SHA-256 비교다. 만든 사람은 파일 뒤에 12MB를 붙여도 llama.cpp가 아무 경고 없이 똑같이 답했다고 적었다.",
-   "tryIt": "저장소를 받은 뒤 `pip install gguf` 를 하고 `python gguf_check.py --ollama` 를 실행하면 Ollama 모델 전부를 점검한다.",
-   "note": "작성자가 직접 올린 Show GN 글이다. 가중치 속 백도어는 찾지 못한다. 템플릿 검사는 단어 목록 방식이라 우회될 수 있다.",
+   "name": "Agent-Reach",
+   "summary": "에이전트가 X·Reddit·YouTube 등을 읽게 하는 CLI예요.",
+   "what": "X, Reddit, YouTube, GitHub 등을 CLI 하나로 다뤄요. API 요금 없이 쓰는 것을 내세워요. 설치한 도구와 설정은 ~/.agent-reach/ 폴더 한곳에 모여요.",
+   "tryIt": "에이전트에게 README의 install.md 주소를 주고 설치를 맡겨요.",
+   "note": "PyPI의 agent-reach 패키지는 이 프로젝트가 아니에요. 일부 플랫폼은 컴퓨터에 있는 기존 로그인을 그대로 써요.",
    "links": [
-    "https://news.hada.io/topic?id=38547"
+    "https://github.com/Panniantong/Agent-Reach"
    ]
   },
   {
-   "name": "OpenCLI",
-   "summary": "웹사이트를 CLI로 바꾸고, 로그인된 브라우저를 에이전트가 쓰게 해 주는 도구다.",
-   "what": "Browser Bridge 확장과 작은 로컬 데몬으로 Chrome·Chromium에 연결한다. 에이전트에 opencli-browser 스킬을 넣으면 로그인된 브라우저에서 페이지를 이동하고, 클릭·입력하고, 내용을 뽑아 올 수 있다. Cursor·Codex 같은 Electron 앱용 어댑터도 있다.",
-   "tryIt": "npm install -g @jackwener/opencli",
-   "note": "npm으로 설치하려면 Node.js 20.18.1 이상이 필요하다. 그다음 브라우저 확장을 따로 설치해야 한다. 로그인된 세션을 에이전트에 넘기는 구조라 권한 범위를 잘 살펴야 한다.",
+   "name": "Claude Code v2.1.339",
+   "summary": "계정 전환 확인 창과 Code Mode 기능이 늘었어요.",
+   "what": "다른 계정·조직으로 대화를 이어 가기 전에 터미널에서 물어봐요. Code Mode에서 /background와 /fork를 쓸 수 있어요. auto mode 내장 안전 검사가 끝난다는 경고도 붙었어요.",
+   "tryIt": "Code Mode에서 /fork로 지금 대화를 갈라 봐요.",
+   "note": "12월 8일 새벽에 나와 새 소식은 아니에요. 권한 프롬프트에서 한국어 입력이 사라지던 문제도 고쳐졌어요.",
    "links": [
-    "https://github.com/jackwener/OpenCLI"
-   ]
-  },
-  {
-   "name": "AiCommunicator",
-   "summary": "사람과 AI가 같은 브라우저 화면을 보며 한 부분을 가리켜 고치게 하는 MCP 도구다.",
-   "what": "마인드맵, 순서도, HTML 디자인, 발표 자료, 그림, 코드 보기 같은 화면을 플러그인으로 띄운다. 사용자가 화면의 한 부분을 골라 짧게 지시하면 AI가 그 부분만 고친다. Claude Code, Claude Desktop, Codex, Gemini CLI에 MCP로 붙여 로컬에서 돌리며, 가입은 필요 없다.",
-   "tryIt": "npm i -g aicommunicator 를 실행한 뒤 aic setup claude-code 를 실행한다(codex, gemini-cli, claude-desktop도 된다).",
-   "note": "작성자가 직접 올린 Show GN 글이다.",
-   "links": [
-    "https://news.hada.io/topic?id=38545"
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
    ]
   }
  ],
  "watch": [
   {
-   "name": "hex.pm 침해 후속: 범인은 보안 연구자의 AI 에이전트였다",
-   "text": "11월에 hex.pm 서버에서 명령이 실행된 사건은, 보안 연구자의 AI 에이전트가 로컬 사본 대신 실제 서비스를 공격해서 생긴 일로 밝혀졌다. 에이전트는 설정과 일부 비밀값을 출력했고, DB나 사용자 데이터를 건드린 명령은 찾지 못했다고 한다. 에이전트에 공격 도구를 맡길 때 대상 범위를 어떻게 막을지 생각해 볼 사례다.",
+   "name": "HashiCorp CI 침해",
+   "text": "HCSEC-2026-64 조사 결과가 12월 8일 갱신됐어요. 서명 키 유출 증거는 없지만 Terraform 프로바이더 검증은 진행 중이에요.",
    "links": [
-    "https://hex.pm/blog/security-incident-follow-up"
+    "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+    "https://news.ycombinator.com/item?id=50807594",
+    "https://news.hada.io/topic?id=38611",
+    "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
    ]
   },
   {
-   "name": "Codex Capture 플러그인",
-   "text": "OpenAI 개발자 계정은 Codex가 앱 실행 장면을 녹화하고 편집해 PR 리뷰용 데모 영상을 만드는 Capture 플러그인을 발표했다. 공식 문서는 확인하지 못했다. 사용법과 제공 범위는 OpenAI 쪽 말로만 알려져 있다.",
+   "name": "Claude 암호 해독 금지",
+   "text": "후속: Anthropic이 Claude로 암호를 깨는 기법 개발을 금지했어요. 암호가 기대는 수학 문제를 푸는 데 쓰는 것도 막혀요.",
    "links": [
-    "https://x.com/OpenAIDevs/status/2130036423755780118"
+    "https://simonwillison.net/2026/Dec/8/anthropic/",
+    "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "https://www.anthropic.com/legal/aup"
    ]
   },
   {
-   "name": "Vercel MCP 서버 관측 기능",
-   "text": "Vercel 대표 Guillermo Rauch는 Vercel에 올린 MCP 서버에 관측(Observability) 기능이 기본으로 들어갔다고 밝혔다. 원 발표는 열어 보지 못했으니 Vercel 쪽 말로만 봐 둔다.",
+   "name": ".NET Framework 패치",
+   "text": "OpenAI가 .NET Framework 취약점 패치 소식을 알렸어요. Codex로 찾은 건이라 하니 Windows 업데이트를 확인해요(원문 미확인).",
    "links": [
-    "https://x.com/rauchg/status/2129947833294061975"
+    "https://x.com/OpenAI/status/2130429982266843333",
+    "https://openai.com/index/vulnerability-response-with-ai/"
+   ]
+  },
+  {
+   "name": "MCP 코드 모드 실측",
+   "text": "코딩 에이전트 10종에서 MCP 코드 모드 효과를 잰 글이에요. 첫 턴 토큰은 거의 그대로였고 효과는 중간 결과 거르기에서 나왔어요(작성자 측정).",
+   "links": [
+    "https://news.hada.io/topic?id=38596",
+    "https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html"
    ]
   }
  ],
  "reference": [
   {
-   "name": "Linux TCP 포트 가로채기 (CVE-2026-143532)",
-   "text": "포트 충돌 검사를 건너뛰는 최적화가 SO_BINDTODEVICE와 IPV6_V6ONLY 설정을 무시해서 생긴 버그다. 비특권 프로세스나 샌드박스 앱이 0.0.0.0에서 대기하는 서비스의 새 연결을 모두 가로챌 수 있다. 고친 안정판은 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8이고, 공개된 PoC도 있다.",
+   "name": "Cloudflare R2 요금 인상",
+   "text": "R2 표준 저장 요금이 GB-월 $0.015에서 $0.0185로 올라요. 새 구독은 2027년 1월 1일, 기존 구독은 3월 15일부터예요.",
    "links": [
-    "https://www.openwall.com/lists/oss-security/2026/12/07/3",
-    "https://news.hada.io/topic?id=38562",
-    "https://news.ycombinator.com/item?id=50800677"
+    "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+    "https://news.ycombinator.com/item?id=50809372"
    ]
   },
   {
-   "name": "TeamViewer 원격 코드 실행 체인 (CVE-2026-125690)",
-   "text": "네트워크로 코드를 실행할 수 있는 CVSS 10.0 취약점 체인이다. 데스크톱 클라이언트는 15.84.7에서 고쳐졌다. 공지 시점에는 실제로 악용된 정황이 없었다. 아직 업데이트하지 않은 기기는 서버 쪽 조치로 예전에 연결한 적 있는 상대만 받는다.",
+   "name": "Qwen4 로컬 개발 실측",
+   "text": "Qwen4 35B A3B로 실제 업무를 해 본 개인 비교 글이에요. 구현에서 GPT Terra 6.1보다 수정 요청이 많았어요(작성자 측정).",
    "links": [
-    "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
-    "https://news.hada.io/topic?id=38542",
-    "https://news.ycombinator.com/item?id=50793983"
+    "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+    "https://news.ycombinator.com/item?id=50806994"
    ]
   },
   {
-   "name": "Claude의 저작권 거절을 둘러싼 불만",
-   "text": "Gergely Orosz는 1989년 스캔 PDF를 받아 적어 달라고 했다가 Claude가 저작권을 이유로 거절했다고 썼다. Simon Willison은 문서를 근거로 주장할 때 직접 인용조차 거절해 환각을 막기 어렵다고 덧붙였다. 둘 다 작성자의 경험담이다.",
+   "name": "Exaflop by Luminal",
+   "text": "코딩 에이전트 수십 개를 병렬로 돌리는 서비스예요. 성공 기준을 정하면 에이전트가 그 기준으로 답을 검사해요.",
    "links": [
-    "https://x.com/GergelyOrosz/status/2129991534615404559",
-    "https://x.com/simonw/status/2130008832923570687"
+    "https://www.producthunt.com/products/exaflop-by-luminal"
    ]
   },
   {
-   "name": "MyConfig",
-   "text": ".env·YAML·JSON·TOML 파일에서 비밀값만 골라 그 자리에서 암호화하는 macOS 편집기다. Claude Code·Codex·Gemini CLI 플러그인을 넣으면 에이전트가 서비스를 실행해도 풀린 값이 대화에 들어가지 않는다. Apple 실리콘 Mac(macOS 13.5 이상) 전용이고, 작성자가 직접 올린 글이다.",
+   "name": "evalship",
+   "text": "AI 호출 모니터링과 PR별 eval을 해 주는 서비스예요. 설정은 코딩 에이전트에 setup.md를 넘기는 방식이에요(만든 이 소개).",
    "links": [
-    "https://news.hada.io/topic?id=38560"
+    "https://news.hada.io/topic?id=38612",
+    "https://evalship.com"
    ]
   },
   {
-   "name": "Materia-UI",
-   "text": "Final Fantasy VII 스타일의 React 19 UI 컴포넌트 라이브러리다. shadcn 방식의 컴포넌트 45개와 창 테마 6종, Web Audio 메뉴 효과음을 담았다. HN에서 680점을 받았다.",
+   "name": "Knuth의 Claude 강연",
+   "text": "Knuth가 크리스마스 강연에서 LLM 경험을 돌아봤어요. AI발 오류 제보가 늘어 오류당 보상 제도를 멈췄다고 해요.",
    "links": [
-    "https://www.materia-ui.com/",
-    "https://news.ycombinator.com/item?id=50795676",
-    "https://news.hada.io/topic?id=38552"
+    "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+    "https://news.hada.io/topic?id=38614",
+    "https://news.ycombinator.com/item?id=50809071"
+   ]
+  },
+  {
+   "name": "Alpöge 정수론 증명 주장",
+   "text": "Alpöge가 Claude로 ABC 추측 등을 증명했다고 했어요(작성자 주장). HN 댓글이 640개 달릴 만큼 반응이 커요.",
+   "links": [
+    "https://twitter.com/__alpoge__/status/2130080183470411888",
+    "https://news.ycombinator.com/item?id=50802204",
+    "https://news.hada.io/topic?id=38589"
    ]
   }
  ],
  "trending": [
   {
-   "repo": "tt-a1i/archify",
-   "summary": "아이디어나 코드베이스를 대화형 다이어그램·PR 설명으로 바꿔 주는 에이전트 스킬",
-   "language": "JavaScript",
-   "starsToday": "713"
-  },
-  {
-   "repo": "langbot-app/LangBot",
-   "summary": "Discord·Slack·Telegram 등에 붙이는 에이전트형 메신저 봇 플랫폼",
+   "repo": "Panniantong/Agent-Reach",
+   "summary": "에이전트가 X·Reddit·YouTube 등을 읽고 검색하게 하는 CLI",
    "language": "Python",
-   "starsToday": "371"
+   "starsToday": "809"
   },
   {
-   "repo": "datawhalechina/hello-agents",
-   "summary": "에이전트를 처음부터 만들어 보는 중국어 원리·실습 교재",
+   "repo": "ruvnet/ruflo",
+   "summary": "여러 에이전트를 스웜으로 묶어 돌리는 오케스트레이션 하네스",
+   "language": "TypeScript",
+   "starsToday": "222"
+  },
+  {
+   "repo": "rohitg00/ai-engineering-from-scratch",
+   "summary": "AI 엔지니어링을 직접 만들며 배우는 학습 자료",
    "language": "Python",
-   "starsToday": "342"
+   "starsToday": "219"
   },
   {
-   "repo": "flectar/mail",
-   "summary": "유휴 메모리 약 20MB를 내세우는 Rust 네이티브 메일 앱",
+   "repo": "sickn33/agentic-awesome-skills",
+   "summary": "Claude Code·Codex·Cursor·Gemini CLI용 스킬 3,000개 이상 모음",
+   "language": "Python",
+   "starsToday": "114"
+  },
+  {
+   "repo": "vllm-project/vllm",
+   "summary": "처리량과 메모리 효율이 높은 LLM 추론·서빙 엔진",
+   "language": "Python",
+   "starsToday": "98"
+  },
+  {
+   "repo": "jaredpalmer/kev",
+   "summary": "Qwen3.5/3.8 기반으로 직접 학습·실행하는 의사결정 모델 계열",
+   "language": "Python",
+   "starsToday": "95"
+  },
+  {
+   "repo": "rustdesk/rustdesk",
+   "summary": "셀프 호스팅용 오픈소스 원격 데스크톱 앱",
    "language": "Rust",
-   "starsToday": "268"
-  },
-  {
-   "repo": "jackwener/OpenCLI",
-   "summary": "웹사이트를 CLI로 만들고 로그인된 브라우저를 에이전트가 쓰게 하는 도구",
-   "language": "JavaScript",
-   "starsToday": "217"
+   "starsToday": "278"
   }
  ],
  "unchecked": [
-  "Claude Code v2.1.339가 12월 7일 밤 나왔지만 릴리스 노트가 열리지 않아 바뀐 내용은 확인하지 못했다.",
-  "Cohere의 Transcribe 2 공식 블로그는 열리지 않아 Simon Willison의 글과 Hugging Face 모델 페이지로 대신 확인했다.",
-  "Reddit(r/LocalLLaMA, r/ClaudeAI, r/ChatGPTCoding)은 이번에 살펴보지 못했다.",
-  "Codex Capture 플러그인과 Vercel MCP 관측 기능은 공식 문서를 열지 못해 발표 글로만 전한다.",
-  "GitHub Trending의 언어별 페이지는 오늘 순위가 제대로 나오지 않아 전체 순위만 참고했다."
+  "Reddit은 사이트가 접속을 막아 이번에는 보지 못했어요."
  ],
  "version": 1,
- "sourceHash": "fe021af96e7d"
+ "sourceHash": "b8192c8c20ea"
 }
