@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 비밀값 확인
         run: |
+          echo "RUN_STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
           for name in TEAM KEY_ID ISSUER; do
             if [ -z "${!name}" ]; then echo "::error::$name 비밀값이 없다"; exit 1; fi
           done
@@ -112,6 +113,44 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" \
             -authenticationKeyIssuerID "$ISSUER" \
             | tail -n 60
+      # 자동 서명은 아카이브할 때마다 일회용 개발 인증서("Apple Development: Created via API")를 새로 만든다. 러너가 끝나면 비밀 키도
+      # 사라져 다시 쓸 수 없는데 계정에 쌓여, 상한에 차면 다음 아카이브가 "maximum number of certificates"로 실패한다(2026-12-08, 17개).
+      # 이 실행이 만든 것만(만료일 = 만든 때 + 1년이 이 실행 시작 이후인 것) 지운다. 사람이 만든 인증서·배포 인증서는 건드리지 않는다.
+      - name: 이 실행이 만든 개발 인증서 지우기
+        if: always()
+        run: |
+          pip3 install --quiet --disable-pip-version-check --break-system-packages "pyjwt[crypto]==2.10.1" >/dev/null 2>&1 \
+            || pip3 install --quiet --disable-pip-version-check "pyjwt[crypto]==2.10.1"
+          python3 - <<'PY'
+          import datetime, glob, json, os, time, urllib.error, urllib.request
+          import jwt
+          key_path = glob.glob(os.path.join(os.environ["RUNNER_TEMP"], "keys", "AuthKey_*.p8"))
+          if not key_path:
+              print("API 키가 없어 건너뜀"); raise SystemExit(0)
+          now = int(time.time())
+          token = jwt.encode({"iss": os.environ["ISSUER"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
+                             open(key_path[0]).read(), algorithm="ES256", headers={"kid": os.environ["KEY_ID"], "typ": "JWT"})
+          def call(method, path):
+              req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, method=method,
+                                           headers={"Authorization": "Bearer " + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, json.loads(r.read() or b"{}")
+              except urllib.error.HTTPError as e:
+                  return e.code, {}
+          started = datetime.datetime.fromisoformat(os.environ["RUN_STARTED"].replace("Z", "+00:00"))
+          code, body = call("GET", "/v1/certificates?limit=200&fields[certificates]=certificateType,name,expirationDate")
+          gone = 0
+          for d in body.get("data", []):
+              a = d["attributes"]
+              if a.get("certificateType") != "DEVELOPMENT" or a.get("name") != "Apple Development: Created via API":
+                  continue
+              made = datetime.datetime.fromisoformat(a["expirationDate"].replace("Z", "+00:00")) - datetime.timedelta(days=365)
+              if made >= started - datetime.timedelta(minutes=10):
+                  st, _ = call("DELETE", "/v1/certificates/" + d["id"])
+                  gone += st == 204
+          print("지운 일회용 개발 인증서:", gone)
+          PY
       - name: API 키 지우기
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"
