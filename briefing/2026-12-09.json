@@ -1,0 +1,197 @@
+{
+ "title": "AI·코딩 아침 브리핑 — 2026-12-09 (수)",
+ "date": "2026-12-09",
+ "headline": [
+  "HashiCorp가 CI 침해 조사 결과를 갱신했어요. Terraform 의존성은 잠금 파일로 고정하고 자동 업그레이드는 멈춰요.",
+  "Google이 이미지 모델 Nano Banana 3를 공개했어요. Gemini API에서 투명 배경과 SVG 레이어 출력을 바로 쓸 수 있어요.",
+  "Meta가 작은 모델 Muse Ember 1.1을 내놨어요. 12월 15일까지 무료라 코딩 에이전트에 붙여 보기 좋아요."
+ ],
+ "headlineShort": [
+  "HashiCorp CI 침해 조사 갱신",
+  "Nano Banana 3 공개",
+  "Muse Ember 1.1, 15일까지 무료"
+ ],
+ "tryNow": [
+  {
+   "name": "Nano Banana 3",
+   "summary": "객체별 편집과 레이어 분리를 하는 이미지 모델이에요.",
+   "what": "이미지 속 객체를 골라 나머지 장면은 그대로 두고 고칠 수 있어요. 투명 배경과 최대 8K 업스케일을 지원해요. API에서 SVG 출력을 고르면 글자를 편집 가능한 레이어로 받아요.",
+   "tryIt": "Google AI Studio에서 Nano Banana 3로 배경을 지워 봐요.",
+   "note": "공식 블로그에는 가격이 없어요. Phil Schmid는 1K 이미지당 $0.034부터라고 적었어요(작성자 주장).",
+   "links": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+    "https://x.com/GoogleDeepMind/status/2130347348953845824",
+    "https://x.com/_philschmid/status/2130347558979682377"
+   ]
+  },
+  {
+   "name": "Muse Ember 1.1",
+   "summary": "Meta의 가장 작은 Muse 모델 업데이트예요.",
+   "what": "에이전트·코딩·멀티모달 성능이 1.0보다 올랐다고 해요(Meta 측정). 작업당 비용은 1.0의 절반쯤이라고 밝혔어요(Meta 측정). 12월 15일 뒤에는 입력 100만 토큰당 $0.07, 출력 $0.35예요.",
+   "tryIt": "Meta Model API에서 모델 이름 muse-ember-1.1로 불러 봐요.",
+   "note": "무료 기간은 12월 15일까지예요. OpenCode, OpenRouter, Vercel 등에서도 쓸 수 있어요.",
+   "links": [
+    "https://go.meta.me/ember",
+    "https://x.com/AIatMeta/status/2130332900449001661"
+   ]
+  },
+  {
+   "name": "Agent-Reach",
+   "summary": "에이전트가 X·Reddit·YouTube 등을 읽게 하는 CLI예요.",
+   "what": "X, Reddit, YouTube, GitHub 등을 CLI 하나로 다뤄요. API 요금 없이 쓰는 것을 내세워요. 설치한 도구와 설정은 ~/.agent-reach/ 폴더 한곳에 모여요.",
+   "tryIt": "에이전트에게 README의 install.md 주소를 주고 설치를 맡겨요.",
+   "note": "PyPI의 agent-reach 패키지는 이 프로젝트가 아니에요. 일부 플랫폼은 컴퓨터에 있는 기존 로그인을 그대로 써요.",
+   "links": [
+    "https://github.com/Panniantong/Agent-Reach"
+   ]
+  },
+  {
+   "name": "Claude Code v2.1.339",
+   "summary": "계정 전환 확인 창과 Code Mode 기능이 늘었어요.",
+   "what": "다른 계정·조직으로 대화를 이어 가기 전에 터미널에서 물어봐요. Code Mode에서 /background와 /fork를 쓸 수 있어요. auto mode 내장 안전 검사가 끝난다는 경고도 붙었어요.",
+   "tryIt": "Code Mode에서 /fork로 지금 대화를 갈라 봐요.",
+   "note": "12월 8일 새벽에 나와 새 소식은 아니에요. 권한 프롬프트에서 한국어 입력이 사라지던 문제도 고쳐졌어요.",
+   "links": [
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "name": "HashiCorp CI 침해",
+   "text": "HCSEC-2026-64 조사 결과가 12월 8일 갱신됐어요. 서명 키 유출 증거는 없지만 Terraform 프로바이더 검증은 진행 중이에요.",
+   "links": [
+    "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+    "https://news.ycombinator.com/item?id=50807594",
+    "https://news.hada.io/topic?id=38611",
+    "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+   ]
+  },
+  {
+   "name": "Claude 암호 해독 금지",
+   "text": "후속: Anthropic이 Claude로 암호를 깨는 기법 개발을 금지했어요. 암호가 기대는 수학 문제를 푸는 데 쓰는 것도 막혀요.",
+   "links": [
+    "https://simonwillison.net/2026/Dec/8/anthropic/",
+    "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "https://www.anthropic.com/legal/aup"
+   ]
+  },
+  {
+   "name": ".NET Framework 패치",
+   "text": "OpenAI가 .NET Framework 취약점 패치 소식을 알렸어요. Codex로 찾은 건이라 하니 Windows 업데이트를 확인해요(원문 미확인).",
+   "links": [
+    "https://x.com/OpenAI/status/2130429982266843333",
+    "https://openai.com/index/vulnerability-response-with-ai/"
+   ]
+  },
+  {
+   "name": "MCP 코드 모드 실측",
+   "text": "코딩 에이전트 10종에서 MCP 코드 모드 효과를 잰 글이에요. 첫 턴 토큰은 거의 그대로였고 효과는 중간 결과 거르기에서 나왔어요(작성자 측정).",
+   "links": [
+    "https://news.hada.io/topic?id=38596",
+    "https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html"
+   ]
+  }
+ ],
+ "reference": [
+  {
+   "name": "Cloudflare R2 요금 인상",
+   "text": "R2 표준 저장 요금이 GB-월 $0.015에서 $0.0185로 올라요. 새 구독은 2027년 1월 1일, 기존 구독은 3월 15일부터예요.",
+   "links": [
+    "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+    "https://news.ycombinator.com/item?id=50809372"
+   ]
+  },
+  {
+   "name": "Qwen4 로컬 개발 실측",
+   "text": "Qwen4 35B A3B로 실제 업무를 해 본 개인 비교 글이에요. 구현에서 GPT Terra 6.1보다 수정 요청이 많았어요(작성자 측정).",
+   "links": [
+    "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+    "https://news.ycombinator.com/item?id=50806994"
+   ]
+  },
+  {
+   "name": "Exaflop by Luminal",
+   "text": "코딩 에이전트 수십 개를 병렬로 돌리는 서비스예요. 성공 기준을 정하면 에이전트가 그 기준으로 답을 검사해요.",
+   "links": [
+    "https://www.producthunt.com/products/exaflop-by-luminal"
+   ]
+  },
+  {
+   "name": "evalship",
+   "text": "AI 호출 모니터링과 PR별 eval을 해 주는 서비스예요. 설정은 코딩 에이전트에 setup.md를 넘기는 방식이에요(만든 이 소개).",
+   "links": [
+    "https://news.hada.io/topic?id=38612",
+    "https://evalship.com"
+   ]
+  },
+  {
+   "name": "Knuth의 Claude 강연",
+   "text": "Knuth가 크리스마스 강연에서 LLM 경험을 돌아봤어요. AI발 오류 제보가 늘어 오류당 보상 제도를 멈췄다고 해요.",
+   "links": [
+    "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+    "https://news.hada.io/topic?id=38614",
+    "https://news.ycombinator.com/item?id=50809071"
+   ]
+  },
+  {
+   "name": "Alpöge 정수론 증명 주장",
+   "text": "Alpöge가 Claude로 ABC 추측 등을 증명했다고 했어요(작성자 주장). HN 댓글이 640개 달릴 만큼 반응이 커요.",
+   "links": [
+    "https://twitter.com/__alpoge__/status/2130080183470411888",
+    "https://news.ycombinator.com/item?id=50802204",
+    "https://news.hada.io/topic?id=38589"
+   ]
+  }
+ ],
+ "trending": [
+  {
+   "repo": "Panniantong/Agent-Reach",
+   "summary": "에이전트가 X·Reddit·YouTube 등을 읽고 검색하게 하는 CLI",
+   "language": "Python",
+   "starsToday": "809"
+  },
+  {
+   "repo": "ruvnet/ruflo",
+   "summary": "여러 에이전트를 스웜으로 묶어 돌리는 오케스트레이션 하네스",
+   "language": "TypeScript",
+   "starsToday": "222"
+  },
+  {
+   "repo": "rohitg00/ai-engineering-from-scratch",
+   "summary": "AI 엔지니어링을 직접 만들며 배우는 학습 자료",
+   "language": "Python",
+   "starsToday": "219"
+  },
+  {
+   "repo": "sickn33/agentic-awesome-skills",
+   "summary": "Claude Code·Codex·Cursor·Gemini CLI용 스킬 3,000개 이상 모음",
+   "language": "Python",
+   "starsToday": "114"
+  },
+  {
+   "repo": "vllm-project/vllm",
+   "summary": "처리량과 메모리 효율이 높은 LLM 추론·서빙 엔진",
+   "language": "Python",
+   "starsToday": "98"
+  },
+  {
+   "repo": "jaredpalmer/kev",
+   "summary": "Qwen3.5/3.8 기반으로 직접 학습·실행하는 의사결정 모델 계열",
+   "language": "Python",
+   "starsToday": "95"
+  },
+  {
+   "repo": "rustdesk/rustdesk",
+   "summary": "셀프 호스팅용 오픈소스 원격 데스크톱 앱",
+   "language": "Rust",
+   "starsToday": "278"
+  }
+ ],
+ "unchecked": [
+  "Reddit은 사이트가 접속을 막아 이번에는 보지 못했어요."
+ ],
+ "version": 1,
+ "sourceHash": "b8192c8c20ea"
+}
