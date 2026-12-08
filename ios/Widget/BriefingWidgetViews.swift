@@ -1,8 +1,9 @@
 import SwiftUI
 import WidgetKit
 
-// 아침 브리핑 위젯(명세 E-3, E-4, E-5).
-// 줄 글은 BriefingText.widgetLine: 첫 문장을 자르기만 하고 괄호를 유지한다. 지어내지 않는다.
+// 아침 브리핑 위젯(명세 E-3, E-4, E-5, 가독성 명세 3-2).
+// 줄 글은 BriefingText.widgetLine: headlineShort, 없으면 첫 문장을 자르기만 하고 괄호를 유지한다. 지어내지 않는다.
+// large는 보이는 핵심 줄마다 headlineShort가 있으면 2줄 예약으로 줄이고, 남는 자리에 써 볼 것 3개(이름 + 한 줄 요약)를 둔다.
 // 지난 날짜 브리핑은 빈 상태가 아니다. 내용을 그대로 두고 머리 날짜만 "어제"/"12월 5일"(중립색)로 바뀐다.
 // 크기마다 ViewThatFits 사다리를 풍성한 변형부터 두고, 마지막 변형이 가장 작다.
 
@@ -19,6 +20,8 @@ struct BriefingWidgetView: View {
 
     /// small의 첫 리드 글꼴(wMain.semibold)
     private static let smallLedeFont: Font = Typo.wMain.weight(.semibold)
+    /// 써 볼 것 이름 글꼴(wMain.semibold). 요약은 wSlotBody .secondary(가독성 명세 3-2)
+    private static let pickNameFont: Font = Typo.wMain.weight(.semibold)
 
     var body: some View {
         content
@@ -98,6 +101,27 @@ struct BriefingWidgetView: View {
             .widgetAccentable()
     }
 
+    /// 써 볼 것 항목 하나(large·extraLarge 공용, 가독성 명세 3-2): 이름 wMain.semibold .primary 1줄 / 2 /
+    /// 요약 wSlotBody .secondary summaryLines줄. 줄 수를 예약해 이름·요약 길이와 상관없이 높이가 같다.
+    /// 누르면 그 항목의 기술 카드(today?pick=i).
+    private func pickLink(_ b: Briefing, _ index: Int, summaryLines: Int) -> some View {
+        let pick = b.tryNow[index]
+        return Link(destination: DeepLink.briefing(pick: index)) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(pick.name)
+                    .font(Self.pickNameFont)
+                    .foregroundStyle(.primary)
+                    .lineLimit(1, reservesSpace: true)
+                Text(pick.summary)
+                    .font(Typo.wSlotBody)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(summaryLines, reservesSpace: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+        }
+    }
+
     // MARK: systemSmall: B-S4 → S3 → S2
 
     private func small(_ b: Briefing) -> some View {
@@ -153,26 +177,40 @@ struct BriefingWidgetView: View {
         }
     }
 
-    // MARK: systemLarge: BL3T → BL3 → BL2
+    // MARK: systemLarge: (lines, 써 볼 것 3) → (lines, 2) → (lines, 없음) → (2, 없음)
 
+    /// 사다리(가독성 명세 3-2). lines는 largeLines가 데이터 종류로 정한다(2 또는 3).
+    /// 써 볼 것이 없으면 앞의 두 단을 건너뛴다. lines가 2면 마지막 두 단은 같은 모양이다.
     @ViewBuilder private func large(_ b: Briefing) -> some View {
+        let lines = largeLines(b)
         if b.tryNow.isEmpty {
             ViewThatFits(in: .vertical) {
-                largeLayout(b, lines: 3, withTry: false)
-                largeLayout(b, lines: 2, withTry: false)
+                largeLayout(b, lines: lines, tryCount: 0)
+                largeLayout(b, lines: 2, tryCount: 0)
             }
             .widgetURL(DeepLink.briefing())
         } else {
             ViewThatFits(in: .vertical) {
-                largeLayout(b, lines: 3, withTry: true)
-                largeLayout(b, lines: 3, withTry: false)
-                largeLayout(b, lines: 2, withTry: false)
+                largeLayout(b, lines: lines, tryCount: 3)
+                largeLayout(b, lines: lines, tryCount: 2)
+                largeLayout(b, lines: lines, tryCount: 0)
+                largeLayout(b, lines: 2, tryCount: 0)
             }
             .widgetURL(DeepLink.briefing())
         }
     }
 
-    private func largeLayout(_ b: Briefing, lines: Int, withTry: Bool) -> some View {
+    /// 핵심 줄 예약 줄 수: 보이는 줄마다 headlineShort 값이 있으면 2(30자 안팎이라 2줄에 끝난다), 하나라도 없으면 3
+    /// (그 줄은 첫 문장으로 돌아가 길어진다). 글 길이가 아니라 데이터 종류로 정하므로 같은 브리핑에서 출렁이지 않는다.
+    private func largeLines(_ b: Briefing) -> Int {
+        let shorts = b.headlineShort ?? []
+        let shown = headlineCount(b)
+        let allShort = (0..<shown).allSatisfy { i in shorts.indices.contains(i) && Clean.text(shorts[i]) != nil }
+        return allShort ? 2 : 3
+    }
+
+    /// 머리 / 8 / 핵심 줄(wLede lines줄 예약, 사이 12) / 10 · 구분선 · 10 / 써 볼 것 tryCount개(0이면 구분선째 없음)
+    private func largeLayout(_ b: Briefing, lines: Int, tryCount: Int) -> some View {
         let shown = headlineCount(b)
         return VStack(alignment: .leading, spacing: 0) {
             header(short: false, link: DeepLink.briefing())
@@ -183,11 +221,11 @@ struct BriefingWidgetView: View {
                     }
                     headlineLink(b, i, lines: lines, font: Typo.wLede)
                 }
-                if withTry {
+                if tryCount > 0 {
                     Spacer(minLength: 10)
                     WidgetDivider()
                     Spacer(minLength: 10)
-                    largeTryNow(b)
+                    largeTryNow(b, count: tryCount)
                 }
             }
             .padding(.top, 8)
@@ -195,24 +233,18 @@ struct BriefingWidgetView: View {
         }
     }
 
-    /// "써 볼 것" + 이름 2개(누르면 today?pick=i)
-    private func largeTryNow(_ b: Briefing) -> some View {
-        let shown = min(b.tryNow.count, 2)
+    /// "써 볼 것" / 4 / count개 × [이름 1줄 / 2 / 요약 1줄], 항목 사이 4
+    private func largeTryNow(_ b: Briefing, count: Int) -> some View {
+        let shown = min(b.tryNow.count, count)
         return VStack(alignment: .leading, spacing: 4) {
             sectionLabel(BriefingSection.tryNow.title)
             ForEach(0..<shown, id: \.self) { i in
-                Link(destination: DeepLink.briefing(pick: i)) {
-                    Text(b.tryNow[i].name)
-                        .font(Self.smallLedeFont)
-                        .foregroundStyle(.primary)
-                        .lineLimit(1, reservesSpace: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
+                pickLink(b, i, summaryLines: 1)
             }
         }
     }
 
-    // MARK: systemExtraLarge: 왼쪽 55% 핵심(리드+나머지 → 리드만), 오른쪽 45% 써 볼 것
+    // MARK: systemExtraLarge: 왼쪽 55% 핵심(리드+나머지 → 리드만), 오른쪽 45% 써 볼 것(이름 1줄 + 요약 2줄)
 
     private func extraLarge(_ b: Briefing) -> some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -283,20 +315,7 @@ struct BriefingWidgetView: View {
                 if i > 0 {
                     Spacer(minLength: 12)
                 }
-                Link(destination: DeepLink.briefing(pick: i)) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(b.tryNow[i].name)
-                            .font(Typo.wEyebrow)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1, reservesSpace: true)
-                        Text(b.tryNow[i].summary)
-                            .font(Typo.wMain)
-                            .foregroundStyle(.primary)
-                            .lineLimit(2, reservesSpace: true)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityElement(children: .combine)
-                }
+                pickLink(b, i, summaryLines: 2)
             }
         }
         .frame(maxHeight: .infinity, alignment: .top)

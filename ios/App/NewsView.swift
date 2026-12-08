@@ -1,6 +1,7 @@
 import SwiftUI
 
-// 소식 탭(명세 D-2): 상태 줄 → 고정 머리(구간·칩·정렬 기준) → 목록 → 끝 문구.
+// 소식 탭(명세 D-2, 가독성 명세 3-3): 상태 줄 → 고정 머리(구간·칩, X 구간은 칩 자리에 정렬 기준) →
+// 목록(맨 위 정렬 기준 한 줄 → 줄들) → 끝 문구. 고정 머리 높이는 세 구간 모두 같다.
 // 검색(D-2-3)과 '지난번에 여기까지' 구분선(D-2-2)은 Features 스위치로 켜고 끈다.
 // X 구간(2026-12-08 결정): 하루 한 번 새로 만드는 X 피드(x-feed.json)의 글을 한국어 한 줄 요약으로 보인다. 칩이 없고,
 // 줄을 누르면 X 원문을 앱 안 사파리로 연다(원문 전문은 앱에 없음). X 주소가 없는 빌드에서는 구간 자체가 없다.
@@ -187,11 +188,15 @@ private struct NewsSearchField: ViewModifier {
     }
 }
 
-// MARK: - 고정 머리 (D-2 ②~④)
+// MARK: - 고정 머리 (D-2 ②~③, 가독성 명세 3-3)
 
-/// 구간 Picker → 칩 줄 → 정렬 기준 한 줄. 불투명 canvas 바탕 + 아래 구분선. 구간을 바꿔도 높이가 같다.
+/// 구간 Picker → 칩 줄. 불투명 canvas 바탕 + 아래 구분선. 높이 = 8 + Picker 32 + 12 + 칩 줄 32 + 8(약 92).
+/// X 구간은 칩이 없어(목록이 하나뿐) 칩 줄 자리에 같은 높이(ChipBar와 같은 @ScaledMetric .subheadline 32)로
+/// X 정렬 기준 한 줄을 세로 가운데에 둔다. 그래서 구간을 바꿔도 머리 높이와 목록 시작점이 같다.
+/// 지금 뜨는·새로 나온의 정렬 기준 글은 목록 맨 위(NewsListBody)에 있다.
 struct NewsHeader: View {
     @EnvironmentObject private var model: AppModel
+    @ScaledMetric(relativeTo: .subheadline) private var chipRowHeight: CGFloat = 32
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -206,42 +211,49 @@ struct NewsHeader: View {
             .screenGutter()
             .padding(.top, Space.s)
 
-            // X 구간은 칩이 없다(목록이 하나뿐). 정렬 기준 한 줄은 그대로 둔다.
-            if model.newsSegment != .x {
-                ChipBar(options: NewsFilter.chips(for: model.newsSegment),
-                        selection: $model.newsFilter,
-                        title: { $0.title },
-                        failed: { [snapshot = model.snapshot] chip in
-                            NewsList.sourceFailed(chip, in: snapshot)
-                        })
-                    .padding(.top, Space.m)
+            Group {
+                if model.newsSegment == .x {
+                    Text(XText.criteria(model.xSnapshot.feed))
+                        .font(Typo.meta)
+                        .foregroundStyle(Palette.ink3)
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, minHeight: chipRowHeight, maxHeight: chipRowHeight,
+                               alignment: .leading)
+                        .screenGutter()
+                } else {
+                    ChipBar(options: NewsFilter.chips(for: model.newsSegment),
+                            selection: $model.newsFilter,
+                            title: { $0.title },
+                            failed: { [snapshot = model.snapshot] chip in
+                                NewsList.sourceFailed(chip, in: snapshot)
+                            })
+                }
             }
-
-            Text(criteria)
-                .font(Typo.meta)
-                .foregroundStyle(Palette.ink3)
-                .lineLimit(1, reservesSpace: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .screenGutter()
-                .padding(.vertical, Space.s)
+            .padding(.top, Space.m)
         }
+        .padding(.bottom, Space.s)
         .background(Palette.canvas)
         .overlay(alignment: .bottom) {
             Hairline()
         }
     }
+}
 
-    /// 정렬 기준 문구(D-2 표). '오늘 처음'의 개수는 실제 목록에서 센다.
-    private var criteria: String {
-        let filter = model.newsFilter
-        let segment = model.newsSegment
-        if segment == .x { return XText.criteria(model.xSnapshot.feed) }
-        guard model.snapshot.feed != nil else {
-            // 받기 전에는 개수를 모르므로 '오늘 처음' 기준 문구는 비워 둔다(자리는 지킴).
-            return filter == .newToday ? " " : filter.criteria(count: 0, segment: segment)
-        }
-        let count = NewsList.items(model.snapshot, segment: segment, filter: filter).count
-        return filter.criteria(count: count, segment: segment)
+/// 지금 뜨는·새로 나온 목록 맨 위의 정렬 기준 한 줄(D-2 ④, 가독성 명세 3-3). meta ink3, 1줄 예약, 위 8 · 아래 4.
+/// 받는 중(스켈레톤 위)·빈 화면(EmptyState 위)에도 같은 자리에 두어 받은 뒤 줄들이 아래로 튀지 않는다.
+/// 스크롤하면 목록과 함께 올라간다.
+private struct NewsCriteriaLine: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(Typo.meta)
+            .foregroundStyle(Palette.ink3)
+            .lineLimit(1, reservesSpace: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .screenGutter()
+            .padding(.top, Space.s)
+            .padding(.bottom, Space.xs)
     }
 }
 
@@ -262,8 +274,10 @@ private struct NewsListBody: View {
     var body: some View {
         // 구간·칩이 바뀌면 목록을 통째로 바꾸고 투명도로 넘긴다(Motion.swap).
         // 첫 받기의 회색 자리 → 받은 목록은 0.25초 투명도로 바꾼다(D-0-3).
+        // 정렬 기준 한 줄은 받는 중·빈 화면·목록 모두 맨 위 같은 자리에 있다(가독성 명세 3-3).
         ZStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 0) {
+                NewsCriteriaLine(text: criteria)
                 stateView
             }
             .id(hasFeed ? listKey : listKey + "|waiting")
@@ -271,6 +285,18 @@ private struct NewsListBody: View {
         }
         .animation(Motion.swap, value: listKey)
         .animation(.easeInOut(duration: 0.25), value: hasFeed)
+    }
+
+    /// 정렬 기준 문구(D-2 표). '오늘 처음'의 개수는 실제 목록에서 센다.
+    private var criteria: String {
+        let filter = model.newsFilter
+        let segment = model.newsSegment
+        guard model.snapshot.feed != nil else {
+            // 받기 전에는 개수를 모르므로 '오늘 처음' 기준 문구는 비워 둔다(자리는 지킴).
+            return filter == .newToday ? " " : filter.criteria(count: 0, segment: segment)
+        }
+        let count = NewsList.items(model.snapshot, segment: segment, filter: filter).count
+        return filter.criteria(count: count, segment: segment)
     }
 
     private var listKey: String {
@@ -329,7 +355,7 @@ private struct NewsListBody: View {
                     SeenDivider()
                 }
                 if let day = entry.dayTitle {
-                    DayHeader(day)
+                    GroupTitle(day, first: entry.firstDay)
                 }
                 if entry.hairlineBefore {
                     Hairline().screenGutter()
@@ -466,6 +492,8 @@ private struct NewsEntry: Identifiable {
     let item: TrendItem
     let index: Int
     let dayTitle: String?
+    /// dayTitle이 목록의 첫 날짜 머리인지(위 간격 16, 다음 묶음부터 24)
+    let firstDay: Bool
     let seenDividerBefore: Bool
     let hairlineBefore: Bool
 
@@ -490,10 +518,12 @@ private struct NewsEntry: Identifiable {
         var lastDay: String?
         for (i, item) in items.enumerated() {
             var dayTitle: String?
+            var firstDay = false
             if fresh, let date = dates[i] {
                 let day = TimeText.kstDay(date)
                 if day != lastDay {
                     dayTitle = title(forDay: day, now: now)
+                    firstDay = lastDay == nil
                     lastDay = day
                 }
             }
@@ -501,6 +531,7 @@ private struct NewsEntry: Identifiable {
             result.append(NewsEntry(item: item,
                                     index: i,
                                     dayTitle: dayTitle,
+                                    firstDay: firstDay,
                                     seenDividerBefore: divider,
                                     hairlineBefore: i > 0 && !divider && dayTitle == nil))
         }
@@ -518,26 +549,25 @@ private struct NewsEntry: Identifiable {
     }
 }
 
-// MARK: - 날짜 머리·구분선
+// MARK: - 묶음 머리·구분선
 
-/// 새로 나온 목록의 날짜 머리(위 16, 아래 4). 검색 결과 묶음 이름에도 쓴다.
-struct DayHeader: View {
+/// 새로 나온 목록의 날짜 머리("오늘"·"어제"·"12월 5일")와 검색 결과 묶음 이름("지금 목록"·"지난 설명").
+/// 모든 구역·날짜 머리와 같은 SectionHeader(20 bold ink)다. 위 = 첫 묶음 16 · 다음 묶음부터 24, 아래 4.
+/// 바로 다음 줄 앞에는 구분선을 두지 않는다.
+private struct GroupTitle: View {
     private let title: String
+    private let first: Bool
 
-    init(_ title: String) {
+    init(_ title: String, first: Bool) {
         self.title = title
+        self.first = first
     }
 
     var body: some View {
-        Text(title)
-            .font(Typo.eyebrowStrong)
-            .foregroundStyle(Palette.ink2)
-            .lineLimit(1)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, Space.l)
+        SectionHeader(title)
+            .padding(.top, first ? Space.l : Space.xl)
             .padding(.bottom, Space.xs)
             .screenGutter()
-            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -586,7 +616,7 @@ struct SearchResultsView: View {
                 .containerRelativeFrame(.vertical) { length, _ in length * 0.65 }
         } else {
             if !match.items.isEmpty {
-                DayHeader("지금 목록")
+                GroupTitle("지금 목록", first: true)
                 ForEach(match.items.indices, id: \.self) { i in
                     if i > 0 { Hairline().screenGutter() }
                     FeedRowButton(item: match.items[i], trailing: .metric, scope: match.scope)
@@ -594,7 +624,7 @@ struct SearchResultsView: View {
                 }
             }
             if !match.past.isEmpty {
-                DayHeader("지난 설명")
+                GroupTitle("지난 설명", first: match.items.isEmpty)
                 ForEach(match.past.indices, id: \.self) { i in
                     if i > 0 { Hairline().screenGutter() }
                     pastRow(match.past[i], scope: match.scope)

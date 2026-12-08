@@ -29,7 +29,8 @@ extension UIColor {
 
 enum PaletteRole: CaseIterable {
     case canvas, surface, surfacePressed, ink, ink2, ink3, inkDisabled, hairline,
-         accent, accentSoft, onAccent, warning
+         accent, accentSoft, onAccent, warning,
+         grouped, card, cardInset            // 허브 화면(가독성 명세 2-1). 값은 위 역할의 hex를 다시 쓴다
 }
 
 enum Palette {
@@ -48,6 +49,9 @@ enum Palette {
         case .accentSoft: return (0xEDF0FC, 0x1E2747)
         case .onAccent: return (0xFFFFFF, 0x0D1019)
         case .warning: return (0xA35200, 0xF2A44A)
+        case .grouped: return (0xF3F4F7, 0x0D1019)     // 허브 화면 바탕 = surface(라이트) / canvas(다크)
+        case .card: return (0xFFFFFF, 0x171B26)        // 허브 카드 바탕 = canvas(라이트) / surface(다크)
+        case .cardInset: return (0xF3F4F7, 0x212634)   // 카드 안 회색 면(스켈레톤) = surface(라이트) / surfacePressed(다크)
         }
     }
 
@@ -77,6 +81,12 @@ enum Palette {
     static var accentSoft: Color { dynamic(.accentSoft) }
     static var onAccent: Color { dynamic(.onAccent) }
     static var warning: Color { dynamic(.warning) }
+    /// 허브 화면(브리핑·추세·주제 상세) 바탕. 카드(card)와 명암비 1.10(라이트·다크).
+    static var grouped: Color { dynamic(.grouped) }
+    /// 허브 화면의 흰 묶음(SectionCard) 바탕. 그림자·테두리 없음.
+    static var card: Color { dynamic(.card) }
+    /// 카드 안 회색 면(SkeletonBlock). 다크에서 card(171B26) 위에 surface를 칠하면 사라지므로 한 단계 밝다.
+    static var cardInset: Color { dynamic(.cardInset) }
 
     /// 고정색(라이트·다크 같음)
     static let brandNavy = Color(rgb: 0x101A3C)
@@ -91,6 +101,9 @@ enum Typo {
     static let sectionTitle: Font = .title3.bold()
     static let cardTitle: Font = .title2.bold()
     static let deck: Font = .title3
+    // 숫자 3단(단위·앞 낱말은 늘 meta 또는 fine + ink3): figure 28 화면 대표 숫자 하나 / stat 20 칸·줄 오른쪽 큰 숫자 /
+    // numeral 17 목록 머리 지표·핵심 정리 번호
+    static let figure: Font = .system(.title, design: .rounded, weight: .bold).monospacedDigit()
     static let stat: Font = .system(.title3, design: .rounded, weight: .bold).monospacedDigit()
     static let numeral: Font = .system(.headline, design: .rounded, weight: .bold).monospacedDigit()
     static let rowMain: Font = .headline

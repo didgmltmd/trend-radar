@@ -274,16 +274,24 @@ struct WidgetHeader: View {
 
 // MARK: - 줄 머리 조각
 
-/// 줄 머리 왼쪽: [출처 기호] 이름 · 출처 · 상태. 이름·출처·N일째는 .secondary, "오늘 처음"만 포인트.
+/// 줄 머리 왼쪽: [출처 기호] 이름 · 출처 등 · 상태(가독성 명세 3-9).
+/// name은 .primary(이름을 또렷하게. 줄의 주인공은 여전히 아래 한국어 한 줄), parts·N일째는 .secondary, "오늘 처음"만 포인트.
 struct WidgetEyebrow: View {
     private let source: String?
+    private let name: String?
     private let parts: [String]
     private let status: ItemStatus?
 
-    init(source: String?, parts: [String], status: ItemStatus?) {
+    init(source: String?, name: String? = nil, parts: [String], status: ItemStatus?) {
         self.source = source
+        self.name = name
         self.parts = parts
         self.status = status
+    }
+
+    private var shownName: String? {
+        guard let name, !name.isEmpty else { return nil }
+        return name
     }
 
     private var joined: String {
@@ -296,22 +304,35 @@ struct WidgetEyebrow: View {
                 SourceGlyph(source: source)
                     .accessibilityHidden(true)
             }
+            if let shownName {
+                Text(shownName)
+                    .font(Typo.wEyebrow)
+                    .foregroundStyle(.primary)
+                    .lineLimit(1, reservesSpace: true)
+            }
             if !joined.isEmpty {
+                if shownName != nil {
+                    dot
+                }
                 Text(joined)
                     .font(Typo.wEyebrow)
                     .foregroundStyle(.secondary)
                     .lineLimit(1, reservesSpace: true)
             }
             if let status {
-                if !joined.isEmpty {
-                    Text("·")
-                        .font(Typo.wEyebrow)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1, reservesSpace: true)
+                if shownName != nil || !joined.isEmpty {
+                    dot
                 }
                 WidgetStatusText(status: status)
             }
         }
+    }
+
+    private var dot: some View {
+        Text("·")
+            .font(Typo.wEyebrow)
+            .foregroundStyle(.secondary)
+            .lineLimit(1, reservesSpace: true)
     }
 }
 
@@ -343,20 +364,42 @@ struct WidgetStatusText: View {
     }
 }
 
-/// 지표 "오늘 별" .secondary + "+2,723" 포인트(accentable). 두 Text를 HStack으로 둔다(Text + Text 금지).
+/// 지표 숫자 크기. eyebrow = 줄 머리 글자 크기(XL 특집 카드), row = large·XL 줄과 Hot small 둘째 줄(값 13 semibold).
+enum WidgetMetricSize {
+    case eyebrow, row
+}
+
+/// 지표 "오늘 별" .secondary + "+2,723" 포인트(accentable) + 꼬리("680점"의 "점") .secondary.
+/// 값: .eyebrow = wEyebrow, .row = wMain semibold. 강조(늘어난 별)는 포인트 + widgetAccentable(vibrant는 굵게),
+/// 강조 아님은 크기와 상관없이 .secondary다. .row 값(13 semibold)이 .primary면 바로 아래 주 문장(13 medium .primary)보다
+/// 무거워 줄마다 숫자가 먼저 보이므로, 앱 MetricLabel(강조 아님 ink2)과 같이 색을 한 단계 낮춘다(가독성 명세 1절 #1·0-2 B-1).
+/// 앞 낱말·꼬리는 늘 wEyebrow .secondary. Text를 HStack으로 둔다(Text + Text 금지).
 struct WidgetMetric: View {
     private let parts: MetricParts
+    private let size: WidgetMetricSize
 
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.showsWidgetContainerBackground) private var showsBackground
     @Environment(\.colorScheme) private var colorScheme
 
-    init(parts: MetricParts) {
+    init(parts: MetricParts, size: WidgetMetricSize = .eyebrow) {
         self.parts = parts
+        self.size = size
     }
 
     private var tone: WidgetTone {
         WidgetTone(mode: renderingMode, showsBackground: showsBackground, scheme: colorScheme)
+    }
+
+    private var valueFont: Font {
+        switch size {
+        case .eyebrow: return Typo.wEyebrow
+        case .row: return Typo.wMain.weight(.semibold)
+        }
+    }
+
+    private var valueColor: Color {
+        parts.emphasized ? tone.accent : Color.secondary
     }
 
     var body: some View {
@@ -368,12 +411,18 @@ struct WidgetMetric: View {
                     .lineLimit(1, reservesSpace: true)
             }
             Text(parts.value)
-                .font(Typo.wEyebrow)
+                .font(valueFont)
                 .fontWeight((parts.emphasized && tone.boldEmphasis) ? Font.Weight.bold : nil)
-                .foregroundStyle(parts.emphasized ? tone.accent : Color.secondary)
+                .foregroundStyle(valueColor)
                 .widgetAccentable(parts.emphasized)
                 .lineLimit(1, reservesSpace: true)
                 .contentTransition(.numericText())
+            if let suffix = parts.suffix, !suffix.isEmpty {
+                Text(suffix)
+                    .font(Typo.wEyebrow)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1, reservesSpace: true)
+            }
         }
         .fixedSize()
     }
@@ -384,22 +433,42 @@ enum WidgetRowTrailing {
     case metric, time
 }
 
+/// size == .row면 값이 지표든 시각이든 없든 늘 wMain semibold 한 줄 높이를 예약한다(보이지 않는 글 위에 기준선으로 겹침).
+/// 줄 머리 높이가 데이터와 무관해 large 사다리가 데이터에 따라 L5↔L4로 바뀌지 않는다.
 struct WidgetRowEnd: View {
     private let item: TrendItem
     private let trailing: WidgetRowTrailing
     private let now: Date
+    private let size: WidgetMetricSize
 
-    init(item: TrendItem, trailing: WidgetRowTrailing, now: Date) {
+    init(item: TrendItem, trailing: WidgetRowTrailing, now: Date, size: WidgetMetricSize = .eyebrow) {
         self.item = item
         self.trailing = trailing
         self.now = now
+        self.size = size
     }
 
     var body: some View {
+        switch size {
+        case .eyebrow:
+            value
+        case .row:
+            ZStack(alignment: Alignment(horizontal: .trailing, vertical: .firstTextBaseline)) {
+                Text(" ")
+                    .font(Typo.wMain.weight(.semibold))
+                    .lineLimit(1, reservesSpace: true)
+                    .hidden()
+                    .accessibilityHidden(true)
+                value
+            }
+        }
+    }
+
+    @ViewBuilder private var value: some View {
         switch trailing {
         case .metric:
             if let metric = MetricText.short(item) {
-                WidgetMetric(parts: metric)
+                WidgetMetric(parts: metric, size: size)
             } else if let time = WidgetBits.time(item, now: now) {
                 timeText(time)
             }
@@ -421,9 +490,10 @@ struct WidgetRowEnd: View {
 
 // MARK: - 줄
 
-/// large·XL 공통 줄(높이 ≈ 14 + 2 + 33 = 49).
-/// 머리 줄은 [기호 이름 · 출처 · 상태 | 지표] → [기호 이름 · 상태 | 지표] → [기호 이름 | 지표].
-/// 설명이 없으면 [기호 출처 · 도메인 등 | 지표/시각]이고 주 문장 자리에 원문 제목이 온다.
+/// large·XL 공통 줄(높이 = 머리 16.25 + 2 + 주 문장 2줄 32.5 = 50.75. 머리는 오른쪽 끝이 .row 높이를 늘 예약한다).
+/// 설명 있음: 머리 [기호 이름(.primary) · 상태 | 지표(.row)] → [기호 이름 | 지표]. 출처 이름은 기호가 대신하므로 뺀다.
+/// 설명 없음: [기호 출처 · 도메인 등 | 지표/시각]이고 주 문장 자리에 원문 제목이 온다.
+/// 주 문장(한국어 한 줄)이 줄의 주인공이다(wMain .primary 2줄).
 struct WidgetRow: View {
     private let item: TrendItem
     private let ex: Explanation?
@@ -447,7 +517,7 @@ struct WidgetRow: View {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 eyebrow
                 Spacer(minLength: 0)
-                WidgetRowEnd(item: item, trailing: trailing, now: now)
+                WidgetRowEnd(item: item, trailing: trailing, now: now, size: .row)
                     .layoutPriority(1)
             }
             Text(ItemText.main(item, ex))
@@ -467,9 +537,8 @@ struct WidgetRow: View {
     @ViewBuilder private var eyebrow: some View {
         if ItemText.isExplained(ex) {
             ViewThatFits(in: .horizontal) {
-                WidgetEyebrow(source: item.source, parts: [name, sourceName], status: status)
-                WidgetEyebrow(source: item.source, parts: [name], status: status)
-                WidgetEyebrow(source: item.source, parts: [name], status: nil)
+                WidgetEyebrow(source: item.source, name: name, parts: [], status: status)
+                WidgetEyebrow(source: item.source, name: name, parts: [], status: nil)
             }
         } else {
             ViewThatFits(in: .horizontal) {
@@ -482,7 +551,8 @@ struct WidgetRow: View {
 }
 
 /// 중간 크기의 단. [기호 이름 · 상태] → [기호 이름] 1줄 / 4 / 주 문장 mainLines줄.
-/// eyebrow == .time이면 [기호 출처 · 시각](새로 나온).
+/// 설명 있는 이름은 .primary, 설명이 없어 출처 이름을 쓰면 .secondary(줄과 같은 규칙).
+/// eyebrow == .time이면 [기호 출처 · 시각](새로 나온, 바뀌지 않음). 지표 줄은 넣지 않는다(단 높이 126 경계, 6절).
 struct WidgetColumn: View {
     private let item: TrendItem
     private let ex: Explanation?
@@ -517,9 +587,16 @@ struct WidgetColumn: View {
     @ViewBuilder private var head: some View {
         switch eyebrow {
         case .metric:
-            ViewThatFits(in: .horizontal) {
-                WidgetEyebrow(source: item.source, parts: [WidgetBits.label(item, ex)], status: status)
-                WidgetEyebrow(source: item.source, parts: [WidgetBits.label(item, ex)], status: nil)
+            if ItemText.isExplained(ex) {
+                ViewThatFits(in: .horizontal) {
+                    WidgetEyebrow(source: item.source, name: ItemText.name(item, ex), parts: [], status: status)
+                    WidgetEyebrow(source: item.source, name: ItemText.name(item, ex), parts: [], status: nil)
+                }
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    WidgetEyebrow(source: item.source, parts: [WidgetBits.sourceLabel(item)], status: status)
+                    WidgetEyebrow(source: item.source, parts: [WidgetBits.sourceLabel(item)], status: nil)
+                }
             }
         case .time:
             WidgetEyebrow(source: item.source, parts: [WidgetBits.sourceAndTime(item, now: now)], status: nil)
@@ -729,6 +806,12 @@ struct WidgetEmptyState: View {
 }
 
 /// 캐시가 없을 때의 placeholder. 같은 줄 자리의 둥근 막대(흰 12%), 글자 없음.
+/// 막대 높이: 머리 줄 10, 줄 머리·구역 이름 8, 글 줄 9(묶음 안 간격 4). 묶음 사이 8(브리핑은 실제 배치 간격: 핵심 줄 사이 12,
+/// 써 볼 것 large 4·4, XL 구역 이름 → 첫 항목 8·항목 사이 12).
+/// 모양은 각 위젯의 가장 풍성한 변형을 따른다(가독성 명세 3-2·3-9).
+///   Hot small = [4줄] + [줄 머리 + 지표 1줄], 새로 나온 small = [4줄] + [줄 머리],
+///   브리핑 large = [3 × 번호 없는 2줄] → 구분선 → [구역 이름 + 3 × (이름 1줄 + 요약 1줄)],
+///   브리핑 XL = 왼쪽 [3 × 3줄] | 오른쪽 [구역 이름 + 3 × (이름 1줄 + 요약 2줄)].
 struct WidgetSkeleton: View {
     private let family: WidgetFamily
     private let kind: String
@@ -746,10 +829,19 @@ struct WidgetSkeleton: View {
         WidgetTone(mode: renderingMode, showsBackground: showsBackground, scheme: colorScheme)
     }
 
-    /// 막대 묶음 하나: 줄 머리 막대(있으면) + 글 줄 막대 lines개
+    /// 막대 묶음 하나: 머리 막대(있으면) + 글 줄 막대 lines개. gap은 앞 묶음과의 간격, divider면 간격 가운데 구분선.
     private struct Block {
-        let eyebrow: Bool
-        let lines: Int
+        enum Head {
+            case none
+            case eyebrow    // 줄 머리(기호 이름 · 상태 | 지표): 높이 8, 오른쪽 40 비움
+            case label      // 구역 이름(써 볼 것): 높이 8, 폭 56 이하
+            case title      // 이름 1줄(써 볼 것 이름): 높이 9, 폭 120 이하
+        }
+
+        var head: Head = .none
+        var lines: Int = 0
+        var gap: CGFloat = 8
+        var divider = false
     }
 
     var body: some View {
@@ -760,15 +852,15 @@ struct WidgetSkeleton: View {
         case .accessoryCircular:
             AccessoryWidgetBackground()
         case .accessoryRectangular:
-            column([Block(eyebrow: true, lines: 3)])
+            column([Block(head: .eyebrow, lines: 3)])
                 .accessibilityHidden(true)
         default:
             VStack(alignment: .leading, spacing: 0) {
                 bar(height: 10)
                     .frame(width: 84)
                 HStack(alignment: .top, spacing: 16) {
-                    ForEach(0..<columnCount, id: \.self) { _ in
-                        column(blocks)
+                    ForEach(0..<columns.count, id: \.self) { i in
+                        column(columns[i])
                     }
                 }
                 .padding(.top, 8)
@@ -779,43 +871,54 @@ struct WidgetSkeleton: View {
     }
 
     private var isBriefing: Bool { kind == WidgetKinds.briefing }
+    private var isHot: Bool { kind == WidgetKinds.hot }
 
-    private var columnCount: Int {
+    /// 단마다 묶음 목록(왼쪽 단부터)
+    private var columns: [[Block]] {
         switch family {
-        case .systemExtraLarge:
-            return 2
+        case .systemSmall:
+            if isBriefing { return [[Block(lines: 4)]] }
+            if isHot { return [[Block(lines: 4), Block(head: .eyebrow, lines: 1)]] }
+            return [[Block(lines: 4), Block(head: .eyebrow)]]
         case .systemMedium:
-            return isBriefing ? 1 : 2
+            if isBriefing { return [Array(repeating: Block(lines: 2), count: 3)] }
+            return Array(repeating: [Block(head: .eyebrow, lines: 4)], count: 2)
+        case .systemLarge:
+            if isBriefing { return [briefingHeadlines(lines: 2) + briefingTryNow(summaryLines: 1, gap: 4)] }
+            return [Array(repeating: Block(head: .eyebrow, lines: 2), count: 5)]
+        case .systemExtraLarge:
+            if isBriefing {
+                return [briefingHeadlines(lines: 3),
+                        [Block(head: .label)] + briefingTryNowItems(summaryLines: 2, firstGap: 8, gap: 12)]
+            }
+            let rows = Array(repeating: Block(head: .eyebrow, lines: 2), count: 5)
+            return [rows, rows]
         default:
-            return 1
+            return [[Block(head: .eyebrow, lines: 3)]]
         }
     }
 
-    private var blocks: [Block] {
-        switch family {
-        case .systemSmall:
-            if isBriefing { return [Block(eyebrow: false, lines: 4)] }
-            return [Block(eyebrow: false, lines: 4), Block(eyebrow: true, lines: 0)]
-        case .systemMedium:
-            if isBriefing { return Array(repeating: Block(eyebrow: false, lines: 2), count: 3) }
-            return [Block(eyebrow: true, lines: 4)]
-        case .systemLarge:
-            if isBriefing { return Array(repeating: Block(eyebrow: false, lines: 3), count: 3) }
-            return Array(repeating: Block(eyebrow: true, lines: 2), count: 5)
-        case .systemExtraLarge:
-            if isBriefing { return Array(repeating: Block(eyebrow: false, lines: 3), count: 3) }
-            return Array(repeating: Block(eyebrow: true, lines: 2), count: 5)
-        default:
-            return [Block(eyebrow: true, lines: 3)]
-        }
+    /// 브리핑 핵심 줄 3개(번호 없는 막대, 사이 12)
+    private func briefingHeadlines(lines: Int) -> [Block] {
+        Array(repeating: Block(lines: lines, gap: 12), count: 3)
+    }
+
+    /// 브리핑 large 아래: 구분선 → 구역 이름 → 3 × (이름 1줄 + 요약 summaryLines줄). 이름 → 첫 항목·항목 사이 모두 gap
+    private func briefingTryNow(summaryLines: Int, gap: CGFloat) -> [Block] {
+        [Block(head: .label, gap: 21, divider: true)]
+            + briefingTryNowItems(summaryLines: summaryLines, firstGap: gap, gap: gap)
+    }
+
+    /// 써 볼 것 항목 3개. firstGap = 구역 이름 → 첫 항목, gap = 항목 사이(BriefingWidgetViews 배치와 같은 값)
+    private func briefingTryNowItems(summaryLines: Int, firstGap: CGFloat, gap: CGFloat) -> [Block] {
+        (0..<3).map { i in Block(head: .title, lines: summaryLines, gap: i == 0 ? firstGap : gap) }
     }
 
     private func column(_ list: [Block]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(0..<list.count, id: \.self) { i in
                 if i > 0 {
-                    Color.clear
-                        .frame(height: 8)
+                    gapView(list[i])
                 }
                 block(list[i])
             }
@@ -823,11 +926,35 @@ struct WidgetSkeleton: View {
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }
 
+    @ViewBuilder private func gapView(_ b: Block) -> some View {
+        if b.divider {
+            VStack(spacing: 0) {
+                Color.clear
+                    .frame(height: max((b.gap - 1) / 2, 0))
+                WidgetDivider()
+                Color.clear
+                    .frame(height: max((b.gap - 1) / 2, 0))
+            }
+        } else {
+            Color.clear
+                .frame(height: b.gap)
+        }
+    }
+
     private func block(_ b: Block) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            if b.eyebrow {
+            switch b.head {
+            case .none:
+                EmptyView()
+            case .eyebrow:
                 bar(height: 8)
                     .padding(.trailing, 40)
+            case .label:
+                bar(height: 8)
+                    .frame(maxWidth: 56)
+            case .title:
+                bar(height: 9)
+                    .frame(maxWidth: 120)
             }
             ForEach(0..<b.lines, id: \.self) { j in
                 bar(height: 9)

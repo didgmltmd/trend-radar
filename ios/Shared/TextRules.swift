@@ -135,6 +135,12 @@ enum ItemText {
         return item.title
     }
 
+    /// github·hf 모델의 owner("Niko1221/Strata" → "Niko1221"). 그 밖 출처나 "/"가 없으면 nil.
+    static func owner(_ item: TrendItem) -> String? {
+        guard ["github", "hf-models"].contains(item.source), let slash = item.title.lastIndex(of: "/") else { return nil }
+        return Clean.text(String(item.title[..<slash]))
+    }
+
     /// 한국어 설명이 있는지(oneLine이 비어 있지 않음).
     static func isExplained(_ ex: Explanation?) -> Bool {
         guard let ex else { return false }
@@ -159,17 +165,20 @@ enum ItemText {
         return raw
     }
 
-    /// 보조 줄(명세 D-0-1 표). 주인공·출처 이름과 같은 말이면 없음.
+    /// 보조 줄(명세 D-0-1 표, 가독성 명세 2-4). 주인공·출처 이름과 같은 말이면 없음.
+    /// 설명이 있으면 github·hf는 owner/name(원문 제목), 그 밖 출처는 원문 영어 제목 대신 짧은 이름(name).
+    /// 설명이 없는 분기와 releases는 원문에서 고른 글 그대로.
     static func secondary(_ item: TrendItem, _ ex: Explanation?) -> String? {
         let explained = isExplained(ex)
         let original = Clean.text(item.title)
+        let shortName = explained ? Clean.text(name(item, ex)) : nil
         let candidate: String?
         switch item.source {
         case "github", "hf-models":
             candidate = explained ? original : Clean.subtitle(item)
         case "hackernews":
             if explained {
-                candidate = original
+                candidate = shortName
             } else {
                 let domain = Clean.subtitle(item)
                 let comments = item.comments.map { "댓글 " + NumberText.grouped($0) }
@@ -177,15 +186,15 @@ enum ItemText {
                 candidate = joined.isEmpty ? nil : joined
             }
         case "papers":
-            candidate = explained ? original : nil
+            candidate = explained ? shortName : nil
         case "lobsters":
-            candidate = explained ? original : URLBits.host(item.url)
+            candidate = explained ? shortName : URLBits.host(item.url)
         case "announcements":
-            candidate = explained ? original : Clean.text(item.publisher)
+            candidate = explained ? shortName : Clean.text(item.publisher)
         case "releases":
             candidate = URLBits.githubRepo(item.url) ?? releaseRepoFromID(item.id)
         default:   // geeknews, producthunt, 모르는 출처
-            candidate = explained ? original : Clean.subtitle(item)
+            candidate = explained ? shortName : Clean.subtitle(item)
         }
         guard let text = Clean.text(candidate) else { return nil }
         if text == main(item, ex) { return nil }
@@ -193,10 +202,12 @@ enum ItemText {
         return text
     }
 
-    /// 원문 제목: 이름과 다르고 주인공 줄과도 다를 때만.
+    /// 원문 제목: 이름과 다르고 주인공 줄과도 다를 때만. github·hf에서 원문이 "<owner>/<짧은 이름>"이면
+    /// 출처 줄의 owner와 이름이 이미 같은 말을 하므로 없음(카드 ③ 중복 제거).
     static func originalTitle(_ item: TrendItem, _ ex: Explanation?) -> String? {
         guard let original = Clean.text(item.title) else { return nil }
         if original == name(item, ex) || original == main(item, ex) { return nil }
+        if let owner = owner(item), let short = Clean.text(title(item)), original == owner + "/" + short { return nil }
         return original
     }
 
@@ -215,9 +226,14 @@ struct MetricParts: Hashable {
     var lead: String?
     var value: String
     var emphasized: Bool
+    /// 값 바로 뒤의 작은 글("680점"의 "점", X의 " · 리포스트 56"). 단위만이 아니라 값에 붙는 꼬리 글이다.
+    var suffix: String? = nil
+
+    /// 화면 글 그대로 이은 것(VoiceOver·위젯 spoken이 쓴다): lead + " " + value + suffix
     var text: String {
-        if let lead { return "\(lead) \(value)" }
-        return value
+        let body = value + (suffix ?? "")
+        if let lead { return "\(lead) \(body)" }
+        return body
     }
 }
 
@@ -230,7 +246,9 @@ struct StatCell: Hashable, Identifiable {
 
 enum MetricText {
     /// 목록·위젯용 짧은 지표. value가 있고 metric이 비어 있지 않을 때만.
-    /// github "오늘 +2,723(별 기호)" → 오늘 별 +2,723(강조), Hacker News "737점 · 댓글 279" → 737점, HF 모델 "좋아요 5,832" → 좋아요 5,832
+    /// github "오늘 +2,723(별 기호)" → 오늘 별 +2,723(강조), Hacker News "737점 · 댓글 279" → 737 + 꼬리 "점",
+    /// HF 모델 "좋아요 5,832" → 좋아요 5,832, 논문 "추천 82" → 추천 82.
+    /// 값이 숫자로 시작하고 바로 뒤에 공백 없는 3자 이하 글이 붙으면 그 글을 suffix로 뗀다(숫자만 크게 보이려고. 글은 그대로).
     static func short(_ item: TrendItem) -> MetricParts? {
         guard let metric = usableMetric(item) else { return nil }
         let first = segments(metric).first ?? metric
@@ -240,7 +258,7 @@ enum MetricText {
                 return MetricParts(lead: "오늘 별", value: n, emphasized: true)
             }
         case "hackernews":
-            return MetricParts(lead: nil, value: starToWord(first), emphasized: false)
+            return parts(lead: nil, value: starToWord(first))
         default:
             break
         }
@@ -248,10 +266,33 @@ enum MetricText {
             let lead = String(first[..<space]).trimmingCharacters(in: .whitespaces)
             let rest = String(first[first.index(after: space)...]).trimmingCharacters(in: .whitespaces)
             if !lead.isEmpty, let c = rest.first, c.isNumber || c == "+" || c == "-" || c == "−" {
-                return MetricParts(lead: lead, value: starToWord(rest), emphasized: false)
+                return parts(lead: lead, value: starToWord(rest))
             }
         }
-        return MetricParts(lead: nil, value: starToWord(first), emphasized: false)
+        return parts(lead: nil, value: starToWord(first))
+    }
+
+    /// 강조 없는 지표 한 칸. 값 끝의 짧은 꼬리 글(단위)을 suffix로 뗀다.
+    private static func parts(lead: String?, value: String) -> MetricParts {
+        let (number, tail) = splitSuffix(value)
+        return MetricParts(lead: lead, value: number, emphasized: false, suffix: tail)
+    }
+
+    /// "680점" → ("680", "점"), "+2,847" → ("+2,847", nil), "12 별" → ("12 별", nil: 공백이 있음), "점수" → ("점수", nil: 숫자로 시작 안 함).
+    /// 숫자 토막 = 앞의 +/−/- 하나 + 숫자·쉼표·소수점. 꼬리는 1~3자이고 공백이 없어야 한다. 아니면 통째로 값.
+    private static func splitSuffix(_ value: String) -> (value: String, suffix: String?) {
+        let chars = Array(value)
+        var i = 0
+        if i < chars.count, ["+", "-", "−"].contains(chars[i]) { i += 1 }
+        let digitsStart = i
+        guard i < chars.count, chars[i].isASCII, chars[i].isNumber else { return (value, nil) }
+        while i < chars.count, chars[i].isASCII, chars[i].isNumber || chars[i] == "," || chars[i] == "." {
+            i += 1
+        }
+        guard i > digitsStart, i < chars.count else { return (value, nil) }
+        let tail = String(chars[i...])
+        guard (1...3).contains(tail.count), !tail.contains(where: { $0.isWhitespace }) else { return (value, nil) }
+        return (String(chars[..<i]), tail)
     }
 
     /// 원문에서 별 기호(U+2605)만 " 별"로 바꾼 전체.
@@ -374,6 +415,19 @@ enum XText {
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
+    /// X 줄 머리 지표(목록 숫자 모양): lead "좋아요", value "1,234", suffix " · 리포스트 56".
+    /// 좋아요가 없으면 lead "리포스트", value "56". 둘 다 없으면 nil. text는 reactions(post)와 같은 글이다.
+    static func reactionParts(_ post: XPost) -> MetricParts? {
+        if let likes = post.likes {
+            let tail = post.reposts.map { " · 리포스트 " + NumberText.grouped($0) }
+            return MetricParts(lead: "좋아요", value: NumberText.grouped(likes), emphasized: false, suffix: tail)
+        }
+        if let reposts = post.reposts {
+            return MetricParts(lead: "리포스트", value: NumberText.grouped(reposts), emphasized: false)
+        }
+        return nil
+    }
+
     /// 정렬 기준 한 줄(D-2 ④): "X 리스트 · 지난 24시간 반응이 큰 순서". 하루 단위로 나뉘면 "지난 3일".
     static func criteria(_ feed: XFeed?) -> String {
         guard let hours = feed?.window?.hours, hours > 0 else { return "X 리스트 · 반응이 큰 순서" }
@@ -441,6 +495,45 @@ enum BriefingText {
         return result
     }
 
+    /// 문장 나누기(가독성 명세 2-4). lede와 같은 규칙만 쓴다: "." 바로 뒤가 공백·줄바꿈일 때만 나눈다
+    /// (v0.2.26, 0.0.0.0, 7.4-rc3은 안 나눔). 줄바꿈에서도 나눈다. 10자 미만 조각(e.g., vs., Inc. 같은 약어 오판)은
+    /// 다음 조각에 붙이고, 마지막이면 앞 조각에 붙인다. 앞뒤 공백만 지운다. 괄호와 문장은 고치지 않는다.
+    /// 나눌 곳이 없으면 [전체], 빈 글이면 [].
+    static func sentences(_ paragraph: String) -> [String] {
+        var raw: [String] = []
+        let text = paragraph.trimmingCharacters(in: .whitespacesAndNewlines)
+        for line in text.components(separatedBy: .newlines) {
+            var rest = line.trimmingCharacters(in: .whitespaces)
+            while !rest.isEmpty {
+                guard let cut = ledeEnd(rest) else {
+                    raw.append(rest)
+                    break
+                }
+                raw.append(String(rest[..<cut]))
+                rest = String(rest[cut...]).trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+        }
+        var result: [String] = []
+        var carry = ""
+        for piece in raw {
+            let joined = carry.isEmpty ? piece : carry + " " + piece
+            if joined.count < 10 {
+                carry = joined
+                continue
+            }
+            result.append(joined)
+            carry = ""
+        }
+        if !carry.isEmpty {
+            if let last = result.popLast() {
+                result.append(last + " " + carry)
+            } else {
+                result.append(carry)
+            }
+        }
+        return result
+    }
+
     /// 위젯 한 줄: 서버의 headlineShort가 있으면 그것, 없으면 첫 문장.
     static func widgetLine(_ briefing: Briefing, _ index: Int) -> String {
         if let shorts = briefing.headlineShort, shorts.indices.contains(index), let s = Clean.text(shorts[index]) {
@@ -463,14 +556,108 @@ enum BriefingText {
     }
 }
 
+// MARK: - 해 보기 글
+
+/// 해 보기(tryIt)의 명령. 생성기는 명령이 여럿이면 문장 안에서 백틱(`)으로 감싼다(가독성 명세 4-3).
+/// 앱은 백틱 안만 명령으로 보고, 백틱 없는 글에서 명령을 짐작해 뽑지 않는다. 낱말은 바꾸지 않는다.
+enum TryItText {
+    /// 백틱 토막을 꺼낸다(앞뒤 공백만 지움, 빈 토막은 뺌). 없으면 [].
+    /// "저장소를 받은 뒤 `pip install gguf` 를 하고 `python gguf_check.py --ollama` 를…"
+    ///   → ["pip install gguf", "python gguf_check.py --ollama"]
+    static func commands(_ s: String) -> [String] {
+        pieces(s).compactMap { $0.isCode ? Clean.text($0.text) : nil }
+    }
+
+    /// 백틱 토막 밖에 한글이 있는지(문장인지, 명령만인지).
+    static func hasProse(_ s: String) -> Bool {
+        pieces(s).contains { !$0.isCode && $0.text.unicodeScalars.contains(where: isHangul) }
+    }
+
+    /// 화면용 글: 백틱 글자만 지우고 백틱 토막에 코드 글꼴(Typo.code)·code 색·바탕 hairline을 입힌다.
+    /// 토막 밖 글은 text 색만 입히고 글꼴은 Text에 건 것을 따른다. Text + Text 대신 AttributedString 하나로 만든다.
+    /// 바탕은 해 보기 상자(surface) 위에서 보여야 한다. surfacePressed는 상자와 명암비 1.08(라이트)이라 띠가 안 보이므로
+    /// 기존 hairline 값(E3E5EA·272C38, 상자 대비 라이트 1.15·다크 1.23)을 쓴다. 새 hex는 만들지 않는다.
+    static func attributed(_ s: String, text: Color, code: Color) -> AttributedString {
+        var result = AttributedString()
+        for piece in pieces(s) where !piece.text.isEmpty {
+            var part = AttributedString(piece.text)
+            if piece.isCode {
+                part[AttributeScopes.SwiftUIAttributes.FontAttribute.self] = Typo.code
+                part[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = code
+                part[AttributeScopes.SwiftUIAttributes.BackgroundColorAttribute.self] = Palette.hairline
+            } else {
+                part[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = text
+            }
+            result.append(part)
+        }
+        return result
+    }
+
+    /// 백틱으로 가른 토막(홀수 번째 = 명령). 짝 없는 마지막 백틱은 글자 그대로 둔다(글을 잃지 않게).
+    private static func pieces(_ s: String) -> [(text: String, isCode: Bool)] {
+        let parts = s.components(separatedBy: "`")
+        let paired = parts.count % 2 == 1
+        var result: [(text: String, isCode: Bool)] = []
+        for (i, part) in parts.enumerated() {
+            if !paired && i == parts.count - 1 {
+                result.append((text: "`" + part, isCode: false))
+            } else {
+                result.append((text: part, isCode: i % 2 == 1))
+            }
+        }
+        return result
+    }
+
+    /// 한글 음절·자모
+    private static func isHangul(_ u: Unicode.Scalar) -> Bool {
+        switch u.value {
+        case 0xAC00...0xD7A3, 0x1100...0x11FF, 0x3130...0x318F, 0xA960...0xA97F, 0xD7B0...0xD7FF:
+            return true
+        default:
+            return false
+        }
+    }
+}
+
 // MARK: - 링크 이름
 
 enum LinkText {
-    /// 주소에서만 뽑은 이름.
+    /// 주소의 출처 키(브리핑 줄·관련 링크 칩의 SourceMark). 아는 출처가 아니면 nil(화면이 "web"으로 그린다).
+    /// github.com·*.github.com → github, news.ycombinator.com → hackernews, news.hada.io → geeknews,
+    /// huggingface.co → hf-models, lobste.rs → lobsters, x.com·twitter.com → x, arxiv.org → papers
+    static func sourceKey(_ url: String) -> String? {
+        guard let host = URLBits.host(url) else { return nil }
+        switch host {
+        case "github.com": return "github"
+        case "news.ycombinator.com": return "hackernews"
+        case "news.hada.io": return "geeknews"
+        case "huggingface.co": return "hf-models"
+        case "lobste.rs": return "lobsters"
+        case "x.com", "twitter.com": return "x"
+        case "arxiv.org": return "papers"
+        default: return host.hasSuffix(".github.com") ? "github" : nil
+        }
+    }
+
+    /// 주소에서만 뽑은 이름. 아는 출처 호스트는 출처 이름(SourceStyle.label)으로:
+    /// news.ycombinator.com → "Hacker News", news.hada.io → "GeekNews", lobste.rs → "Lobsters",
+    /// x.com·twitter.com/<계정>/… → "X · @계정"(계정이 아닌 경로면 "X").
     static func label(_ url: String) -> String {
         guard let host = URLBits.host(url) else { return url }
         let parts = URLBits.pathParts(url)
         switch host {
+        case "news.ycombinator.com":
+            return SourceStyle.label("hackernews")
+        case "news.hada.io":
+            return SourceStyle.label("geeknews")
+        case "lobste.rs":
+            return SourceStyle.label("lobsters")
+        case "x.com", "twitter.com":
+            let notAccount: Set<String> = ["i", "intent", "search", "hashtag", "home", "share", "explore"]
+            if let account = parts.first, !notAccount.contains(account.lowercased()) {
+                return SourceStyle.label("x") + " · @" + account
+            }
+            return SourceStyle.label("x")
         case "github.com":
             guard parts.count >= 2 else { return "GitHub" }
             if parts.count >= 5, parts[2] == "releases", parts[3] == "tag" {

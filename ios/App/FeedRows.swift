@@ -1,10 +1,11 @@
 import SwiftUI
-import UIKit
 
-// 목록 줄(명세 D-1-1 BriefRow, D-2-1 FeedRow, D-4 TopicRow·Sparkline, D-5 SavedRow, D-1 ③ HeadlineItem).
+// 소식 줄(명세 D-2-1 FeedRow, D-5 SavedRow)과 그 뼈대(RowDisplay·RowLayout·MetricLabel), 받는 중 자리(FeedRowSkeleton).
+// Rows.swift에서 옮겼다(가독성 명세 2-6). 이후 소식 묶음(N)이 고친다.
 // 모든 줄은 좌우 여백(screenGutter)을 스스로 넣고, 고른 줄·누른 줄 바탕은 모서리 12·좌우 8 들임이다.
 // 화면은 줄을 가장자리까지 붙여 두고 줄 사이에 Hairline().screenGutter()를 둔다.
 // 줄 수는 lineLimit(n, reservesSpace: true)로 예약해 글 길이·설명 유무와 상관없이 높이가 같다.
+// 받는 중 자리(스켈레톤)는 줄과 같은 파일에 둔다. 줄 모양을 바꾸면 스켈레톤도 같은 글자 스타일·줄 수·안쪽 여백으로 맞춘다.
 
 // MARK: - FeedRow
 
@@ -57,14 +58,15 @@ struct FeedRow: View {
         self.isSelected = isSelected
     }
 
-    /// X 글(소식 탭 X 구간). 머리 = X | 반응 수, 주인공 = 한국어 한 줄 요약, 보조 = 작성자 · @계정 · 올린 시각.
+    /// X 글(소식 탭 X 구간). 머리 = X | 반응 수("좋아요 1,234 · 리포스트 56", 숫자만 크게),
+    /// 주인공 = 한국어 한 줄 요약, 보조 = 작성자 · @계정 · 올린 시각.
     /// 요약이 없으면 같은 자리·같은 크기에 "이 글은 한국어 요약이 없어요"(ink3). 원문 전문은 앱에 없다.
     init(post: XPost) {
         let summary = XText.summary(post)
         let time = TimeText.relative(post.createdAt)
         let end: RowDisplay.Trailing
-        if let reactions = XText.reactions(post) {
-            end = .metric(MetricParts(lead: nil, value: reactions, emphasized: false))
+        if let parts = XText.reactionParts(post) {
+            end = .metric(parts)
         } else {
             end = .empty
         }
@@ -264,11 +266,14 @@ private struct RowDisplay {
     }
 }
 
+/// 줄 뼈대(가독성 명세 3-3): 위아래 12 / 머리(최소 22 = 지표 숫자 줄 높이) / 6 / 주인공 rowMain 2줄 / 2 / 보조 rowSub 1줄.
+/// 머리 높이는 지표·시각·빈 칸 어느 경우에도 같다. 큰 글씨(AX)는 머리 두 줄이고 둘째 줄도 숫자 한 줄 높이를 예약한다.
+/// 받는 중 자리(FeedRowSkeleton)가 같은 치수를 쓴다. 여기 치수를 바꾸면 스켈레톤도 함께 바꾼다.
 private struct RowLayout: View {
     private let display: RowDisplay
     private let isSelected: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .footnote) private var markSide: CGFloat = 18
+    @ScaledMetric(relativeTo: .headline) private var headMinHeight: CGFloat = 22
     @ScaledMetric(relativeTo: .footnote) private var savedMarkSize: CGFloat = 11
 
     init(display: RowDisplay, isSelected: Bool) {
@@ -291,7 +296,7 @@ private struct RowLayout: View {
             secondaryLine
                 .padding(.top, 2)
         }
-        .padding(.vertical, 14)
+        .padding(.vertical, Space.m)
         .screenGutter()
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
@@ -333,7 +338,8 @@ private struct RowLayout: View {
         }
     }
 
-    /// 머리 줄. 큰 글씨(AX)에서는 늘 두 줄(1줄 = 표시 + 출처 · 상태, 2줄 = 지표)로 높이를 고정한다.
+    /// 머리 줄. 기본 = 한 줄(가운데 맞춤, 최소 22). 큰 글씨(AX)에서는 늘 두 줄(1줄 = 표시 + 출처 · 상태,
+    /// 2줄 = 지표)이고, 2줄은 값이 시각이든 없든 숫자(numeral) 한 줄 높이를 예약한다.
     @ViewBuilder
     private var header: some View {
         if large {
@@ -345,20 +351,27 @@ private struct RowLayout: View {
                     Spacer(minLength: Space.s)
                     savedMark
                 }
-                trailingView(placeholder: true)
+                ZStack(alignment: .leading) {
+                    Text(" ")
+                        .font(Typo.numeral)
+                        .lineLimit(1)
+                        .hidden()
+                        .accessibilityHidden(true)
+                    trailingView
+                }
             }
         } else {
-            HStack(spacing: 0) {
+            HStack(alignment: .center, spacing: 0) {
                 mark
                     .padding(.trailing, 6)
                 sourceAndStatus
                 Spacer(minLength: Space.s)
                 savedMark
-                trailingView(placeholder: false)
+                trailingView
                     .fixedSize()
                     .layoutPriority(1)
             }
-            .frame(minHeight: markSide)
+            .frame(minHeight: headMinHeight)
         }
     }
 
@@ -402,9 +415,10 @@ private struct RowLayout: View {
         }
     }
 
-    /// 오른쪽: 지표 또는 시각. placeholder면 값이 없어도 한 줄 자리를 지킨다(AX 두 줄 머리).
+    /// 오른쪽: 지표(숫자 모양) 또는 시각·저장 날짜·"12월 4일 정리"(meta ink3, 강조할 숫자가 아님). 없으면 비운다.
+    /// 높이는 머리(최소 22, AX는 숫자 한 줄 예약)가 지킨다.
     @ViewBuilder
-    private func trailingView(placeholder: Bool) -> some View {
+    private var trailingView: some View {
         switch display.trailing {
         case .metric(let parts):
             MetricLabel(parts: parts)
@@ -414,30 +428,33 @@ private struct RowLayout: View {
                 .foregroundStyle(Palette.ink3)
                 .lineLimit(1)
         case .empty:
-            if placeholder {
-                Text(" ")
-                    .font(Typo.meta)
-                    .lineLimit(1)
-            }
+            EmptyView()
         }
     }
 }
 
-/// 목록 지표: lead(meta ink2) + value. 늘어난 숫자(github)는 accent semibold. 두 Text를 HStack으로 둔다.
+/// 목록 지표(가독성 명세 3-3): lead(meta ink3) + value(numeral 17 둥근 굵은 숫자) + suffix(meta ink3).
+/// 값은 늘어난 별(강조)만 accent, 그 밖은 ink2 — 한 줄의 주인공(한국어 줄, 17 semibold ink)과 무게를 다투지 않게.
+/// Text + Text 대신 HStack으로 둔다. 숫자 기준선에 맞춘다.
 private struct MetricLabel: View {
     let parts: MetricParts
 
     var body: some View {
-        HStack(spacing: 3) {
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
             if let lead = parts.lead {
                 Text(lead)
                     .font(Typo.meta)
-                    .foregroundStyle(Palette.ink2)
+                    .foregroundStyle(Palette.ink3)
             }
             Text(parts.value)
-                .font(parts.emphasized ? Typo.meta.weight(.semibold) : Typo.meta)
+                .font(Typo.numeral)
                 .foregroundStyle(parts.emphasized ? Palette.accent : Palette.ink2)
                 .contentTransition(.numericText())
+            if let suffix = parts.suffix {
+                Text(suffix)
+                    .font(Typo.meta)
+                    .foregroundStyle(Palette.ink3)
+            }
         }
         .lineLimit(1)
     }
@@ -552,340 +569,45 @@ private enum RowText {
     }
 }
 
-// MARK: - BriefRow
+// MARK: - 스켈레톤
 
-/// 써 볼 것·지켜볼 것·참고할 것·참고 목록이 모두 같은 모양(D-1-1).
-/// 이름 rowMain 1줄 / 4 / 미리 보기 rowSub 2줄(AX 3줄) + 오른쪽 갈매기. 위아래 안쪽 14.
-struct BriefRow: View {
-    private let title: String
-    private let preview: String
-    private let trailingNote: String?
-    private let isSelected: Bool
+/// FeedRow 한 줄 자리(가독성 명세 2-3, 3-3). RowLayout과 같은 치수:
+///   머리 = 기본 최소 22(@ScaledMetric .headline, RowLayout headMinHeight) /
+///          AX 두 줄 = [eyebrowStrong 1줄, 최소 18(출처 타일)] 2 [numeral 1줄(RowLayout이 숫자 한 줄을 예약)]
+///   6 / 주인공 rowMain 2줄(AX 3줄) / 2 / 보조 rowSub 1줄(AX 2줄), 위아래 12.
+/// SkeletonRows(.feedRow)·TopicDetailSkeleton이 부른다.
+struct FeedRowSkeleton: View {
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .footnote) private var markSide: CGFloat = 18
+    @ScaledMetric(relativeTo: .headline) private var headMinHeight: CGFloat = 22
 
-    /// trailingNote: 갈매기 앞의 작은 글(meta ink3). 없으면 갈매기만.
-    init(title: String, preview: String, trailingNote: String? = nil, isSelected: Bool = false) {
-        self.title = title
-        self.preview = preview
-        self.trailingNote = trailingNote
-        self.isSelected = isSelected
-    }
+    init() {}
 
     private var large: Bool { typeSize.isAccessibilitySize }
 
     var body: some View {
-        HStack(alignment: .center, spacing: Space.m) {
-            VStack(alignment: .leading, spacing: Space.xs) {
-                Text(title)
-                    .font(Typo.rowMain)
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1, reservesSpace: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text(preview.isEmpty ? " " : preview)
-                    .font(Typo.rowSub)
-                    .foregroundStyle(Palette.ink2)
-                    .lineLimit(large ? 3 : 2, reservesSpace: true)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            if let trailingNote {
-                Text(trailingNote)
-                    .font(Typo.meta)
-                    .foregroundStyle(Palette.ink3)
-                    .lineLimit(1)
-                    .fixedSize()
-            }
-            if !large {
-                Image(systemName: "chevron.right")
-                    .font(Typo.meta)
-                    .foregroundStyle(Palette.ink3)
-                    .accessibilityHidden(true)
-            }
+        VStack(alignment: .leading, spacing: 0) {
+            header
+            SkeletonText(font: Typo.rowMain, lines: large ? 3 : 2, widths: [.fraction(1), .fraction(0.8)])
+                .padding(.top, 6)
+            SkeletonText(font: Typo.rowSub, lines: large ? 2 : 1, widths: [.fraction(0.55)])
+                .padding(.top, 2)
         }
-        .padding(.vertical, 14)
-        .screenGutter()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            if isSelected {
-                RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
-                    .fill(Palette.accentSoft)
-                    .padding(.horizontal, Space.s)
-            }
-        }
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-}
-
-// MARK: - HeadlineItem
-
-/// 브리핑 핵심 정리 한 줄(D-1 ③). index는 0부터(화면에는 index + 1).
-/// 리드 bodyLede ink + 나머지 body ink2를 한 글로, 접힘 3줄 예약(AX 5줄), 펼침은 제한 없음. 글자 크기는 같다.
-/// 줄 전체를 누르면 toggle(Motion.disclose로 감쌈), 꾹 누르면 "문단 복사".
-struct HeadlineItem: View {
-    private let index: Int
-    private let paragraph: String
-    private let isExpanded: Bool
-    private let isHighlighted: Bool
-    private let toggle: () -> Void
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @ScaledMetric(relativeTo: .headline) private var numberWidth: CGFloat = 20
-
-    init(index: Int, paragraph: String, isExpanded: Bool, isHighlighted: Bool, toggle: @escaping () -> Void) {
-        self.index = index
-        self.paragraph = paragraph
-        self.isExpanded = isExpanded
-        self.isHighlighted = isHighlighted
-        self.toggle = toggle
-    }
-
-    private var large: Bool { typeSize.isAccessibilitySize }
-
-    private var collapsedLines: Int { large ? 5 : 3 }
-
-    var body: some View {
-        Button {
-            withAnimation(reduceMotion ? nil : Motion.disclose) {
-                toggle()
-            }
-        } label: {
-            HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-                Text(String(index + 1))
-                    .font(Typo.numeral)
-                    .foregroundStyle(Palette.accent)
-                    .frame(width: numberWidth, alignment: .leading)
-                Text(BriefingText.attributed(paragraph, lede: Palette.ink, rest: Palette.ink2,
-                                             ledeFont: Typo.bodyLede, restFont: Typo.body))
-                    .lineSpacing(4)
-                    .lineLimit(isExpanded ? 100 : collapsedLines, reservesSpace: !isExpanded)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if !large {
-                    Image(systemName: "chevron.down")
-                        .font(Typo.meta)
-                        .foregroundStyle(Palette.ink3)
-                        .rotationEffect(.degrees(isExpanded ? 180 : 0))
-                        .accessibilityHidden(true)
-                }
-            }
-            .padding(.vertical, Space.m)
-            .screenGutter()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(RowPressStyle())
-        .highlighted(isHighlighted)
-        .contextMenu {
-            Button {
-                UIPasteboard.general.string = paragraph
-            } label: {
-                Label("문단 복사", systemImage: "doc.on.doc")
-            }
-        }
-        .accessibilityLabel(accessibilityText)
-        .accessibilityValue(stateText)
-        .accessibilityHint(actionText)
-    }
-
-    /// 누르면 하는 일(D-10 동작 "펼치기"). 펼친 줄은 다시 누르면 접힌다.
-    private var actionText: String {
-        isExpanded ? "접기" : "펼치기"
-    }
-
-    /// "1번, <문단>"
-    private var accessibilityText: String {
-        "\(index + 1)번, \(paragraph)"
-    }
-
-    /// 접힘 / 펼침
-    private var stateText: String {
-        isExpanded ? "펼침" : "접힘"
-    }
-}
-
-// MARK: - TopicRow
-
-/// 추세 줄(D-4 ③): 왼쪽 이름 / 4 / 문장 · 가운데 Sparkline 72×28 · 오른쪽 "25" + "건"(폭 52).
-/// 최소 높이 64, 위아래 12. AX에서는 그래프를 숨기고 건수를 이름 줄 끝으로 옮긴다.
-struct TopicRow: View {
-    private let topic: Topic
-    private let isSelected: Bool
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .headline) private var countWidth: CGFloat = 52
-    @ScaledMetric(relativeTo: .headline) private var minHeight: CGFloat = 64
-
-    init(topic: Topic, isSelected: Bool = false) {
-        self.topic = topic
-        self.isSelected = isSelected
-    }
-
-    private var large: Bool { typeSize.isAccessibilitySize }
-
-    private var trend: TopicTrend { TopicMath.trend(topic) }
-
-    private var rising: Bool {
-        if case .up = trend { return true }
-        return false
-    }
-
-    private var hasHistory: Bool {
-        if case .noHistory = trend { return false }
-        return true
-    }
-
-    /// 늘었음 = arrow.up.right, 줄었음 = arrow.down.right, 비슷함 = equal, 기록 하루 = 없음
-    private var trendSymbol: String? {
-        switch trend {
-        case .up: return "arrow.up.right"
-        case .down: return "arrow.down.right"
-        case .flat: return "equal"
-        case .noHistory: return nil
-        }
-    }
-
-    var body: some View {
-        HStack(alignment: .center, spacing: Space.m) {
-            VStack(alignment: .leading, spacing: Space.xs) {
-                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                    Text(topic.name)
-                        .font(Typo.rowMain)
-                        .foregroundStyle(Palette.ink)
-                        .lineLimit(1)
-                    if large {
-                        Spacer(minLength: Space.s)
-                        count
-                    }
-                }
-                sentence
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if !large && hasHistory {
-                Sparkline(values: topic.series.map { $0.value }, emphasized: rising)
-                    .frame(width: 72, height: 28)
-            }
-            if !large {
-                count
-                    .frame(width: countWidth, alignment: .trailing)
-            }
-        }
-        .frame(minHeight: minHeight)
         .padding(.vertical, Space.m)
         .screenGutter()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            if isSelected {
-                RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
-                    .fill(Palette.accentSoft)
-                    .padding(.horizontal, Space.s)
+    }
+
+    @ViewBuilder
+    private var header: some View {
+        if large {
+            VStack(alignment: .leading, spacing: 2) {
+                SkeletonText(font: Typo.eyebrowStrong, lines: 1, widths: [.fraction(0.4)])
+                    .frame(minHeight: markSide)
+                SkeletonText(font: Typo.numeral, lines: 1, widths: [.fraction(0.3)])
             }
-        }
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(accessibilityText)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    /// "로컬·오픈 모델, 평소보다 4건 많아요, 오늘 25건, 평소 21건"(D-10 그래프 요약과 같은 정보). 기록이 하루뿐이면 평소는 뺀다.
-    private var accessibilityText: String {
-        var text = "\(topic.name), \(TopicMath.sentence(topic)), 오늘 \(topic.today)건"
-        if hasHistory, let usual = TopicMath.usual(topic) {
-            text += ", 평소 \(usual)건"
-        }
-        return text
-    }
-
-    private var sentence: some View {
-        HStack(spacing: Space.xs) {
-            if let symbol = trendSymbol {
-                Image(systemName: symbol)
-            }
-            Text(TopicMath.sentence(topic))
-                .lineLimit(1)
-        }
-        .font(Typo.rowSub)
-        .foregroundStyle(rising ? Palette.accent : Palette.ink2)
-    }
-
-    private var count: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 2) {
-            Text(String(topic.today))
-                .font(Typo.numeral)
-                .foregroundStyle(Palette.ink)
-                .contentTransition(.numericText(value: Double(topic.today)))
-            Text("건")
-                .font(Typo.fine)
-                .foregroundStyle(Palette.ink3)
-        }
-        .lineLimit(1)
-        .fixedSize()
-    }
-}
-
-// MARK: - Sparkline
-
-/// 작은 그래프(D-4). 세로 눈금은 줄마다 0…그 줄 최댓값. 선 1.5pt(늘었음 accent, 그 밖 ink3), 마지막 점 4pt, 면 채움 없음.
-/// 점 1개면 가운데 짧은 선. 장식이라 VoiceOver에서 숨기고 줄 라벨이 대신 읽는다.
-struct Sparkline: View {
-    private let values: [Int]
-    private let emphasized: Bool
-
-    init(values: [Int], emphasized: Bool) {
-        self.values = values
-        self.emphasized = emphasized
-    }
-
-    var body: some View {
-        let color = emphasized ? Palette.accent : Palette.ink3
-        ZStack {
-            SparkShape(values: values, part: .line)
-                .stroke(color, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
-            SparkShape(values: values, part: .dot)
-                .fill(color)
-        }
-        .accessibilityHidden(true)
-    }
-}
-
-private struct SparkShape: Shape {
-    enum Part {
-        case line, dot
-    }
-
-    let values: [Int]
-    let part: Part
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        guard !values.isEmpty else { return path }
-        let area = rect.insetBy(dx: 2, dy: 2)
-        let top = max(values.max() ?? 0, 0)
-
-        func y(_ value: Int) -> CGFloat {
-            guard top > 0 else { return area.maxY }
-            return area.maxY - area.height * CGFloat(max(value, 0)) / CGFloat(top)
-        }
-
-        var points: [CGPoint] = []
-        if values.count == 1 {
-            let py = y(values[0])
-            points = [CGPoint(x: area.midX - 6, y: py), CGPoint(x: area.midX + 6, y: py)]
         } else {
-            let step = area.width / CGFloat(values.count - 1)
-            for (i, value) in values.enumerated() {
-                points.append(CGPoint(x: area.minX + step * CGFloat(i), y: y(value)))
-            }
+            SkeletonText(font: Typo.eyebrowStrong, lines: 1, widths: [.fraction(0.4)])
+                .frame(minHeight: headMinHeight)
         }
-
-        switch part {
-        case .line:
-            path.addLines(points)
-        case .dot:
-            if let last = points.last {
-                path.addEllipse(in: CGRect(x: last.x - 2, y: last.y - 2, width: 4, height: 4))
-            }
-        }
-        return path
     }
 }

@@ -1,14 +1,16 @@
 import Charts
 import SwiftUI
 
-// 추세 탭과 주제 상세(명세 D-4). 판정은 TopicMath(today − round(average))라 화면의 '평소 N건'과 '+M'이 늘 맞는다.
-// 빨강·초록을 쓰지 않는다(늘었음 = accent + arrow.up.right, 그 밖 = ink2).
+// 추세 탭과 주제 상세(명세 D-4, 가독성 명세 3-7·3-8). 판정은 TopicMath(today − round(average))라 화면의 '평소 N건'과
+// '+M'이 늘 맞는다. 빨강·초록을 쓰지 않는다(늘었음 = accent + arrow.up.right, 그 밖 = ink2).
+// 둘 다 허브 화면이라 회색 바탕(grouped) 위 흰 카드(SectionCard)로 짠다. 순차 등장(appearIn)은 카드 단위다.
+// 같은 숫자는 한 화면에 한 번만 말한다(주제 상세: 대표 숫자 줄이 오늘·평소 건수를 말하므로 막대 위 값·지표 칸·문장은 두지 않는다).
 
 // MARK: - 추세 탭
 
 struct TrendsView: View {
     var body: some View {
-        TabShell(tab: .trends) {
+        TabShell(tab: .trends, grouped: true) {
             TrendsListContent()
         }
     }
@@ -22,9 +24,10 @@ private struct TrendsListContent: View {
         ScrollView {
             ReadableColumn {
                 LazyVStack(alignment: .leading, spacing: 0) {
+                    // 카드 밖 글은 cardGutter(32): 카드 안 글과 세로줄이 맞는다
                     StatusLine(kind: .feed)
                         .padding(.top, Space.xs)
-                        .screenGutter()
+                        .cardGutter()
                     // 첫 받기의 회색 자리 → 받은 목록은 0.25초 투명도로 바꾼다(D-0-3). 분기마다 한 덩어리라 겹쳐서 바뀐다.
                     ZStack(alignment: .top) {
                         content
@@ -52,7 +55,7 @@ private struct TrendsListContent: View {
                 topicList(feed.topics)
             }
         } else if model.loading || !model.refreshedThisLaunch {
-            // 첫 구역 머리 자리부터 그린다(받은 뒤 줄이 아래로 튀지 않게).
+            // 첫 카드 자리부터 같은 치수로 그린다(상태 줄 아래 12, 카드 머리 + 줄. 받은 뒤 줄이 아래로 튀지 않게).
             SkeletonRows(.topicRow, count: 6)
         } else {
             // 원인별 문장은 소식 탭과 같은 도우미에서(D-7 화면마다 같은 말)
@@ -73,7 +76,6 @@ private struct TrendsListContent: View {
         let id: String
         let title: String
         let topics: [Topic]
-        let firstIndex: Int     // 순차 등장용 전체 순번
     }
 
     /// 늘었어요 / 비슷해요 / 줄었어요(빈 구역은 숨김). 기록이 하루뿐인 주제는 "오늘 잡힌 주제".
@@ -91,39 +93,36 @@ private struct TrendsListContent: View {
             case .noHistory: fresh.append(topic)
             }
         }
-        var result: [TopicGroup] = []
-        var index = 0
         let parts: [(String, String, [Topic])] = [
             ("up", "평소보다 늘었어요", up),
             ("flat", "평소와 비슷해요", flat),
             ("down", "평소보다 줄었어요", down),
             ("fresh", "오늘 잡힌 주제", fresh),
         ]
-        for part in parts where !part.2.isEmpty {
-            result.append(TopicGroup(id: part.0, title: part.1, topics: part.2, firstIndex: index))
-            index += part.2.count
-        }
-        return result
+        return parts.filter { !$0.2.isEmpty }.map { TopicGroup(id: $0.0, title: $0.1, topics: $0.2) }
     }
 
+    /// 구역 하나 = 카드 하나(머리 "평소보다 늘었어요 ··· 오늘"). 첫 카드는 상태 줄 아래 12, 카드 사이 12.
     /// 한 덩어리(VStack)로 돌려줘 상태가 바뀔 때 회색 자리와 겹쳐 투명도로 바뀐다.
     private func topicList(_ topics: [Topic]) -> some View {
         let groups = Self.groups(topics)
         return VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(groups.enumerated()), id: \.element.id) { groupIndex, group in
-                SectionHeader(group.title, trailing: "오늘")
-                    .padding(.top, groupIndex == 0 ? Space.l : Space.xxl)
-                    .padding(.bottom, Space.s)
-                    .screenGutter()
-                ForEach(Array(group.topics.enumerated()), id: \.element.id) { i, topic in
-                    if i > 0 {
-                        Hairline()
-                            .screenGutter()
+            VStack(alignment: .leading, spacing: Space.m) {
+                ForEach(Array(groups.enumerated()), id: \.element.id) { groupIndex, group in
+                    SectionCard(group.title, trailing: "오늘") {
+                        ForEach(Array(group.topics.enumerated()), id: \.element.id) { i, topic in
+                            if i > 0 {
+                                Hairline()
+                                    .screenGutter()
+                            }
+                            row(topic)
+                        }
                     }
-                    row(topic)
-                        .appearIn(group.firstIndex + i)
+                    // 카드 하나를 한 덩어리로 등장시킨다(빈 카드가 먼저 보이고 줄이 나중에 떠오르지 않게)
+                    .appearIn(groupIndex)
                 }
             }
+            .padding(.top, Space.m)
             footnote(topics)
         }
     }
@@ -138,13 +137,14 @@ private struct TrendsListContent: View {
         .buttonStyle(RowPressStyle())
     }
 
-    /// ④ 각주. 기록이 하루뿐이면 위에 "이틀째부터 평소와 비교해요".
+    /// ④ 각주(마지막 카드 아래, cardGutter). 출처 목록은 상태 줄 › 시트가 맡는다.
+    /// 기록이 하루뿐이면 위에 "이틀째부터 평소와 비교해요".
     private func footnote(_ topics: [Topic]) -> some View {
         let pastDays = topics.map { TopicMath.pastDays($0) }.max() ?? 0
         let onlyToday = topics.allSatisfy { TopicMath.trend($0) == .noHistory }
-        let counted = "GitHub·Hacker News·HF 모델·논문·GeekNews·Lobsters·Product Hunt·공식 발표에서 받은 글 가운데 주제 낱말이 든 수를 세요."
+        let counted = "건수는 받은 글 가운데 주제 낱말이 든 글 수예요."
         let text = pastDays > 0
-            ? "평소는 앞선 \(pastDays)일 평균을 반올림한 값이에요. " + counted
+            ? "평소는 앞선 \(pastDays)일 평균이에요. " + counted
             : counted
         return VStack(alignment: .leading, spacing: Space.s) {
             if onlyToday {
@@ -158,9 +158,9 @@ private struct TrendsListContent: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, Space.xl)
+        .padding(.top, Space.m)
         .padding(.bottom, 48)
-        .screenGutter()
+        .cardGutter()
     }
 }
 
@@ -183,7 +183,7 @@ struct TopicDetailView: View {
             if let topic {
                 TopicDetailBody(topic: topic)
             } else if model.snapshot.feed == nil, model.loading || !model.refreshedThisLaunch {
-                // 실제 배치(지표 칸 → 문장 → 막대 그래프 → 목록 머리 → 줄)와 같은 모양의 회색 자리
+                // 실제 배치([카드: 대표 숫자 + 막대 그래프] → [카드: 관련 소식 머리 + 줄])와 같은 치수의 회색 자리
                 ScrollView {
                     ReadableColumn {
                         SkeletonRows(.topicDetail, count: 4)
@@ -201,32 +201,13 @@ struct TopicDetailView: View {
 private struct TopicDetailBody: View {
     let topic: Topic
     @EnvironmentObject private var model: AppModel
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var trend: TopicTrend { TopicMath.trend(topic) }
 
-    private var rising: Bool {
-        if case .up = trend { return true }
-        return false
-    }
-
-    /// [25 / 오늘] [21 / 평소] [+4 / 평소보다 많음]. 기록 하루면 첫 칸만.
-    private var cells: [StatCell] {
-        var result = [StatCell(value: String(topic.today), caption: "오늘", emphasized: false)]
-        guard let usual = TopicMath.usual(topic) else { return result }
-        switch trend {
-        case .noHistory:
-            return result
-        case .up(let n):
-            result.append(StatCell(value: String(usual), caption: "평소", emphasized: false))
-            result.append(StatCell(value: "+\(n)", caption: "평소보다 많음", emphasized: true))
-        case .flat:
-            result.append(StatCell(value: String(usual), caption: "평소", emphasized: false))
-            result.append(StatCell(value: "0", caption: "평소와 같음", emphasized: false))
-        case .down(let n):
-            result.append(StatCell(value: String(usual), caption: "평소", emphasized: false))
-            result.append(StatCell(value: "\u{2212}\(n)", caption: "평소보다 적음", emphasized: false))
-        }
-        return result
+    private var hasHistory: Bool {
+        if case .noHistory = trend { return false }
+        return true
     }
 
     /// hot·github·hackernews·hfModels·papers·fresh·releases에서 이 주제가 붙은 것(id 겹침 뺌)
@@ -239,62 +220,124 @@ private struct TopicDetailBody: View {
         let scope = PagingScope(label: topic.name, ids: items.map { $0.id })
         ScrollView {
             ReadableColumn {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    StatGrid(cells: cells, caption: nil)
-                        .padding(.top, Space.s)
-                        .screenGutter()
-
-                    Text(TopicMath.detailSentence(topic))
-                        .font(Typo.rowSub)
-                        .foregroundStyle(rising ? Palette.accent : Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.top, Space.m)
-                        .screenGutter()
-
-                    if !topic.series.isEmpty {
-                        TopicBarChart(topic: topic)
-                            .padding(.top, 20)
-                            .screenGutter()
-                    }
-
-                    if items.isEmpty {
-                        emptyList
-                    } else {
-                        Text(listHeader(count: items.count))
-                            .font(Typo.rowSub)
-                            .foregroundStyle(Palette.ink2)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.top, 28)
-                            .padding(.bottom, Space.xs)
-                            .screenGutter()
-                        ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                            if i > 0 {
-                                Hairline()
-                                    .screenGutter()
+                VStack(alignment: .leading, spacing: Space.m) {
+                    // 카드 1(제목 없음, 안쪽 16): 대표 숫자 줄 + 막대 그래프
+                    SectionCard {
+                        VStack(alignment: .leading, spacing: 0) {
+                            figureLine
+                            if !topic.series.isEmpty {
+                                TopicBarChart(topic: topic)
+                                    .padding(.top, Space.l)
                             }
-                            FeedRowButton(item: item, trailing: .metric, scope: scope)
+                        }
+                        .padding(.horizontal, Space.l)
+                        .padding(.vertical, Space.m)
+                    }
+                    .appearIn(0)
+
+                    // 카드 2: 관련 소식(개수는 머리 오른쪽에만)
+                    SectionCard("관련 소식", trailing: items.isEmpty ? nil : "\(items.count)개") {
+                        if items.isEmpty {
+                            emptyList
+                        } else {
+                            ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
+                                if i > 0 {
+                                    Hairline()
+                                        .screenGutter()
+                                }
+                                FeedRowButton(item: item, trailing: .metric, scope: scope)
+                            }
                         }
                     }
+                    .appearIn(1)
                 }
+                .padding(.top, Space.s)
                 .padding(.bottom, 48)
             }
         }
     }
 
-    /// "오늘 25건 중 지금 받아 둔 목록에 있는 14개". 목록이 건수보다 많으면 앞부분은 뺀다(서로 다른 기준이라).
-    private func listHeader(count: Int) -> String {
-        if count <= topic.today {
-            return "오늘 \(topic.today)건 중 지금 받아 둔 목록에 있는 \(count)개"
+    /// 대표 숫자 줄: "22" figure ink + "건" fine ink3 · DeltaLabel ··· "평소 19건" meta ink3.
+    /// 기록이 하루뿐이면 DeltaLabel·평소 대신 "오늘 처음 셌어요"(meta ink3). 높이는 figure 한 줄로 같다.
+    /// 큰 글씨(AX)에서는 건수·DeltaLabel이 줄 폭을 거의 다 써 오른쪽 글이 잘리므로, 그 글을 [건수 · DeltaLabel] 아래
+    /// 줄로 내리고 줄바꿈을 허용한다(QASection.titleRow와 같은 규칙, TopicDetailSkeleton이 같은 줄 수를 둔다).
+    /// 평소 건수를 화면에서 말하는 곳은 이 글 하나뿐이다.
+    @ViewBuilder
+    private var figureLine: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .firstTextBaseline, spacing: 0) {
+                    figureCount
+                    figureDelta
+                }
+                figureTrailing
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(spokenFigure)
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                figureCount
+                figureDelta
+                Spacer(minLength: Space.s)
+                figureTrailing
+                    .lineLimit(1)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(spokenFigure)
         }
-        return "지금 받아 둔 목록에 있는 \(count)개"
     }
 
+    /// "22" figure ink + "건" fine ink3(한 덩어리, 줄이지 않음)
+    private var figureCount: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 2) {
+            Text(String(topic.today))
+                .font(Typo.figure)
+                .foregroundStyle(Palette.ink)
+                .contentTransition(.numericText(value: Double(topic.today)))
+            Text("건")
+                .font(Typo.fine)
+                .foregroundStyle(Palette.ink3)
+        }
+        .lineLimit(1)
+        .fixedSize()
+    }
+
+    /// 늘고 준 정도(기록이 하루뿐이면 없음)
+    @ViewBuilder
+    private var figureDelta: some View {
+        if hasHistory {
+            DeltaLabel(trend)
+                .padding(.leading, Space.xs)
+        }
+    }
+
+    /// "평소 19건" / "오늘 처음 셌어요"(meta ink3)
+    private var figureTrailing: some View {
+        Text(trailingText)
+            .font(Typo.meta)
+            .foregroundStyle(Palette.ink3)
+    }
+
+    /// "평소 19건" / "오늘 처음 셌어요"
+    private var trailingText: String {
+        if hasHistory, let usual = TopicMath.usual(topic) {
+            return "평소 \(usual)건"
+        }
+        return "오늘 처음 셌어요"
+    }
+
+    /// VoiceOver: "오늘 22건, 평소 19건보다 3건 많아요"(DeltaLabel은 장식이라 숨김, 문장으로 읽는다)
+    private var spokenFigure: String {
+        "오늘 \(topic.today)건, " + TopicMath.detailSentence(topic)
+    }
+
+    /// 관련 소식이 없을 때 카드 2 안. 오늘 잡힌 예(서버가 준 제목)는 점 목록으로 그대로 보인다.
     private var emptyList: some View {
         let message: String = topic.today == 0
             ? "오늘은 이 주제로 잡힌 소식이 없어요"
-            : "오늘 \(topic.today)건이 잡혔지만 지금 받아 둔 목록에는 없어요"
+            : "오늘 \(topic.today)건이 잡혔지만 지금 앱 목록에는 없어요"
         return VStack(alignment: .leading, spacing: Space.s) {
             Text(message)
                 .font(Typo.rowSub)
@@ -305,26 +348,19 @@ private struct TopicDetailBody: View {
                     .font(Typo.qaLabel)
                     .foregroundStyle(Palette.ink2)
                     .padding(.top, Space.m)
-                ForEach(Array(topic.examples.enumerated()), id: \.offset) { _, example in
-                    HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                        DotBullet(font: Typo.rowSub)
-                        Text(example)
-                            .font(Typo.rowSub)
-                            .foregroundStyle(Palette.ink)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
+                SentenceStack(topic.examples, style: .bullets, font: Typo.rowSub, tone: Palette.ink)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 28)
+        .padding(.vertical, Space.m)
         .screenGutter()
     }
 }
 
 // MARK: - 주제 막대 그래프 (Swift Charts)
 
-/// 높이 160. 오늘 막대 accent, 나머지 accent 35%. 평소 점선(ink3) + 오른쪽 끝 "평소 21". y축 숨김, 0부터.
+/// 높이 160. 오늘 막대 accent, 나머지 accent 35%. 평소 점선(ink3) + 오른쪽 끝 이름 "평소"(숫자 없음). y축 숨김, 0부터.
+/// 막대 위 값 표시는 두지 않는다: 바로 위 대표 숫자 줄이 오늘 건수와 평소 건수를 이미 말한다(같은 숫자 두 번 금지).
 /// x축은 "12/3" … "오늘"(점이 7개를 넘으면 2~3칸마다). 축 글자만 accessibility2까지 키운다.
 struct TopicBarChart: View {
     private let topic: Topic
@@ -380,7 +416,7 @@ struct TopicBarChart: View {
                     .foregroundStyle(Palette.ink3)
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                     .annotation(position: .top, alignment: .trailing) {
-                        Text("평소 \(usualValue)")
+                        Text("평소")
                             .font(Typo.fine)
                             .foregroundStyle(Palette.ink3)
                     }

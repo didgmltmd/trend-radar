@@ -15,6 +15,16 @@ struct AppTabKey: EnvironmentKey {
     static let defaultValue: AppTab = .briefing
 }
 
+/// SectionCard 안인지(SectionCard가 넣는다). screenGutter가 카드 안 들임(16)으로 바뀐다.
+struct InsideCardKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+/// 회색 바탕(grouped) 화면 안인지(screenChrome(grouped: true)가 넣는다). EmptyState 버튼 바탕이 card로 바뀐다.
+struct GroupedScreenKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
 extension EnvironmentValues {
     /// 이 화면이 아이패드 왼쪽 칸(.list)에 있는지 오른쪽 칸(.detail)에 있는지. open(_:origin:)에 넘긴다.
     var navOrigin: NavOrigin {
@@ -27,6 +37,18 @@ extension EnvironmentValues {
         get { self[AppTabKey.self] }
         set { self[AppTabKey.self] = newValue }
     }
+
+    /// SectionCard 안
+    var insideCard: Bool {
+        get { self[InsideCardKey.self] }
+        set { self[InsideCardKey.self] = newValue }
+    }
+
+    /// 회색 바탕 화면 안(screenChrome(grouped: true))
+    var groupedScreen: Bool {
+        get { self[GroupedScreenKey.self] }
+        set { self[GroupedScreenKey.self] = newValue }
+    }
 }
 
 // MARK: - TabShell
@@ -36,12 +58,16 @@ struct TabShell<ListContent: View>: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     private let tab: AppTab
     private let singleColumn: Bool
+    private let grouped: Bool
     private let list: () -> ListContent
 
     /// singleColumn: 아이패드에서도 한 칸으로 보일 때(저장함이 비었을 때). 오른쪽에 고른 것이 있으면 두 칸을 유지한다.
-    init(tab: AppTab, singleColumn: Bool = false, @ViewBuilder list: @escaping () -> ListContent) {
+    /// grouped: 목록 칸(탭 뿌리)을 회색 바탕 + 카드로 짜는 허브 화면(브리핑·추세). 밀어 넣은 화면은 RouteView가 정한다.
+    init(tab: AppTab, singleColumn: Bool = false, grouped: Bool = false,
+         @ViewBuilder list: @escaping () -> ListContent) {
         self.tab = tab
         self.singleColumn = singleColumn
+        self.grouped = grouped
         self.list = list
     }
 
@@ -64,11 +90,12 @@ struct TabShell<ListContent: View>: View {
     private var compact: some View {
         NavigationStack(path: model.binding(tab, .main)) {
             list()
-                .screenChrome()
+                .screenChrome(grouped: grouped)
                 .navigationDestination(for: Route.self) { route in
                     RouteView(route: route)
                 }
         }
+        .tabBarChrome()
         .environment(\.navOrigin, .list)
     }
 
@@ -77,11 +104,12 @@ struct TabShell<ListContent: View>: View {
             HStack(spacing: 0) {
                 NavigationStack(path: model.binding(tab, .main)) {
                     list()
-                        .screenChrome()
+                        .screenChrome(grouped: grouped)
                         .navigationDestination(for: Route.self) { route in
                             RouteView(route: route)
                         }
                 }
+                .tabBarChrome()
                 .frame(width: Self.leftWidth(geo.size.width))
                 .environment(\.navOrigin, .list)
 
@@ -94,6 +122,7 @@ struct TabShell<ListContent: View>: View {
                             RouteView(route: route)
                         }
                 }
+                .tabBarChrome()
                 .frame(maxWidth: .infinity)
                 .environment(\.navOrigin, .detail)
             }
@@ -142,6 +171,7 @@ private struct DetailPlaceholder: View {
 // MARK: - RouteView
 
 /// 경로 하나를 화면으로. 기술 카드(.item/.briefingItem/.saved) → DetailView, 주제 → TopicDetailView, 참고 목록 → ReferenceListView.
+/// 주제 상세는 허브 화면이라 회색 바탕(grouped), 나머지(기술 카드·참고 목록)는 흰 바탕이다.
 struct RouteView: View {
     let route: Route
 
@@ -156,7 +186,12 @@ struct RouteView: View {
                 ReferenceListView()
             }
         }
-        .screenChrome()
+        .screenChrome(grouped: grouped)
+    }
+
+    private var grouped: Bool {
+        if case .topic = route { return true }
+        return false
     }
 }
 
@@ -206,28 +241,53 @@ struct Hairline: View {
 // MARK: - 좌우 여백·화면 바탕
 
 extension View {
-    /// 화면 좌우 여백: 아이폰 20, 아이패드(regular) 24.
+    /// 화면 좌우 여백: 아이폰 20, 아이패드(regular) 24. SectionCard 안(insideCard)이면 카드 안 들임 16.
     /// 목록 줄(FeedRow·BriefRow·SavedRow·TopicRow·HeadlineItem)과 SkeletonRows는 이 여백을 스스로 넣는다.
     func screenGutter() -> some View {
         modifier(ScreenGutter())
     }
 
-    /// 화면 바탕과 제목 막대: 불투명 canvas(C-3). TabShell이 탭 뿌리와 밀어 넣은 화면에 붙인다.
-    func screenChrome() -> some View {
-        self
+    /// 허브 화면 카드 바깥 좌우: 아이폰·아이패드 모두 16(허브 화면은 아이패드에서도 좁은 왼쪽 칸 360~460에 있다).
+    /// SectionCard가 스스로 넣는다.
+    func cardMargin() -> some View {
+        padding(.horizontal, Space.l)
+    }
+
+    /// 허브 화면에서 카드 밖 글(상태 줄·각주)의 좌우 = cardMargin 16 + 카드 안 들임 16 = 32. 카드 안 글과 세로줄이 맞는다.
+    func cardGutter() -> some View {
+        padding(.horizontal, Space.l + Space.l)
+    }
+
+    /// 화면 바탕과 제목 막대: 불투명(C-3). grouped면 회색 허브 바탕(Palette.grouped), 아니면 canvas.
+    /// TabShell이 탭 뿌리에, RouteView가 밀어 넣은 화면에 붙인다. 탭 막대는 여기서 건드리지 않는다(TabShell이 한 번 건다).
+    func screenChrome(grouped: Bool = false) -> some View {
+        let fill = grouped ? Palette.grouped : Palette.canvas
+        return self
             .background {
-                Palette.canvas
+                fill
                     .ignoresSafeArea()
             }
-            .toolbarBackground(Palette.canvas, for: .navigationBar)
+            .toolbarBackground(fill, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
+            .environment(\.groupedScreen, grouped)
+    }
+}
+
+private extension View {
+    /// 탭 막대: 어느 화면에서나 canvas 불투명. TabShell의 NavigationStack마다 한 번만 건다
+    /// (화면 바탕을 따르면 회색 허브 화면에서 흰 화면을 밀어 넣을 때 탭 막대 색이 바뀐다).
+    func tabBarChrome() -> some View {
+        self
+            .toolbarBackground(Palette.canvas, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
     }
 }
 
 private struct ScreenGutter: ViewModifier {
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.insideCard) private var insideCard
 
     func body(content: Content) -> some View {
-        content.padding(.horizontal, sizeClass == .regular ? Space.padGutter : Space.gutter)
+        content.padding(.horizontal, insideCard ? Space.l : (sizeClass == .regular ? Space.padGutter : Space.gutter))
     }
 }

@@ -41,11 +41,13 @@ struct TopicChip: Hashable, Identifiable {
 }
 
 /// 누르면 앱 안 사파리로 여는 링크. note는 이름 옆의 작은 글(토론 줄의 "댓글 279").
+/// source는 관련 링크 칩의 출처 타일 키(LinkText.sourceKey). 아는 출처가 아니면 nil(화면이 "web"으로 그린다).
 struct LinkItem: Hashable, Identifiable {
     var id: String { url }
     var label: String
     var url: String
     var note: String? = nil
+    var source: String? = nil
 }
 
 /// 아래 띠의 주 버튼(원문 보기 / 릴리스 노트 보기 / 논문 보기)
@@ -55,18 +57,21 @@ struct PrimaryAction: Hashable {
 }
 
 /// 질문 칸 하나. title이 없으면 머리말 없는 본문(브리핑 지켜볼 것·참고할 것).
+/// stamp는 칸 제목 오른쪽 작은 글(fine ink3). 반응 칸의 "오전 3:30 기준"처럼 위 지표와 다른 때의 숫자임을 밝힌다.
 struct CardSection: Hashable, Identifiable {
     enum Body: Hashable {
-        case text(String)
-        case list([String])
-        case code(String)
-        case prose(String)
+        case text(String)                           // 1문장: 한 문단
+        case sentences([String])                    // 2문장 이상: 문장마다 단락(점 없음)
+        case list([String])                         // 원래 목록(어디에 쓰나요): 점 목록
+        case code(String)                           // 명령만(한글 없음·줄바꿈·백틱만): 명령 칸
+        case prose(String, commands: [String])      // 한국어 해 보기. commands = 백틱 토막(코드 글꼴, 복사·보내기는 이것만)
     }
 
     /// 한 카드 안에서 칸 제목은 겹치지 않는다. 머리말 없는 본문은 하나뿐이다.
     var id: String { title ?? "본문" }
     var title: String?
     var body: Body
+    var stamp: String? = nil
 }
 
 // MARK: - CardModel
@@ -140,6 +145,15 @@ struct CardModel: Hashable {
         !sections.isEmpty || discussion != nil || !related.isEmpty || basis != nil
     }
 
+    /// 반응 칸 제목(가독성 명세 3-4). 구간 이름 '지금 뜨는'과 같은 말이다.
+    static let reactionTitle = "왜 지금 뜨나요"
+
+    /// ⑫ 토론 줄을 바로 아래(위 12)에 붙일 질문 칸 id = 반응 칸. 반응 칸이 없으면 nil(질문 칸들 뒤 제자리).
+    var discussionAnchor: String? {
+        guard discussion != nil else { return nil }
+        return sections.first { $0.title == Self.reactionTitle }?.id
+    }
+
     // MARK: 만들기
 
     /// D-3 표 전부. now는 상대 시각·"오전 9:13 기준"에 쓴다.
@@ -184,22 +198,6 @@ struct CardModel: Hashable {
                              name: name)
         card.originalTitle = (isRelease && !explained) ? ItemText.secondary(item, ex) : ItemText.originalTitle(item, ex)
 
-        if explained, let ex {
-            card.deck = ItemText.main(item, ex)
-            card.sections = qaSections(ex)
-        } else {
-            card.noExplanation = true
-            if isRelease {
-                card.notice = "릴리스 노트는 원문에서 볼 수 있어요"
-            } else {
-                card.notice = "이 소식은 한국어 설명이 없어요"
-                card.explainFailed = snapshot.explainFailure != nil
-            }
-            if let intro = introduction(item) {
-                card.sections = [CardSection(title: "원문 소개", body: .text(intro))]
-            }
-        }
-
         // ⑥ 지표: 저장본은 지금 피드에 있으면 지금 값, 없으면 저장할 때 값
         if let saved {
             if let current = snapshot.findItem(id: item.id, url: item.url) {
@@ -216,6 +214,23 @@ struct CardModel: Hashable {
             card.statsCaption = card.stats.isEmpty ? nil : feedClock(snapshot, now: now)
         }
 
+        // ⑩ 질문 칸. 지표 칸이 있으면 반응 칸 머리에 설명을 정리한 때("오전 3:30 기준")를 단다(지표 캡션과 같은 꼴).
+        if explained, let ex {
+            card.deck = ItemText.main(item, ex)
+            card.sections = qaSections(ex, reactionStamp: card.stats.isEmpty ? nil : explainedClock(ex, now: now))
+        } else {
+            card.noExplanation = true
+            if isRelease {
+                card.notice = "릴리스 노트는 원문에서 볼 수 있어요"
+            } else {
+                card.notice = "이 소식은 한국어 설명이 없어요"
+                card.explainFailed = snapshot.explainFailure != nil
+            }
+            if let intro = introduction(item) {
+                card.sections = [CardSection(title: "원문 소개", body: .text(intro))]
+            }
+        }
+
         card.briefingMention = snapshot.briefingMention(url: item.url)
         card.topics = topicChips(item.topics, snapshot: snapshot)
 
@@ -226,7 +241,7 @@ struct CardModel: Hashable {
         }
 
         if explained, let ex {
-            card.basis = basisText(ex, hasStats: !card.stats.isEmpty)
+            card.basis = basisText(ex)
         }
 
         if let url = Clean.text(item.url) {
@@ -251,8 +266,8 @@ struct CardModel: Hashable {
             card.noExplanation = true
             card.notice = "이 소식은 한국어 설명이 없어요"
         }
-        card.sections = qaSections(ex)
-        card.basis = basisText(ex, hasStats: false)
+        card.sections = qaSections(ex, reactionStamp: nil)
+        card.basis = basisText(ex)
         if let url = Clean.text(ex.url) {
             card.primary = PrimaryAction(title: primaryTitle(source), url: url)
             card.shareURL = URL(string: url)
@@ -261,7 +276,8 @@ struct CardModel: Hashable {
         return card
     }
 
-    /// 브리핑 항목. 써 볼 것 = ④ summary + 무엇인가요·해 보기·메모, 지켜볼 것·참고할 것 = 머리말 없는 본문.
+    /// 브리핑 항목. 써 볼 것 = ④ summary + 해 보기 → 무엇인가요 → 메모(바로 해 볼 것이 먼저),
+    /// 지켜볼 것·참고할 것 = 머리말 없는 본문. 2문장 이상 글은 문장마다 단락(body).
     private static func briefingCard(section: BriefingSection, item: BriefingItem, date: String?,
                                      snapshot: Snapshot, saved: SavedEntry?) -> CardModel {
         let day = Clean.text(date)
@@ -274,23 +290,23 @@ struct CardModel: Hashable {
         case .pick(let pick):
             card.deck = Clean.text(pick.summary)
             var sections: [CardSection] = []
-            if let what = Clean.text(pick.what) {
-                sections.append(CardSection(title: "무엇인가요", body: .text(what)))
-            }
             if let tryIt = Clean.text(pick.tryIt) {
                 sections.append(CardSection(title: "해 보기", body: tryBody(tryIt)))
             }
+            if let what = Clean.text(pick.what) {
+                sections.append(CardSection(title: "무엇인가요", body: body(what)))
+            }
             if let note = Clean.note(pick.note) {
-                sections.append(CardSection(title: "메모", body: .text(note)))
+                sections.append(CardSection(title: "메모", body: body(note)))
             }
             card.sections = sections
         case .note(let note):
             if let text = Clean.text(note.text) {
-                card.sections = [CardSection(title: nil, body: .text(text))]
+                card.sections = [CardSection(title: nil, body: body(text))]
             }
         }
 
-        // 첫 링크는 아래 주 버튼, 나머지는 ⑬ 관련 링크(첫 링크는 목록에서 뺌)
+        // 첫 링크는 아래 주 버튼, 나머지는 ⑬ 관련 링크(첫 링크는 목록에서 뺌). 칩의 출처 타일은 주소에서 고른다.
         let links = item.links.compactMap { Clean.text($0) }
         let labels = LinkText.labels(links)
         if let first = links.first {
@@ -298,7 +314,7 @@ struct CardModel: Hashable {
             card.shareURL = URL(string: first)
         }
         card.related = zip(labels, links).dropFirst().map { pair in
-            LinkItem(label: pair.0, url: pair.1)
+            LinkItem(label: pair.0, url: pair.1, source: LinkText.sourceKey(pair.1))
         }
 
         card.techLink = techLink(for: links, snapshot: snapshot)
@@ -360,9 +376,13 @@ struct CardModel: Hashable {
 
     // MARK: 도우미
 
-    /// ① 출처 이름 + " · " + 상태("오늘 처음"/"4일째") 또는 올라온 시각("52분 전")
+    /// ① 출처 이름 (+ " · " + owner: github·hf) + " · " + 상태("오늘 처음"/"4일째") 또는 올라온 시각("52분 전").
+    /// "GitHub · Niko1221 · 4일째". owner를 여기서 말하므로 ③ 원문 제목 "Niko1221/Strata"는 ItemText.originalTitle이 뺀다.
     private static func sourceLine(item: TrendItem, status: ItemStatus?, now: Date) -> String {
-        let label = SourceStyle.label(item.source, publisher: item.publisher)
+        var label = SourceStyle.label(item.source, publisher: item.publisher)
+        if let owner = ItemText.owner(item) {
+            label += " · " + owner
+        }
         if let status { return label + " · " + status.text }
         let time = TimeText.relative(item.publishedAt ?? item.createdAt, now: now)
         return time.isEmpty ? label : label + " · " + time
@@ -385,24 +405,26 @@ struct CardModel: Hashable {
         return Clean.subtitle(item)
     }
 
-    /// ⑩ 질문 칸: 무엇인가요 → 왜 좋은가요 → 왜 지금 반응이 좋은가요 → 어디에 쓰나요 → 전보다 무엇이 나은가요 → 해 보기
-    private static func qaSections(_ ex: Explanation) -> [CardSection] {
+    /// ⑩ 질문 칸(가독성 명세 3-4): 무엇인가요 → 어디에 쓰나요 → 왜 좋은가요 → 전보다 무엇이 나은가요 →
+    /// 왜 지금 뜨나요 → 해 보기. 단락과 목록이 번갈아 나온다. 점 목록은 원래 목록인 어디에 쓰나요에만 쓴다.
+    /// reactionStamp: 반응 칸 머리 오른쪽 "오전 3:30 기준"(지표 칸이 있을 때만, 없으면 nil).
+    private static func qaSections(_ ex: Explanation, reactionStamp: String?) -> [CardSection] {
         var result: [CardSection] = []
         if let s = Clean.text(ex.what) {
-            result.append(CardSection(title: "무엇인가요", body: .text(s)))
-        }
-        if let s = Clean.text(ex.whyGood) {
-            result.append(CardSection(title: "왜 좋은가요", body: .text(s)))
-        }
-        if let s = Clean.text(ex.whyHot) {
-            result.append(CardSection(title: "왜 지금 반응이 좋은가요", body: .text(s)))
+            result.append(CardSection(title: "무엇인가요", body: body(s)))
         }
         let uses = (ex.useCases ?? []).compactMap { Clean.text($0) }
         if !uses.isEmpty {
             result.append(CardSection(title: "어디에 쓰나요", body: .list(uses)))
         }
+        if let s = Clean.text(ex.whyGood) {
+            result.append(CardSection(title: "왜 좋은가요", body: body(s)))
+        }
         if let s = Clean.text(ex.vsBefore) {
-            result.append(CardSection(title: "전보다 무엇이 나은가요", body: .text(s)))
+            result.append(CardSection(title: "전보다 무엇이 나은가요", body: body(s)))
+        }
+        if let s = Clean.text(ex.whyHot) {
+            result.append(CardSection(title: reactionTitle, body: body(s), stamp: reactionStamp))
         }
         if let s = Clean.text(ex.tryIt) {
             result.append(CardSection(title: "해 보기", body: tryBody(s)))
@@ -410,38 +432,50 @@ struct CardModel: Hashable {
         return result
     }
 
-    /// ⑪ 한글이 없거나 줄바꿈이 있으면 코드 칸, 한글 문장이면 글 칸
+    /// 글 칸: 2문장 이상이면 문장마다 단락(.sentences), 아니면 한 문단(.text). 문장은 고치지 않고 나누기만 한다.
+    private static func body(_ s: String) -> CardSection.Body {
+        let sentences = BriefingText.sentences(s)
+        return sentences.count >= 2 ? .sentences(sentences) : .text(s)
+    }
+
+    /// ⑪ 해 보기(가독성 명세 3-4, 4-3 백틱 규칙)
+    ///   1. 백틱 명령이 있고 그 밖에 한글 문장이 있으면 .prose(원문, commands:) — 문장은 그대로, 백틱 토막만 코드 글꼴, 복사는 명령만
+    ///   2. 백틱 명령만 있으면 .code(명령을 줄마다)
+    ///   3. 백틱이 없으면: 한글 한 줄이면 .prose(원문, commands: []), 아니면(명령·줄바꿈) .code(원문)
+    /// 백틱 없는 글에서 명령을 짐작해 뽑지 않는다.
     private static func tryBody(_ s: String) -> CardSection.Body {
-        if DetailText.hasHangul(s) && !s.contains("\n") { return .prose(s) }
+        let commands = TryItText.commands(s)
+        if !commands.isEmpty {
+            if TryItText.hasProse(s) { return .prose(s, commands: commands) }
+            return .code(commands.joined(separator: "\n"))
+        }
+        if DetailText.hasHangul(s) && !s.contains("\n") { return .prose(s, commands: []) }
         return .code(s)
     }
 
     /// ⑭ "README·Hacker News 댓글을 읽고 12월 6일 오후 11:30에 정리했어요." / "제목과 소개 글만 보고 정리했어요."
     /// 서버 basis의 출처 약어는 용어집 이름으로 읽는다(C-5: 약어 HN·PH를 쓰지 않음. "HN 댓글" → "Hacker News 댓글").
-    /// 지표 칸이 있으면 " 숫자는 그때 기준이라 위 지표와 다를 수 있어요."를 붙인다.
-    private static func basisText(_ ex: Explanation, hasStats: Bool) -> String {
+    /// 위 지표와 다른 때의 숫자라는 것은 반응 칸 머리의 "… 기준"이 밝힌다(여기서 되풀이하지 않음).
+    private static func basisText(_ ex: Explanation) -> String {
         let sources = (ex.basis ?? []).compactMap { Clean.text($0) }.map { DetailText.spellOutSource($0) }
-        var text: String
-        if sources.isEmpty {
-            text = "제목과 소개 글만 보고 정리했어요."
-        } else {
-            let joined = sources.joined(separator: "·")
-            let read = joined + DetailText.objectParticle(joined) + " 읽고"
-            if let date = TimeText.date(ex.generatedAt) {
-                text = read + " " + DetailText.dateTime(date) + "에 정리했어요."
-            } else {
-                text = read + " 정리했어요."
-            }
+        guard !sources.isEmpty else { return "제목과 소개 글만 보고 정리했어요." }
+        let joined = sources.joined(separator: "·")
+        let read = joined + DetailText.objectParticle(joined) + " 읽고"
+        if let date = TimeText.date(ex.generatedAt) {
+            return read + " " + DetailText.dateTime(date) + "에 정리했어요."
         }
-        if hasStats {
-            text += " 숫자는 그때 기준이라 위 지표와 다를 수 있어요."
-        }
-        return text
+        return read + " 정리했어요."
     }
 
     /// ⑥ 캡션 "오전 9:13 기준"(피드 모은 시각)
     private static func feedClock(_ snapshot: Snapshot, now: Date) -> String? {
         guard let generated = TimeText.date(snapshot.feed?.generatedAt) else { return nil }
+        return TimeText.clock(generated, now: now) + " 기준"
+    }
+
+    /// 반응 칸 머리 "오전 3:30 기준" / "어제 오후 11:02 기준" / "12월 5일 기준"(설명 정리 시각, 지표 캡션과 같은 꼴)
+    private static func explainedClock(_ ex: Explanation, now: Date) -> String? {
+        guard let generated = TimeText.date(ex.generatedAt) else { return nil }
         return TimeText.clock(generated, now: now) + " 기준"
     }
 

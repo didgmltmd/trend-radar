@@ -407,7 +407,7 @@ private struct DetailCardBody: View {
                     .padding(.top, Space.l)
             }
 
-            // ⑨ 구분선 → ⑩ 질문 칸 · ⑫ 토론 · ⑬ 관련 링크 · ⑭ 근거
+            // ⑨ 구분선 → ⑩ 질문 칸(⑫ 토론은 반응 칸 바로 아래) · ⑬ 관련 링크 · ⑭ 근거
             if card.hasLowerBlocks {
                 Hairline()
                     .padding(.vertical, Space.xl)
@@ -416,15 +416,21 @@ private struct DetailCardBody: View {
                     if !card.sections.isEmpty {
                         VStack(alignment: .leading, spacing: 28) {
                             ForEach(card.sections) { section in
-                                QASection(title: section.title, body: section.body)
+                                VStack(alignment: .leading, spacing: Space.m) {
+                                    QASection(title: section.title, stamp: section.stamp, body: section.body)
+                                    if section.id == discussionAnchor, let discussion = card.discussion {
+                                        DiscussionRow(discussion)
+                                    }
+                                }
                             }
                         }
                     }
-                    if let discussion = card.discussion {
+                    // 반응 칸이 없으면 토론 줄은 질문 칸들 뒤 제자리
+                    if discussionAnchor == nil, let discussion = card.discussion {
                         DiscussionRow(discussion)
                     }
                     if !card.related.isEmpty {
-                        LinkList(card.related)
+                        LinkChips(card.related)
                     }
                     if let basis = card.basis {
                         BasisLine(basis)
@@ -435,6 +441,11 @@ private struct DetailCardBody: View {
             }
         }
         .padding(.bottom, Space.l)
+    }
+
+    /// 토론 줄을 붙일 반응 칸 id(없으면 nil)
+    private var discussionAnchor: String? {
+        card.discussionAnchor
     }
 
     /// 출처 타일(브리핑 항목은 브리핑 표시). 줄 안에서는 이름 글자가 있어 VoiceOver에서 숨긴다.
@@ -533,22 +544,26 @@ struct StatGrid: View {
 
 // MARK: - ⑩ 질문 칸
 
-/// 칸 제목(qaLabel accent) → 8 → 본문. 제목이 없으면 본문만.
+/// 칸 제목(rowMain 17 semibold ink, 오른쪽에 stamp fine ink3) → 8 → 본문. 제목이 없으면 본문만.
+/// 본문(가독성 명세 3-4): 1문장 = 한 문단, 2문장 이상 = 문장마다 단락(점 없음, 사이 12),
+/// 어디에 쓰나요 = 점 목록. 모두 body ink2, 줄 간격 4, 고를 수 있음. 칸 사이 28은 화면이 둔다.
 struct QASection: View {
     private let title: String?
+    private let stamp: String?
     private let content: CardSection.Body
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(title: String?, body: CardSection.Body) {
+    init(title: String?, stamp: String? = nil, body: CardSection.Body) {
         self.title = title
+        self.stamp = stamp
         self.content = body
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s) {
             if let title {
-                Text(title)
-                    .font(Typo.qaLabel)
-                    .foregroundStyle(Palette.accent)
+                titleRow(title)
+                    .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isHeader)
             }
             contentView
@@ -556,47 +571,49 @@ struct QASection: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    /// 제목 | stamp(오른쪽 끝, 제목 기준선). 큰 글씨(AX)에서는 둘이 한 줄에서 서로 밀리지 않게 stamp를 제목 아래로 내린다.
+    @ViewBuilder
+    private func titleRow(_ title: String) -> some View {
+        let titleText = Text(title)
+            .font(Typo.rowMain)
+            .foregroundStyle(Palette.ink)
+            .fixedSize(horizontal: false, vertical: true)
+        if let stamp {
+            let stampText = Text(stamp)
+                .font(Typo.fine)
+                .foregroundStyle(Palette.ink3)
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 2) {
+                    titleText
+                    stampText
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                    titleText
+                    Spacer(minLength: Space.s)
+                    stampText
+                        .lineLimit(1)
+                }
+            }
+        } else {
+            titleText
+        }
+    }
+
     @ViewBuilder
     private var contentView: some View {
         switch content {
         case .text(let text):
-            Text(text)
-                .font(Typo.body)
-                .lineSpacing(4)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            SentenceStack([text], selectable: true)
+        case .sentences(let sentences):
+            SentenceStack(sentences, style: .paragraphs, selectable: true)
         case .list(let items):
-            UseCaseList(items)
+            SentenceStack(items, style: .bullets, selectable: true)
         case .code(let code):
             CodeBlock(code)
-        case .prose(let text):
-            ProseBlock(text)
-        }
-    }
-}
-
-/// 어디에 쓰나요: 그린 점(DotBullet) + body, 줄 사이 8
-struct UseCaseList: View {
-    private let items: [String]
-
-    init(_ items: [String]) {
-        self.items = items
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Space.s) {
-            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                    DotBullet()
-                    Text(item)
-                        .font(Typo.body)
-                        .foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
+        case .prose(let text, let commands):
+            ProseBlock(text, commands: commands)
         }
     }
 }
@@ -624,40 +641,64 @@ struct CodeBlock: View {
     }
 }
 
-/// 한글 문장인 해 보기: 본문 글자, 오른쪽 위 [복사]
+/// 한글 문장인 해 보기: 원문 문장을 그대로 한 상자에 보인다(가독성 명세 3-4).
+/// 문장 글자는 다른 칸 본문과 같은 body ink2다. 백틱 명령(commands)이 있으면 그 토막만 코드 글꼴 + ink + hairline 바탕
+/// (백틱 글자는 안 보임)이라, 복사·보내기가 다룰 명령이 문장 사이에서 한눈에 보인다.
+/// 오른쪽 위 [보내기][복사]는 명령만(줄마다) 다룬다. 명령을 두 번 보이지 않는다. 명령이 없으면 [복사]가 문장 전체.
 struct ProseBlock: View {
     private let text: String
+    private let commands: [String]
 
-    init(_ text: String) {
+    init(_ text: String, commands: [String] = []) {
         self.text = text
+        self.commands = commands
     }
 
     var body: some View {
-        DetailCopyBox(text: text, sharesText: false) {
-            Text(text)
-                .font(Typo.body)
-                .lineSpacing(4)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
+        if commands.isEmpty {
+            DetailCopyBox(text: text, sharesText: false) {
+                prose
+            }
+        } else {
+            DetailCopyBox(text: commands.joined(separator: "\n"), sharesText: true, commandsOnly: true) {
+                prose
+            }
         }
+    }
+
+    private var prose: some View {
+        Text(TryItText.attributed(text, text: Palette.ink2, code: Palette.ink))
+            .font(Typo.body)
+            .lineSpacing(4)
+            .foregroundStyle(Palette.ink2)
+            .fixedSize(horizontal: false, vertical: true)
+            .textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
 /// surface + hairline 테두리, 모서리 12, 안쪽 12. [복사] → 1.5초 "복사했어요" + 촉감 + VoiceOver 알림.
+/// commandsOnly면 복사·보내기가 상자 안 문장이 아니라 명령만 다룬다(VoiceOver "명령 복사"·"명령 보내기").
 private struct DetailCopyBox<Content: View>: View {
     private let text: String
     private let sharesText: Bool
+    private let commandsOnly: Bool
     private let content: Content
     @Environment(\.displayScale) private var displayScale
     @State private var copied = false
     @State private var copyCount = 0
 
-    init(text: String, sharesText: Bool, @ViewBuilder content: () -> Content) {
+    init(text: String, sharesText: Bool, commandsOnly: Bool = false, @ViewBuilder content: () -> Content) {
         self.text = text
         self.sharesText = sharesText
+        self.commandsOnly = commandsOnly
         self.content = content()
+    }
+
+    /// VoiceOver 버튼 이름. 복사한 뒤 1.5초는 화면 글과 같은 "복사했어요".
+    private var copyLabel: String {
+        if copied { return "복사했어요" }
+        return commandsOnly ? "명령 복사" : "복사"
     }
 
     var body: some View {
@@ -672,6 +713,7 @@ private struct DetailCopyBox<Content: View>: View {
                             .foregroundStyle(Palette.accent)
                             .hitArea(vertical: 14, horizontal: 6)
                     }
+                    .accessibilityLabel(commandsOnly ? "명령 보내기" : "보내기")
                 }
                 Button {
                     copy()
@@ -690,6 +732,7 @@ private struct DetailCopyBox<Content: View>: View {
                     .hitArea(vertical: 14, horizontal: 6)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(copyLabel)
             }
             content
         }
@@ -799,48 +842,108 @@ struct CrossLinkRow: View {
 
 // MARK: - ⑬ 관련 링크
 
-/// 머리말 "관련 링크" + 줄(LinkText 이름 + arrow.up.right), 줄 최소 48, 사이 구분선
-struct LinkList: View {
+/// 머리말 "관련 링크"(rowMain ink, 질문 칸 제목과 같은 모양) → 8 → 칩 묶음(가독성 명세 3-4).
+/// 칩 모양은 주제 칩(TopicChips)과 같다: Capsule, surface, 높이 28, 누르는 영역 44.
+/// 칩 안 = 출처 타일 14(모르는 주소는 "web") + 이름(meta ink2, 1줄, 넘치면 가운데를 자름).
+/// 가로 스크롤이 아니라 줄바꿈(ChipFlow)으로 링크가 모두 보인다. 칩 최대 폭은 줄 폭이다.
+struct LinkChips: View {
     @EnvironmentObject private var model: AppModel
-    @ScaledMetric(relativeTo: .body) private var rowHeight: CGFloat = 48
+    @ScaledMetric(relativeTo: .footnote) private var height: CGFloat = 28
     private let links: [LinkItem]
 
     init(_ links: [LinkItem]) {
         self.links = links
     }
 
+    /// 칩은 보이는 높이(28)를 지키고 누르는 영역만 44로 넓힌다(C-3).
+    private var hitPad: CGFloat {
+        max(0, (44 - height) / 2)
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: Space.s) {
             Text("관련 링크")
-                .font(Typo.qaLabel)
-                .foregroundStyle(Palette.ink2)
+                .font(Typo.rowMain)
+                .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-                .padding(.bottom, Space.xs)
-            ForEach(Array(links.enumerated()), id: \.offset) { index, link in
-                if index > 0 {
-                    Hairline()
+            ChipFlow(spacing: Space.s) {
+                ForEach(Array(links.enumerated()), id: \.offset) { _, link in
+                    chip(link)
                 }
-                Button {
-                    model.openURL(link.url)
-                } label: {
-                    HStack(spacing: Space.s) {
-                        Text(link.label)
-                            .font(Typo.body)
-                            .foregroundStyle(Palette.ink)
-                            .lineLimit(2)
-                            .multilineTextAlignment(.leading)
-                        Spacer(minLength: Space.s)
-                        Image(systemName: "arrow.up.right")
-                            .font(Typo.meta)
-                            .foregroundStyle(Palette.ink3)
-                            .accessibilityHidden(true)
-                    }
-                    .frame(maxWidth: .infinity, minHeight: rowHeight, alignment: .leading)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(PressableStyle())
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func chip(_ link: LinkItem) -> some View {
+        Button {
+            model.openURL(link.url)
+        } label: {
+            HStack(spacing: 6) {
+                SourceMark(source: link.source ?? "web", size: 14)
+                    .accessibilityHidden(true)
+                Text(link.label)
+                    .font(Typo.meta)
+                    .foregroundStyle(Palette.ink2)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            .padding(.horizontal, Space.m)
+            .frame(height: height)
+            .background(Palette.surface, in: Capsule())
+            .hitArea(vertical: hitPad)
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel(link.label)
+        .accessibilityAddTraits(.isLink)
+    }
+}
+
+/// 줄바꿈 배치: 자식을 왼쪽부터 놓다가 줄 폭을 넘으면 다음 줄로 내린다(가로·세로 간격 spacing).
+/// 줄 폭보다 긴 자식은 줄 폭으로 제안해 자식이 스스로 줄인다(칩 이름은 가운데를 자름).
+private struct ChipFlow: Layout {
+    var spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        arrange(width: proposal.width, subviews: subviews).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let frames = arrange(width: bounds.width, subviews: subviews).frames
+        for (index, subview) in subviews.enumerated() where index < frames.count {
+            let frame = frames[index]
+            subview.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                          anchor: .topLeading,
+                          proposal: ProposedViewSize(width: frame.width, height: frame.height))
+        }
+    }
+
+    /// 자식마다 자리(줄 시작 왼쪽 위 기준)와 전체 크기. width가 없거나 무한이면 한 줄로 늘어놓은 크기.
+    private func arrange(width: CGFloat?, subviews: Subviews) -> (frames: [CGRect], size: CGSize) {
+        let limit = width.flatMap { $0.isFinite ? max($0, 0) : nil }
+        var frames: [CGRect] = []
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var rowHeight: CGFloat = 0
+        var widest: CGFloat = 0
+        for subview in subviews {
+            var size = subview.sizeThatFits(.unspecified)
+            if let limit, size.width > limit {
+                size = subview.sizeThatFits(ProposedViewSize(width: limit, height: nil))
+                size.width = min(size.width, limit)
+            }
+            if let limit, x > 0, x + size.width > limit {
+                x = 0
+                y += rowHeight + spacing
+                rowHeight = 0
+            }
+            frames.append(CGRect(x: x, y: y, width: size.width, height: size.height))
+            x += size.width + spacing
+            rowHeight = max(rowHeight, size.height)
+            widest = max(widest, x - spacing)
+        }
+        let height = frames.isEmpty ? 0 : y + rowHeight
+        return (frames, CGSize(width: limit ?? widest, height: height))
     }
 }
 

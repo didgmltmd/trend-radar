@@ -19,6 +19,7 @@ private struct SavedListContent: View {
     @Environment(\.navOrigin) private var origin
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var query = ""
     @State private var editMode: EditMode = .inactive
     @State private var picked = Set<String>()
@@ -123,10 +124,12 @@ private struct SavedListContent: View {
                     }
                 } label: {
                     HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                        // 큰 글씨(AX)에서는 개수가 잘리지 않게 줄을 바꾼다(SectionHeader와 같은 규칙)
                         Text(doneTitle)
                             .font(Typo.sectionTitle)
                             .foregroundStyle(Palette.ink)
-                            .lineLimit(1)
+                            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                            .fixedSize(horizontal: false, vertical: typeSize.isAccessibilitySize)
                         Spacer(minLength: Space.s)
                         Image(systemName: "chevron.down")
                             .font(Typo.meta)

@@ -4,6 +4,7 @@ import WidgetKit
 // 출처의 이름·기호·색(명세 C-5). 색은 늘 이름 글자 옆에만 쓴다(색만으로 뜻을 전하지 않는다).
 // 약어(HN·PH·HF·발표)와 브랜드 로고를 흉내 내는 글자 기호는 쓰지 않는다.
 // X(소식 탭 X 구간)는 피드 출처가 아니라 all에 넣지 않는다(출처 상태 시트에 나오지 않음). 기호는 로고 대신 말풍선.
+// "web"(아는 출처가 아닌 웹 주소, 브리핑 줄·관련 링크 칩)도 피드 출처가 아니라 all에 넣지 않는다. 색은 기본(ink3).
 
 enum SourceStyle {
     /// 표시 순서 9개
@@ -25,6 +26,7 @@ enum SourceStyle {
         case "producthunt": return "Product Hunt"
         case "announcements": return Clean.text(publisher) ?? "공식 발표"
         case "x": return "X"
+        case "web": return "웹"
         default: return source
         }
     }
@@ -41,6 +43,7 @@ enum SourceStyle {
         case "producthunt": return "bag.fill"
         case "announcements": return "megaphone.fill"
         case "x": return "quote.bubble.fill"
+        case "web": return "link"
         default: return "circle.fill"
         }
     }

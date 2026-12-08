@@ -145,6 +145,7 @@ struct FreshWidgetView: View {
     }
 
     // MARK: systemLarge: 줄(오른쪽 = 시각) 5 → 4 → 3. 리드 없음(시간 순서라 주인공 줄이 없음)
+    // 설명 있는 줄 머리는 [기호 이름(.primary) · 상태 | 시각]. 시각 자리도 .row 높이를 예약해 줄이 50.75로 지금 뜨는과 같다.
 
     private var large: some View {
         ViewThatFits(in: .vertical) {

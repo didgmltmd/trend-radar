@@ -300,33 +300,234 @@ extension StatusLineState {
 
 // MARK: - 구역 제목
 
-/// 구역 제목(sectionTitle ink). trailing은 오른쪽 끝 작은 글(fine ink3, 예: 추세 탭의 "오늘").
-/// 위·아래 간격은 화면이 정한다. 좌우 여백은 넣지 않는다.
+/// 구역 제목(sectionTitle ink). symbol은 제목 앞 accent 기호(면·타일 없음, 브리핑 구역 머리에만 쓴다).
+/// trailing은 오른쪽 끝 작은 글(fine ink3, 예: 추세 탭의 "오늘").
+/// 위·아래 간격은 화면(또는 SectionCard)이 정한다. 좌우 여백은 넣지 않는다.
+/// 큰 글씨(AX)에서는 제목이 잘리지 않게 줄을 바꾸고, trailing은 제목 아래 줄로 내린다(QASection.titleRow와 같은 규칙).
+/// 카드 머리는 구역을 서로 구별하는 유일한 글이라(늘었어요·비슷해요·줄었어요) 끝 낱말이 잘리면 안 된다.
 struct SectionHeader: View {
     private let title: String
+    private let symbol: String?
     private let trailing: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(_ title: String, trailing: String? = nil) {
+    init(_ title: String, symbol: String? = nil, trailing: String? = nil) {
         self.title = title
+        self.symbol = symbol
         self.trailing = trailing
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-            Text(title)
-                .font(Typo.sectionTitle)
-                .foregroundStyle(Palette.ink)
-                .lineLimit(1)
-            Spacer(minLength: Space.s)
-            if let trailing {
-                Text(trailing)
-                    .font(Typo.fine)
-                    .foregroundStyle(Palette.ink3)
-                    .lineLimit(1)
+        Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                        symbolView
+                        titleText
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let trailing {
+                        trailingText(trailing)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                    symbolView
+                    titleText
+                        .lineLimit(1)
+                    Spacer(minLength: Space.s)
+                    if let trailing {
+                        trailingText(trailing)
+                            .lineLimit(1)
+                    }
+                }
             }
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
+    }
+
+    @ViewBuilder
+    private var symbolView: some View {
+        if let symbol {
+            Image(systemName: symbol)
+                .font(Typo.rowMain)
+                .foregroundStyle(Palette.accent)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var titleText: some View {
+        Text(title)
+            .font(Typo.sectionTitle)
+            .foregroundStyle(Palette.ink)
+    }
+
+    private func trailingText(_ text: String) -> some View {
+        Text(text)
+            .font(Typo.fine)
+            .foregroundStyle(Palette.ink3)
+    }
+}
+
+// MARK: - 허브 카드 (가독성 명세 2-3)
+
+/// 허브 화면(브리핑·추세·주제 상세)의 묶음 하나: 회색 바탕 위 흰 카드(Palette.card, 모서리 16). 그림자·테두리 없음.
+/// 머리(SectionHeader)는 안쪽 16, 위 16, 아래 4. 줄은 자기 위아래 안쪽(12)을 가지므로 머리 글과 첫 줄 글 사이 16,
+/// 마지막 줄 아래 16이 된다. 제목 없는 카드는 위 4를 더해 첫 줄 글이 카드 위에서 16 떨어진다.
+/// 안의 줄은 insideCard 환경으로 screenGutter가 16이 된다. 카드 바깥 좌우(cardMargin 16)를 스스로 넣는다.
+/// 화면은 카드 사이에 Space.m(12)을 두고, 첫 카드는 상태 줄 아래 Space.m에서 시작한다.
+/// 순차 등장(appearIn)은 카드 하나에 건다. 카드 안 줄에는 걸지 않는다(빈 카드가 먼저 보이지 않게).
+struct SectionCard<Content: View>: View {
+    private let title: String?
+    private let symbol: String?
+    private let trailing: String?
+    private let content: Content
+
+    init(_ title: String? = nil, symbol: String? = nil, trailing: String? = nil,
+         @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.symbol = symbol
+        self.trailing = trailing
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if let title {
+                SectionHeader(title, symbol: symbol, trailing: trailing)
+                    .padding(.horizontal, Space.l)
+                    .padding(.top, Space.l)
+                    .padding(.bottom, Space.xs)
+            }
+            content
+        }
+        .padding(.top, title == nil ? Space.xs : 0)
+        .padding(.bottom, Space.xs)
+        // 안의 글 길이와 상관없이 카드 폭은 늘 줄 폭 전체(카드마다 폭이 달라지지 않게)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.l, style: .continuous))
+        // 누른 줄(surfacePressed)·비춤(accentSoft) 바탕이 모서리를 넘지 않게
+        .clipShape(RoundedRectangle(cornerRadius: Radius.l, style: .continuous))
+        .environment(\.insideCard, true)
+        .cardMargin()
+    }
+}
+
+// MARK: - 여러 문장 (가독성 명세 2-3)
+
+/// 문장 여러 개. 기술 카드의 2문장 이상 문단·핵심 정리 펼침은 .paragraphs(점 없음, 단락 사이 12),
+/// 원래 목록인 '어디에 쓰나요'만 .bullets(DotBullet, 줄 사이 8). 문장은 고치지 않고 그대로 보인다.
+struct SentenceStack: View {
+    enum Style {
+        case paragraphs, bullets
+    }
+
+    private let sentences: [String]
+    private let style: Style
+    private let font: Font
+    private let tone: Color
+    private let selectable: Bool
+
+    init(_ sentences: [String], style: Style = .paragraphs, font: Font = Typo.body, tone: Color = Palette.ink2,
+         selectable: Bool = false) {
+        self.sentences = sentences
+        self.style = style
+        self.font = font
+        self.tone = tone
+        self.selectable = selectable
+    }
+
+    var body: some View {
+        switch style {
+        case .paragraphs:
+            VStack(alignment: .leading, spacing: Space.m) {
+                ForEach(Array(sentences.enumerated()), id: \.offset) { _, sentence in
+                    line(sentence)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        case .bullets:
+            VStack(alignment: .leading, spacing: Space.s) {
+                ForEach(Array(sentences.enumerated()), id: \.offset) { _, sentence in
+                    HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                        DotBullet(font: font)
+                        line(sentence)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder
+    private func line(_ sentence: String) -> some View {
+        let text = Text(sentence)
+            .font(font)
+            .lineSpacing(4)
+            .foregroundStyle(tone)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        if selectable {
+            text.textSelection(.enabled)
+        } else {
+            text
+        }
+    }
+}
+
+// MARK: - 늘고 준 정도 (가독성 명세 2-3)
+
+/// 평소 대비 늘고 준 정도: 늘었음 arrow.up.right "+3"(accent) / 줄었음 arrow.down.right "−9"(ink2, U+2212) /
+/// 비슷함 equal "0"(ink2) / 기록 하루 "처음"(ink3, 자리를 지켜 줄 높이가 같다). meta semibold 1줄.
+/// 추세 줄과 주제 상세가 쓴다. 장식이라 VoiceOver에서 숨긴다(줄 라벨이 문장으로 읽는다).
+struct DeltaLabel: View {
+    private let trend: TopicTrend
+
+    init(_ trend: TopicTrend) {
+        self.trend = trend
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.xs) {
+            if let symbol {
+                Image(systemName: symbol)
+            }
+            Text(text)
+        }
+        .font(Typo.meta.weight(.semibold))
+        .foregroundStyle(tone)
+        .lineLimit(1)
+        .fixedSize()
+        .accessibilityHidden(true)
+    }
+
+    private var symbol: String? {
+        switch trend {
+        case .up: return "arrow.up.right"
+        case .down: return "arrow.down.right"
+        case .flat: return "equal"
+        case .noHistory: return nil
+        }
+    }
+
+    private var text: String {
+        switch trend {
+        case .up(let n): return "+\(n)"
+        case .down(let n): return "\u{2212}\(n)"
+        case .flat: return "0"
+        case .noHistory: return "처음"
+        }
+    }
+
+    private var tone: Color {
+        switch trend {
+        case .up: return Palette.accent
+        case .down, .flat: return Palette.ink2
+        case .noHistory: return Palette.ink3
+        }
     }
 }
 
@@ -344,11 +545,13 @@ struct EmptyAction {
 
 /// 남은 영역 가운데: 기호 / 12 / 제목 / 4 / 설명 / 16 / 버튼 하나.
 /// maxHeight .infinity로 펼치므로 ScrollView 안에서는 화면이 높이를 정해 줘야 가운데에 온다.
+/// 버튼 바탕은 흰 화면에서 surface, 회색 허브 화면(groupedScreen)에서 card(같은 회색이면 버튼이 글자처럼 보인다).
 struct EmptyState: View {
     private let symbol: EmptySymbol
     private let title: String
     private let message: String?
     private let action: EmptyAction?
+    @Environment(\.groupedScreen) private var groupedScreen
     @ScaledMetric(relativeTo: .title) private var ringSize: CGFloat = 64
     @ScaledMetric(relativeTo: .title) private var symbolSize: CGFloat = 28
     @ScaledMetric(relativeTo: .subheadline) private var buttonHeight: CGFloat = 44
@@ -385,7 +588,7 @@ struct EmptyState: View {
                         .lineLimit(1)
                         .padding(.horizontal, Space.gutter)
                         .frame(minHeight: buttonHeight)
-                        .background(Palette.surface,
+                        .background(groupedScreen ? Palette.card : Palette.surface,
                                     in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
                         .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
                 }
@@ -449,7 +652,7 @@ extension EmptyState {
 
 // MARK: - 스켈레톤 (첫 받기·찾는 중)
 
-/// 회색 막대 하나(surface). 맥박은 SkeletonRows가 통째로 준다.
+/// 회색 막대 하나(cardInset: 라이트는 surface와 같고, 다크는 카드 위에서도 보이게 한 단계 밝다). 맥박은 SkeletonRows가 통째로 준다.
 struct SkeletonBlock: View {
     private let width: CGFloat?
     private let height: CGFloat
@@ -463,7 +666,7 @@ struct SkeletonBlock: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: radius, style: .continuous)
-            .fill(Palette.surface)
+            .fill(Palette.cardInset)
             .frame(width: width, height: height)
             .accessibilityHidden(true)
     }
@@ -471,28 +674,23 @@ struct SkeletonBlock: View {
 
 enum SkeletonStyle {
     case feedRow, briefRow, topicRow, briefing, card
-    case topicDetail            // 주제 상세: 지표 칸 3개 → 문장 → 막대 그래프 160 → 목록 머리 → FeedRow
+    case topicDetail            // 주제 상세: [카드: 대표 숫자 + 막대 그래프 160] → [카드: 머리 + FeedRow]
 }
 
 /// 실제 배치와 같은 모양의 회색 자리. 줄 높이는 같은 글자 스타일·같은 줄 수로 잡아 받은 뒤 화면이 튀지 않는다.
-/// 모든 모양이 좌우 여백(screenGutter)을 스스로 넣는다. .briefing은 구역 제목부터(날짜 줄은 StatusLine이 맡음).
-/// .topicRow는 추세 탭 첫 구역 머리(위 16·아래 8)부터 그리므로 화면이 위 여백을 따로 주지 않는다.
+/// 모양은 그 줄을 그리는 파일이 가진다(가독성 명세 2-3 표). 여기서는 나눠 부르고 맥박만 준다.
+///   .feedRow → FeedRowSkeleton(FeedRows.swift), .briefRow·.briefing → BriefRowSkeleton·BriefingSkeleton(BriefingRows.swift),
+///   .topicRow·.topicDetail → TopicSkeleton·TopicDetailSkeleton(TopicRows.swift), .card → 이 파일(기술 카드).
+/// 모든 모양이 좌우 여백(screenGutter·SectionCard)을 스스로 넣는다.
 struct SkeletonRows: View {
     private let style: SkeletonStyle
     private let count: Int
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .footnote) private var markSide: CGFloat = 18
-    @ScaledMetric(relativeTo: .headline) private var numberWidth: CGFloat = 20
-    @ScaledMetric(relativeTo: .headline) private var countWidth: CGFloat = 52
-    @ScaledMetric(relativeTo: .headline) private var topicMinHeight: CGFloat = 64
     @ScaledMetric(relativeTo: .title3) private var statMinHeight: CGFloat = 64
 
     init(_ style: SkeletonStyle, count: Int = 6) {
         self.style = style
         self.count = count
     }
-
-    private var large: Bool { typeSize.isAccessibilitySize }
 
     var body: some View {
         content
@@ -507,98 +705,24 @@ struct SkeletonRows: View {
             VStack(spacing: 0) {
                 ForEach(0..<max(count, 0), id: \.self) { i in
                     if i > 0 { Hairline().screenGutter() }
-                    feedRow
+                    FeedRowSkeleton()
                 }
             }
         case .briefRow:
             VStack(spacing: 0) {
                 ForEach(0..<max(count, 0), id: \.self) { i in
                     if i > 0 { Hairline().screenGutter() }
-                    briefRow
+                    BriefRowSkeleton()
                 }
             }
         case .topicRow:
-            VStack(alignment: .leading, spacing: 0) {
-                // 첫 구역 머리(SectionHeader: sectionTitle 1줄, 위 16·아래 8) 자리
-                SkeletonText(font: Typo.sectionTitle, lines: 1, widths: [.fixed(80)])
-                    .padding(.top, Space.l)
-                    .padding(.bottom, Space.s)
-                    .screenGutter()
-                ForEach(0..<max(count, 0), id: \.self) { i in
-                    if i > 0 { Hairline().screenGutter() }
-                    topicRow
-                }
-            }
+            TopicSkeleton(count: count)
         case .briefing:
-            briefing
+            BriefingSkeleton()
         case .card:
             card
         case .topicDetail:
-            topicDetail
-        }
-    }
-
-    private var feedRow: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SkeletonText(font: Typo.eyebrowStrong, lines: large ? 2 : 1, widths: [.fraction(0.4)])
-                .frame(minHeight: markSide)
-            SkeletonText(font: Typo.rowMain, lines: large ? 3 : 2, widths: [.fraction(1), .fraction(0.8)])
-                .padding(.top, 6)
-            SkeletonText(font: Typo.rowSub, lines: large ? 2 : 1, widths: [.fraction(0.55)])
-                .padding(.top, 2)
-        }
-        .padding(.vertical, 14)
-        .screenGutter()
-    }
-
-    private var briefRow: some View {
-        VStack(alignment: .leading, spacing: Space.xs) {
-            SkeletonText(font: Typo.rowMain, lines: 1, widths: [.fraction(0.5)])
-            SkeletonText(font: Typo.rowSub, lines: large ? 3 : 2, widths: [.fraction(1), .fraction(0.7)])
-        }
-        .padding(.vertical, 14)
-        .screenGutter()
-    }
-
-    private var topicRow: some View {
-        HStack(spacing: Space.m) {
-            VStack(alignment: .leading, spacing: Space.xs) {
-                SkeletonText(font: Typo.rowMain, lines: 1, widths: [.fraction(0.45)])
-                SkeletonText(font: Typo.rowSub, lines: 1, widths: [.fraction(0.65)])
-            }
-            SkeletonText(font: Typo.numeral, lines: 1, widths: [.fixed(28)])
-                .frame(width: countWidth)
-        }
-        .frame(minHeight: topicMinHeight)
-        .padding(.vertical, Space.m)
-        .screenGutter()
-    }
-
-    private var briefing: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SkeletonText(font: Typo.sectionTitle, lines: 1, widths: [.fixed(80)])
-                .padding(.top, Space.xl)
-                .padding(.bottom, Space.s)
-                .screenGutter()
-            ForEach(0..<3, id: \.self) { i in
-                if i > 0 { Hairline().screenGutter() }
-                HStack(alignment: .top, spacing: Space.m) {
-                    SkeletonText(font: Typo.numeral, lines: 1, widths: [.fraction(0.8)])
-                        .frame(width: numberWidth)
-                    SkeletonText(font: Typo.body, lines: large ? 5 : 3,
-                                 widths: [.fraction(1), .fraction(1), .fraction(0.7)], lineSpacing: 4)
-                }
-                .padding(.vertical, Space.m)
-                .screenGutter()
-            }
-            SkeletonText(font: Typo.sectionTitle, lines: 1, widths: [.fixed(80)])
-                .padding(.top, Space.xxl)
-                .padding(.bottom, Space.s)
-                .screenGutter()
-            ForEach(0..<3, id: \.self) { i in
-                if i > 0 { Hairline().screenGutter() }
-                briefRow
-            }
+            TopicDetailSkeleton(count: count)
         }
     }
 
@@ -614,28 +738,6 @@ struct SkeletonRows: View {
                 .padding(.top, 20)
         }
         .screenGutter()
-    }
-
-    /// 주제 상세(D-4): StatGrid 3칸 → 문장 1줄(위 12) → 막대 그래프 160(위 20) → 목록 머리(위 28·아래 4) → FeedRow
-    private var topicDetail: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                statCells
-                    .padding(.top, Space.s)
-                SkeletonText(font: Typo.rowSub, lines: 1, widths: [.fraction(0.6)])
-                    .padding(.top, Space.m)
-                SkeletonBlock(height: 160)
-                    .padding(.top, 20)
-                SkeletonText(font: Typo.rowSub, lines: 1, widths: [.fraction(0.7)])
-                    .padding(.top, 28)
-                    .padding(.bottom, Space.xs)
-            }
-            .screenGutter()
-            ForEach(0..<max(count, 0), id: \.self) { i in
-                if i > 0 { Hairline().screenGutter() }
-                feedRow
-            }
-        }
     }
 
     /// StatGrid 칸 3개(값 stat 1줄 + 설명 fine 1줄, 안쪽 12, 최소 높이 64)와 같은 높이의 빈 칸
@@ -659,18 +761,55 @@ struct SkeletonRows: View {
     }
 }
 
+/// 카드 모양 스켈레톤의 머리 자리. SectionCard(nil) { … } 첫 줄로 두면 SectionCard(제목)의 머리와 높이·위치가 같다
+/// (제목 없는 카드가 더하는 위 4 + 여기 위 12 = 머리 위 16, 아래 4). symbol이면 제목 앞 기호 자리도 둔다.
+/// trailing이면(받은 머리에 "오늘"·"N개"가 있으면) 큰 글씨(AX)에서 SectionHeader처럼 제목 아래 2에 fine 1줄 자리를 둔다.
+struct SkeletonCardHeader: View {
+    private let width: CGFloat
+    private let symbol: Bool
+    private let trailing: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .headline) private var symbolWidth: CGFloat = 20
+
+    init(width: CGFloat = 100, symbol: Bool = false, trailing: Bool = false) {
+        self.width = width
+        self.symbol = symbol
+        self.trailing = trailing
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(alignment: .center, spacing: Space.s) {
+                if symbol {
+                    SkeletonText(font: Typo.rowMain, lines: 1, widths: [.fraction(1)])
+                        .frame(width: symbolWidth)
+                }
+                SkeletonText(font: Typo.sectionTitle, lines: 1, widths: [.fixed(width)])
+            }
+            if trailing && typeSize.isAccessibilitySize {
+                SkeletonText(font: Typo.fine, lines: 1, widths: [.fixed(40)])
+            }
+        }
+        .padding(.horizontal, Space.l)
+        .padding(.top, Space.l - Space.xs)
+        .padding(.bottom, Space.xs)
+    }
+}
+
 /// 스켈레톤 막대 너비: 줄 폭에 대한 비율 또는 고정 pt
-private enum SkeletonWidth {
+enum SkeletonWidth {
     case fraction(CGFloat)
     case fixed(CGFloat)
 }
 
 /// 같은 글자 스타일·같은 줄 수의 투명 글자로 높이를 잡고, 그 위에 줄마다 막대를 그린다.
-private struct SkeletonText: View {
+/// trailing이면 막대를 오른쪽에 붙인다(오른쪽 숫자 칸).
+struct SkeletonText: View {
     let font: Font
     let lines: Int
     let widths: [SkeletonWidth]
     var lineSpacing: CGFloat = 0
+    var trailing: Bool = false
 
     var body: some View {
         Text(" ")
@@ -679,15 +818,16 @@ private struct SkeletonText: View {
             .lineLimit(max(lines, 1), reservesSpace: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .hidden()
-            .overlay(alignment: .topLeading) {
+            .overlay(alignment: trailing ? .topTrailing : .topLeading) {
                 GeometryReader { geo in
-                    VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: trailing ? .trailing : .leading, spacing: 0) {
                         ForEach(0..<max(lines, 1), id: \.self) { i in
                             SkeletonBlock(width: barWidth(i, total: geo.size.width),
                                           height: lineHeight(geo.size.height) * 0.6)
                                 .frame(height: lineHeight(geo.size.height))
                         }
                     }
+                    .frame(width: geo.size.width, alignment: trailing ? .trailing : .leading)
                 }
             }
     }
@@ -706,7 +846,7 @@ private struct SkeletonText: View {
 }
 
 /// 맥박: 투명도 0.55 ↔ 1.0, 0.9초 반복. 움직임 줄이기면 0.7 고정(repeatForever는 움직임 줄이기가 꺼졌을 때만 건다).
-private struct SkeletonPulse: ViewModifier {
+struct SkeletonPulse: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var dim = false
 

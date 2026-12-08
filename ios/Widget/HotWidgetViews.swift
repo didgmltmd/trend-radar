@@ -79,7 +79,8 @@ struct HotWidgetView: View {
         return candidates[index]
     }
 
-    // MARK: systemSmall: S4 → S3 → S2
+    // MARK: systemSmall: S4 → S3 → S2 (한국어 줄 수)
+    // 머리 15 / 6 / 한국어 4줄(65) / Spacer(최소 4) / [기호 이름] 13.75 / 지표(.row 높이 예약) 16.25 = S4 약 120(126 안).
 
     @ViewBuilder private var small: some View {
         if let item = rotated {
@@ -92,8 +93,11 @@ struct HotWidgetView: View {
         }
     }
 
+    /// 아래 두 줄: [기호] 이름(.primary, 설명이 없으면 출처 이름 .secondary) / 지표(13 semibold).
+    /// 지표가 없으면 시각, 둘 다 없으면 빈 줄로 높이를 지킨다(WidgetRowEnd .row).
     private func smallLayout(_ item: TrendItem, lines: Int) -> some View {
         let ex = snap.explanation(item)
+        let explained = ItemText.isExplained(ex)
         return VStack(alignment: .leading, spacing: 0) {
             header(short: true, link: nil)
             Text(ItemText.main(item, ex))
@@ -101,16 +105,14 @@ struct HotWidgetView: View {
                 .foregroundStyle(.primary)
                 .lineLimit(lines, reservesSpace: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 8)
-            Spacer(minLength: 6)
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                SourceGlyph(source: item.source)
-                    .accessibilityHidden(true)
-                Text(WidgetBits.label(item, ex))
-                    .font(Typo.wEyebrow)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1, reservesSpace: true)
-            }
+                .padding(.top, 6)
+            Spacer(minLength: 4)
+            WidgetEyebrow(source: item.source,
+                          name: explained ? ItemText.name(item, ex) : nil,
+                          parts: explained ? [] : [WidgetBits.sourceLabel(item)],
+                          status: nil)
+            WidgetRowEnd(item: item, trailing: .metric, now: entry.date, size: .row)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityElement(children: .combine)
     }
@@ -160,6 +162,8 @@ struct HotWidgetView: View {
     }
 
     // MARK: systemLarge: 같은 모양의 줄 L5 → L4 → L3 (리드 카드·주제 띠 없음)
+    // 머리 15 + 8 / 줄 50.75(머리 16.25 + 2 + 2줄 32.5) × 5 / 사이 11 × 4 = L5 약 320.75(아이폰 15의 322와 약 1pt 경계).
+    // 줄 머리가 .row 높이를 늘 예약하므로 데이터와 상관없이 기기마다 한쪽(L5 또는 L4)으로 고정된다.
 
     private var large: some View {
         ViewThatFits(in: .vertical) {
@@ -343,7 +347,7 @@ struct HotWidgetView: View {
 // MARK: - XL 특집 카드
 
 /// 머리 줄(기호 출처 · 상태 | 지표) / 6 / 이름 1줄 / 4 / 한국어 한 줄 2줄 / 12 / 칸 / 10 / 칸.
-/// "왜 지금 반응이 좋은가요"는 넣지 않는다(설명 때 숫자와 머리 줄 지표가 부딪힘).
+/// 반응 칸(whyHot, 카드의 "왜 지금 뜨나요")은 넣지 않는다(설명 때 숫자와 머리 줄 지표가 부딪힘).
 /// 빈 칸 대체: whyGood 없으면 what, vsBefore 없으면 useCases 첫 항목 하나.
 struct WidgetFeature: View {
     private let item: TrendItem
