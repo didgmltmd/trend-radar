@@ -41,7 +41,7 @@ targets:
         FeedBaseURL: https://didgmltmd.github.io/trend-radar/
         # X 소식: PC 쪽 도구가 x-feed.json을 AES-256-GCM으로 잠가 공개 주소(gh-pages x/feed.json)에 올리고 앱이 열쇠로 푼다
         # (형식은 Shared/XFeedSeal.swift). 주소는 공개라 아래 빌드 설정 기본값에 두고, 열쇠는 비밀값으로만 넣는다.
-        # 저장소에는 없지만 빌드 결과물(앱 번들 Info.plist XFeedKey)에는 평문으로 들어가므로 빌드는 내부 테스터 밖으로 나누지 않는다.
+        # 저장소에는 없지만 빌드 결과물(앱 번들 Info.plist XFeedKey)에는 평문으로 들어가므로 열쇠가 든 빌드는 내부 테스터 밖으로 나누지 않는다(외부에는 나눔용 빌드만, ios-testflight.yml 입력 share).
         # 주소나 열쇠가 비어 있으면 앱에 X 구간이 없다('iOS 빌드 확인'은 열쇠가 빈 값, 'iOS TestFlight 올리기'는 비밀값 X_FEED_KEY).
         XFeedURL: $(X_FEED_URL)
         XFeedKey: $(X_FEED_KEY)

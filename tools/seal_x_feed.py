@@ -16,7 +16,7 @@ cryptography 는 브리핑 전용 가상 환경(%LOCALAPPDATA%\\trend-radar\\bri
 - 평문은 x-feed.json 파일의 UTF-8 바이트 그대로(앱이 XFeed 로 읽는 모양, 다시 직렬화하지 않는다).
 - 열쇠는 base64 문자열(앞뒤 공백·줄바꿈만 잘라서 해석). 풀면 정확히 32바이트여야 한다. 환경 변수 X_FEED_KEY, 없으면 저장소
   .env(커밋 안 함). 같은 값이 저장소 비밀값 X_FEED_KEY 에도 있다(앱 빌드가 쓴다). 값은 찍지도 기록하지도 않는다.
-  빌드된 앱의 Info.plist(XFeedKey)에는 평문으로 들어가므로 빌드는 내부 테스터 밖으로 나누지 않는다. 열쇠가 새면
+  빌드된 앱의 Info.plist(XFeedKey)에는 평문으로 들어가므로 열쇠가 든 빌드는 내부 테스터 밖으로 나누지 않는다(외부에는 열쇠 없는 나눔용 빌드만). 열쇠가 새면
   gh-pages 기록에 남은 지난 봉인본도 모두 풀린다(열쇠를 바꿔도 지난 것은 지켜지지 않는다).
 - 시험 벡터 tools/tests/fixtures/x-feed-seal-vector.json(시험용 고정 열쇠·nonce, 진짜 열쇠 아님). 배치는 CryptoKit 의
   AES.GCM.SealedBox(combined:) 와 같다. 다시 만들기: python -X utf8 tools/tests/make_seal_vector.py

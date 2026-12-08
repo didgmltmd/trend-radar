@@ -9,10 +9,17 @@ name: iOS TestFlight 올리기
 # 선택 비밀값:
 #   X_FEED_KEY      소식 탭 X 구간의 봉인을 푸는 열쇠(base64로 적은 32바이트, PC의 .env X_FEED_KEY와 같은 값).
 #                   주소는 공개(gh-pages x/feed.json)라 ios/project.yml 기본값에 있다. 열쇠가 없으면 앱에 X 구간이 없다.
-#                   올린 빌드의 Info.plist(XFeedKey)에는 열쇠가 평문으로 들어가므로 TestFlight 외부 테스터에게 나누지 않는다.
-# 빌드 번호는 실행 번호(run_number)라 올릴 때마다 커진다.
+#                   올린 빌드의 Info.plist(XFeedKey)에는 열쇠가 평문으로 들어가므로 열쇠가 든 빌드는 TestFlight 외부 테스터에게 나누지 않는다.
+# 나눔용 빌드: 손으로 돌릴 때 입력 share를 켜면 열쇠를 빈 값으로 넣어(앱에 X 구간 없음) 올리고, 아카이브 안 모든 Info.plist의
+#   XFeedKey가 비었는지 확인한다(비지 않았으면 올리지 않고 실패). 외부 테스트 그룹(공개 링크)에는 이 빌드만 넣는다.
+# 빌드 번호(TestFlight 표기)는 Xcode 내보내기가 정한다(앞선 최대 번호 + 1). 실행 번호(run_number)와 다를 수 있다.
 on:
   workflow_dispatch:
+    inputs:
+      share:
+        description: "나눔용 빌드(X 열쇠 없이, 외부 테스터용)"
+        type: boolean
+        default: false
   push:
     branches: [testflight]
 
@@ -51,11 +58,15 @@ jobs:
       - name: 서명해서 아카이브
         env:
           X_KEY: ${{ secrets.X_FEED_KEY }}   # 비밀값을 run 글에 바로 펼치지 않고 환경 변수로 넘긴다
+          SHARE: ${{ inputs.share && 'true' || 'false' }}
         run: |
           # 붙여 넣을 때 딸려 온 공백·줄바꿈은 걷어 낸다(base64에는 공백이 없다).
           # 열쇠가 없거나 32바이트 base64가 아니면 앱에 X 구간 없이 올라간다(값은 찍지 않고 길이만 본다).
           X_KEY="$(printf '%s' "$X_KEY" | tr -d ' \t\r\n')"
-          if [ -z "$X_KEY" ]; then
+          if [ "$SHARE" = "true" ]; then
+            X_KEY=""
+            echo "나눔용 빌드: X 열쇠를 넣지 않는다(앱에 X 구간 없음)"
+          elif [ -z "$X_KEY" ]; then
             echo "::warning::X_FEED_KEY 비밀값이 없어 앱에 X 구간이 없다"
           elif [ "$(printf '%s' "$X_KEY" | base64 --decode 2>/dev/null | wc -c | tr -d ' ')" != "32" ]; then
             echo "::warning::X_FEED_KEY가 32바이트 base64가 아니라 앱에 X 구간이 없다"
@@ -68,6 +79,21 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" -authenticationKeyID "$KEY_ID" \
             -authenticationKeyIssuerID "$ISSUER" \
             | tail -n 60
+      - name: 나눔용 빌드에 열쇠가 없는지 확인
+        if: ${{ inputs.share }}
+        run: |
+          # 앱·위젯의 모든 Info.plist에서 XFeedKey가 비었거나 없어야 한다. 하나라도 값이 있으면 올리지 않는다(값은 찍지 않음).
+          # 앱 본체 Info.plist를 하나도 찾지 못해도(경로가 바뀜) 올리지 않는다.
+          found=0
+          checked=0
+          while IFS= read -r plist; do
+            checked=$((checked + 1))
+            value="$(/usr/libexec/PlistBuddy -c 'Print :XFeedKey' "$plist" 2>/dev/null || true)"
+            if [ -n "$value" ]; then echo "::error::열쇠가 들어 있다: ${plist#$RUNNER_TEMP/}"; found=1; fi
+          done < <(find "$RUNNER_TEMP/TrendRadar.xcarchive/Products" -name Info.plist -path '*.app*')
+          if [ "$checked" = "0" ]; then echo "::error::아카이브에서 Info.plist를 찾지 못했다"; exit 1; fi
+          if [ "$found" != "0" ]; then exit 1; fi
+          echo "Info.plist ${checked}개 모두 XFeedKey가 비었다"
       - name: TestFlight에 올리기
         run: |
           cat > "$RUNNER_TEMP/export.plist" <<EOF
