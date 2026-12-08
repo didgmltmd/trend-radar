@@ -5659,7 +5659,173 @@
    "url": "https://huggingface.co/papers/2612.07585",
    "generatedAt": "2026-12-08T15:30+09:00",
    "basis": []
+  },
+  "hackernews:50797973": {
+   "name": "Is learning a waste of time?",
+   "oneLine": "AI 시대에 기술 학습이 여전히 필요한지에 대한 논쟁",
+   "what": "AI가 코드를 생성할 수 있는 환경에서 개발자가 기술을 배우는 것이 의미가 있는지 다루는 토론이에요. 학습을 통해 무엇을 만들지 결정하고 AI의 제안을 검토하는 능력이 필요하다는 내용이 담겨 있어요.",
+   "whyGood": "학습을 통해 AI의 제안이 꼬이는 상황을 방지하고, AI를 활용해 미지의 영역을 더 빠르게 배울 수도 있어요.",
+   "whyHot": "Hacker News 634점, 댓글 545개를 기록하며 뜨거운 반응을 얻고 있어요. AI에 대한 의존도를 낮추고 전문성을 유지해야 한다는 의견이 많아요.",
+   "useCases": [
+    "AI를 활용한 빠른 학습",
+    "AI 제안 검토 및 기술적 의사결정"
+   ],
+   "vsBefore": "AI만 사용하면 기술적 한계에 부딪히거나 AI를 통제하는 기업에 의존하게 될 수 있다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50797973",
+   "source": "hackernews",
+   "url": "https://news.ycombinator.com/item?id=50797973",
+   "generatedAt": "2026-12-08T18:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.11222": {
+   "name": "Seoul Drive Model",
+   "oneLine": "서울의 도로와 교통 흐름을 프로그래밍 가능한 비디오로 구현한 월드 모델",
+   "what": "도시 규모의 교통 시뮬레이션과 비디오 생성을 결합한 모델이에요. LLM 서버 에이전트가 자연어 요청을 실행 가능한 프로그램으로 바꾸고, 비디오 생성기가 시뮬레이션 상태와 거리 뷰 이미지를 바탕으로 주행 영상을 렌더링해요.",
+   "whyGood": "단순히 도시의 외형만 보여주는 게 아니라 신호 변화, 교통 흐름, 운전자의 반응까지 담아낼 수 있어요. Consensus Cache를 사용해 서로 다른 시점에서도 일관된 세계를 보여줘요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 79건이에요.",
+   "useCases": [
+    "구급차 접근 시 운전자가 어떻게 길을 비켜주는지와 같은 실제 도시의 'what-if' 질문 테스트"
+   ],
+   "vsBefore": "기존 모델은 거리 뷰 이미지를 조건으로 외형만 생성했지만, 이 모델은 도로와 교통 흐름을 모두 반영해요.",
+   "tryIt": null,
+   "id": "papers:2612.11222",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.11222",
+   "generatedAt": "2026-12-08T18:30+09:00",
+   "basis": []
+  },
+  "hf-models:CohereLabs/cohere-transcribe-2.0": {
+   "name": "Cohere Transcribe 2",
+   "oneLine": "단어 단위 타임스탬프와 언어 감지가 가능한 14개 언어 지원 음성 인식 모델",
+   "what": "오디오를 텍스트로 변환하는 자동 음성 인식(ASR) 모델이에요. 말하는 그대로를 옮기는 verbatim 모드와 불필요한 추임새를 제거하는 clean 모드를 모두 지원해요.",
+   "whyGood": "단어별 타임스탬프를 제공하고, 이미 가지고 있는 텍스트를 오디오에 맞추는 forced aligner로도 쓸 수 있어요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라와 있으며 좋아요 313개를 기록했어요.",
+   "useCases": [
+    "음성 받아쓰기",
+    "단어별 타임스탬프 추출",
+    "언어 자동 감지",
+    "Forced alignment"
+   ],
+   "vsBefore": "만든 쪽은 이전 버전인 cohere-transcribe-03-2026보다 영어 오디오 기준 인간 선호도 평가에서 70.8% 더 높은 선택을 받았다고 해요.",
+   "tryIt": "pip install \"transformers[torch,audio] @ git+https://github.com/huggingface/transformers\"",
+   "id": "hf-models:CohereLabs/cohere-transcribe-2.0",
+   "source": "hf-models",
+   "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+   "generatedAt": "2026-12-08T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/chord-26f2cf60-82ea-4d50-84eb-b9223cceef36": {
+   "name": "Chord",
+   "oneLine": "모바일에서 여러 AI 모델을 한 번에 쓰는 앱",
+   "what": "Codex, Claude, Antigravity를 하나의 앱에서 사용할 수 있게 해주는 도구예요. 스마트폰을 통해 이 모델들을 이용할 수 있어요.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "모바일에서 Codex 사용",
+    "모바일에서 Claude 사용",
+    "모바일에서 Antigravity 사용"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/chord-26f2cf60-82ea-4d50-84eb-b9223cceef36",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/chord-26f2cf60-82ea-4d50-84eb-b9223cceef36",
+   "generatedAt": "2026-12-08T18:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38588": {
+   "name": "Longitudinal simulations for evaluating AI health agents",
+   "oneLine": "AI 헬스 에이전트를 평가하기 위한 종단적 시뮬레이션 기술이에요.",
+   "what": "AI 헬스 에이전트의 성능을 평가하기 위해 종단적 시뮬레이션을 수행해요. 에이전트가 시간에 따라 어떻게 행동하는지 확인하는 용도예요.",
+   "whyGood": null,
+   "whyHot": "GeekNews에 2026-12-08에 올라왔어요.",
+   "useCases": [
+    "AI 헬스 에이전트 평가"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38588",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38588",
+   "generatedAt": "2026-12-08T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/exaflop-by-luminal": {
+   "name": "Exaflop by Luminal",
+   "oneLine": "작업 내용을 스스로 검토하는 코딩 에이전트 군단을 실행합니다.",
+   "what": "코딩 에이전트 군단을 실행하는 도구예요. 실행된 에이전트들이 자신들의 작업 내용을 직접 확인하도록 합니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "코딩 에이전트 군단 실행"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/exaflop-by-luminal",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/exaflop-by-luminal",
+   "generatedAt": "2026-12-08T18:30+09:00",
+   "basis": []
+  },
+  "announcements:https://huggingface.co/blog/ssh-post-quantum": {
+   "name": "Post-quantum SSH on the Hub",
+   "oneLine": "Hugging Face의 SSH 연결에 양자 내성 암호 기술을 적용합니다.",
+   "what": "hf.co, ssh.hf.space, ssh.hf.jobs의 SSH 호스트 키를 교체하는 작업이에요. 새로운 키 세트에는 양자 내성 호스트 키가 포함됩니다.",
+   "whyGood": "mlkem768x25519-sha256 하이브리드 양자 내성 키 교환 방식을 제공해요. 사용자는 선택적으로 ssh-mldsa44-ed25519 키를 계정에 추가할 수 있어요.",
+   "whyHot": "Upvote 16개가 기록되었습니다.",
+   "useCases": [
+    "Git over SSH를 통한 hf.co 연결",
+    "Spaces 및 Jobs에 SSH로 접속"
+   ],
+   "vsBefore": "기존 RSA signatures with SHA-1(ssh-rsa)을 거부하고, DSA(ssh-dss) 키도 더 이상 허용하지 않아요.",
+   "tryIt": "ssh-keygen -R hf.co\nssh-keygen -R ssh.hf.space\nssh-keygen -R ssh.hf.jobs\ncat >> ~/.ssh/known_hosts <<'EOF'\n<paste the lines here>\nEOF\nssh -o StrictHostKeyChecking=yes -T git@hf.co",
+   "id": "announcements:https://huggingface.co/blog/ssh-post-quantum",
+   "source": "announcements",
+   "url": "https://huggingface.co/blog/ssh-post-quantum",
+   "generatedAt": "2026-12-08T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/loopback-inbox": {
+   "name": "Loopback Inbox",
+   "oneLine": "실행 중인 모든 agent를 위한 통합 inbox 서비스",
+   "what": "실행 중인 모든 agent를 위한 하나의 inbox를 제공하는 도구입니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "실행 중인 agent 관리"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/loopback-inbox",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/loopback-inbox",
+   "generatedAt": "2026-12-08T18:31+09:00",
+   "basis": []
+  },
+  "papers:2612.10935": {
+   "name": "ManyUp",
+   "oneLine": "다양한 VFM의 2D 특징을 3D로 업샘플링하고 통합하는 프레임워크예요.",
+   "what": "사전 학습된 시각 기반 모델(VFM)의 2D 특징을 재구성된 3D 기하 구조로 올리는 기술이에요. 3D 포인트맵을 사용하여 여러 뷰의 특징을 단 한 번의 피드포워드 패스로 업샘플링하고 통합해요.",
+   "whyGood": "학습된 후에는 보지 못한 VFM에도 zero-shot으로 일반화되며, 원래의 특징 공간을 유지해요. 만든 쪽은 기존의 업샘플링 및 리프팅 베이스라인보다 성능이 뛰어나다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 29건을 기록했어요.",
+   "useCases": [
+    "open-vocabulary segmentation",
+    "mask transfer",
+    "part segmentation",
+    "part-aware grasping",
+    "robot manipulation policy learning"
+   ],
+   "vsBefore": "기존 방식은 패치 해상도가 거칠고 뷰 간 불일치가 발생하지만, ManyUp은 3D 포인트맵을 기하학적 가교로 사용하여 이를 해결해요.",
+   "tryIt": null,
+   "id": "papers:2612.10935",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.10935",
+   "generatedAt": "2026-12-08T18:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-08T15:30+09:00"
+ "updatedAt": "2026-12-08T18:31+09:00"
 }
