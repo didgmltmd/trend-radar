@@ -80,10 +80,14 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         run: pip install -q --require-hashes -r code/tools/requirements-briefing.txt
 
+      # GITHUB_TOKEN: 릴리스 노트를 미리 받는 GitHub REST API 를 인증해 부른다(Actions 는 환경 변수로 저절로 넣지 않는다.
+      # 익명이면 공유 러너 IP 의 시간당 60회에 걸릴 수 있다). checkout 이 같은 토큰을 이미 .git/config 에 두므로 새로 넓어지는
+      # 노출은 없다. collect.yml 과 같은 방식.
       - name: 브리핑 만들기
         if: steps.check.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRIEFING_MODEL: ${{ vars.BRIEFING_MODEL }}
           BRIEFING_EFFORT: ${{ vars.BRIEFING_EFFORT }}
           BRIEFING_MAX_SEARCHES: ${{ vars.BRIEFING_MAX_SEARCHES }}

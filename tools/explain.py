@@ -31,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "collector"))
 from collect import clean, fetch  # noqa: E402
+from local_env import read_env_file  # noqa: E402
 from pages import current, put  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,13 +79,8 @@ JSON 하나로만 답한다. 첫 칸 "check"에 자료에서 확인한 핵심 �
 # ---------- 설정 ----------
 
 def load_env():
-    env = {}
-    f = ROOT / ".env"
-    if f.exists():
-        for line in f.read_text(encoding="utf-8").splitlines():
-            if "=" in line and not line.strip().startswith("#"):
-                k, v = line.split("=", 1)
-                env[k.strip()] = v.strip().strip('"').strip("'")
+    """.env 값(local_env 와 같은 규칙으로 읽음)에, .env 에 없는 LLM_* 만 환경 변수로 채운다."""
+    env = read_env_file(ROOT / ".env")
     for k in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL"):
         env.setdefault(k, os.environ.get(k, ""))
     return env
