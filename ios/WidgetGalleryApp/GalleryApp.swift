@@ -68,7 +68,11 @@ private struct GalleryView: View {
         case .systemLarge: CGSize(width: 364, height: 382)
         default: CGSize(width: 364, height: 170)
         }
+        // 앱 안에서는 위젯 줄의 Link가 버튼처럼 그려져 글자가 강조색·가운데 정렬로 바뀐다. 위젯에서처럼 보이게 되돌린다.
         return view
+            .buttonStyle(.plain)
+            .tint(.primary)
+            .multilineTextAlignment(.leading)
             .widgetChrome()
             .padding(16)
             .frame(width: size.width, height: size.height)

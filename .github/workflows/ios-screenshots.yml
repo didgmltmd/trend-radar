@@ -69,7 +69,9 @@ jobs:
           pad=$(xcrun simctl create shot-pad "$dtype" "$runtime")
           echo "phone $ptype $phone / pad $dtype $pad"
           echo "PHONE=$phone" >> "$GITHUB_ENV"; echo "PAD=$pad" >> "$GITHUB_ENV"
+      # 커밋 메시지에 [widgets]가 있으면 위젯만 찍는다(앱 화면·영상은 건너뜀)
       - name: 정지 화면 찍기
+        if: ${{ !contains(github.event.head_commit.message, '[widgets]') }}
         run: |
           shoot() {
             udid="$1"; tag="$2"; orient="$3"
@@ -90,6 +92,9 @@ jobs:
           shoot "$PAD" ipad landscape
       - name: 위젯 찍기(아이폰, 위젯 코드 그대로 + 그날 피드)
         run: |
+          xcrun simctl boot "$PHONE" || true
+          xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl status_bar "$PHONE" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3             --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
           xcrun simctl install "$PHONE" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/WidgetGallery.app"
           for page in 1 2; do
             TEST_RUNNER_SHOT_PAGE="$page" \
@@ -100,6 +105,7 @@ jobs:
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/widgets$page.xcresult" --output-path "$RUNNER_TEMP/out/widgets$page"
           done
       - name: 둘러보기 영상 찍기(아이폰)
+        if: ${{ !contains(github.event.head_commit.message, '[widgets]') }}
         run: |
           xcrun simctl io "$PHONE" recordVideo --codec=h264 --force "$RUNNER_TEMP/out/walkthrough-iphone.mp4" &
           rec=$!
