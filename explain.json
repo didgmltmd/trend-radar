@@ -7196,7 +7196,87 @@
    "url": "https://huggingface.co/blog/recall-eval",
    "generatedAt": "2026-12-10T00:30+09:00",
    "basis": []
+  },
+  "github:jamiepine/voicebox": {
+   "name": "Voicebox",
+   "oneLine": "내 컴퓨터에서 직접 돌리는 오픈소스 AI 음성 스튜디오",
+   "what": "목소리를 복제하고, 텍스트를 음성으로 만들며, 음성을 텍스트로 받아쓰는 도구예요. 9개의 TTS 엔진을 사용해 23개 언어를 지원하고, 모든 데이터는 사용자 기기에만 저장돼요.",
+   "whyGood": "ElevenLabs나 WisprFlow 같은 서비스의 오픈소스 대안이라고 해요. 로컬에서 실행되어 프라이버시가 보호되고, 다양한 오디오 효과와 멀티 트랙 편집 기능도 쓸 수 있어요.",
+   "whyHot": "오늘 스타가 277개 늘어났고, 전체 스타는 62,331개를 기록하며 GitHub Trending python 목록에 올라와 있어요.",
+   "useCases": [
+    "목소리 복제 및 생성",
+    "텍text 받아쓰기",
+    "AI 에이전트에게 목소리 부여",
+    "오디오북 및 팟캐스트 제작"
+   ],
+   "vsBefore": "클라우드 기반 서비스와 달리 모든 모델과 음성 데이터가 사용자 기기를 떠나지 않아요.",
+   "tryIt": "docker compose up",
+   "id": "github:jamiepine/voicebox",
+   "source": "github",
+   "url": "https://github.com/jamiepine/voicebox",
+   "generatedAt": "2026-12-10T03:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "announcements:https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up": {
+   "name": "CUGA",
+   "oneLine": "신호에 반응하여 스스로 움직이고 보고하는 에이전트 프레임워크",
+   "what": "IBM Research가 만든 오픈소스 에이전트 하네스예요. 사용자가 질문을 던질 때까지 기다리는 대신, 스케줄(CRON), 시스템 변화(PUSH), 주기적 체크(POLL) 같은 신호를 받으면 스스로 작동해요. 작업 결과는 Discord, Slack, WhatsApp 등 팀이 이미 쓰는 채팅 앱으로 보내줘요.",
+   "whyGood": "에이전트의 실행 로직과 통신 채널이 분리되어 있어 관리가 편해요. 모델을 호출하지 않고도 이벤트를 처리하는 레이어가 있어 효율적이에요.",
+   "whyHot": "Upvote 5개를 기록했어요.",
+   "useCases": [
+    "GitHub의 새로운 PR이나 이슈를 모니터링하고 보고하기",
+    "새 파일이 업로드되면 내용을 요약해 Slack으로 전달하기",
+    "특정 라벨이 붙은 이메일을 확인해 담당자에게 알리기"
+   ],
+   "vsBefore": "기존 에이전트는 채팅창에서 사람이 타이핑해야만 답하지만, CUGA는 신호(Signal)를 기반으로 먼저 말을 걸 수 있어요.",
+   "tryIt": "pip install cuga",
+   "id": "announcements:https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+   "source": "announcements",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+   "generatedAt": "2026-12-10T03:30+09:00",
+   "basis": []
+  },
+  "announcements:https://openai.com/index/mazda-openai-automotive-design-astra": {
+   "name": "Astra",
+   "oneLine": "자동차 설계 및 물리 공학 문제를 해결하는 AI 에이전트",
+   "what": "자동차의 충돌 안전 부품을 설계하거나 공기역학적 성능을 개선하기 위해 시뮬레이션을 수행하는 AI입니다. 설계 변경, 메싱, 시뮬레이션 실행 및 결과 분석을 자율적으로 반복하며 최적의 형상을 찾아냅니다.",
+   "whyGood": "기존 설계 가이드라인을 학습하여 Siemens NX, HyperMesh, OpenFOAM 같은 도구와 함께 작동합니다. 여러 에이전트 팀이 병렬로 협업하여 차량 전체의 복잡한 상호작용을 최적화할 수 있습니다.",
+   "whyHot": null,
+   "useCases": [
+    "충돌 에너지 흡수를 위한 crash can 형상 설계",
+    "차량 항력 감소를 위한 공기역학 패널 및 전체 차량 최적화",
+    "시뮬레이션 데이터를 기반으로 한 예측 모델(surrogate) 구축"
+   ],
+   "vsBefore": "만든 쪽은 Astra가 시뮬레이션 데이터를 학습해 구축한 예측 모델이 NVIDIA Domino보다 성능이 좋았다고 해요. 또한 에이전트 팀을 활용해 개별 부품이 아닌 차량 전체의 최적화를 가능하게 합니다.",
+   "tryIt": null,
+   "id": "announcements:https://openai.com/index/mazda-openai-automotive-design-astra",
+   "source": "announcements",
+   "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+   "generatedAt": "2026-12-10T03:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38679": {
+   "name": "Jeveration",
+   "oneLine": "비전 언어 모델을 한 번만 실행해 이미지를 생성하는 기술",
+   "what": "Qwen3.5-4B 모델의 가중치를 고정한 상태에서 생성 기능을 학습한 모델이에요. 순차적으로 생성하는 대신 이미지 코드 128개를 한 번에 예측하여 이미지를 만듭니다.",
+   "whyGood": "텍스트 기반 이미지 생성, 이미지 변환, 분할/깊이/표면 법선 예측을 하나의 체크포인트로 처리할 수 있어요.",
+   "whyHot": "H200에서 77.8ms라는 매우 빠른 생성 속도를 보여요. 다만 댓글에서는 결과물의 다양성이 부족하거나 미적으로 세련되지 못하다는 의견도 있어요.",
+   "useCases": [
+    "텍스트 기반 이미지 생성",
+    "이미지 변환(컬러화, 스타일 변환 등)",
+    "밀집 예측(분할, 깊이, 표면 법선 예측)",
+    "아이콘 같은 창작 구상 탐색"
+   ],
+   "vsBefore": "만든 쪽은 Janus-Pro-7B보다 약 122배 빠르다고 해요. 다만 GenEval 점수는 Janus-Pro-7B의 0.80보다 낮은 0.74를 기록했어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38679",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38679",
+   "generatedAt": "2026-12-10T03:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-10T00:30+09:00"
+ "updatedAt": "2026-12-10T03:30+09:00"
 }
