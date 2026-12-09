@@ -6799,7 +6799,150 @@
    "url": "https://huggingface.co/papers/2612.11880",
    "generatedAt": "2026-12-09T15:30+09:00",
    "basis": []
+  },
+  "papers:2612.09708": {
+   "name": "ZGCM-1.5-27B",
+   "oneLine": "벤치마크 진단과 태스크 생성을 통해 학습하는 오픈 모델",
+   "what": "Qwen3.8-27B를 기반으로 만든 모델이에요. 모델이 실패한 지점을 새로운 실행 가능한 태스크와 환경으로 변환하여 학습에 활용하는 방식을 사용해요.",
+   "whyGood": "만든 쪽은 AI4AI 인프라 최적화와 양자화 인지 사후 학습을 통해 학습 속도를 3.23배, MXFP4 추론 속도를 3.16배 높였다고 해요. 또한 소프트웨어 엔지니어링, 터미널 조작, 과학 및 전문 워크플로우 등 다양한 태스크를 다뤄요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 61건 기록되었어요.",
+   "useCases": [
+    "소프트웨어 엔지니어링",
+    "터미널 조작",
+    "과학 및 전문 워크플로우"
+   ],
+   "vsBefore": "만든 쪽은 이 모델이 Ornith-1.5-122B와 Nex-N2.5-397B보다 성능이 뛰어나고, 대부분의 벤치마크에서 GLM-5.2 점수를 넘어선다고 주장해요. 다만 높은 벤치마크 점수가 긴 추론 시간이나 중복된 도구 호출 등 사용자 경험 저하를 초래할 수 있다는 점도 밝히고 있어요.",
+   "tryIt": null,
+   "id": "papers:2612.09708",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.09708",
+   "generatedAt": "2026-12-09T18:30+09:00",
+   "basis": []
+  },
+  "hackernews:50771154": {
+   "name": "Chrome hybrid post-quantum config signing",
+   "oneLine": "Chrome의 설정 서명 방식을 양자 내성 암호 혼합 방식으로 변경하는 기술이에요.",
+   "what": "Chrome의 config signing 방식을 기존 P-256에서 hybrid post-quantum MLDSA와 P-256을 결합한 방식으로 전환해요. Google은 이 업데이트를 long-term support를 포함한 모든 채널에 빠르게 배포했어요.",
+   "whyGood": "기존의 P-256 키를 차단하고 양자 내성 암호(PQC)를 혼합하여 사용해요.",
+   "whyHot": "Hacker News 118점, 댓글 19개를 기록했어요. Google이 NSA의 암호 경고 11일 전에 업데이트를 서둘러 진행한 점과, P-521 지원 미비나 특정 프로젝트와의 연관성 등에 대한 논의가 있어요.",
+   "useCases": [
+    "Chrome의 config signing 보안 강화"
+   ],
+   "vsBefore": "기존에는 P-256 방식만 사용했지만, 이제는 hybrid post-quantum MLDSA + P-256을 사용해요.",
+   "tryIt": null,
+   "id": "hackernews:50771154",
+   "source": "hackernews",
+   "url": "https://twitter.com/paulmillr/status/2129049156719427881",
+   "generatedAt": "2026-12-09T18:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38659": {
+   "name": "Anneal",
+   "oneLine": "Lean 4로 Rust 프로그램의 안전성과 명세를 검증하는 도구",
+   "what": "Rust 타입 검사만으로 보장하기 어려운 unsafe 코드의 안전성과 개발자가 정의한 계약을 기계적으로 검증합니다. 프로그램과 명세, 증명을 대조하여 무엇이 증명되었고 무엇이 가정되었는지 기록을 남깁니다.",
+   "whyGood": "증명 생성과 검사를 분리하여 신뢰해야 하는 코드(TCB)를 작고 감사 가능한 수준으로 제한합니다. 실제 rustc와 Miri를 활용한 테스트로 검증기 자체의 오류를 찾습니다.",
+   "whyHot": "GeekNews에 공유되었으며, 정형 기법의 발전이 LLM 기반의 코드 작성 및 동등성 증명 과정을 가속할 수 있을지에 대한 논의가 있습니다.",
+   "useCases": [
+    "unsafe 코드의 안전성 및 메모리 안전성 검증",
+    "개발자가 정의한 동작 명세 준수 여부 확인",
+    "버그 탐지"
+   ],
+   "vsBefore": "Rust 타입 시스템이 표현하지 못하는 조건을 검증할 수 있으며, cargo check보다 더 깊은 형식 명세를 다룹니다.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38659",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38659",
+   "generatedAt": "2026-12-09T18:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38658": {
+   "name": "하루치",
+   "oneLine": "Claude Code, 커밋, 브라우저 기록을 모아 일일 보고를 만드는 도구",
+   "what": "Claude Code 대화 기록, git 커밋, 크롬 방문 기록을 날짜별로 모아 캘린더에 쌓아줘요. 프로젝트별로 그날 한 일을 정리해 일일 보고를 만들어주는 오픈소스 도구예요.",
+   "whyGood": "서버 없이 내 컴퓨터에서만 작동하며, 정리할 때만 선택한 AI로 데이터를 넘겨요. 브라우저 기록은 선택한 계정만 읽고 로그인이나 결제 화면은 남기지 않아요.",
+   "whyHot": null,
+   "useCases": [
+    "프로젝트별 일일 보고 작성",
+    "하루 동안 수행한 작업 복기"
+   ],
+   "vsBefore": "단순히 글로 내주고 끝나는 것이 아니라 캘린더에 기록을 쌓아줘요.",
+   "tryIt": "npx -y github:Mode1221/haruchi install",
+   "id": "geeknews:https://news.hada.io/topic?id=38658",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38658",
+   "generatedAt": "2026-12-09T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/canva": {
+   "name": "Canva Cora",
+   "oneLine": "전체 프로젝트를 구축하고 수정 가능한 Canva의 AI agent예요.",
+   "what": "Canva에서 만든 AI agent예요. 사용자를 대신해 전체 프로젝트를 구축해 줍니다. 구축된 프로젝트는 모두 직접 수정할 수 있어요.",
+   "whyGood": "전체 프로젝트를 구축할 수 있고, 결과물을 완전히 편집할 수 있다는 점이 특징이에요.",
+   "whyHot": null,
+   "useCases": [
+    "전체 프로젝트 구축"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/canva",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/canva",
+   "generatedAt": "2026-12-09T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/foreverlink": {
+   "name": "ForeverLink",
+   "oneLine": "World of Warcraft 캐릭터를 위한 MCP입니다.",
+   "what": "World of Warcraft 캐릭터를 위한 MCP입니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "World of Warcraft 캐릭터 관련 작업"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/foreverlink",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/foreverlink",
+   "generatedAt": "2026-12-09T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/solid-3": {
+   "name": "Solid",
+   "oneLine": "null",
+   "what": "null",
+   "whyGood": "null",
+   "whyHot": "null",
+   "useCases": [],
+   "vsBefore": "null",
+   "tryIt": "null",
+   "id": "producthunt:https://www.producthunt.com/products/solid-3",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/solid-3",
+   "generatedAt": "2026-12-09T18:30+09:00",
+   "basis": []
+  },
+  "papers:2612.12838": {
+   "name": "RSI-Exam 1.0",
+   "oneLine": "LLM 에이전트의 재귀적 자기 개선 능력을 검증하는 벤치마크",
+   "what": "LLM 에이전트가 코드를 수정하고 실험을 반복하며 스스로 연구를 수행하는 능력을 측정합니다. 에이전트가 개선한 방법이 보이지 않는 데이터(hidden inputs)에서도 일반화되는지를 확인하는 것이 핵심입니다.",
+   "whyGood": "130명 이상의 전문가가 참여한 80개의 연구 과제를 통해 에이전트의 실제 개선 능력을 평가할 수 있습니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 36건 기록되었습니다.",
+   "useCases": [
+    "LLM 에이전트의 연구 루프 성능 평가",
+    "코드 수정 및 실험 반복 능력 검증",
+    "자기 개선 모델의 일반화 성능 측정"
+   ],
+   "vsBefore": "기존 평가는 명세에 따라 과제를 완수하는지만 보았으나, 이 벤치마크는 이미 작동하는 방법을 새로운 입력에서도 작동하도록 개선하는지를 측정합니다.",
+   "tryIt": null,
+   "id": "papers:2612.12838",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.12838",
+   "generatedAt": "2026-12-09T18:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-09T15:30+09:00"
+ "updatedAt": "2026-12-09T18:31+09:00"
 }
