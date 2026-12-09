@@ -6629,7 +6629,177 @@
    "url": "https://huggingface.co/papers/2612.07500",
    "generatedAt": "2026-12-09T12:30+09:00",
    "basis": []
+  },
+  "hackernews:50808749": {
+   "name": "Ask HN: I'm burned out",
+   "oneLine": "개발자의 번아웃 경험과 대처법을 나누는 커뮤니티 스레드예요.",
+   "what": "개발자가 느끼는 번아웃에 대해 질문을 던진 글이에요. 관심사를 좁히거나, 휴식을 취하거나, 경제적 목표를 조정하는 등 다양한 조언이 오가고 있어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 759점, 댓글 417개가 달렸어요. 많은 사람이 비슷한 상황을 겪고 있다는 공감과 함께, 댓글 중 일부가 삭제된 것에 대한 의문도 제기되고 있어요.",
+   "useCases": [
+    "번아웃 상황에 대한 조언 얻기",
+    "다른 개발자들의 경험 공유 보기"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50808749",
+   "source": "hackernews",
+   "url": "https://news.ycombinator.com/item?id=50808749",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.05657": {
+   "name": "HarnessTax",
+   "oneLine": "코딩 에이전트의 harness 구성 요소가 비용과 성공률에 미치는 영향을 분석한 연구",
+   "what": "코딩 에이전트가 실행되는 환경인 harness와 그 구성 요소들이 비용 및 성공률에 어떤 영향을 주는지 체계적으로 연구한 논문이에요. Claude Code, Codex, Pi 등 세 가지 프로덕션 harness를 대상으로 모델 성능을 평가했어요.",
+   "whyGood": "동일한 모델이라도 harness에 따라 비용 차이가 크게 발생한다는 점을 밝혀냈어요. harness의 시스템 프롬프트, 도구 정의, 누적 컨텍스트 등이 비용 상승의 주요 원인임을 확인했어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 61건 기록되었어요.",
+   "useCases": [
+    "코딩 에이전트의 harness 설계 최적화",
+    "에이전트 운영 비용 절감 연구"
+   ],
+   "vsBefore": "기존에는 harness의 구성 요소가 성능에 미치는 영향에 대한 원칙적인 이해가 부족했어요. 연구에 따르면 harness는 성공률에는 영향이 적지만 비용에는 훨씬 큰 영향을 미쳐요.",
+   "tryIt": null,
+   "id": "papers:2612.05657",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05657",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": []
+  },
+  "papers:2612.11712": {
+   "name": "Code Any Shape",
+   "oneLine": "이미지 한 장으로 편집 가능한 3D 프로그램을 생성하는 기술이에요.",
+   "what": "이미지를 보고 GeoFunc라는 기하학 언어를 이용해 3D 형태를 코드로 생성해요. 기존의 메쉬 방식과 달리 구조화된 프로그램 방식으로 3D 모양을 표현합니다.",
+   "whyGood": "만든 쪽은 기존의 에이전트 방식보다 비용을 약 200배 낮추면서도 기하학적 정확도가 높다고 해요. 또한 CAS-Bench 등 여러 벤치마크에서 뛰어난 성능을 보였다고 주장해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 수치가 32예요.",
+   "useCases": [
+    "이미지를 기반으로 한 3D 프로그램 생성",
+    "편집 가능한 구조화된 3D 모델 제작"
+   ],
+   "vsBefore": "기존 메쉬 방식은 구조가 비정형이라 편집이 어렵지만, 이 방식은 프로그램으로 표현되어 편집이 쉬워요. 또한 기존 에이전트 방식보다 추론 비용이 훨씬 낮다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.11712",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.11712",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": []
+  },
+  "hackernews:50818064": {
+   "name": "Anneal",
+   "oneLine": "Lean 4를 사용하여 Rust 프로그램의 안전성을 검증하는 도구",
+   "what": "unsafe Rust 코드와 메모리 안전성 이외의 속성까지 검증할 수 있게 돕는 형식 검증기예요. 프로그램, 동작 명세, 그리고 프로그램이 명세를 따른다는 증명을 입력하면 이들이 서로 일치하는지 확인하고 사람이 읽을 수 있는 결과물을 만들어줘요.",
+   "whyGood": "만든 쪽은 unsafe Rust 코드에서도 컴파일 타임의 약속을 확장하여, 정의된 계약을 기계가 체크할 수 있게 해준다고 해요.",
+   "whyHot": "Hacker News에서 129점을 받았으며, 기존에 사용해 본 사용자로부터 좋다는 반응이 있어요. 다만 C 언어 검증에 대한 아쉬움이나 기존 도구와의 비교를 원하는 의견도 있어요.",
+   "useCases": [
+    "unsafe Rust 코드 검증",
+    "메모리 안전성 이외의 correctness 속성 검증",
+    "개발자가 정의한 계약(contract) 검증"
+   ],
+   "vsBefore": "기존 safe Rust가 메모리 안전성을 보장하는 것과 달리, Anneal은 unsafe Rust 코드에서도 정의된 명세를 따르는지 검증할 수 있게 해준다고 해요.",
+   "tryIt": "cargo anneal verify",
+   "id": "hackernews:50818064",
+   "source": "hackernews",
+   "url": "https://github.com/google/anneal",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38653": {
+   "name": "작업별 언어 선택 가이드",
+   "oneLine": "프로젝트 상황에 맞는 최적의 프로그래밍 언어를 고르는 기준",
+   "what": "기존 프로젝트, 하드웨어 제약, 보안 요구사항, 유지보수 기간에 따라 어떤 언어를 쓸지 결정하는 방법을 설명해요. C, Rust, Go, Zig 네 가지 언어의 용도를 구분해서 알려줍니다.",
+   "whyGood": "C는 하드웨어 제약이나 장기 유지보수에, Rust는 보안이 중요한 메모리 관리 작업에, Go는 네트워크 서비스와 복잡한 명령줄 도구에, Zig는 엄격한 메모리 제어와 C 연동에 유리해요.",
+   "whyHot": "GeekNews에 올라온 글이며, 댓글에서는 Rust의 하위 호환성이나 Go의 선택 기준에 대한 의문, Zig의 문법이나 사용 경험에 대한 다양한 의견이 나오고 있어요.",
+   "useCases": [
+    "C: 기존 C 프로젝트 추가, C 컴파일러만 있는 하드웨어, 장기 미수정 프로그램",
+    "Rust: 신뢰할 수 없는 입력을 처리하는 보안 중심 코드, 대규모 팀의 메모리 버그 방지",
+    "Go: 네트워크 서비스, 데이터베이스, 메시지 큐, 복잡한 명령줄 도구",
+    "Zig: 작은 UNIX 도구, 엄격한 메모리 제어, C 라이브러리 연동, 바이너리 데이터 처리"
+   ],
+   "vsBefore": "Rust는 가비지 컬렉터 없이도 컴파일 시점에 해제 후 사용을 막아 보안을 보장해요. Go는 Go 1 호환성 약속을 통해 수년간의 유지보수를 지원해요. Zig는 C 코드를 추가 설정 없이 교차 컴파일할 수 있어요.",
+   "tryIt": "GOOS=linux GOARCH=arm64 go build -o hello-linux-arm64 hello.go\nzig cc -target x86_64-linux-musl -o hello-linux-x86_64 hello.c",
+   "id": "geeknews:https://news.hada.io/topic?id=38653",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38653",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38646": {
+   "name": "Solar Mini 4.5 (34B-A3B)",
+   "oneLine": "A100 GPU 한 장으로 구동 가능한 34B 규모의 MoE 모델이에요.",
+   "what": "토큰마다 3B만 활성화하는 MoE 구조를 가진 모델이에요. 자체 설계한 하이브리드 어텐션 구조와 Solar Delta Attention, Solar Sparse Attention 기술을 사용해요.",
+   "whyGood": "A100 80GB 한 장(FP8)으로 구동할 수 있어요. 만든 쪽은 KDA 공개 커널보다 약 3배 빠르고, 1M 입력 기준 TTFT가 1.73배 개선되었다고 해요.",
+   "whyHot": "Artificial Analysis Intelligence Index v5.0.2에서 24.45점을 기록하며 150B 이하 모델 중 최상위권 점수를 받았어요.",
+   "useCases": [
+    "API를 통한 서비스 활용",
+    "한국어 벤치마크 작업"
+   ],
+   "vsBefore": "Qwen3.8-27B, Inkling 2 Mini, Nemotron 3.5 Super보다 높은 AA 지수 점수를 기록했어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38646",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38646",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": []
+  },
+  "papers:2612.12517": {
+   "name": "Sophon-Realtime v2",
+   "oneLine": "말하면서 동시에 추론하여 응답하는 Full-duplex 오디오 모델",
+   "what": "사용자의 음성을 들으며 동시에 내부적으로 추론을 진행하는 모델이에요. 앵커가 방송을 진행하고 프로듀서가 사실을 확인하는 구조를 모방해, 음성 절(clause) 단위로 답변을 생성해요.",
+   "whyGood": "만든 쪽은 이 구조가 직접 답변하는 방식보다 Big Bench Audio 등 여러 벤치마크에서 높은 점수를 기록했다고 해요. 또한 답변을 먼저 생각하고 말하는 방식보다 4.4초 더 빨리 말을 시작할 수 있다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 수치가 28입니다.",
+   "useCases": [
+    "음성 비서",
+    "실시간 대화형 오디오 모델"
+   ],
+   "vsBefore": "기존 방식보다 답변 정확도를 높이고 답변을 수정하는 비율을 낮췄다고 해요. 또한 생각부터 하고 말하는 방식보다 응답 시작이 빠르다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.12517",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.12517",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": []
+  },
+  "papers:2612.07734": {
+   "name": "LiteVA",
+   "oneLine": "산업용 조작을 위한 소형 task-conditioned vision-action policy",
+   "what": "자유로운 언어 명령 대신 정해진 task ID를 사용하여 시각 및 고유 수용성 관측값을 동작으로 매핑하는 모델이에요. ConvNeXt V2 Atto 인코더와 prefix mixture-of-transformers fusion 등을 결합해 구성했어요.",
+   "whyGood": "만든 쪽은 SmolVLA보다 파라미터 수는 47배 적으면서도 RoboTwin 2.0 환경에서 더 높은 성공률을 보였다고 해요. 또한 Jetson AGX Orin 같은 임베디드 환경에서도 30Hz 컨트롤러 주기에 맞춰 동작할 만큼 빨라요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 22건을 기록했어요.",
+   "useCases": [
+    "산업용 작업 셀(industrial workcells)",
+    "실제 물리적 조작 작업(real-world manipulation tasks)",
+    "임베디드 환경에서의 실시간 제어"
+   ],
+   "vsBefore": "기존 VLA 모델이 언어 grounding에 많은 파라미터를 쓰는 것과 달리, LiteVA는 task ID를 써서 인지 및 제어에 용량을 집중했어요. 만든 쪽은 SmolVLA 대비 성공률이 높고 속도는 8배 빠르다고 주장해요.",
+   "tryIt": null,
+   "id": "papers:2612.07734",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.07734",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": []
+  },
+  "papers:2612.11880": {
+   "name": "EdenLive",
+   "oneLine": "참조 비디오를 기반으로 실시간 생성 비디오 렌더링을 수행하는 기술",
+   "what": "참조 비디오, 첫 프레임, 텍스트 프롬프트를 입력받아 스타일화된 비디오를 연속적으로 렌더링해요. 게임 엔진이나 코딩 에이전트가 만든 단순한 영상을 상세한 시각적 결과물로 변환하는 역할을 해요.",
+   "whyGood": "상위 프로그램의 로직과 시각적 렌더링을 분리하여 세계 상태를 직접 검사하고 수정할 수 있어요. 단일 GPU에서 720P 영상을 24 FPS 이상의 속도로 실시간 생성할 수 있다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 수치가 19예요.",
+   "useCases": [
+    "Project Eden 시리즈의 인터랙티브 애플리케이션",
+    "게임 엔진의 단순 렌더링을 상세 비주얼로 변환"
+   ],
+   "vsBefore": "상위 프로그램이 게임 로직과 세계 상태를 유지하고 EdenLive는 렌더링만 담당하여 상호작용에 의한 변화와 시각적 렌더링을 분리할 수 있어요.",
+   "tryIt": null,
+   "id": "papers:2612.11880",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.11880",
+   "generatedAt": "2026-12-09T15:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-09T12:30+09:00"
+ "updatedAt": "2026-12-09T15:30+09:00"
 }
