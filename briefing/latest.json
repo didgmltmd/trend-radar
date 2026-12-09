@@ -1,197 +1,192 @@
 {
- "title": "AI·코딩 아침 브리핑 — 2026-12-09 (수)",
- "date": "2026-12-09",
+ "title": "AI·코딩 아침 브리핑 — 2026-12-10 (목)",
+ "date": "2026-12-10",
  "headline": [
-  "HashiCorp가 CI 침해 조사 결과를 갱신했어요. Terraform 의존성은 잠금 파일로 고정하고 자동 업그레이드는 멈춰요.",
-  "Google이 이미지 모델 Nano Banana 3를 공개했어요. Gemini API에서 투명 배경과 SVG 레이어 출력을 바로 쓸 수 있어요.",
-  "Meta가 작은 모델 Muse Ember 1.1을 내놨어요. 12월 15일까지 무료라 코딩 에이전트에 붙여 보기 좋아요."
+  "Google이 AI Ultra 구독을 외부 코딩 에이전트에 열었어요. 2027년 1월 9일까지 OpenCode·Amp·Pi 등에서 써 볼 수 있어요.",
+  "OpenAI가 Codex CLI 0.175.0을 냈어요. codex cloud·codex apply를 부르는 스크립트는 고쳐야 해요.",
+  "HashiCorp가 HCP Terraform 무단 접근을 확인했어요. HCP Terraform에 기대는 배포 파이프라인을 점검해요."
  ],
  "headlineShort": [
-  "HashiCorp CI 침해 조사 갱신",
-  "Nano Banana 3 공개",
-  "Muse Ember 1.1, 15일까지 무료"
+  "AI Ultra, 외부 코딩 에이전트 시범 개방",
+  "Codex CLI 0.175.0, 옛 명령 제거",
+  "HCP Terraform 무단 접근·서비스 중단"
  ],
  "tryNow": [
   {
-   "name": "Nano Banana 3",
-   "summary": "객체별 편집과 레이어 분리를 하는 이미지 모델이에요.",
-   "what": "이미지 속 객체를 골라 나머지 장면은 그대로 두고 고칠 수 있어요. 투명 배경과 최대 8K 업스케일을 지원해요. API에서 SVG 출력을 고르면 글자를 편집 가능한 레이어로 받아요.",
-   "tryIt": "Google AI Studio에서 Nano Banana 3로 배경을 지워 봐요.",
-   "note": "공식 블로그에는 가격이 없어요. Phil Schmid는 1K 이미지당 $0.034부터라고 적었어요(작성자 주장).",
+   "name": "Google AI Ultra 시범",
+   "summary": "AI Ultra 구독으로 외부 에이전트에서 Gemini 4를 써요.",
+   "what": "대상은 Amp, fx, OpenClaw, OpenCode, Pi 등 7개예요. Antigravity 한도와 별개인 월 할당량이 붙어요. Gemini 4 Neon·Carbon·Hydrogen 등 네 모델을 고를 수 있어요.",
+   "tryIt": "에이전트의 모델 공급자 설정에서 Google AI Ultra plan을 골라요.",
+   "note": "개인 Ultra 구독을 브라우저에서 연결하는 방식이에요. 할당량을 다 쓰면 Gemini API 키를 연결해 이어 써요.",
    "links": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-    "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
-    "https://x.com/GoogleDeepMind/status/2130347348953845824",
-    "https://x.com/_philschmid/status/2130347558979682377"
+    "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+    "https://x.com/OfficialLoganK/status/2130793015321215148"
    ]
   },
   {
-   "name": "Muse Ember 1.1",
-   "summary": "Meta의 가장 작은 Muse 모델 업데이트예요.",
-   "what": "에이전트·코딩·멀티모달 성능이 1.0보다 올랐다고 해요(Meta 측정). 작업당 비용은 1.0의 절반쯤이라고 밝혔어요(Meta 측정). 12월 15일 뒤에는 입력 100만 토큰당 $0.07, 출력 $0.35예요.",
-   "tryIt": "Meta Model API에서 모델 이름 muse-ember-1.1로 불러 봐요.",
-   "note": "무료 기간은 12월 15일까지예요. OpenCode, OpenRouter, Vercel 등에서도 쓸 수 있어요.",
+   "name": "Codex CLI 0.175.0",
+   "summary": "클라우드 작업 실행과 /diff를 손본 Codex CLI 새 버전이에요.",
+   "what": "codex exec --cloud로 클라우드 작업을 스크립트에서 돌려요. 결과는 JSON으로 흘려받을 수 있어요. /diff는 하위 폴더에서도 작업 트리 전체 변경을 보여 줘요.",
+   "tryIt": "업데이트한 뒤 하위 폴더에서 `/diff` 를 열고 `/status` 도 확인해요.",
+   "note": "codex cloud와 codex apply 명령은 없어졌어요. -c와 --config는 옛 설정 키에만 쓸 수 있어요.",
    "links": [
-    "https://go.meta.me/ember",
-    "https://x.com/AIatMeta/status/2130332900449001661"
+    "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
    ]
   },
   {
-   "name": "Agent-Reach",
-   "summary": "에이전트가 X·Reddit·YouTube 등을 읽게 하는 CLI예요.",
-   "what": "X, Reddit, YouTube, GitHub 등을 CLI 하나로 다뤄요. API 요금 없이 쓰는 것을 내세워요. 설치한 도구와 설정은 ~/.agent-reach/ 폴더 한곳에 모여요.",
-   "tryIt": "에이전트에게 README의 install.md 주소를 주고 설치를 맡겨요.",
-   "note": "PyPI의 agent-reach 패키지는 이 프로젝트가 아니에요. 일부 플랫폼은 컴퓨터에 있는 기존 로그인을 그대로 써요.",
+   "name": "Claude Code v2.1.341",
+   "summary": "게이트웨이용 헤더 설정과 많은 수정이 담긴 새 버전이에요.",
+   "what": "customHeadersHelper는 모델 요청에 HTTP 헤더를 붙일 명령을 지정해요. 짧게 사는 토큰이 필요한 게이트웨이를 위한 설정이에요. /compact와 자동 압축은 초안 없이 바로 요약을 써서 빨라졌어요.",
+   "tryIt": "claude doctor",
+   "note": "defaultMode가 default면 이제 수동 모드로 시작해요. Vertex 요청이 막히면 릴리스 노트의 새 환경 변수를 확인해요.",
    "links": [
-    "https://github.com/Panniantong/Agent-Reach"
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
    ]
   },
   {
-   "name": "Claude Code v2.1.339",
-   "summary": "계정 전환 확인 창과 Code Mode 기능이 늘었어요.",
-   "what": "다른 계정·조직으로 대화를 이어 가기 전에 터미널에서 물어봐요. Code Mode에서 /background와 /fork를 쓸 수 있어요. auto mode 내장 안전 검사가 끝난다는 경고도 붙었어요.",
-   "tryIt": "Code Mode에서 /fork로 지금 대화를 갈라 봐요.",
-   "note": "12월 8일 새벽에 나와 새 소식은 아니에요. 권한 프롬프트에서 한국어 입력이 사라지던 문제도 고쳐졌어요.",
+   "name": "Anneal",
+   "summary": "Lean 4로 Rust 프로그램을 형식 검증하는 Google 도구예요.",
+   "what": "unsafe Rust에 정의되지 않은 동작이 없음을 증명하는 게 목표예요. 무엇이 증명됐고 무엇을 가정했는지 검증 기록을 남겨요. 아직 알파이고 독립 보안 감사를 받지 않았어요.",
+   "tryIt": "알파 가이드대로 설치한 뒤 `cargo anneal verify` 를 실행해요.",
+   "note": "기본 프로필은 x86-64 Linux의 포인터 없는 스칼라 부분만 검증해요. 에이전트용 스킬도 저장소에 함께 있어요.",
    "links": [
-    "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+    "https://github.com/google/anneal",
+    "https://news.ycombinator.com/item?id=50818064"
+   ]
+  },
+  {
+   "name": "Cloudflare cf 1.0",
+   "summary": "Cloudflare 전체를 다루는 통합 CLI의 정식 버전이에요.",
+   "what": "Cloudflare API 스키마에서 만든 2,900개 이상의 명령을 담았어요. 결과는 JSON으로 내고 진행 표시는 표준 오류로 나눠요. 설정은 cloudflare.config.ts에 TypeScript로 써요.",
+   "tryIt": "npm install --global cf@latest",
+   "note": "12월 8일 발표라 새 소식은 아니에요. 기존 Wrangler 프로젝트는 cf migrate로 옮겨요.",
+   "links": [
+    "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+    "https://news.hada.io/topic?id=38665"
+   ]
+  },
+  {
+   "name": "context-mode",
+   "summary": "도구 출력이 에이전트 컨텍스트를 채우지 않게 하는 플러그인이에요.",
+   "what": "도구 출력을 샌드박스에 두고 SQLite FTS5로 필요한 부분만 찾아요. 컨텍스트에 드는 양을 98% 줄인다고 해요(작성자 주장). MCP와 훅으로 여러 에이전트 도구를 지원해요.",
+   "tryIt": "claude mcp add context-mode -- npx -y context-mode",
+   "note": "이 방법은 MCP만 깔고 훅과 슬래시 명령은 빠져요. 자동 라우팅까지 쓰려면 README의 플러그인 설치를 따라요.",
+   "links": [
+    "https://github.com/mksglu/context-mode"
    ]
   }
  ],
  "watch": [
   {
-   "name": "HashiCorp CI 침해",
-   "text": "HCSEC-2026-64 조사 결과가 12월 8일 갱신됐어요. 서명 키 유출 증거는 없지만 Terraform 프로바이더 검증은 진행 중이에요.",
+   "name": "HCP Terraform 침해",
+   "text": "HCP Terraform 환경에서 무단 접근이 확인돼 서비스가 멈췄어요. 12월 9일 CI 침해 소식의 후속이고 자체 호스팅 제품은 영향이 없대요.",
    "links": [
-    "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-    "https://news.ycombinator.com/item?id=50807594",
-    "https://news.hada.io/topic?id=38611",
-    "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+    "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+    "https://news.ycombinator.com/item?id=50825254"
    ]
   },
   {
-   "name": "Claude 암호 해독 금지",
-   "text": "후속: Anthropic이 Claude로 암호를 깨는 기법 개발을 금지했어요. 암호가 기대는 수학 문제를 푸는 데 쓰는 것도 막혀요.",
+   "name": "Claude Explore 베타",
+   "text": "공유된 아티팩트를 찾아 내 버전을 만드는 Claude 페이지예요. Team은 기본으로 켜지고 Enterprise는 관리자가 켜야 해요.",
    "links": [
-    "https://simonwillison.net/2026/Dec/8/anthropic/",
-    "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
-    "https://www.anthropic.com/legal/aup"
+    "https://claude.com/changelog/explore-is-now-in-beta",
+    "https://x.com/claudeai/status/2130738235211129256"
    ]
   },
   {
-   "name": ".NET Framework 패치",
-   "text": "OpenAI가 .NET Framework 취약점 패치 소식을 알렸어요. Codex로 찾은 건이라 하니 Windows 업데이트를 확인해요(원문 미확인).",
+   "name": "Theta",
+   "text": "신경망 가중치 자체를 학습한 30억 파라미터 모델이에요. 모델을 임베딩했다가 작동하는 가중치로 되돌리는 새 접근이에요.",
    "links": [
-    "https://x.com/OpenAI/status/2130429982266843333",
-    "https://openai.com/index/vulnerability-response-with-ai/"
-   ]
-  },
-  {
-   "name": "MCP 코드 모드 실측",
-   "text": "코딩 에이전트 10종에서 MCP 코드 모드 효과를 잰 글이에요. 첫 턴 토큰은 거의 그대로였고 효과는 중간 결과 거르기에서 나왔어요(작성자 측정).",
-   "links": [
-    "https://news.hada.io/topic?id=38596",
-    "https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html"
+    "https://weightspacelabs.ai/theta/",
+    "https://news.ycombinator.com/item?id=50823377"
    ]
   }
  ],
  "reference": [
   {
-   "name": "Cloudflare R2 요금 인상",
-   "text": "R2 표준 저장 요금이 GB-월 $0.015에서 $0.0185로 올라요. 새 구독은 2027년 1월 1일, 기존 구독은 3월 15일부터예요.",
+   "name": "사전학습 데이터와 비정렬",
+   "text": "사전학습 데이터가 모델 비정렬에 기여한다는 Anthropic 연구예요. 고위험 데이터를 사전학습에서 걸러 내라고 권해요.",
    "links": [
-    "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
-    "https://news.ycombinator.com/item?id=50809372"
+    "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+    "https://x.com/AnthropicAI/status/2130790798488994004"
    ]
   },
   {
-   "name": "Qwen4 로컬 개발 실측",
-   "text": "Qwen4 35B A3B로 실제 업무를 해 본 개인 비교 글이에요. 구현에서 GPT Terra 6.1보다 수정 요청이 많았어요(작성자 측정).",
+   "name": "AI 질의의 전력·물 사용",
+   "text": "ChatGPT·Codex 질의 한 번의 전력과 물을 잰 OpenAI 보고서예요. 전력 중앙값은 0.33Wh라고 해요(OpenAI 측정).",
    "links": [
-    "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
-    "https://news.ycombinator.com/item?id=50806994"
+    "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+    "https://x.com/OpenAI/status/2130769873542205743"
    ]
   },
   {
-   "name": "Exaflop by Luminal",
-   "text": "코딩 에이전트 수십 개를 병렬로 돌리는 서비스예요. 성공 기준을 정하면 에이전트가 그 기준으로 답을 검사해요.",
+   "name": "recall-eval",
+   "text": "에이전트 기억 도구가 답을 찾는지 재는 Hugging Face 평가예요. 코딩 에이전트·채팅 기록 6세트를 3개 언어로 담았어요.",
    "links": [
-    "https://www.producthunt.com/products/exaflop-by-luminal"
-   ]
-  },
-  {
-   "name": "evalship",
-   "text": "AI 호출 모니터링과 PR별 eval을 해 주는 서비스예요. 설정은 코딩 에이전트에 setup.md를 넘기는 방식이에요(만든 이 소개).",
-   "links": [
-    "https://news.hada.io/topic?id=38612",
-    "https://evalship.com"
-   ]
-  },
-  {
-   "name": "Knuth의 Claude 강연",
-   "text": "Knuth가 크리스마스 강연에서 LLM 경험을 돌아봤어요. AI발 오류 제보가 늘어 오류당 보상 제도를 멈췄다고 해요.",
-   "links": [
-    "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
-    "https://news.hada.io/topic?id=38614",
-    "https://news.ycombinator.com/item?id=50809071"
-   ]
-  },
-  {
-   "name": "Alpöge 정수론 증명 주장",
-   "text": "Alpöge가 Claude로 ABC 추측 등을 증명했다고 했어요(작성자 주장). HN 댓글이 640개 달릴 만큼 반응이 커요.",
-   "links": [
-    "https://twitter.com/__alpoge__/status/2130080183470411888",
-    "https://news.ycombinator.com/item?id=50802204",
-    "https://news.hada.io/topic?id=38589"
+    "https://huggingface.co/blog/recall-eval"
    ]
   }
  ],
  "trending": [
   {
-   "repo": "Panniantong/Agent-Reach",
-   "summary": "에이전트가 X·Reddit·YouTube 등을 읽고 검색하게 하는 CLI",
+   "repo": "hindsightai/hindsight",
+   "summary": "쓰면서 배우는 에이전트 기억 서버",
    "language": "Python",
-   "starsToday": "809"
+   "starsToday": "1,563"
   },
   {
-   "repo": "ruvnet/ruflo",
-   "summary": "여러 에이전트를 스웜으로 묶어 돌리는 오케스트레이션 하네스",
+   "repo": "monid-ai/monid",
+   "summary": "에이전트 도구를 한곳에서 고르는 OpenRouter 같은 허브",
    "language": "TypeScript",
-   "starsToday": "222"
+   "starsToday": "437"
   },
   {
-   "repo": "rohitg00/ai-engineering-from-scratch",
-   "summary": "AI 엔지니어링을 직접 만들며 배우는 학습 자료",
+   "repo": "THU-MAIC/OpenMAIC",
+   "summary": "여러 에이전트가 함께 수업하는 오픈 학습 환경",
+   "language": "TypeScript",
+   "starsToday": "319"
+  },
+  {
+   "repo": "jamiepine/voicebox",
+   "summary": "음성 복제·받아쓰기를 하는 오픈소스 AI 음성 스튜디오",
    "language": "Python",
-   "starsToday": "219"
+   "starsToday": "277"
   },
   {
-   "repo": "sickn33/agentic-awesome-skills",
-   "summary": "Claude Code·Codex·Cursor·Gemini CLI용 스킬 3,000개 이상 모음",
+   "repo": "genspark-ai/genoffice",
+   "summary": "AI 에이전트와 CLI·스킬을 갖춘 오픈소스 오피스 도구",
+   "language": "TypeScript",
+   "starsToday": "227"
+  },
+  {
+   "repo": "microsoft/markitdown",
+   "summary": "오피스 문서와 파일을 Markdown으로 바꾸는 Python 도구",
    "language": "Python",
-   "starsToday": "114"
+   "starsToday": "203"
   },
   {
-   "repo": "vllm-project/vllm",
-   "summary": "처리량과 메모리 효율이 높은 LLM 추론·서빙 엔진",
-   "language": "Python",
-   "starsToday": "98"
+   "repo": "ahmedkhaleel2004/gitdiagram",
+   "summary": "GitHub 저장소 구조를 대화형 다이어그램으로 보여 주는 도구",
+   "language": "TypeScript",
+   "starsToday": "192"
   },
   {
-   "repo": "jaredpalmer/kev",
-   "summary": "Qwen3.5/3.8 기반으로 직접 학습·실행하는 의사결정 모델 계열",
-   "language": "Python",
-   "starsToday": "95"
+   "repo": "agentvivekkumar/dontbemichael",
+   "summary": "Claude Code 구독으로 여러 에이전트를 돌리는 로컬 하네스",
+   "language": "TypeScript",
+   "starsToday": "190"
   },
   {
-   "repo": "rustdesk/rustdesk",
-   "summary": "셀프 호스팅용 오픈소스 원격 데스크톱 앱",
-   "language": "Rust",
-   "starsToday": "278"
+   "repo": "mksglu/context-mode",
+   "summary": "도구 출력을 컨텍스트 밖에 두는 코딩 에이전트 플러그인",
+   "language": "JavaScript",
+   "starsToday": "175"
   }
  ],
  "unchecked": [
-  "Reddit은 사이트가 접속을 막아 이번에는 보지 못했어요."
+  "Reddit의 LocalLLaMA·ClaudeAI 게시판은 이번에 보지 못했어요.",
+  "Dan Shapiro의 'search smuggling' 글은 사이트가 열리지 않아 읽지 못했어요."
  ],
  "version": 1,
- "sourceHash": "b8192c8c20ea"
+ "sourceHash": "e358bc45e29d"
 }
