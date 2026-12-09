@@ -6942,7 +6942,185 @@
    "url": "https://huggingface.co/papers/2612.12838",
    "generatedAt": "2026-12-09T18:31+09:00",
    "basis": []
+  },
+  "github:hindsightai/hindsight": {
+   "name": "Hindsight",
+   "oneLine": "에이전트가 시간이 흐르며 스스로 학습하게 돕는 메모리 시스템",
+   "what": "단순히 대화 기록을 불러오는 것을 넘어 에이전트가 학습할 수 있도록 설계된 메모리 시스템이에요. RAG나 지식 그래프의 단점을 보완하여 장기 기억 작업에서 높은 성능을 내는 것을 목표로 해요.",
+   "whyGood": "만든 쪽은 LongMemEval 벤치마크에서 state-of-the-art 성능을 달성했다고 해요. 또한 25개 이상의 LLM 제공업체와 연동이 가능해요.",
+   "whyHot": "오늘 하루 동안 스타가 1,563개 늘어났고, 전체 스타는 66,926개를 기록했어요.",
+   "useCases": [
+    "스마트한 AI 에이전트 구축",
+    "코딩 에이전트의 프로젝트 장기 기억 부여",
+    "기존 LLM 클라이언트에 메모리 기능 추가"
+   ],
+   "vsBefore": "만든 쪽은 기존의 RAG나 지식 그래프 방식이 가진 단점을 제거했다고 해요.",
+   "tryIt": "npx skills add https://github.com/hindsightai/hindsight --skill hindsight-docs",
+   "id": "github:hindsightai/hindsight",
+   "source": "github",
+   "url": "https://github.com/hindsightai/hindsight",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "papers:2612.09310": {
+   "name": "ECOS",
+   "oneLine": "On-policy self-distillation의 불안정성을 해결하는 기술이에요.",
+   "what": "학생 모델이 스스로 생성한 궤적에 토큰 단위의 감독을 제공하는 OPSD 기술을 개선한 방식이에요. 보상 외삽을 통해 학습을 강화하되, 이 과정에서 발생하는 모델의 붕괴를 막기 위해 엔트로피를 기반으로 타겟을 교정해요.",
+   "whyGood": "보상 외삽이 모델의 엔트로피를 급격히 낮춰 출력이 짧아지거나 결정론적으로 변하는 문제를 방지해요. 만든 쪽은 이를 통해 다양한 작업 규모에서 더 나은 성능과 안정성을 얻었다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 38건을 기록했어요.",
+   "useCases": [
+    "On-policy self-distillation 학습",
+    "모델의 생성 엔트로피 조절"
+   ],
+   "vsBefore": "기존 OPSD는 보상 외삽 시 랜덤 시드에 따라 학습이 붕괴될 수 있지만, ECOS는 엔트로피 변화를 추정해 타겟을 재교정함으로써 안정성을 높였다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.09310",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.09310",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": []
+  },
+  "papers:2612.13005": {
+   "name": "MetroMesh",
+   "oneLine": "희소한 항공 이미지로 도시 메쉬를 생성하는 기술",
+   "what": "항공 이미지에서 voxel occupancy를 먼저 생성한 뒤, 점유된 voxel 내에 텍스처가 입혀진 mesh를 만듭니다. 생성된 chunk들을 조립하여 전체 도시 메쉬를 완성합니다.",
+   "whyGood": "Masked Voxel Completion을 통해 높은 건물 뒤편처럼 관측되지 않은 영역을 복원할 수 있습니다. 또한 Geo-Semantic Conditioning을 통해 각 chunk에 고정된 미터 단위 크기를 제공합니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 37건을 기록했습니다.",
+   "useCases": [
+    "희소한 항공 이미지를 활용한 도시 메쉬 생성"
+   ],
+   "vsBefore": "만든 쪽은 기존 방식보다 Chamfer distance를 26-66% 줄였으며, distilled variant는 2DGS보다 1.2-2.0x 더 빠르다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.13005",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.13005",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": []
+  },
+  "github:ruvnet/ruflo": {
+   "name": "ruflo",
+   "oneLine": "Claude Code와 Codex를 위한 에이전트 메타 하네스예요.",
+   "what": "지능형 멀티플레이어 스웜을 배포하고 자율 워크플로우를 조정하는 도구예요. 적응형 메모리, 셀프 러닝 지능, 벡터 RAG 통합 기능을 갖춘 에이전트 환경을 제공해요.",
+   "whyGood": "만든 쪽은 Claude Code, Codex, Hermes 등과 네이티브로 통합된다고 해요. 또한 98개의 에이전트와 60개 이상의 명령어를 사용할 수 있어요.",
+   "whyHot": "오늘 하루 동안 스타가 470개 늘어났고, 전체 스타는 83,614개를 기록했어요.",
+   "useCases": [
+    "지능형 멀티플레이어 스웜 배포",
+    "자율 워크플로우 조정",
+    "대화형 AI 시스템 구축"
+   ],
+   "vsBefore": null,
+   "tryIt": "npx ruflo@latest init",
+   "id": "github:ruvnet/ruflo",
+   "source": "github",
+   "url": "https://github.com/ruvnet/ruflo",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:PurpleDoubleD/locally-uncensored": {
+   "name": "Locally Uncensored",
+   "oneLine": "채팅, 이미지, 비디오, 코딩 에이전트를 하나로 담은 로컬 AI 스튜디오",
+   "what": "내 컴퓨터에서 직접 실행하는 AI 통합 앱이에요. 채팅은 물론 이미지와 비디오 생성, 코딩 에이전트 기능까지 하나의 앱에서 모두 사용할 수 있어요.",
+   "whyGood": "Docker, 터미널, 설정 파일 없이도 설치가 간편해요. 로컬 모드에서는 계정 없이도 모든 기능이 내 기기에서 무료로 돌아가요.",
+   "whyHot": "오늘 GitHub 스타가 463개 늘어났고, 전체 스타는 5,713개를 기록하며 TypeScript 트렌딩 목록에 올랐어요.",
+   "useCases": [
+    "로컬 환경에서의 AI 채팅",
+    "이미지 및 비디오 생성",
+    "코딩 에이전트를 활용한 개발 작업"
+   ],
+   "vsBefore": "터미널이나 Docker, 복잡한 설정 파일 없이도 로컬 AI를 바로 사용할 수 있어요.",
+   "tryIt": "npm install && npm run dev",
+   "id": "github:PurpleDoubleD/locally-uncensored",
+   "source": "github",
+   "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:monid-ai/monid": {
+   "name": "Monid",
+   "oneLine": "AI 에이전트가 2,000개 이상의 도구를 즉시 사용하는 통합 연결 레이어",
+   "what": "여러 API 제공업체의 도구들을 하나의 베이스 URL과 키로 연결해 주는 프레임워크예요. 웹 검색, 데이터 추출, 이미지 생성 등 다양한 도구를 에이전트가 쉽게 호출할 수 있게 해줘요. 각 도구의 사용량에 따라 비용을 정산하는 엔진도 포함되어 있어요.",
+   "whyGood": "코드에 특정 벤더를 고정할 필요 없이, 호출 시점에 가장 적합한 엔드포인트를 자동으로 선택할 수 있어요. 또한 선언적인 방식으로 커넥터를 작성할 수 있어 코딩 에이전트가 직접 커넥터를 만들 수도 있어요.",
+   "whyHot": "오늘 하루에만 스타가 437개 늘어났고, 전체 스타는 6,807개를 기록하며 GitHub Trending TypeScript 목록에 올랐어요.",
+   "useCases": [
+    "AI 에이전트의 도구 호출 통합",
+    "다양한 API 제공업체 연결",
+    "사용량 기반 도구 과금 관리"
+   ],
+   "vsBefore": "기존처럼 각 벤더마다 개별 코드를 짤 필요 없이, 하나의 인터페이스로 수많은 도구에 접근할 수 있어요.",
+   "tryIt": "deno task engine:run 'tinyfish#search' --query-params '{\"query\":\"solid-state battery suppliers\",\"domain_type\":\"news\"}'",
+   "id": "github:monid-ai/monid",
+   "source": "github",
+   "url": "https://github.com/monid-ai/monid",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:THU-MAIC/OpenMAIC": {
+   "name": "OpenMAIC",
+   "oneLine": "주제만 입력하면 AI 교사와 함께 배우는 대화형 강의실을 만드는 플랫폼",
+   "what": "멀티 에이전트 기술을 사용하여 슬라이드, 퀴즈, 인터랙티브 시뮬레이션을 포함한 학습 경험을 생성해요. AI 교사와 동료들이 실시간으로 토론하고, 화이트보드에 그림을 그리거나 음성으로 설명하며 학습을 도와줘요.",
+   "whyGood": "클릭 한 번으로 강의를 만들 수 있고, 생성된 결과물을 PPTX나 HTML 파일로 내보낼 수 있어요. 또한 IDE나 다양한 메시징 앱과 연동하여 사용할 수 있어요.",
+   "whyHot": "오늘 스타 수가 319개 늘어났으며, 전체 스타는 46,429개이고 GitHub Trending 목록에 올라와 있어요.",
+   "useCases": [
+    "주제나 문서를 활용한 맞춤형 강의 생성",
+    "AI 튜터와 함께하는 프로젝트 기반 학습(PBL)",
+    "인터랙티브 HTML 시뮬레이션 제작"
+   ],
+   "vsBefore": null,
+   "tryIt": "git clone https://github.com/THU-MAIC/OpenMAIC.git\ncd OpenMAIC\npnpm install",
+   "id": "github:THU-MAIC/OpenMAIC",
+   "source": "github",
+   "url": "https://github.com/THU-MAIC/OpenMAIC",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38666": {
+   "name": "Claude 암호 해독 제한 정책",
+   "oneLine": "Claude를 이용한 암호 해독 및 관련 수학 연구를 제한하는 보안 정책이에요.",
+   "what": "실제 시스템에서 쓰이는 암호를 깨는 방법의 발전을 막기 위해 도입되었어요. 암호 해독 방법 개발이나 암호 안전성에 필요한 수학 문제를 푸는 행위가 금지 대상이에요.",
+   "whyGood": "앱에 암호화를 추가하거나 기존 암호 구현의 버그를 찾아 수정하는 작업은 제한되지 않아요.",
+   "whyHot": "댓글에서는 암호학 연구를 위한 LLM 사용 제한이 해롭다는 의견과 함께, 기업의 검열이 정부의 통제 수단이 될 수 있다는 우려가 있어요.",
+   "useCases": [
+    "앱에 암호화 기능 추가하기",
+    "암호화 코드의 버그 수정하기",
+    "최신 모범 사례에 맞춰 코드 갱신하기"
+   ],
+   "vsBefore": "모델의 수학 능력이 발전함에 따라, 암호 해독에 악용될 수 있는 위험에 대응하기 위해 안전장치를 확대했어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38666",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38666",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": []
+  },
+  "papers:2612.11567": {
+   "name": "Armil",
+   "oneLine": "LLM이 자신의 실행 인프라를 스스로 최적화하고 검증하는 시스템이에요.",
+   "what": "LLM이 자신을 실행하는 커널과 런타임을 직접 최적화하는 시스템이에요. Aritheia를 통한 독립적인 연산자 검증과 자동화된 컨트롤러를 사용하여, 수치적 오류 없이 실행 스택을 개선해 나가는 VRSI 방식을 사용해요.",
+   "whyGood": "검증 과정을 통해 수치적 오류가 베이스라인을 오염시키는 것을 방지하며, 세대를 거듭하며 실행 속도를 안전하게 높일 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 수치가 31이에요.",
+   "useCases": [
+    "LLM 실행 인프라 최적화",
+    "서빙 스택 가속화",
+    "TPU 워크로드 가속화"
+   ],
+   "vsBefore": "기존에는 집계 지표로만 승급을 결정하여 수치적 오류가 발생할 수 있었지만, Armil은 독립적 검증을 통해 이를 방지해요.",
+   "tryIt": null,
+   "id": "papers:2612.11567",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.11567",
+   "generatedAt": "2026-12-09T20:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-09T18:31+09:00"
+ "updatedAt": "2026-12-09T20:30+09:00"
 }
