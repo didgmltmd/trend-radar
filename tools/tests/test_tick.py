@@ -453,5 +453,67 @@ class XFeedStepTest(TickBase):
         self.assertIn(" 브리핑: 견본", out)
 
 
+class ShadowStepTest(TickBase):
+    """같은 소식 잇기 그림자 운행 단계: 수집 확인 뒤·설명 앞에서 돌고, 무엇이 잘못돼도 설명 단계를 막지 않는다."""
+
+    def setUp(self):
+        super().setUp()
+        self.shadow = (0, "항목 150(기억 150) · 연결 3(주소 1·열쇠 1·번역 1)")
+        base_run = t.run
+
+        def run(args, timeout=1800):
+            names = [Path(str(a)).name for a in args]
+            if "links_shadow.py" in names:
+                self.calls.append((names, timeout))
+                if isinstance(self.shadow, Exception):
+                    raise self.shadow
+                return self.shadow
+            return base_run(args, timeout)
+        t.run = run
+        t.feed_age_hours = lambda: 1.0
+        self.real_step = t.briefing_step
+        t.briefing_step = lambda now, deadline: "견본"
+
+    def tearDown(self):
+        t.briefing_step = self.real_step
+        super().tearDown()
+
+    def steps(self, minutes=50):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            t.steps(self.at(10, 30), dt.datetime.now(KST) + dt.timedelta(minutes=minutes))
+        return buf.getvalue()
+
+    def names(self):
+        return [c[0] for c in self.calls]
+
+    def test_runs_between_collect_and_explain_with_hard_timeout(self):
+        out = self.steps()
+        names = self.names()
+        shadow = next(k for k, n in enumerate(names) if "links_shadow.py" in n)
+        explain = next(k for k, n in enumerate(names) if "explain.py" in n)
+        self.assertLess(shadow, explain)
+        self.assertLessEqual(self.calls[shadow][1], 180)
+        self.assertLess(out.index(" 수집:"), out.index(" 같은 소식(그림자): 항목 150"))
+        self.assertLess(out.index(" 같은 소식(그림자):"), out.index(" 설명:"))
+
+    def test_failure_or_timeout_does_not_stop_explain(self):
+        for result, line in (((1, "Traceback\nValueError: 깨짐"), " 같은 소식(그림자): 종료 코드 1: ValueError: 깨짐"),
+                             ((124, "links_shadow.py 시간 초과(180초)"), " 같은 소식(그림자): 종료 코드 124"),
+                             (RuntimeError("터짐"), " 같은 소식(그림자) 실패: RuntimeError")):
+            self.calls.clear()
+            self.shadow = result
+            out = self.steps()
+            self.assertIn(line, out)
+            self.assertTrue(any("explain.py" in n for n in self.names()), out)
+            self.assertIn(" 설명:", out)
+
+    def test_skipped_when_time_is_short(self):
+        out = self.steps(minutes=6)
+        self.assertIn(" 같은 소식(그림자): 이번 시간은 남은 시간이 모자라 건너뜀", out)
+        self.assertFalse(any("links_shadow.py" in n for n in self.names()))
+        self.assertTrue(any("explain.py" in n for n in self.names()))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -29,6 +29,9 @@
    - gh-pages 를 확인하지 못하면(네트워크 등) '없음'으로 치지 않고 이번 시간은 건너뛴다.
 2. feed.json이 3시간 넘게 묵었으면 Actions '트렌드 수집'을 직접 실행한다.
    GitHub 예약 실행은 늦거나 건너뛸 때가 있어서, 이 PC가 켜져 있는 동안은 여기서 받친다.
+   이어서 '같은 소식 잇기' 그림자 운행(tools/links_shadow.py)을 따로 띄운 파이썬으로 한 번 돌린다(상한 3분). 결과는 이 PC
+   (%LOCALAPPDATA%\\trend-radar\\links-shadow)에만 쓰고 아무것도 올리지 않는다. 첫 회차부터 7일이 지나면 스스로 쉬고,
+   .env 의 LINKS_SHADOW=off 로 끌 수 있다. 실패·시간 초과여도 다음 단계로 가고, 남은 시간이 모자라면 건너뛴다.
 3. .env에 모델 설정이 있으면 새 항목의 기술 설명을 만든다(explain).
 한 단계가 실패해도 다음 단계는 돈다. 작업 스케줄러 상한(55분) 안에 끝나게 실행 전체를 50분 안으로 나눠 쓴다.
 같은 PC 에서 둘이 겹쳐 돌지 않게 tick.lock 을 잡는다(손으로 돌린 실행·상한에 끊긴 뒤 남은 실행이 있으면 이번 시간은 건너뜀).
@@ -89,6 +92,8 @@ DISPATCH_AFTER = dt.time(9, 40)   # Orca 브리핑(09:00)을 기다린 뒤에만
 MAX_DISPATCH_PER_DAY = 2
 DISPATCH_GAP = dt.timedelta(minutes=60)  # 직접 실행한 뒤 다시 실행하기까지 기다리는 시간
 TICK_BUDGET = dt.timedelta(minutes=50)   # 작업 스케줄러 상한(55분) 안에서 한 번 실행에 쓰는 시간
+SHADOW_TIMEOUT = 180              # 같은 소식 잇기 그림자 운행 한 번의 하드 상한(스크립트 안 상한은 150초)
+SHADOW_MIN_LEFT = SHADOW_TIMEOUT + 300   # 이만큼 안 남았으면 그림자 운행을 건너뛴다(설명 단계 시간을 먼저 지킨다)
 
 
 def run(args, timeout=1800):
@@ -499,6 +504,18 @@ def briefing_step(now, deadline):
     return f"{reason}; 보관함 Orca 브리핑이 없어 Actions '아침 브리핑'을 직접 실행함({count + 1}/{MAX_DISPATCH_PER_DAY})"
 
 
+# ---------------------------------------------------------------- 같은 소식 잇기(그림자)
+
+
+def shadow_step(deadline):
+    """tools/links_shadow.py 를 한 번 돌린다 → 기록할 한 줄(출력 마지막 줄. 제목·주소·열쇠는 찍지 않는다)."""
+    if left_seconds(deadline) < SHADOW_MIN_LEFT:
+        return "이번 시간은 남은 시간이 모자라 건너뜀"
+    code, out = run([PY, "-X", "utf8", "-B", str(HERE / "links_shadow.py")], timeout=SHADOW_TIMEOUT)
+    last = summary_line([x.strip() for x in out.splitlines() if x.strip()])
+    return last[:400] if code == 0 else f"종료 코드 {code}: {last[:300] or '출력 없음'}"
+
+
 # ---------------------------------------------------------------- 진입점
 
 
@@ -545,6 +562,11 @@ def steps(now, deadline):
             print(f" 수집: {age:.1f}시간 전 것이라 그대로 둠")
     except Exception as e:
         print(" 수집 확인 실패:", str(e)[:200])
+
+    try:   # 같은 소식 잇기 그림자 운행: 따로 띄운 파이썬이라 멈추거나 죽어도 이 실행은 상한 뒤 다음 단계로 간다
+        print(" 같은 소식(그림자):", shadow_step(deadline))
+    except Exception as e:
+        print(" 같은 소식(그림자) 실패:", type(e).__name__)
 
     left = left_seconds(deadline)
     if left < 120:
