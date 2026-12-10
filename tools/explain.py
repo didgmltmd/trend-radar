@@ -261,6 +261,26 @@ def candidates(feed):
     return picks
 
 
+STORE_BUDGET = 850_000  # explain.json 을 이 바이트 안으로(Contents API 1MB 한도보다 넉넉히 아래)
+
+
+def dump_store(store, budget=STORE_BUDGET):
+    """올릴 글. budget 을 넘으면 generatedAt 이 오래된 설명부터 빼서 맞춘다(뺀 개수도 돌려준다)."""
+    text = json.dumps(store, ensure_ascii=False, indent=1)
+    dropped = 0
+    if len(text.encode("utf-8")) <= budget:
+        return text, dropped
+    order = sorted(store["items"], key=lambda k: store["items"][k].get("generatedAt", ""))
+    while order and len(text.encode("utf-8")) > budget:
+        step = max(1, len(order) // 20)
+        for k in order[:step]:
+            del store["items"][k]
+        dropped += step
+        order = order[step:]
+        text = json.dumps(store, ensure_ascii=False, indent=1)
+    return text, dropped
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=25)
@@ -304,7 +324,10 @@ def main():
             print(f"- {x['id']}: 설명을 만들지 못함")
     if made and not a.dry_run:
         store["updatedAt"] = dt.datetime.now(KST).isoformat(timespec="minutes")
-        put("explain.json", json.dumps(store, ensure_ascii=False, indent=1), f"data: 기술 설명 {made}개")
+        text, dropped = dump_store(store)
+        if dropped:
+            print(f"explain.json 크기를 맞추려고 오래된 설명 {dropped}개를 뺌")
+        put("explain.json", text, f"data: 기술 설명 {made}개")
         print(f"explain.json 올림 (새로 {made}개)")
     return 0
 
