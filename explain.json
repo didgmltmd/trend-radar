@@ -7571,7 +7571,297 @@
    "url": "https://news.hada.io/topic?id=38690",
    "generatedAt": "2026-12-10T09:31+09:00",
    "basis": []
+  },
+  "hackernews:50827884": {
+   "name": "LibreOffice",
+   "oneLine": "오픈 소스 기반의 생산성 소프트웨어 제품군이에요.",
+   "what": "자유 소프트웨어(FOSS) 기반의 생산성 도구예요. 문서 작성 등을 할 수 있는 소프트웨어 패키지예요.",
+   "whyGood": "오픈 소스이며 오픈 표준을 지향해요. 만든 쪽은 디지털 주권을 확보하는 데 도움이 된다고 해요.",
+   "whyHot": "Hacker News 424점, 댓글 149개예요. 미국 기술에 대한 경계심과 디지털 주권에 대한 관심이 높아지며 다운로드와 기부가 늘고 있어요. 다만 댓글에서는 사용성이 떨어진다는 의견도 있어요.",
+   "useCases": [
+    "정부 기관 및 군부의 생산성 도구",
+    "오픈 소스 기반의 디지털 주권 확보"
+   ],
+   "vsBefore": "미국 기반 기업들의 기술에 의존하는 대신, 신뢰할 수 있는 로컬 대안으로 활용돼요.",
+   "tryIt": null,
+   "id": "hackernews:50827884",
+   "source": "hackernews",
+   "url": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394",
+   "generatedAt": "2026-12-10T12:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.00978": {
+   "name": "Kairos 3.2",
+   "oneLine": "지시 사항을 정밀하게 따르는 로봇용 세계-행동 모델(WAM)",
+   "what": "로봇 에이전트가 물리적 작업을 신뢰성 있게 수행하도록 돕는 기초 모델이에요. 계층적 지시 트리를 통해 아주 작은 움직임부터 긴 목표까지 지시 사항에 맞춰 행동을 정렬해요.",
+   "whyGood": "Latent2Real 기술로 대규모 모션 사전 학습 데이터를 다양한 로봇에 전이할 수 있어요. 만든 쪽은 기존의 모든 범용 모델보다 성능이 뛰어나다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 수치가 53이에요.",
+   "useCases": [
+    "로봇의 물리적 작업 수행",
+    "다양한 로봇 형태에 대한 제어 전이",
+    "연속적인 하위 작업 수행"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "papers:2612.00978",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.00978",
+   "generatedAt": "2026-12-10T12:30+09:00",
+   "basis": []
+  },
+  "github:genspark-ai/genoffice": {
+   "name": "GenOffice",
+   "oneLine": "AI 에이전트가 내장된 오픈소스 AI 오피스 제품군",
+   "what": "Docs, Sheets, Slides, PDF, Markdown, HTML을 편집할 수 있는 도구예요. AI가 문서를 읽고 직접 수정하며, 수정된 내용은 추적 기능이나 diff로 확인할 수 있어요.",
+   "whyGood": "파일을 로컬에서 열고 편집하며, AI가 수정한 내용도 실제 .docx나 .xlsx 같은 원본 포맷 그대로 저장돼요. 사용자가 직접 API 키를 가져와서 쓸 수도 있어요.",
+   "whyHot": "오늘 스타가 260개 늘어나며 전체 스타 13,797개를 기록했어요.",
+   "useCases": [
+    "문서 및 스프레드시트 AI 편집",
+    "프롬프트로 PPT 슬라이드 생성",
+    "PDF를 Word로 로컬 변환",
+    "HTML 페이지 빌드"
+   ],
+   "vsBefore": "만든 쪽은 기존의 단순한 채팅창 방식과 달리, AI가 문서의 내용을 직접 수정하고 변경 사항을 보여주는 에디터 방식이라고 해요.",
+   "tryIt": null,
+   "id": "github:genspark-ai/genoffice",
+   "source": "github",
+   "url": "https://github.com/genspark-ai/genoffice",
+   "generatedAt": "2026-12-10T12:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hackernews:50831338": {
+   "name": "Cisco Secure Email Gateway 취약점",
+   "oneLine": "인증 없이 root 권한을 탈취할 수 있는 코드 주입 취약점",
+   "what": "Cisco Secure Email Gateway의 Anti-Spam 엔진 내 이메일 헤더 파싱 로직 결함입니다. 공격자가 조작된 SMTP 헤더를 포함한 이메일을 보내면 임의의 코드를 주입하고 root 권한으로 명령을 실행할 수 있습니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 81점, 댓글 39개가 달렸습니다. 댓글에서는 제품 이름에 'Secure'가 붙은 것이 부적절하다는 비판과 함께, CVSS 점수가 6.5임에도 root RCE가 가능하다는 점에 의문을 제기하고 있습니다.",
+   "useCases": [
+    "Cisco Secure Email Gateway(물리 및 가상 장비) 사용 환경 점검"
+   ],
+   "vsBefore": "만든 쪽은 이번 업데이트가 공격 체인 전체를 차단한다고 해요.",
+   "tryIt": "antispamupdate ironport force 또는 antispamupdate multiscan force",
+   "id": "hackernews:50831338",
+   "source": "hackernews",
+   "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+   "generatedAt": "2026-12-10T12:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50831882": {
+   "name": "FortiManager/FortiAnalyzer 인증 우회 취약점",
+   "oneLine": "인증 없이 관리자 인터페이스에서 코드를 실행할 수 있는 보안 취약점이에요.",
+   "what": "조작된 HTTP 또는 HTTPS 요청을 통해 인증되지 않은 공격자가 권한 없는 코드나 명령을 실행할 수 있는 문제입니다. FortiManager와 FortiAnalyzer의 관리자 인터페이스에서 발생해요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 53점, 댓글 8개가 달렸어요. 댓글에서는 제품의 품질과 사용자 경험에 대해 부정적인 반응이 많아요.",
+   "useCases": [
+    "관리자 인터페이스 보안 점검",
+    "취약한 버전의 업데이트 및 IP 화이트리스트 설정"
+   ],
+   "vsBefore": null,
+   "tryIt": "diagnose system filesystem list tmp",
+   "id": "hackernews:50831882",
+   "source": "hackernews",
+   "url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
+   "generatedAt": "2026-12-10T12:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50831621": {
+   "name": "Nvidia 10-Q 리스크 보고",
+   "oneLine": "Nvidia가 직면한 다양한 사업적 위험 요인들을 담은 보고서예요.",
+   "what": "Nvidia가 SEC에 제출한 분기 보고서(10-Q)예요. CEO 관련 스캔들, 재무 통제 문제, 수출 규제 준수, 중국 시장에서의 손실 등 회사가 처한 여러 위험을 상세히 밝히고 있어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 점수 43점, 댓글 14개가 달렸어요. 오픈 소스 모델을 제한하려는 움직임과 Hugging Face 인수 관련 리스크에 대한 언급이 주목받고 있어요.",
+   "useCases": [
+    "Nvidia의 사업적 위험 요소 파악",
+    "수출 규제 및 재무 리스크 모니터링"
+   ],
+   "vsBefore": "이전 분기에는 3개였던 리스크 경고 항목이 이번 보고서에서는 11개로 늘어났어요.",
+   "tryIt": null,
+   "id": "hackernews:50831621",
+   "source": "hackernews",
+   "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50829799": {
+   "name": "Zerostack Client SDK",
+   "oneLine": "에이전트 구축을 위한 Unix-like Rust 라이브러리입니다.",
+   "what": "에이전트를 만들기 위해 사용하는 Unix-like 라이브러리입니다. Rust 패키지 레지스트리인 crates.io에 등록되어 있습니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 점수가 24점입니다.",
+   "useCases": [
+    "에이전트 구축"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50829799",
+   "source": "hackernews",
+   "url": "https://crates.io/crates/zerostack-client-sdk",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38710": {
+   "name": "Muse",
+   "oneLine": "채팅으로 이메일 작성부터 일정 정리까지 맡기는 개인 AI 에이전트예요.",
+   "what": "채팅을 통해 이메일 작성, 온라인 양식 입력, 상품 가격 비교 등의 작업을 수행해요. 오래 걸리는 작업은 앱을 닫아도 계속 진행되며, 사용자별 전용 클라우드 가상 머신에서 실행돼요.",
+   "whyGood": "원하는 기능을 말로 설명해 맞춤 공간을 만드는 Spaces 기능을 쓸 수 있어요. 이메일 발송이나 결제 전에는 사용자의 승인을 요청해요.",
+   "whyHot": "개인정보 보호와 보안이 총체적 난국이라는 의견이 있어요.",
+   "useCases": [
+    "이메일 작성",
+    "온라인 양식 입력",
+    "상품 가격 비교",
+    "여행 일정 정리"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38710",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38710",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38708": {
+   "name": "mirroir-mcp",
+   "oneLine": "Mac 미러링을 통해 AI 에이전트가 아이폰을 조작하는 MCP 서버",
+   "what": "Claude Code, Codex, Cursor 같은 에이전트가 Mac의 아이폰 미러링 기능을 이용해 실제 아이폰 앱을 열고, 화면을 읽고, 탭하거나 글자를 입력하게 합니다. OCR과 AI 이미지 인식을 통해 화면의 글자와 아이콘 상태를 파악하며, macOS 26부터는 앱 음성을 텍스트로 변환할 수도 있습니다.",
+   "whyGood": "아이폰에 별도 앱을 설치하거나 개발자 모드를 켤 필요가 없고, 이미 로그인된 앱을 그대로 사용할 수 있어요. 에이전트가 수행한 절차를 SKILL.md로 저장하면 LLM 호출 없이 반복 실행도 가능해요.",
+   "whyHot": "GeekNews에 2026-12-10에 올라왔어요.",
+   "useCases": [
+    "아이폰 앱에서 시작해 웹이나 API로 이어지는 작업을 하나의 시나리오로 CI에서 테스트하기",
+    "에이전트가 수행한 절차를 SKILL.md로 저장하여 반복 실행하기"
+   ],
+   "vsBefore": "아이폰에 별도 앱을 설치하거나 개발자 모드를 활성화할 필요가 없다는 점이 특징이에요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38708",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38708",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/9/running-local-llms/": {
+   "name": "datasette-llama-server",
+   "oneLine": "Datasette 내에서 로컬 LLM을 실행해 데이터를 분석하는 플러그인",
+   "what": "llama.cpp의 llama-server를 사용하여 로컬 모델을 서빙하는 Datasette용 플러그인이에요. Datasette Agent를 통해 Qwen 같은 모델에 프롬프트를 보낼 수 있어요.",
+   "whyGood": "모델 설치 후에는 모든 과정을 완전히 오프라인으로 실행할 수 있어요.",
+   "whyHot": "유튜브 조회수 76회, ai 2,355회 등 관련 태그 수치가 기록되어 있어요.",
+   "useCases": [
+    "Datasette 내 데이터 탐색",
+    "데이터 관련 질문 답변",
+    "Datasette Apps를 이용한 커스텀 대시보드 구축"
+   ],
+   "vsBefore": "로컬 모델을 사용하기 때문에 오프라인 환경에서 작동할 수 있어요.",
+   "tryIt": "uvx --with datasette-apps --with datasette-llama-server-mac --with datasette-agent datasette content.db --root --internal internal.db",
+   "id": "announcements:https://simonwillison.net/2026/Dec/9/running-local-llms/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38700": {
+   "name": "Olo",
+   "oneLine": "BeOS 스타일을 계승한 Rust 기반의 Linux 데스크톱 환경",
+   "what": "BeOS의 노란 창 탭과 Deskbar 디자인을 살린 데스크톱 환경이에요. Wayland 컴포지터부터 기본 앱까지 모두 Rust로 만들었으며, 사용자와 별도의 데스크톱에서 작업하는 에이전트 기능을 지원해요.",
+   "whyGood": "화면 변화가 없을 때 프레임을 그리지 않아 유휴 작업을 줄이는 성능 설계가 적용되었어요. 또한 창을 열어둔 채로 업그레이드할 수 있는 기능을 제공해요.",
+   "whyHot": "디자인이 예쁘다는 반응과 함께 기존 데스크톱 방식과 다른 새로운 접근법에 주목하고 있어요. 다만 베타 소프트웨어라 미검증 하드웨어에서는 기능이 미흡할 수 있다는 점이 언급돼요.",
+   "useCases": [
+    "BeOS 스타일의 데스크톱 환경 사용",
+    "에이전트를 통한 로컬/원격 Linux 호스트 관리",
+    "Claude Code, Codex 등 에이전트 세션 통합 관리"
+   ],
+   "vsBefore": "만든 쪽은 화면이 바뀌지 않으면 프레임을 그리지 않는 방식으로 유휴 작업을 줄였다고 해요. 또한 에이전트가 사용자 포인터나 키보드 입력을 빼앗지 않고 별도 화면에서 작업할 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38700",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38700",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/": {
+   "name": "datasette-llama-server-mac",
+   "oneLine": "macOS에서 llama-server를 Datasette과 함께 실행하는 플러그인",
+   "what": "llama.cpp에서 컴파일된 최신 macOS용 llama-server 바이너리를 묶어놓은 플러그인이에요. Datasette 서버를 띄우면서 로컬 모델을 설치하고 실행할 수 있는 UI를 함께 제공해요.",
+   "whyGood": "uvx 한 줄 명령어로 Datasette, Datasette Agent, llama-server 조합을 한 번에 시작할 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "macOS에서 로컬 모델 실행",
+    "Datasette과 llama-server 조합 사용"
+   ],
+   "vsBefore": null,
+   "tryIt": "uvx --with datasette-llama-server-mac \\ --with datasette-apps --with datasette-agent \\ datasette --root --internal internal.db",
+   "id": "announcements:https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/9/datasette-llama-server/": {
+   "name": "datasette-llama-server",
+   "oneLine": "Datasette 안에서 llama-server를 실행하고 모델을 관리하는 플러그인",
+   "what": "llama.cpp 프로젝트의 llama-server 바이너리를 Datasette 내부에서 실행하게 해줘요. Hugging Face의 GGUF 모델을 OpenAI 호환 API로 서빙하며, JavaScript UI도 제공해요.",
+   "whyGood": "Datasette 내에 새로운 페이지가 생겨서 llama-server 프로세스를 관리할 수 있어요. 어떤 모델을 로드할지 선택하거나 Hugging Face에서 새 모델을 직접 설치할 수도 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "Datasette 내에서 llama-server 프로세스 관리",
+    "Hugging Face GGUF 모델 로드 및 설치",
+    "OpenAI 호환 API를 통한 모델 서빙"
+   ],
+   "vsBefore": null,
+   "tryIt": "Install datasette-llama-server",
+   "id": "announcements:https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/9/datasette-llama-server/",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": []
+  },
+  "papers:2612.09674": {
+   "name": "Fuxi",
+   "oneLine": "이해와 생성을 하나의 네트워크로 통합한 멀티모달 모델",
+   "what": "이미지 이해, 생성, 편집을 하나의 네트워크에서 수행하는 모델이에요. 이해 작업은 고수준 의미를, 생성 작업은 세밀한 공간 정보를 요구하는 차이를 세 가지 수준의 조율로 해결해요.",
+   "whyGood": "공유된 백본을 유지하면서도 이해와 생성 토큰에 각각의 경로를 제공해요. 세 가지 모듈이 이해와 생성 성능을 모두 개선한다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 28건을 기록했어요.",
+   "useCases": [
+    "이미지 이해",
+    "이미지 생성",
+    "이미지 편집"
+   ],
+   "vsBefore": "기존에는 이해와 생성 작업이 네트워크의 깊이와 피드포워드 용량을 두고 경쟁하지만, Fuxi는 이를 세 가지 수준에서 조율하여 해결해요.",
+   "tryIt": null,
+   "id": "papers:2612.09674",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.09674",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": []
+  },
+  "papers:2612.11698": {
+   "name": "Revelio",
+   "oneLine": "수정할 토큰만 골라 편집하는 이미지 및 비디오 편집 기술",
+   "what": "기존 편집 방식은 로컬 편집 시에도 모든 토큰을 재생성하여 콘텐츠가 변하는 문제가 있어요. Revelio는 수정이 필요한 토큰만 예측하여 해당 부분만 디노이징하고 나머지는 그대로 복사해요.",
+   "whyGood": "수정되지 않는 토큰을 정확히 유지할 수 있고, 계산량을 줄이면서도 고품질 편집이 가능해요. 만든 쪽은 기존의 region-skipping 방식보다 효율적이고 콘텐츠 보존력이 우수하다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 22회",
+   "useCases": [
+    "지도 기반 편집(map-guided editing)",
+    "변화 없는 다회차 편집(drift-free multi-turn editing)",
+    "이미지 및 비디오 편집"
+   ],
+   "vsBefore": "기존 방식은 모든 토큰을 재생성하느라 콘텐츠가 변하거나 계산 비용이 많이 들었지만, 이 방식은 필요한 토큰만 다뤄서 효율적이에요.",
+   "tryIt": null,
+   "id": "papers:2612.11698",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.11698",
+   "generatedAt": "2026-12-10T12:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-10T09:31+09:00"
+ "updatedAt": "2026-12-10T12:31+09:00"
 }
