@@ -8148,7 +8148,209 @@
    "url": "https://www.producthunt.com/products/dicta-2",
    "generatedAt": "2026-12-10T19:30+09:00",
    "basis": []
+  },
+  "github:pingdotgg/t3code": {
+   "name": "T3 Code",
+   "oneLine": "다양한 코딩 에이전트를 통합 제어하는 오픈소스 컨트롤 플레인",
+   "what": "사용자 컴퓨터에서 실행 중인 코딩 에이전트들을 하나의 인터페이스로 관리하는 도구예요. Claude Code, Codex 등 여러 에이전트를 한 곳에서 사용하거나 모델을 교체하며 작업할 수 있어요.",
+   "whyGood": "데스크톱, 웹, 모바일(iOS, Android)에서 동일한 스레드를 공유하며 원격으로 명령을 승인할 수 있어요. Git 기능이 내장되어 diff 확인부터 PR 생성까지 버튼 하나로 가능해요.",
+   "whyHot": "오늘 하루에만 스타가 1,243개 늘어났고, 전체 스타는 95,334개를 기록하며 GitHub Trending TypeScript 목록에 올랐어요.",
+   "useCases": [
+    "데스크톱에서 시작한 코딩 작업을 이동 중에 스마트폰으로 승인하기",
+    "여러 코딩 에이전트를 하나의 인터페이스에서 번갈아 사용하기",
+    "에이전트가 작업한 내용을 Git으로 바로 리뷰하고 커밋하기"
+   ],
+   "vsBefore": "만든 쪽은 기존 솔루션들이 자신들의 기준을 충족하지 못해, 더 높은 성능과 원격 지원, 그리고 진정한 오픈소스를 지향하며 만들었다고 해요.",
+   "tryIt": "curl -fsSL https://t3.codes/install.sh | sh",
+   "id": "github:pingdotgg/t3code",
+   "source": "github",
+   "url": "https://github.com/pingdotgg/t3code",
+   "generatedAt": "2026-12-10T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:XiaomingX/ai-money-maker-handbook": {
+   "name": "ai-money-maker-handbook",
+   "oneLine": "AI 기술을 활용해 부업으로 수익을 내는 방법과 도구 모음집",
+   "what": "AI를 이용해 추가 수익을 창출하는 다양한 사례와 전략을 정리한 가이드예요. 기술적인 수익 모델부터 콘텐츠 제작, 이미지 및 오디오 활용법까지 폭넓은 정보를 담고 있습니다.",
+   "whyGood": "기술적 관점의 수익화 전략(SaaS, API 활용 등)과 콘텐츠 기반의 수익화 방법이 체계적으로 정리되어 있어요.",
+   "whyHot": "오늘 하루에만 스타가 1,193개 늘어났고, 전체 스타 수도 10,526개를 기록하며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "AI 기반 콘텐츠 제작 및 트래픽 확보",
+    "AI 도구 및 API를 활용한 서비스 구축",
+    "특정 산업군을 위한 AI 자동화 워크플로우 구축"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "github:XiaomingX/ai-money-maker-handbook",
+   "source": "github",
+   "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+   "generatedAt": "2026-12-10T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:zed-industries/gpui": {
+   "name": "GPUI",
+   "oneLine": "Rust를 위한 GPU 가속 오픈소스 UI 프레임워크",
+   "what": "immediate와 retained 모드를 결합한 UI 프레임워크예요. Rust 메서드 호출 방식으로 Flexbox 레이아웃과 스타일링을 작성할 수 있어요. React처럼 상태에 따라 뷰를 빌드하지만 Virtual DOM이나 hooks는 사용하지 않아요.",
+   "whyGood": "만든 쪽은 각 플랫폼의 그래픽 API를 직접 사용하여 120fps로 빠르게 그린다고 해요. Zed와 Delta라는 서비스에서 이미 사용 중이라고 밝히고 있어요.",
+   "whyHot": "오늘 늘어난 스타가 918개이며, GitHub Trending의 Rust 목록에 올라와 있어요.",
+   "useCases": [
+    "데스크톱 앱 개발",
+    "웹 브라우저용 UI (WebAssembly)",
+    "macOS, Windows, Linux 네이티브 앱"
+   ],
+   "vsBefore": "만든 쪽은 Virtual DOM이나 hooks 없이 plain Rust struct를 업데이트하고 cx.notify()를 호출하는 방식으로 동작한다고 해요.",
+   "tryIt": "cargo run -p gpui --example hello_world",
+   "id": "github:zed-industries/gpui",
+   "source": "github",
+   "url": "https://github.com/zed-industries/gpui",
+   "generatedAt": "2026-12-10T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:Graphify-Labs/graphify": {
+   "name": "graphify",
+   "oneLine": "코드와 문서를 쿼리 가능한 지식 그래프로 만드는 도구",
+   "what": "코드베이스, 문서, SQL 스키마, PDF 등을 분석하여 지식 그래프를 생성합니다. 생성된 그래프를 통해 컴포넌트 간의 연결을 추적하거나 자연어로 질문하여 정보를 찾을 수 있습니다.",
+   "whyGood": "벡터 스토어를 사용하지 않고 로컬에서 tree-sitter AST로 코드를 파싱하여 보안성이 높습니다. 모든 연결(edge)이 직접 추출된 것인지 추론된 것인지 설명해 줍니다.",
+   "whyHot": "오늘 하루 스타가 464개 늘어났으며, GitHub Trending python 목록에 올라와 있습니다.",
+   "useCases": [
+    "낯선 프로젝트의 구조 파악",
+    "공통 컴포넌트 변경 시 영향 범위 추적",
+    "버그 조사를 위한 엔드포인트와 저장소 간 경로 확인"
+   ],
+   "vsBefore": "만든 쪽은 기존의 grep 방식이나 벡터 인덱스 방식보다 더 정확한 정보를 제공한다고 해요. 특히 LLM 크레딧 소모 없이 그래프를 구축할 수 있다고 주장합니다.",
+   "tryIt": "uv tool install graphifyy\ngraphify install",
+   "id": "github:Graphify-Labs/graphify",
+   "source": "github",
+   "url": "https://github.com/Graphify-Labs/graphify",
+   "generatedAt": "2026-12-10T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:mksglu/context-mode": {
+   "name": "context-mode",
+   "oneLine": "코딩 에이전트의 컨텍스트 사용량을 줄여주는 로컬 플러그인",
+   "what": "코딩 에이전트가 실행하는 도구의 결과물을 에이전트의 컨텍스트 윈도우에 직접 넣지 않고, 로컬 샌드박스와 SQLite FTS5 검색을 통해 관리합니다. 에이전트가 필요한 부분만 요청해서 가져갈 수 있게 돕는 도구예요.",
+   "whyGood": "만든 쪽은 컨텍스트 내 바이트 수를 99% 이상 줄일 수 있다고 해요. 모든 데이터와 인덱스가 사용자의 로컬 머신에 저장되며 텔레메트리(원격 측정)가 없습니다.",
+   "whyHot": "GitHub Trending에 올라왔으며, 오늘 하루에만 스타가 438개 늘어났어요.",
+   "useCases": [
+    "코딩 에이전트의 컨텍스트 윈도우 절약",
+    "로컬 샌드박스 내 도구 실행 및 결과 관리",
+    "SQLite를 이용한 로컬 데이터 검색"
+   ],
+   "vsBefore": "기존에는 에이전트가 실행한 모든 결과가 컨텍스트 윈도우로 들어가지만, 이 플러그인은 필요한 부분만 전달하여 컨텍스트를 아껴줍니다.",
+   "tryIt": "npm i -g context-mode\ncontext-mode setup",
+   "id": "github:mksglu/context-mode",
+   "source": "github",
+   "url": "https://github.com/mksglu/context-mode",
+   "generatedAt": "2026-12-10T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:nightly-labs/openbot": {
+   "name": "OpenBot",
+   "oneLine": "다양한 AI 에이전트를 한곳에서 관리하는 로컬 우선 워크스페이스",
+   "what": "Codex, Claude, Grok, Gemini 등 여러 AI 에이전트를 전용 워크스페이스에서 실행할 수 있는 데스크톱 앱이에요. 에이전트마다 독립적인 대화와 작업 큐를 가지며, 에이전트끼리 메시지를 주고받거나 파일을 공유할 수도 있어요.",
+   "whyGood": "에이전트가 브라우저를 제어하거나 파일을 읽고 수정할 수 있는 권한을 가질 수 있어요. 또한 로컬 데이터 기반의 개인정보 보호 중심 설계를 제공해요.",
+   "whyHot": "오늘 하루 동안 스타가 390개 늘어났고, 전체 스타는 15,930개를 기록하며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "여러 AI 에이전트의 작업 관리",
+    "에이전트 간 협업 및 메시징",
+    "AI를 통한 브라우저 제어 및 파일 작업"
+   ],
+   "vsBefore": "만든 쪽은 에이전트마다 독립적인 세션과 로컬 워크스페이스를 제공한다고 해요.",
+   "tryIt": "nix run github:nightly-labs/openbot",
+   "id": "github:nightly-labs/openbot",
+   "source": "github",
+   "url": "https://github.com/nightly-labs/openbot",
+   "generatedAt": "2026-12-10T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:NousResearch/hermes-agent": {
+   "name": "Hermes Agent",
+   "oneLine": "경험을 통해 스스로 기술을 배우고 성장하는 AI 에이전트",
+   "what": "사용자와의 상호작용을 통해 기술을 생성하고 개선하는 학습 루프를 가진 에이전트예요. Telegram, Discord, Slack 등 다양한 메시징 플랫폼과 CLI를 통해 대화할 수 있어요. 사용자의 성향을 모델링하고 과거 대화를 검색하는 메모리 기능도 갖추고 있어요.",
+   "whyGood": "특정 모델에 종속되지 않고 원하는 LLM을 선택해 사용할 수 있어요. 로컬뿐만 아니라 Docker, SSH, Vercel Sandbox 등 다양한 백엔드에서 실행할 수 있어 비용 효율적이에요.",
+   "whyHot": "오늘 하루 동안 스타가 376개 늘어났어요.",
+   "useCases": [
+    "다양한 플랫폼을 통한 AI 에이전트 제어",
+    "복잡한 작업 수행을 위한 서브 에이전트 생성",
+    "자연어를 이용한 예약된 자동화 작업 실행",
+    "차세대 도구 호출 모델 학습을 위한 데이터 생성"
+   ],
+   "vsBefore": "기존 방식과 달리 스스로 기술을 만들고 개선하는 폐쇄형 학습 루프를 내장하고 있어요. 또한 노트북에 얽매이지 않고 클라우드 VM에서 작업하는 동안 Telegram 등으로 대화할 수 있어요.",
+   "tryIt": "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash",
+   "id": "github:NousResearch/hermes-agent",
+   "source": "github",
+   "url": "https://github.com/NousResearch/hermes-agent",
+   "generatedAt": "2026-12-10T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "producthunt:https://www.producthunt.com/products/taktakbeam": {
+   "name": "TakTakBeam",
+   "oneLine": "iPhone에서 Android로 파일을 전송하는 도구예요.",
+   "what": "iPhone과 Android 기기 간에 파일을 전송할 수 있게 해주는 서비스예요.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "iPhone에서 Android로 파일 전송"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/taktakbeam",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/taktakbeam",
+   "generatedAt": "2026-12-10T22:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/camelai": {
+   "name": "camelRun",
+   "oneLine": "어떤 모델이든 빠르게 실행 가능한 AI 에이전트 도구",
+   "what": "신뢰할 수 있는 AI 에이전트를 빠르게 구축할 수 있게 해줍니다. 사용자가 원하는 어떤 모델이든 사용할 수 있습니다.",
+   "whyGood": "에이전트가 작동하지 않는 유휴 상태(idle)일 때는 비용이 0달러라고 해요.",
+   "whyHot": "null",
+   "useCases": [
+    "AI 에이전트 실행"
+   ],
+   "vsBefore": "null",
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/camelai",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/camelai",
+   "generatedAt": "2026-12-10T22:31+09:00",
+   "basis": []
+  },
+  "papers:2612.14240": {
+   "name": "SAMTok-v2",
+   "oneLine": "두 개의 토큰으로 이미지 내 객체를 표현하는 object tokenizer",
+   "what": "MLLM이 이미지 영역을 인식하고 마스크를 생성할 수 있게 돕는 기술이에요. point, box, mask 프롬프트를 하나의 공유된 두 토큰 표현으로 매핑하여 처리해요.",
+   "whyGood": "만든 쪽은 DenseWorld-v2를 통해 11.2M 장의 이미지에 객체 마스크와 캡션을 연결해 학습시켰다고 해요. 또한 segmentation, captioning, VQA를 위한 전문가들을 구축해 통합했어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 30을 기록했어요.",
+   "useCases": [
+    "segmentation",
+    "region captioning",
+    "dense grounded captioning",
+    "VQA"
+   ],
+   "vsBefore": "기존 tokenizer는 mask 입력이 필요했지만, SAMTok-v2는 point, box, mask 프롬프트를 모두 유연하게 매핑할 수 있어요.",
+   "tryIt": null,
+   "id": "papers:2612.14240",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.14240",
+   "generatedAt": "2026-12-10T22:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-10T19:30+09:00"
+ "updatedAt": "2026-12-10T22:31+09:00"
 }
