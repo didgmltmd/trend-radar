@@ -1,0 +1,219 @@
+{
+ "title": "AI·코딩 아침 브리핑 — 2026-12-11 (금)",
+ "date": "2026-12-11",
+ "headline": [
+  "한 블로그가 GitLab 이슈 페이지의 숨은 에이전트 지시를 찾아냈어요. 사내 GitLab 이슈를 에이전트에 읽힌다면 페이지 소스부터 확인해요.",
+  "Trail of Bits가 orjson의 미패치 취약점을 공개했어요. orjson을 쓰는 Python 서비스는 표준 json 이전을 검토해요.",
+  "Anthropic이 Claude Duet의 연구 미리 보기를 끝냈어요. 같은 스레드에서 Claude Code 세션도 시작할 수 있다고 해요(작성자 주장)."
+ ],
+ "headlineShort": [
+  "GitLab 이슈의 숨은 에이전트 지시",
+  "orjson 미패치 취약점 공개",
+  "Claude Duet 연구 미리 보기 종료"
+ ],
+ "tryNow": [
+  {
+   "name": "Codex CLI 0.176.0",
+   "summary": "승인 요청 기본값과 보관 대화 복원이 바뀐 업데이트예요.",
+   "what": "승인 요청이 이제 기본으로 사용자에게 바로 와요. 자동 검토는 approvals_reviewer 설정으로 계속 쓸 수 있어요. 탐색 요청을 거부하던 예전 MCP 서버도 다시 연결돼요.",
+   "tryIt": "Agents 화면에서 보관한 대화를 찾아 R 키로 복원해요.",
+   "note": "자동 검토에 기대던 흐름이라면 approvals_reviewer 값을 확인해요.",
+   "links": [
+    "https://github.com/openai/codex/releases/tag/rust-v0.176.0"
+   ]
+  },
+  {
+   "name": "Copilot 프로그램식 도구 호출",
+   "summary": "모델이 짧은 JS 프로그램으로 도구를 이어 부르는 기능이에요.",
+   "what": "도구를 부를 때마다 모델로 돌아가지 않고 run_program 도구로 한 번에 처리해요. 왕복이 줄어 컨텍스트 소음과 토큰 사용이 준다고 해요. 프로그램은 제한된 JS 환경에서 돌고 기존 권한 확인을 거쳐요.",
+   "tryIt": "/settings programmaticToolCalling on",
+   "note": "Copilot CLI v1.0.123 이상에서 켠 뒤 다시 시작해야 해요. 공개 미리 보기라 기본은 꺼져 있어요.",
+   "links": [
+    "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+   ]
+  },
+  {
+   "name": "OCRia-nano-1.5",
+   "summary": "CPU에서 도는 LlamaIndex의 32M 파라미터 OCR 모델이에요.",
+   "what": "오픈소스 문서 파서 LiteParse가 쓰는 OCR 파이프라인의 새 판이에요. 16코어 CPU에서 초당 26쪽을 처리한다고 해요(만든 쪽 측정). 1.0보다 텍스트 점수가 5~8점 올랐다고 해요(만든 쪽 측정).",
+   "tryIt": "`pip install -U liteparse` 후 `lit models pull ocria-nano` 를 하고 `lit parse my_doc.pdf` 를 실행해요.",
+   "note": "라이선스는 수정된 OpenRail이에요. 수식이 든 오래된 스캔은 점수가 낮아요.",
+   "links": [
+    "https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5",
+    "https://x.com/llama_index/status/2131068842017186024",
+    "https://huggingface.co/llamaindex/OCRia-nano",
+    "https://github.com/run-llama/liteparse"
+   ]
+  },
+  {
+   "name": "T3 Code",
+   "summary": "여러 코딩 에이전트를 데스크톱·웹·폰에서 다루는 오픈소스 앱이에요.",
+   "what": "Claude Code, Codex, Cursor 등 로그인된 에이전트를 그대로 몰아요. 토큰을 되팔지 않고 각자의 구독을 써요. 스레드마다 worktree를 두고 diff 검토 뒤 PR까지 열어요.",
+   "tryIt": "npx t3@latest",
+   "note": "에이전트 하나는 미리 설치하고 로그인해 둬야 해요. 폰에서 쓰려면 원격 접속 설정이 따로 필요해요.",
+   "links": [
+    "https://github.com/pingdotgg/t3code"
+   ]
+  },
+  {
+   "name": "GitHub Desktop 4.0",
+   "summary": "계정별 커밋 신원과 Copilot 커밋 나누기가 들어간 판이에요.",
+   "what": "저장소마다 배정한 계정의 이름과 이메일로 커밋해요. Copilot이 고른 변경을 계획해 여러 커밋으로 나누고 메시지도 써요.",
+   "tryIt": "Accounts 설정에서 계정마다 커밋 이름과 이메일을 지정해요.",
+   "note": "터미널·에디터와 신원을 공유하는 기능은 직접 켜야 해요.",
+   "links": [
+    "https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/"
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "name": "GitLab 숨은 AI 지시",
+   "text": "GitLab 19.2+ 이슈 페이지에 숨긴 AI 지시가 있어요(작성자 주장). 지시가 gitlab.com의 고정 안 된 README로 이어지고 끌 수도 없다고 해요.",
+   "links": [
+    "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+    "https://news.ycombinator.com/item?id=50843712"
+   ]
+  },
+  {
+   "name": "orjson 미패치 취약점",
+   "text": "orjson 3.13.0 이하에서 코드 실행과 파싱 조작 취약점이 나왔어요. 수정 릴리스가 없어 표준 json이나 pydantic_core 이전이 권고돼요.",
+   "links": [
+    "https://news.hada.io/topic?id=38762",
+    "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+   ]
+  },
+  {
+   "name": "Claude Duet",
+   "text": "메일·캘린더를 먼저 살피고 일을 집어 드는 Claude 에이전트예요. Pro·Max·Ultra·Team 요금제에서 대기 없이 쓸 수 있어요.",
+   "links": [
+    "https://claude.com/changelog",
+    "https://x.com/claudeai/status/2131090969177334183",
+    "https://x.com/bcherny/status/2131105499487887415",
+    "https://claude.com/changelog/claude-duet-out-of-research-preview"
+   ]
+  },
+  {
+   "name": "Qwen-SVG",
+   "text": "그림·글·소리를 모두 SVG 코드로 만드는 Qwen의 연구예요. 생성 결과를 사람이 읽고 고칠 수 있는 코드로 다루려는 시도예요.",
+   "links": [
+    "https://github.com/QwenLM/Qwen-SVG",
+    "https://news.ycombinator.com/item?id=50837516",
+    "https://x.com/Alibaba_Qwen/status/2130971078004724007"
+   ]
+  },
+  {
+   "name": "P-256 CA 퇴출 후속",
+   "text": "Apple도 2027년 3월 15일 P-256 CA를 막아요(원문 미확인). 인증서 체인에 P-256 CA가 있다면 발급처 계획을 미리 확인해요.",
+   "links": [
+    "https://ismywebsitepostquantum.vercel.app/#changelog-2026-12-10",
+    "https://x.com/rauchg/status/2130844732251324793",
+    "https://github.com/apple/apple-root-program/commit/cd39a393402bfaab4c14a982fffab7a03e223b62"
+   ]
+  }
+ ],
+ "reference": [
+  {
+   "name": "Claude 변경 기록",
+   "text": "Claude 앱·Claude Code·플랫폼 변경을 모은 페이지가 생겼어요. 제품별로 거르거나 RSS로 구독할 수 있어요.",
+   "links": [
+    "https://claude.com/changelog",
+    "https://x.com/claudeai/status/2131062331207569431"
+   ]
+  },
+  {
+   "name": "GitHub 이슈 아티팩트",
+   "text": "이슈에 에이전트가 만든 계획·조사 결과를 붙이는 기능이 정식 출시됐어요. 다른 에이전트도 gh issue artifact 명령으로 다룰 수 있어요.",
+   "links": [
+    "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/"
+   ]
+  },
+  {
+   "name": "Gemini Transcribe 1",
+   "text": "Google이 음성 인식 모델 Transcribe 1과 Live 1을 냈어요. 8시간 녹음과 맞춤 용어 1,000개를 지원해요.",
+   "links": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "https://news.ycombinator.com/item?id=50841026"
+   ]
+  },
+  {
+   "name": "Sponsors 지급 오류",
+   "text": "조직의 일회성 후원금 중 6%만 지급됐다는 운영자 글이에요(작성자 주장). 후원을 받는 프로젝트라면 지급 내역을 대조해 볼 만해요.",
+   "links": [
+    "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+    "https://news.ycombinator.com/item?id=50837118"
+   ]
+  },
+  {
+   "name": "API 중계 무결성 측정",
+   "text": "31개 비공식 API 중계를 30일 동안 잰 연구예요(작성자 측정). 일부 중계에서 추론 절단과 캐시 적중률 하락이 보였다고 해요.",
+   "links": [
+    "https://news.hada.io/topic?id=38750",
+    "https://folkbench.com/ko/research/study-01-measuring-model-integrity"
+   ]
+  }
+ ],
+ "trending": [
+  {
+   "repo": "pingdotgg/t3code",
+   "summary": "Claude Code·Codex 등을 컴퓨터와 폰에서 함께 다루는 앱",
+   "language": "TypeScript",
+   "starsToday": "1,243"
+  },
+  {
+   "repo": "zed-industries/gpui",
+   "summary": "Zed가 만든 GPU 가속 Rust UI 프레임워크",
+   "language": "Rust",
+   "starsToday": "918"
+  },
+  {
+   "repo": "Graphify-Labs/graphify",
+   "summary": "코드베이스를 질의 가능한 지식 그래프로 바꾸는 에이전트 스킬",
+   "language": "Python",
+   "starsToday": "464"
+  },
+  {
+   "repo": "nightly-labs/openbot",
+   "summary": "Codex·Claude·Grok을 상시 팀원처럼 돌리는 로컬 데스크톱 작업 공간",
+   "language": "TypeScript",
+   "starsToday": "390"
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "summary": "사용하며 함께 자라는 Nous Research의 에이전트",
+   "language": "Python",
+   "starsToday": "376"
+  },
+  {
+   "repo": "koala73/worldmonitor",
+   "summary": "지정학·시장 정보를 모은 대시보드와 MCP 서버",
+   "language": "TypeScript",
+   "starsToday": "357"
+  },
+  {
+   "repo": "apify/apify-mcp-server",
+   "summary": "웹·SNS·지도 데이터를 에이전트가 긁어 오게 하는 MCP 서버",
+   "language": "TypeScript",
+   "starsToday": "203"
+  },
+  {
+   "repo": "MiniMax-AI/minimax-code",
+   "summary": "MiniMax나 자기 모델로 쓰는 터미널 코딩 에이전트",
+   "language": "TypeScript",
+   "starsToday": "200"
+  },
+  {
+   "repo": "anthropics/claude-code",
+   "summary": "터미널에서 도는 Anthropic의 코딩 에이전트",
+   "language": "TypeScript",
+   "starsToday": "181"
+  }
+ ],
+ "unchecked": [
+  "Reddit의 LocalLLaMA·ClaudeAI·ChatGPTCoding 글은 이번에 열어 보지 못했어요.",
+  "Hugging Face Spaces 트렌딩은 이번에 살펴보지 못했어요.",
+  "HashiCorp 장애 후속은 X 글로만 보고 공식 공지를 확인하지 못했어요."
+ ],
+ "version": 1,
+ "sourceHash": "5c0a8150041c"
+}
