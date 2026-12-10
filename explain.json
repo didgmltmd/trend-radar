@@ -8350,7 +8350,141 @@
    "url": "https://huggingface.co/papers/2612.14240",
    "generatedAt": "2026-12-10T22:31+09:00",
    "basis": []
+  },
+  "hackernews:50837118": {
+   "name": "GitHub Sponsors 후원금 미지급 버그",
+   "oneLine": "GitHub Sponsors의 일회성 후원금이 개발자 대신 수수료로 처리되는 현상",
+   "what": "GitHub Sponsors를 통해 들어온 일회성 후원금이 개발자에게 지급되지 않고 GitHub의 수수료로 잘못 기록되는 버그예요. 예를 들어 $1,000 후원 시 개발자는 수수료인 $60만 받고 나머지 $1,000는 GitHub가 수수료로 가져가는 식이에요.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 1,431점을 받았고 댓글이 310개 달렸어요. GitHub가 사용자에게 발견되기 전까지 수년간 이를 인지하지 못했다는 점과 회계적 문제가 심각할 수 있다는 반응이 많아요.",
+   "useCases": [
+    "GitHub Sponsors를 통한 오픈소스 프로젝트 후원"
+   ],
+   "vsBefore": "정상적인 경우라면 후원금에서 수수료를 제외한 금액이 개발자에게 지급되어야 해요.",
+   "tryIt": null,
+   "id": "hackernews:50837118",
+   "source": "hackernews",
+   "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+   "generatedAt": "2026-12-11T01:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50836021": {
+   "name": "Cloudflare 1.1.1.1 벨기에 서비스 중단",
+   "oneLine": "법원 명령으로 인해 벨기에 내 1.1.1.1 DNS 서비스가 중단됩니다.",
+   "what": "Cloudflare가 제공하는 공개 DNS 리졸버인 1.1.1.1이 벨기에에서 더 이상 작동하지 않게 됩니다. 특정 웹사이트 접속을 차단하라는 법원의 명령과 이를 어길 시 발생하는 막대한 과태료 때문에 내린 결정이에요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 622점, 댓글 359개가 달렸습니다. 인터넷의 개방성이 훼손된다는 우려와 하드코딩된 스마트 기기들이 먹통이 될 것이라는 반응이 있습니다.",
+   "useCases": [
+    "벨기에 내 개인 및 조직의 DNS 서비스",
+    "벨기에 소재 정부 기관, 병원, 대학, 은행 등"
+   ],
+   "vsBefore": "기존에는 1.1.1.1을 통해 자유로운 DNS 쿼리가 가능했지만, 앞으로는 벨기에 IP 사용 시 DNS 에러가 발생합니다.",
+   "tryIt": "one.one.one.one/help",
+   "id": "hackernews:50836021",
+   "source": "hackernews",
+   "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+   "generatedAt": "2026-12-11T01:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50837516": {
+   "name": "Qwen-SVG",
+   "oneLine": "시각·언어·오디오를 하나의 코드로 생성하는 기술",
+   "what": "이미지, 비디오, 텍스트, 오디오를 모두 코드로 작성하여 생성하는 모델이에요. <path>로 모양을 그리고 <animateTransform>으로 움직임을 주며, JavaScript 디코더를 통해 소리까지 재구성해요. 이 모든 요소가 하나의 SVG 파일에 담길 수 있어요.",
+   "whyGood": "만든 쪽은 멀티모달 데이터를 구조화된 코드로 변환해 읽고, 편집하고, 실행할 수 있는 제어 가능한 생성을 목표로 한다고 해요.",
+   "whyHot": "Hacker News에서 213점을 받았고, 결과물이 매우 좋다는 반응이 있어요. 다만 예시가 완벽하지는 않다는 의견과 미래의 SVG 이미지가 무거워질 수 있다는 우려도 있어요.",
+   "useCases": [
+    "코드로 구현된 애니메이션 생성",
+    "편집 가능한 다국어 타이포그래피 및 서예",
+    "코드 기반의 오디오 합성"
+   ],
+   "vsBefore": "기존의 암시적이고 연속적인 신호 대신, 명시적이고 해석 가능한 코드를 사용하여 멀티모달 간의 의미적 격차를 줄이려 해요.",
+   "tryIt": null,
+   "id": "hackernews:50837516",
+   "source": "hackernews",
+   "url": "https://github.com/QwenLM/Qwen-SVG",
+   "generatedAt": "2026-12-11T01:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50837317": {
+   "name": "orjson 보안 취약점",
+   "oneLine": "Python JSON 라이브러리 orjson의 심각한 보안 취약점 발견",
+   "what": "신뢰할 수 없는 데이터를 직렬화할 때 임의 코드가 실행되거나, 파싱 시 데이터를 조작할 수 있는 취약점이 있습니다. Trail of Bits와 OpenAI가 각각 이 문제를 발견하고 코드 실행을 증명했습니다.",
+   "whyGood": "만든 쪽은 meteorjson이 orjson 3.13과 동일한 API를 유지하면서 발견된 취약점들을 수정했다고 해요.",
+   "whyHot": "Hacker News 66점, 댓글 7개. 메인테이너가 여러 차례의 연락에도 불구하고 문제를 수정하지 않고 새 버전을 출시하고 있어 대응이 시급하다는 반응이에요.",
+   "useCases": [
+    "신뢰할 수 없는 JSON 데이터를 처리하는 서비스",
+    "orjson을 직접 또는 간접적으로 사용하는 Python 프로젝트"
+   ],
+   "vsBefore": null,
+   "tryIt": "uv add meteorjson uv remove orjson",
+   "id": "hackernews:50837317",
+   "source": "hackernews",
+   "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+   "generatedAt": "2026-12-11T01:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "announcements:https://huggingface.co/blog/allenai/google-cloud-neurips": {
+   "name": "차세대 Olmo",
+   "oneLine": "Google Cloud TPU를 활용해 학습하는 차세대 오픈 모델",
+   "what": "Ai2가 설계한 모델 아키텍처와 Google Cloud의 인프라를 결합한 프로젝트예요. Mixture-of-Experts 구조를 사용하여 전체 파라미터는 72.6B이지만 토큰당 활성 파라미터는 4.1B로 제한한 모델을 만듭니다.",
+   "whyGood": "만든 쪽은 Olmo 3 32B와 비슷하거나 더 나은 성능을 보이면서도 학습 컴퓨팅 자원은 약 70% 적게 사용했다고 해요.",
+   "whyHot": "Upvote 3개를 기록했어요.",
+   "useCases": [
+    "효율적인 오픈 모델 연구",
+    "대규모 AI 인프라 및 하드웨어-모델 공동 설계 연구"
+   ],
+   "vsBefore": "기존 PyTorch 기반 학습 방식에서 Google Cloud의 MaxText와 Cloud TPU를 사용하는 방식으로 확장했어요.",
+   "tryIt": null,
+   "id": "announcements:https://huggingface.co/blog/allenai/google-cloud-neurips",
+   "source": "announcements",
+   "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+   "generatedAt": "2026-12-11T01:30+09:00",
+   "basis": []
+  },
+  "papers:2612.13254": {
+   "name": "Spec2Repo",
+   "oneLine": "자연어 명세만으로 소프트웨어 저장소를 만드는 능력을 평가하는 벤치마크",
+   "what": "자연어 설명과 빈 작업 공간을 주고, 모델이 스스로 설계하여 코드를 생성하게 합니다. 5개 프로그래밍 언어와 150개 태스크를 통해 모델의 성능을 측정합니다.",
+   "whyGood": "공개된 인터페이스만으로 코드의 정확성을 검증하며, 개별 요구사항과 컴포넌트 간의 요구사항을 모두 체크합니다.",
+   "whyHot": "Hugging Face 오늘의 논문 추천이 31건입니다.",
+   "useCases": [
+    "자연어 명세 기반 소프트웨어 생성 능력 평가",
+    "코딩 에이전트의 설계 및 구현 능력 측정"
+   ],
+   "vsBefore": "기존 벤치마크는 모듈 레이아웃이나 함수 시그니처를 제공하거나 참조 솔루션과 비교하지만, 이 방식은 빈 작업 공간에서 에이전트에게 설계를 맡깁니다.",
+   "tryIt": null,
+   "id": "papers:2612.13254",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.13254",
+   "generatedAt": "2026-12-11T01:30+09:00",
+   "basis": []
+  },
+  "papers:2612.11116": {
+   "name": "ClickWise",
+   "oneLine": "GUI 에이전트가 클릭 가능한 상태인지 판단하는 벤치마크",
+   "what": "GUI 에이전트가 단순히 타겟의 위치를 찾는 것을 넘어, 해당 요소가 클릭 가능한 상태인지 평가합니다. 타겟이 보이더라도 대화창에 가려져 있거나 비활성화된 경우를 구분하여 클릭할지 거절할지를 테스트합니다.",
+   "whyGood": "만든 쪽은 Ground-then-Judge 방식을 통해 클릭 정확도와 거절률 평균을 56.1에서 75.7로 높일 수 있다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 27건을 기록했어요.",
+   "useCases": [
+    "GUI 에이전트의 actionability 평가",
+    "클릭할지 거절할지 결정하는 모델 학습 및 테스트"
+   ],
+   "vsBefore": "기존 벤치마크는 타겟의 위치 찾기나 타겟이 없을 때의 거절에만 집중했지만, ClickWise는 가려지거나 비활성화된 경우까지 다룹니다.",
+   "tryIt": null,
+   "id": "papers:2612.11116",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.11116",
+   "generatedAt": "2026-12-11T01:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-10T22:31+09:00"
+ "updatedAt": "2026-12-11T01:30+09:00"
 }
