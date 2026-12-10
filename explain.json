@@ -8484,7 +8484,177 @@
    "url": "https://huggingface.co/papers/2612.11116",
    "generatedAt": "2026-12-11T01:30+09:00",
    "basis": []
+  },
+  "papers:2612.15486": {
+   "name": "CROSSBOW",
+   "oneLine": "고정된 모델을 활용해 고해상도 3D/4D 재구성을 돕는 경량 어댑터",
+   "what": "비디오에서 얇은 구조나 날카로운 경계 같은 세밀한 기하학적 디테일을 복구하는 기술이에요. 기존의 고정된 재구성 모델에 2D 파운데이션 모델의 특징을 주입하여 표현력을 개선해요.",
+   "whyGood": "모델을 새로 학습시키거나 비싼 고해상도 3D/4D 데이터 없이도 정교한 재구성이 가능해요. 공간적 세부 사항과 다중 프레임 추론을 분리하여 효율적으로 처리해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천에 2일째 올라와 있어요.",
+   "useCases": [
+    "비디오 기반 3D/4D 재구성",
+    "얇은 구조 및 날카로운 경계 복구"
+   ],
+   "vsBefore": "만든 쪽은 추가적인 고해상도 학습 없이도 비디오 깊이와 포인트 맵 정확도를 높여 더 날카로운 기하학적 구조를 얻을 수 있다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.15486",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.15486",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": []
+  },
+  "papers:2612.05870": {
+   "name": "The Erasure Index (EI)",
+   "oneLine": "모델이 지운 지식을 실제로 삭제했는지 재학습 비용으로 측정하는 지표예요.",
+   "what": "Unlearning 벤치마크가 제거된 정보와 숨겨진 정보를 구분하지 못하는 문제를 다뤄요. 모델이 잊기로 한 사실을 다시 배울 때 드는 단계(steps)를 통해 정보의 실제 삭제 여부를 판별해요.",
+   "whyGood": "재학습에 필요한 단계 수를 통해 정보가 단순히 숨겨진 것인지 아니면 정말 제거된 것인지 구분할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 22회, 2일째 목록에 있어요.",
+   "useCases": [
+    "Unlearning 성능 감사",
+    "모델의 지식 삭제 여부 판별"
+   ],
+   "vsBefore": "기존 벤치마크는 제거된 정보와 숨겨진 지식을 분리하지 못하지만, EI는 재학습 비용으로 이를 구분할 수 있다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.05870",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.05870",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": []
+  },
+  "github:koala73/worldmonitor": {
+   "name": "World Monitor",
+   "oneLine": "실시간 글로벌 지정학 및 시장 정보를 통합 제공하는 인텔리전스 대시보드",
+   "what": "AI를 활용해 뉴스를 요약하고 지정학적 상황, 인프라, 시장 데이터를 모니터링하는 도구예요. 3D 지구본과 평면 지도를 통해 전 세계의 갈등, 금융, 에너지, 기후 등의 신호를 시각화해서 보여줘요.",
+   "whyGood": "Ollama를 사용해 API 키 없이 로컬 AI로 구동할 수 있고, 웹뿐만 아니라 터미널 대시보드나 데스크톱 앱으로도 쓸 수 있어요.",
+   "whyHot": "오늘 하루 동안 스타가 357개 늘어났고, GitHub Trending(all, typescript) 목록에 올라와 있어요.",
+   "useCases": [
+    "실시간 지정학적 리스크 모니터링",
+    "글로벌 금융 및 원자재 시장 추적",
+    "AI 에이전트를 위한 데이터 소스 활용"
+   ],
+   "vsBefore": null,
+   "tryIt": "npx worldmonitor",
+   "id": "github:koala73/worldmonitor",
+   "source": "github",
+   "url": "https://github.com/koala73/worldmonitor",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hackernews:50841026": {
+   "name": "Gemini Transcribe 1 시리즈",
+   "oneLine": "실시간 및 장기 오디오를 위한 고정밀 음성-텍스트 변환 모델",
+   "what": "실시간 스트리밍용 Live 1과 배치 처리용 Transcribe 1로 구성된 음성 전사 모델이에요. 배경 소음이 있는 전화 통화나 최대 8시간의 긴 녹음 파일도 텍스트로 변환해 줘요.",
+   "whyGood": "최대 1,000개의 맞춤형 용어를 등록해 전문 용어를 정확히 인식할 수 있고, 15분 미만 녹음에서는 화자를 최대 8명까지 분리할 수 있어요.",
+   "whyHot": "Hacker News 98점을 기록했어요. 댓글에서는 특정 비즈니스 통화에서 기존 방식보다 5.7배 빠르다는 반응이 있지만, self-hosted 모델보다 비용이 비싸다는 지적도 있어요.",
+   "useCases": [
+    "실시간 음성 에이전트 구축",
+    "긴 녹음 파일의 자막 생성",
+    "고객 센터 전화 통화 전사",
+    "다국어 음성 치료"
+   ],
+   "vsBefore": "만든 쪽은 이전 모델인 Gemini 3.5 Transcribe 시리즈보다 정확도가 높고, Transcribe 1은 배치 처리가 약 30% 더 빠르다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50841026",
+   "source": "hackernews",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "announcements:https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/": {
+   "name": "Image generation in GitHub Copilot",
+   "oneLine": "채팅으로 설명하여 프로젝트용 이미지를 생성하는 기능이에요.",
+   "what": "GitHub Copilot 채팅창에 필요한 이미지를 설명하면 파일을 생성해 줘요. GPT Image 2.5 Flare를 사용하며, 대화 중에 이미지를 수정하거나 프로젝트에 바로 저장할 수 있어요.",
+   "whyGood": "프로토타입용 목업이나 README용 삽화를 만들기 위해 별도의 도구로 이동하거나 수동으로 가져올 필요가 없어요.",
+   "whyHot": null,
+   "useCases": [
+    "프로토타입을 위한 목업 제작",
+    "README용 일러스트레이션 생성"
+   ],
+   "vsBefore": "별도의 도구를 사용해 이미지를 만든 뒤 수동으로 가져오던 과정을 거치지 않아도 돼요.",
+   "tryIt": null,
+   "id": "announcements:https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/",
+   "source": "announcements",
+   "url": "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga/",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38750": {
+   "name": "클로즈드웨이트 API 중계 모델 무결성 측정",
+   "oneLine": "클로즈드웨이트 API 중계 과정에서의 모델 무결성을 측정한 연구 결과예요.",
+   "what": "Folkbench Research가 30일 동안 31개의 독립 API 중계를 측정한 결과예요. 침묵적 추론 절단이 모델 출력 일치율에 미치는 영향이나 Prompt Cache 히트율 변화 등을 다뤄요.",
+   "whyGood": null,
+   "whyHot": "2026-12-11에 GeekNews에 올라왔어요.",
+   "useCases": [
+    "API 중계 시 모델 무결성 확인"
+   ],
+   "vsBefore": "침묵적 추론 절단 시 Claude Fable 5.1의 출력 일치율이 75%–85%에서 35%로 떨어졌다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38750",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38750",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38749": {
+   "name": "Qwen-SVG",
+   "oneLine": "시각, 언어, 오디오를 하나의 SVG 코드로 통합 생성하는 프로젝트",
+   "what": "이미지, 영상, 텍스트, 소리를 모두 코드로 표현해 모달리티 간의 의미를 연결합니다. 하나의 SVG 파일 안에 장면, 동작, 자막, 음성을 모두 담을 수 있습니다.",
+   "whyGood": "개별 객체나 부분을 찾아 수정하기 쉽고, 문자 내용뿐 아니라 글자 모양과 획까지 표현할 수 있습니다. 오디오의 경우 주파수 계수와 에너지 정보를 코드로 담아 JavaScript로 파형을 복원합니다.",
+   "whyHot": "Hacker News 의견에 따르면, 직접 호스팅한 모델 중 꽤 괜찮고 일관성 있는 SVG 이미지를 만들어 준 모델이라는 반응이 있습니다.",
+   "useCases": [
+    "장면, 동작, 자막, 음성이 통합된 SVG 파일 생성",
+    "벡터 경로 기반의 서예 및 다국어 텍스트 배치",
+    "JavaScript를 이용한 오디오 파형 복원"
+   ],
+   "vsBefore": "기존의 암묵적인 표현 방식과 달리, 시각·언어·오디오를 명시적이고 해석 가능한 통일된 코드로 생성하여 제어 가능한 창작을 지향합니다.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38749",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38749",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": []
+  },
+  "announcements:https://huggingface.co/blog/phonon-15-languages": {
+   "name": "Phonon TTS",
+   "oneLine": "내 기기에서 직접 실행되는 소형 다국어 음성 합성 모델",
+   "what": "텍스트를 음성으로 변환하는 소형 TTS 모델이에요. 스마트폰, 노트북, 브라우저 등 다양한 환경에서 오프라인으로 실행할 수 있어요.",
+   "whyGood": "모델 크기가 작아 CPU에서도 매우 빠르게 동작하며, 음성 복제 기능도 지원해요.",
+   "whyHot": "Hugging Face 다운로드 100만 건을 돌파했고, 자연스러운 음질과 빠른 속도에 대한 긍정적인 반응이 있어요.",
+   "useCases": [
+    "스마트폰 읽기 앱",
+    "스마트 홈 어시스턴트",
+    "네트워크 연결이 어려운 차량용 시스템"
+   ],
+   "vsBefore": "만든 쪽은 기존 온디바이스 모델들과 비교했을 때 더 자연스럽고 표현력이 좋으며, Open TTS Leaderboard의 모델들보다 크기는 훨씬 작으면서도 높은 정확도를 보인다고 해요.",
+   "tryIt": "uvx ptts --lang it --model hf://gradium/phonon-40m-it \"Ciao, sono Phonon e adesso parlo anche italiano.\" -o ciao.wav",
+   "id": "announcements:https://huggingface.co/blog/phonon-15-languages",
+   "source": "announcements",
+   "url": "https://huggingface.co/blog/phonon-15-languages",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": []
+  },
+  "papers:2612.15485": {
+   "name": "DiFF3R",
+   "oneLine": "움직이는 물체에 가려진 정적 장면을 복원하는 3D 재구성 기술",
+   "what": "이미지 속 움직이는 물체 때문에 가려진 정적 장면을 복원하는 feed-forward 프레임워크예요. 3D foundation model의 표현 공간에서 feature를 이동시켜 가려진 부분을 채우는 completion task로 접근해요.",
+   "whyGood": "기존 방식처럼 단순히 방해물을 제거하는 게 아니라, 가려진 정적 콘텐츠를 다른 뷰에서 가져와 복원해요. 추론 시 별도의 distractor mask가 필요 없어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 21을 기록했어요.",
+   "useCases": [
+    "움직이는 물체가 포함된 이미지로부터 정적 장면 복원",
+    "가려진 영역이 있는 3D 재구성"
+   ],
+   "vsBefore": "기존 방식은 방해물을 제거만 해서 복원 결과에 구멍이 남지만, DiFF3R은 가려진 내용을 채워 넣어요.",
+   "tryIt": null,
+   "id": "papers:2612.15485",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.15485",
+   "generatedAt": "2026-12-11T03:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-11T01:30+09:00"
+ "updatedAt": "2026-12-11T03:30+09:00"
 }
