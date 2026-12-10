@@ -8017,7 +8017,138 @@
    "url": "https://huggingface.co/papers/2612.11463",
    "generatedAt": "2026-12-10T16:30+09:00",
    "basis": []
+  },
+  "papers:2612.13820": {
+   "name": "PsyPhys-Bench",
+   "oneLine": "VLM의 얼굴 표정과 생리적 신호 인식 능력을 평가하는 벤치마크",
+   "what": "비디오를 통해 인간의 감정이나 맥박, 호흡 같은 상태를 추론하는 VLM의 능력을 체계적으로 평가합니다. 6가지 얼굴 및 생리적 신호와 3가지 상태를 다루는 10,110개의 테스트 항목을 제공합니다.",
+   "whyGood": "만든 쪽은 PsyPhys-VLM이 심박수와 호흡 측정에서 다른 VLM보다 성능이 높다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 109건을 기록했습니다.",
+   "useCases": [
+    "VLM의 인간 상태 추론 능력 평가",
+    "얼굴 표정 및 생리적 신호 인식 테스트"
+   ],
+   "vsBefore": "기존 벤치마크는 얼굴 단서에만 집중했지만, 이 벤치마크는 생리적 신호까지 포함합니다. 기존 VLM은 맥박이나 호흡 같은 신호를 시각 인코더 단계에서 놓치는 한계가 있습니다.",
+   "tryIt": null,
+   "id": "papers:2612.13820",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.13820",
+   "generatedAt": "2026-12-10T19:30+09:00",
+   "basis": []
+  },
+  "announcements:https://huggingface.co/blog/qvac/transcribepsy2": {
+   "name": "TranscribePsy2",
+   "oneLine": "폰부터 GPU까지 어디서든 돌아가는 다국어 음성 인식 모델",
+   "what": "음성을 텍스트로 변환하는 오픈 웨이트 음성 인식 모델이에요. 25개 유럽 언어를 지원하는 0.6B 모델과 8개 언어를 지원하는 250M 모델로 구성되어 있어요. GGUF 형식을 통해 폰, 노트북, 워크스테이션에서 실행할 수 있고 fast-gpu-asr를 통해 GPU에서도 빠르게 동작해요.",
+   "whyGood": "만든 쪽은 이 모델이 Open ASR Leaderboard의 정확도 대비 속도 및 모델 크기 효율성 측면에서 새로운 지점을 세웠다고 해요. 특히 fast-gpu-asr를 사용하면 NVIDIA NeMo보다 2.5~3.3배 더 빠르게 실행된다고 해요.",
+   "whyHot": "Upvote 10개를 기록했어요.",
+   "useCases": [
+    "폰이나 노트북에서의 음성 인식",
+    "GPU를 활용한 고속 음성 전사",
+    "연구 및 교육용"
+   ],
+   "vsBefore": "만든 쪽은 TranscribePsy2-0.6B가 NVIDIA의 Parakeet-TDT-0.6B-v3보다 모든 테스트 세트에서 더 정확하다고 해요. 250M 모델은 이전 세대보다 오류가 적다고 해요.",
+   "tryIt": "hf download qvac/TranscribePsy2-0.6B transcribepsy2.py --local-dir .",
+   "id": "announcements:https://huggingface.co/blog/qvac/transcribepsy2",
+   "source": "announcements",
+   "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+   "generatedAt": "2026-12-10T19:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38727": {
+   "name": "iDroid",
+   "oneLine": "Android 앱 안에서 iOS 27 홈 화면을 구동하는 프로젝트",
+   "what": "Android의 일반 앱 안에서 iOS 펌웨어의 사용자 공간을 실행하는 기술이에요. CPU 에뮬레이션이나 하이퍼바이저 없이 arm64 CPU에서 펌웨어 코드를 직접 실행하며, ikernel이 XNU 커널을 대신해 시스템 호출을 처리해요.",
+   "whyGood": "루팅 없이도 launchd와 약 200개의 데몬을 실행해 홈 화면까지 부팅할 수 있어요. 지원하는 GPU에서는 Metal을 Vulkan으로 연결해 하드웨어 렌더링도 가능해요.",
+   "whyHot": "Android에서 iOS를 실행했다는 점에 대해 대단하다는 반응이 있어요. 다만, 직접 써본 사용자는 스와이프 제스처 미작동, 카메라 및 Wi-Fi 미지원 등 버그가 많아 실사용은 어렵다는 의견을 남겼어요.",
+   "useCases": [
+    "Android 기기에서 iOS 환경 테스트",
+    "iOS 펌웨어 사용자 공간 실행 연구"
+   ],
+   "vsBefore": "CPU 에뮬레이션이나 하이퍼바이저를 사용하는 방식과 달리, arm64 CPU에서 펌웨어 코드를 네이티브로 직접 실행해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38727",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38727",
+   "generatedAt": "2026-12-10T19:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38722": {
+   "name": "Agent Canvas",
+   "oneLine": "브라우저에서 AI 에이전트를 블록으로 연결해 만드는 확장 프로그램",
+   "what": "여러 작업을 블록으로 연결하고 실행할 수 있는 크롬 확장 프로그램이에요. 웹페이지 요약, 정보 추출, 메일 작성 같은 작업을 에이전트가 브라우저 안에서 직접 처리하도록 구성할 수 있어요.",
+   "whyGood": "에이전트를 처음 접하는 사람도 쉽게 시작할 수 있도록 21개의 예시를 제공해요. 사이드 패널에서 현재 페이지를 보며 사용할 수 있고 다양한 AI 모델을 연결할 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "웹페이지 정보 추출 및 검토",
+    "웹페이지 요약 및 번역",
+    "메일 작성",
+    "질문 유형에 따른 에이전트 분기 및 작업 실행"
+   ],
+   "vsBefore": "단순히 웹페이지를 요약하거나 질문에 답하는 기능을 넘어, 여러 작업을 블록으로 연결하고 실행할 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38722",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38722",
+   "generatedAt": "2026-12-10T19:30+09:00",
+   "basis": []
+  },
+  "announcements:https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/": {
+   "name": "GitHub Copilot Office integration",
+   "oneLine": "GitHub Copilot 앱 내에서 Office 파일을 생성하고 편집하는 기능",
+   "what": "GitHub Copilot 앱을 떠나지 않고 Word, Excel, PowerPoint 파일을 다룰 수 있는 기능이에요. Copilot에게 파일 생성을 요청하거나 기존 OneDrive/SharePoint 파일 링크를 줄 수 있고, 캔버스에서 직접 수정하거나 Copilot에게 변경을 요청할 수 있어요.",
+   "whyGood": "대화창 옆 캔버스에서 파일을 검토하고 편집할 수 있으며, 다른 사람과 실시간으로 협업하며 변경 사항을 볼 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "제품 계획 초안 작성",
+    "릴리스 발표 자료 구축",
+    "프로젝트 데이터 분석"
+   ],
+   "vsBefore": "기존에는 코드가 아닌 작업(Office 파일)을 위해 앱을 벗어나야 했지만, 이제 같은 곳에서 작업할 수 있어요.",
+   "tryIt": null,
+   "id": "announcements:https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+   "source": "announcements",
+   "url": "https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+   "generatedAt": "2026-12-10T19:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38721": {
+   "name": "CVE-2026-142748",
+   "oneLine": ".NET Framework ASP.NET에서 발생하는 인증 없는 코드 실행 취약점",
+   "what": ".NET Framework의 ASP.NET 런타임 컴파일 파이프라인에 존재하는 코드 주입 결함입니다. 인증되지 않은 공격자가 조작된 요청 하나만으로 웹 애플리케이션 권한의 코드를 실행할 수 있습니다.",
+   "whyGood": null,
+   "whyHot": "Microsoft는 심각도를 긴급(Critical)으로, CVSS 3.1 기준 9.8점으로 평가했습니다. 댓글에서는 실제 악용 사례가 확인되었다는 언급과 함께 공격 탐색 요청이 급증하고 있다는 반응이 있습니다.",
+   "useCases": [
+    "런타임 컴파일을 허용하는 ASP.NET 애플리케이션",
+    "Web Forms, MVC, Web Pages",
+    "해당 파이프라인을 사용하는 서드파티 애플리케이션 및 웹 프레임워크",
+    "Exchange Server, SharePoint Server"
+   ],
+   "vsBefore": ".NET 5 이상과 .NET Core는 이 취약점의 영향을 받지 않습니다.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38721",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38721",
+   "generatedAt": "2026-12-10T19:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/dicta-2": {
+   "name": "Dicta",
+   "oneLine": "voice triggers로 custom actions를 수행하는 local dictation 기술",
+   "what": "voice triggers를 사용하여 custom actions를 실행할 수 있는 local dictation 기술이에요. 로컬 환경에서 음성 입력을 처리해요.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "voice triggers를 통한 custom actions 실행"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/dicta-2",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/dicta-2",
+   "generatedAt": "2026-12-10T19:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-10T16:30+09:00"
+ "updatedAt": "2026-12-10T19:30+09:00"
 }
