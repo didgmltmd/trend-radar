@@ -38,7 +38,7 @@ RELEASE_REPOS = ["anthropics/claude-code", "openai/codex", "ollama/ollama", "tau
 FRESH_HOURS = 48
 FEEDS = {
     "geeknews": [("GeekNews", "https://news.hada.io/rss/news")],
-    "lobsters": [("Lobsters", "https://lobste.rs/rss")],
+    # Lobsters 는 2026-12-10 뺐다: robots.txt 가 허용 목록 밖 봇을 전부 막고 ai-input=no 라서(주인 결정).
     "producthunt": [("Product Hunt", "https://www.producthunt.com/feed")],
     "announcements": [
         ("OpenAI", "https://openai.com/news/rss.xml"),

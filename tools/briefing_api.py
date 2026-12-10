@@ -156,7 +156,7 @@ FEED_LISTS = [
     ("hfModels", "Hugging Face 트렌딩 모델"),
     ("papers", "Hugging Face Daily Papers"),
     ("releases", "주요 도구 릴리스"),
-    ("fresh", "새 글 (GeekNews·Lobsters·Product Hunt·회사 공식 발표)"),
+    ("fresh", "새 글 (GeekNews·Product Hunt·회사 공식 발표)"),
 ]
 
 # 개인 맥락 낱말은 tools/privacy.py(PRIVATE_PATTERNS). 보이면 모델에게 고치게 하고, 끝까지 남으면 올리지 않는다.
