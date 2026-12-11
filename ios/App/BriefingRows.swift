@@ -223,11 +223,13 @@ struct BriefRow: View {
                     .lineLimit(large ? 2 : 1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if !preview.isEmpty {
+                    // 세로 자연 크기를 지킨다: 타일·갈매기와 한 줄(HStack)에 있으면 폭을 다투다 2줄 글이 1줄에서 잘리던 문제
                     Text(preview)
                         .font(Typo.rowSub)
                         .foregroundStyle(Palette.ink2)
                         .lineLimit(large ? 3 : 2)
                         .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
@@ -270,7 +272,7 @@ extension BriefRow {
 
 // MARK: - 참고할 것 한 줄
 
-/// '참고할 것' 카드의 줄 하나. [앞 세 항목의 출처 타일을 겹쳐 놓은 묶음 | 12 | 이름을 " · "로 이은 글(rowSub ink, 최대 2줄(AX 3줄)) | 갈매기].
+/// '참고할 것' 카드의 줄 하나. [앞 세 항목의 출처 타일(32)을 8씩 겹쳐 놓은 묶음 | 12 | 이름을 " · "로 이은 글(rowSub ink, 최대 2줄(AX 3줄)) | 갈매기].
 /// 위아래 12, 최소 높이 44. 개수는 카드 머리 오른쪽에만 둔다.
 struct BriefingReferenceRow: View {
     private let names: [String]
@@ -301,10 +303,16 @@ struct BriefingReferenceRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: Space.m) {
             if !stack.isEmpty, !large {
-                HStack(spacing: -14) {
+                // 8만 겹친다(타일 32의 가운데 기호는 가리지 않음). 타일마다 카드색 테두리 2로 앞뒤를 가른다.
+                HStack(spacing: -8) {
                     ForEach(Array(stack.enumerated()), id: \.offset) { i, source in
                         SourceTile(source: source, size: 32)
-                            .background(Palette.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .background(Palette.card, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                    .strokeBorder(Palette.card, lineWidth: 2)
+                                    .padding(-1)
+                            }
                             .zIndex(Double(stack.count - i))
                     }
                 }
