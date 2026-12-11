@@ -1,7 +1,8 @@
 import SwiftUI
 
-// 저장함 탭(명세 D-5). 상태 줄은 없다(받기와 무관). 앱에서 밀기는 저장함에만 있다.
-// 오른쪽으로 밀기 = "다 봤어요"/"다시 볼래요", 왼쪽으로 밀기 = "삭제". 누르면 저장할 때 보관한 설명으로 기술 카드를 연다.
+// 저장함 탭(명세 D-5, 개편 v3 I11·I14). 상태 줄은 없다(받기와 무관). 앱에서 밀기는 저장함에만 있다.
+// 오른쪽으로 밀기 = "다 봤어요"/"다시 볼래요", 왼쪽으로 밀기 = "삭제"(줄이 옆으로 빠지며 접힘). 누르면 저장할 때 보관한 설명으로 기술 카드를 연다
+// (iOS 18: 줄에서 카드가 커지며 열림, C_Zoom). 줄 오른쪽 체크를 누르면 체크가 그려지고 줄이 흐려진 뒤 '다 본 것'으로 옮겨 간다.
 
 struct SavedView: View {
     @EnvironmentObject private var bookmarks: Bookmarks
@@ -10,6 +11,8 @@ struct SavedView: View {
         TabShell(tab: .saved, singleColumn: bookmarks.entries.isEmpty) {
             SavedListContent()
         }
+        // 줌 전환 네임스페이스(합칠 때 TabShell 안으로 옮기면 이 줄은 지운다)
+        .zoomNamespaceRoot()
     }
 }
 
@@ -24,6 +27,9 @@ private struct SavedListContent: View {
     @State private var editMode: EditMode = .inactive
     @State private var picked = Set<String>()
     @State private var showsDone = false
+    /// 체크를 눌러 '다 본 것'으로 옮겨 가는 중인 줄(체크가 그려지고 흐려지는 동안 '볼 것'에 남는다)
+    @State private var finishing = Set<String>()
+    @State private var doneTick = 0
 
     private var isEditing: Bool { editMode.isEditing }
 
@@ -52,13 +58,10 @@ private struct SavedListContent: View {
                     // 목록이 없으면 큰 탭 이름을 빈 화면 위에 둔다(스크롤 머리, 개편 v3)
                     VStack(spacing: 0) {
                         ScrollHeaderTitle()
-                        EmptyState(symbol: .system("bookmark"),
-                               title: "저장한 기술이 없어요",
-                               message: "기술 카드에서 저장을 누르면 여기에 모여요",
-                               action: EmptyAction(title: "소식 보기", run: {
-                                   model.goToNews(.hot, filter: .all)
-                               }))
-                            .frame(maxHeight: .infinity)
+                        SavedEmptyView {
+                            model.goToNews(.hot, filter: .all)
+                        }
+                        .frame(maxHeight: .infinity)
                     }
                 } else if !trimmedQuery.isEmpty && toView.isEmpty && done.isEmpty {
                     VStack(spacing: 0) {
@@ -87,10 +90,12 @@ private struct SavedListContent: View {
         .onChange(of: bookmarks.entries) { _, entries in
             let ids = Set(entries.map { $0.id })
             picked = picked.intersection(ids)
+            finishing = finishing.intersection(ids)
             if entries.isEmpty {
                 editMode = .inactive
             }
         }
+        .haptic(.success, trigger: doneTick)
     }
 
     // MARK: 동작(머리 도구 버튼)
@@ -108,8 +113,38 @@ private struct SavedListContent: View {
     }
 
     private func deletePicked() {
-        bookmarks.delete(ids: picked)
-        picked = []
+        withAnimation(reduceMotion ? Motion.fade : Motion.slide) {
+            bookmarks.delete(ids: picked)
+            picked = []
+        }
+    }
+
+    /// 저장 해제(밀기·메뉴): 줄이 옆으로 빠지며 접힌다(목록의 지우기 애니메이션).
+    private func remove(_ id: String) {
+        withAnimation(reduceMotion ? Motion.fade : Motion.slide) {
+            bookmarks.delete(ids: [id])
+        }
+    }
+
+    /// 체크: 볼 것 → 체크가 그려지고 흐려진 뒤(0.6초) 다 본 것으로 옮긴다. 다 본 것 → 바로 볼 것으로.
+    private func toggleDone(_ entry: SavedEntry) {
+        if entry.doneAt != nil {
+            withAnimation(reduceMotion ? Motion.fade : Motion.slide) {
+                bookmarks.setDone(entry.id, false)
+            }
+            return
+        }
+        guard !finishing.contains(entry.id) else { return }
+        finishing.insert(entry.id)
+        doneTick += 1
+        let id = entry.id
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: reduceMotion ? 250_000_000 : 650_000_000)
+            withAnimation(reduceMotion ? Motion.fade : Motion.slide) {
+                bookmarks.setDone(id, true)
+                finishing.remove(id)
+            }
+        }
     }
 
     // MARK: 목록
@@ -132,8 +167,8 @@ private struct SavedListContent: View {
                     .listRowBackground(Palette.canvas)
                     .selectionDisabled()
                 let scope = PagingScope(label: "볼 것", ids: toView.map { $0.id })
-                ForEach(toView) { entry in
-                    row(entry, scope: scope, isDone: false)
+                ForEach(Array(toView.enumerated()), id: \.element.id) { i, entry in
+                    row(entry, scope: scope, isDone: false, index: i)
                 }
             }
             if Features.savedDone && !done.isEmpty {
@@ -170,8 +205,8 @@ private struct SavedListContent: View {
                 .accessibilityValue(showsDone ? "펼침" : "접힘")
                 if showsDone {
                     let scope = PagingScope(label: "다 본 것", ids: done.map { $0.id })
-                    ForEach(done) { entry in
-                        row(entry, scope: scope, isDone: true)
+                    ForEach(Array(done.enumerated()), id: \.element.id) { i, entry in
+                        row(entry, scope: scope, isDone: true, index: i)
                     }
                 }
             }
@@ -182,21 +217,18 @@ private struct SavedListContent: View {
     }
 
     @ViewBuilder
-    private func row(_ entry: SavedEntry, scope: PagingScope, isDone: Bool) -> some View {
+    private func row(_ entry: SavedEntry, scope: PagingScope, isDone: Bool, index: Int) -> some View {
         let route = Route.saved(SavedRef(id: entry.id, scope: scope))
         let inset = gutter
-        Group {
-            if isEditing {
-                SavedRow(entry: entry)
-            } else {
-                Button {
-                    model.open(route, origin: origin)
-                } label: {
-                    SavedRow(entry: entry, isSelected: model.isSelected(route, in: .saved))
-                }
-                .buttonStyle(RowPressStyle())
-            }
-        }
+        let doneAction: (() -> Void)? = Features.savedDone ? { toggleDone(entry) } : nil
+        SavedEntryRow(entry: entry,
+                      done: isDone || finishing.contains(entry.id),
+                      isSelected: !isEditing && model.isSelected(route, in: .saved),
+                      editing: isEditing,
+                      open: { model.open(route, origin: origin) },
+                      toggleDone: doneAction)
+            .zoomSource(id: route.zoomID)
+            .staggerIn(index)
         .listRowInsets(EdgeInsets())
         .listRowBackground(Palette.canvas)
         .listRowSeparatorTint(Palette.hairline)
@@ -206,14 +238,14 @@ private struct SavedListContent: View {
             if Features.savedDone {
                 if isDone {
                     Button {
-                        bookmarks.setDone(entry.id, false)
+                        toggleDone(entry)
                     } label: {
                         Label("다시 볼래요", systemImage: "arrow.uturn.backward")
                     }
                     .tint(Palette.accent)
                 } else {
                     Button {
-                        bookmarks.setDone(entry.id, true)
+                        toggleDone(entry)
                     } label: {
                         Label("다 봤어요", systemImage: "checkmark")
                     }
@@ -223,7 +255,7 @@ private struct SavedListContent: View {
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive) {
-                bookmarks.delete(ids: [entry.id])
+                remove(entry.id)
             } label: {
                 Label("삭제", systemImage: "trash")
             }

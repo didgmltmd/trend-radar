@@ -1,8 +1,10 @@
 import SwiftUI
 import UIKit
 
-// 기술 카드(명세 D-3). 피드 항목·지난 설명·브리핑 항목·릴리스·저장본·찾는 중·못 찾음을 한 화면에서 그린다.
-// 밀어 넣어 연다(아이패드는 오른쪽 칸). 원문으로 가는 길은 아래 띠의 주 버튼 하나뿐이다.
+// 기술 카드(명세 D-3, 개편 v3 I10). 피드 항목·지난 설명·브리핑 항목·릴리스·저장본·찾는 중·못 찾음을 한 화면에서 그린다.
+// 밀어 넣어 연다(아이패드는 오른쪽 칸). 시스템 내비게이션 막대 대신 직접 만든 접히는 머리(C_PushedHeader)를 쓴다:
+// 왼쪽 원형 뒤로 · 위 줄 "지금 뜨는 · 1/12" ↔ 스크롤하면 큰 이름이 막대 제목으로 접힘 · 오른쪽 위·아래 넘기기.
+// 바탕은 회색 허브(grouped) + 흰 카드(Radius.card). 아래는 떠 있는 알약 띠(저장·공유·원문)다. 원문으로 가는 길은 그 주 버튼 하나뿐이다.
 // 복사(UIPasteboard)와 공유는 앱 쪽(이 파일)에서만 한다.
 
 // MARK: - DetailView
@@ -10,7 +12,7 @@ import UIKit
 struct DetailView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var bookmarks: Bookmarks
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let route: Route
     /// 저장본 카드에서 저장을 취소해도 카드가 사라지지 않게 마지막으로 본 저장본을 쥐고 있는다.
     @State private var retainedEntry: SavedEntry?
@@ -26,46 +28,21 @@ struct DetailView: View {
         let phase = currentPhase
         let paging = pagingInfo(phase)
         phaseView(phase, titleLabel: paging?.shownLabel)
-            .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar(sizeClass == .compact ? .hidden : .automatic, for: .tabBar)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    if let paging, paging.count > 1 {
-                        Text(paging.title)
-                            .font(Typo.meta)
-                            .foregroundStyle(Palette.ink2)
-                            .lineLimit(1)
-                            .accessibilityLabel(paging.spokenTitle)
-                    }
-                }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    if let paging, paging.count > 1 {
-                        Button {
-                            go(paging.previous)
-                        } label: {
-                            Image(systemName: "chevron.up")
-                        }
-                        .disabled(paging.previous == nil)
-                        .keyboardShortcut(.upArrow, modifiers: [])
-                        .accessibilityLabel("이전 기술")
-                        Button {
-                            go(paging.next)
-                        } label: {
-                            Image(systemName: "chevron.down")
-                        }
-                        .disabled(paging.next == nil)
-                        .keyboardShortcut(.downArrow, modifiers: [])
-                        .accessibilityLabel("다음 기술")
-                    }
-                    if let url = shareURL(phase) {
-                        ShareLink(item: url) {
-                            Image(systemName: "square.and.arrow.up")
-                        }
-                        .accessibilityLabel("공유")
-                    }
+            .pushedHeader(title: headerTitle(phase),
+                          eyebrow: paging.flatMap { $0.count > 1 ? $0.title : nil },
+                          background: Palette.grouped) {
+                if let paging, paging.count > 1 {
+                    DetailPagingControl(paging: paging, go: go)
                 }
             }
+            .background {
+                Palette.grouped
+                    .ignoresSafeArea()
+            }
+            .environment(\.groupedScreen, true)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("detail")
+            .zoomDestination(id: route.zoomID)
             .onAppear {
                 retainSavedEntry()
                 revealIfSwapped()
@@ -79,6 +56,12 @@ struct DetailView: View {
                 guard needsRefreshWait else { return }
                 await model.awaitRefresh()
             }
+    }
+
+    /// 접힌 머리에 보일 이름
+    private func headerTitle(_ phase: Phase) -> String {
+        guard case .card(let card, _) = phase else { return "" }
+        return card.name
     }
 
     // MARK: 상태
@@ -167,7 +150,7 @@ struct DetailView: View {
 
     // MARK: 위·아래 넘기기
 
-    private struct Paging {
+    struct PagingInfo {
         var label: String
         var position: Int       // 0부터
         var count: Int
@@ -192,7 +175,7 @@ struct DetailView: View {
         }
     }
 
-    private func pagingInfo(_ phase: Phase) -> Paging? {
+    private func pagingInfo(_ phase: Phase) -> PagingInfo? {
         guard case .card(_, let itemID) = phase else { return nil }
         switch route {
         case .item(let ref):
@@ -200,7 +183,7 @@ struct DetailView: View {
                   let position = scope.ids.firstIndex(of: id) else { return nil }
             let previous: Route? = position > 0 ? itemRoute(scope.ids[position - 1], scope: scope) : nil
             let next: Route? = position + 1 < scope.ids.count ? itemRoute(scope.ids[position + 1], scope: scope) : nil
-            return Paging(label: scope.label, position: position, count: scope.ids.count,
+            return PagingInfo(label: scope.label, position: position, count: scope.ids.count,
                           previous: previous, next: next)
         case .saved(let ref):
             guard let scope = ref.scope, let position = scope.ids.firstIndex(of: ref.id) else { return nil }
@@ -208,7 +191,7 @@ struct DetailView: View {
                 ? Route.saved(SavedRef(id: scope.ids[position - 1], scope: scope)) : nil
             let next: Route? = position + 1 < scope.ids.count
                 ? Route.saved(SavedRef(id: scope.ids[position + 1], scope: scope)) : nil
-            return Paging(label: scope.label, position: position, count: scope.ids.count,
+            return PagingInfo(label: scope.label, position: position, count: scope.ids.count,
                           previous: previous, next: next)
         case .briefingItem(let ref):
             let count = sectionCount(ref.section)
@@ -217,7 +200,7 @@ struct DetailView: View {
                 ? Route.briefingItem(BriefingRef(section: ref.section, index: ref.index - 1)) : nil
             let next: Route? = ref.index + 1 < count
                 ? Route.briefingItem(BriefingRef(section: ref.section, index: ref.index + 1)) : nil
-            return Paging(label: ref.section.title, position: ref.index, count: count,
+            return PagingInfo(label: ref.section.title, position: ref.index, count: count,
                           previous: previous, next: next)
         case .topic, .referenceList, .xPost:
             return nil
@@ -260,9 +243,10 @@ struct DetailView: View {
         }
     }
 
+
     // MARK: 그리기
 
-    /// titleLabel: 제목 막대에 보이는 넘기기 범위 이름("써 볼 것"). 카드 출처 줄이 같은 이름을 되풀이하지 않게 넘긴다.
+    /// titleLabel: 머리 위 줄에 보이는 넘기기 범위 이름("써 볼 것"). 카드 출처 줄이 같은 이름을 되풀이하지 않게 넘긴다.
     @ViewBuilder
     private func phaseView(_ phase: Phase, titleLabel: String?) -> some View {
         switch phase {
@@ -274,18 +258,19 @@ struct DetailView: View {
                 .opacity(swapOpacity)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if card.saveEntry != nil || card.primary != nil {
-                    ActionBar(entry: card.saveEntry, primary: card.primary)
+                if card.saveEntry != nil || card.primary != nil || card.shareURL != nil {
+                    ActionBar(entry: card.saveEntry, primary: card.primary, share: card.shareURL)
                 }
             }
         case .searching:
             ScrollView {
                 ReadableColumn {
-                    SkeletonRows(.card)
+                    DetailSkeleton()
                 }
             }
+            .scrollDisabled(true)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                ActionBar(entry: nil, primary: nil, enabled: false)
+                ActionBar(entry: nil, primary: nil, share: nil, enabled: false)
             }
         case .notFound:
             EmptyState(title: "이 소식을 찾지 못했어요",
@@ -301,144 +286,108 @@ private enum DetailSwap {
     static var pending: Route?
 }
 
+// MARK: - 머리 오른쪽 위·아래 넘기기
+
+/// 원형 도구와 같은 높이(36)의 알약 하나에 [위][아래]. 끝이면 흐리게 두고 누를 수 없다. 키보드 ↑↓.
+private struct DetailPagingControl: View {
+    let paging: DetailView.PagingInfo
+    let go: (Route?) -> Void
+    @ScaledMetric(relativeTo: .body) private var height: CGFloat = 36
+
+    var body: some View {
+        HStack(spacing: 0) {
+            arrow("chevron.up", target: paging.previous, label: "이전 기술", key: .upArrow)
+            Rectangle()
+                .fill(Palette.hairline)
+                .frame(width: 1, height: height * 0.45)
+                .accessibilityHidden(true)
+            arrow("chevron.down", target: paging.next, label: "다음 기술", key: .downArrow)
+        }
+        .background(Capsule().fill(Palette.card))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(paging.spokenTitle)
+    }
+
+    private func arrow(_ symbol: String, target: Route?, label: String, key: KeyEquivalent) -> some View {
+        Button {
+            go(target)
+        } label: {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(target == nil ? Palette.inkDisabled : Palette.ink)
+                .frame(width: height + 6, height: height)
+                .contentShape(Rectangle())
+                .hitArea(vertical: 4)
+        }
+        .buttonStyle(PressScale(scale: 0.88, pressedTint: false))
+        .disabled(target == nil)
+        .keyboardShortcut(key, modifiers: [])
+        .accessibilityLabel(label)
+    }
+}
+
 // MARK: - 카드 본문 (D-3 ①~⑭)
 
+/// 위에서 아래로: [바탕 위] 출처 타일·출처 줄 → 큰 이름 → 원문 제목 → 한 줄 설명 → ⑤ 기술 설명 연결
+/// → [흰 카드] ⑥ 지표 칸 → ⑦ 브리핑 연결 → ⑧ 주제 칩(주제 흐름 스파크라인) → [흰 카드마다] ⑩ ⑪ 질문 칸 · ⑫ 토론
+/// → [흰 카드] ⑬ 관련 링크 → [바탕 위] ⑭ 근거. 카드 바깥 16, 카드 안 20, 카드 사이 12.
 private struct DetailCardBody: View {
     let card: CardModel
-    /// 제목 막대에 보이는 넘기기 범위 이름(없으면 nil). 브리핑 구간 이름과 같으면 ① 출처 줄에서 뺀다.
+    /// 머리 위 줄에 보이는 넘기기 범위 이름(없으면 nil). 브리핑 구간 이름과 같으면 ① 출처 줄에서 뺀다.
     let titleLabel: String?
     @EnvironmentObject private var model: AppModel
 
     var body: some View {
-        let sourceLine = card.sourceLine(titleLabel: titleLabel)
         VStack(alignment: .leading, spacing: 0) {
-            // ① 출처 줄
-            if !sourceLine.isEmpty {
-                HStack(spacing: 6) {
-                    mark
-                    Text(sourceLine)
-                        .font(Typo.eyebrowStrong)
-                        .foregroundStyle(Palette.ink2)
-                        .lineLimit(2)
-                }
-                .padding(.top, Space.s)
-                .screenGutter()
-            }
-
-            // ② 이름
-            Text(card.name)
-                .font(Typo.cardTitle)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, Space.s)
-                .screenGutter()
-                .accessibilityAddTraits(.isHeader)
-
-            // ③ 원문 제목
-            if let original = card.originalTitle {
-                Text(original)
-                    .font(Typo.rowSub)
-                    .foregroundStyle(Palette.ink2)
-                    .lineLimit(2)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, Space.xs)
-                    .screenGutter()
-            }
-
-            // ④ 한 줄 설명 / 안내 / 받기 실패
-            if card.explainFailed {
-                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                    Image(systemName: "exclamationmark.circle")
-                        .foregroundStyle(Palette.warning)
-                        .accessibilityHidden(true)
-                    Text("설명을 받지 못했어요")
-                        .foregroundStyle(Palette.ink2)
-                    Button {
-                        Task { await model.refresh(force: true) }
-                    } label: {
-                        // 글자 높이는 그대로 두고 누르는 영역만 44로(C-3)
-                        Text("다시 받기")
-                            .font(Typo.rowSub.weight(.semibold))
-                            .foregroundStyle(Palette.accent)
-                            .hitArea(vertical: 14)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .font(Typo.rowSub)
-                .padding(.top, Space.m)
-                .screenGutter()
-            } else if card.noExplanation, let notice = card.notice {
-                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                    Image(systemName: "info.circle")
-                        .accessibilityHidden(true)
-                    Text(notice)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .font(Typo.rowSub)
-                .foregroundStyle(Palette.ink2)
-                .padding(.top, Space.m)
-                .screenGutter()
-            } else if let deck = card.deck {
-                Text(deck)
-                    .font(Typo.deck)
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, Space.m)
-                    .screenGutter()
-            }
+            hero
+                .staggerIn(0)
 
             // ⑤ 기술 설명 연결(브리핑 항목)
             if let link = card.techLink {
-                CrossLinkRow(title: card.techLinkTitle) {
+                CrossLinkRow(title: card.techLinkTitle, symbol: "text.book.closed") {
                     model.open(.item(link), origin: .detail)
                 }
-                .padding(.top, Space.m)
-                .screenGutter()
+                .padding(.top, Space.l)
+                .cardMargin()
+                .staggerIn(1)
             }
 
             // ⑥ 지표 칸
             if !card.stats.isEmpty {
                 StatGrid(cells: card.stats, caption: card.statsCaption)
                     .padding(.top, 20)
-                    .screenGutter()
+                    .cardMargin()
+                    .staggerIn(1)
             }
 
             // ⑦ 브리핑 연결(피드 항목)
             if let mention = card.briefingMention, let title = card.briefingMentionTitle {
-                CrossLinkRow(title: title) {
+                CrossLinkRow(title: title, symbol: "sunrise") {
                     model.goToBriefing(.briefingRow(BriefingRef(section: mention.section, index: mention.index)))
                 }
                 .padding(.top, Space.m)
-                .screenGutter()
+                .cardMargin()
+                .staggerIn(2)
             }
 
             // ⑧ 주제 칩(좌우 여백은 가로 스크롤 안에서 넣음)
             if !card.topics.isEmpty {
                 TopicChips(card.topics)
                     .padding(.top, Space.l)
+                    .staggerIn(2)
             }
 
-            // ⑨ 구분선 → ⑩ 질문 칸(⑫ 토론은 반응 칸 바로 아래) · ⑬ 관련 링크 · ⑭ 근거
+            // ⑩ 질문 칸(⑫ 토론은 반응 칸 바로 아래) · ⑬ 관련 링크 · ⑭ 근거
             if card.hasLowerBlocks {
-                Hairline()
-                    .padding(.vertical, Space.xl)
-                    .screenGutter()
-                VStack(alignment: .leading, spacing: Space.xl) {
-                    if !card.sections.isEmpty {
-                        VStack(alignment: .leading, spacing: 28) {
-                            ForEach(card.sections) { section in
-                                VStack(alignment: .leading, spacing: Space.m) {
-                                    QASection(title: section.title, stamp: section.stamp, body: section.body)
-                                    if section.id == discussionAnchor, let discussion = card.discussion {
-                                        DiscussionRow(discussion)
-                                    }
-                                }
+                VStack(alignment: .leading, spacing: Space.m) {
+                    ForEach(Array(card.sections.enumerated()), id: \.element.id) { i, section in
+                        VStack(alignment: .leading, spacing: Space.m) {
+                            QASection(title: section.title, stamp: section.stamp, body: section.body)
+                            if section.id == discussionAnchor, let discussion = card.discussion {
+                                DiscussionRow(discussion)
                             }
                         }
+                        .staggerIn(3 + i)
                     }
                     // 반응 칸이 없으면 토론 줄은 질문 칸들 뒤 제자리
                     if discussionAnchor == nil, let discussion = card.discussion {
@@ -447,15 +396,106 @@ private struct DetailCardBody: View {
                     if !card.related.isEmpty {
                         LinkChips(card.related)
                     }
-                    if let basis = card.basis {
-                        BasisLine(basis)
-                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .screenGutter()
+                .padding(.top, Space.xl)
+                .cardMargin()
+
+                if let basis = card.basis {
+                    BasisLine(basis)
+                        .padding(.top, Space.l)
+                        .cardGutter()
+                }
             }
         }
-        .padding(.bottom, Space.l)
+        .padding(.bottom, Space.xl)
+    }
+
+    /// 바탕 위 머리글: 출처 타일 + 출처 줄 / 큰 이름(접히는 머리의 기준) / 원문 제목 / 한 줄 설명
+    private var hero: some View {
+        let sourceLine = card.sourceLine(titleLabel: titleLabel)
+        return VStack(alignment: .leading, spacing: 0) {
+            // ① 출처 줄
+            if !sourceLine.isEmpty {
+                HStack(spacing: Space.s) {
+                    mark
+                    Text(sourceLine)
+                        .font(Typo.eyebrowStrong)
+                        .foregroundStyle(Palette.ink2)
+                        .lineLimit(2)
+                }
+                .padding(.top, Space.s)
+            }
+
+            // ② 이름(스크롤하면 머리 막대 제목으로 접힌다)
+            Text(card.name)
+                .font(Typo.headerTitle)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, Space.m)
+                .accessibilityAddTraits(.isHeader)
+                .pushedHeaderTitle()
+
+            // ③ 원문 제목
+            if let original = card.originalTitle {
+                Text(original)
+                    .font(Typo.rowSub)
+                    .foregroundStyle(Palette.ink3)
+                    .lineLimit(2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, Space.xs)
+            }
+
+            // ④ 한 줄 설명 / 안내 / 받기 실패
+            deckView
+        }
+        .screenGutter()
+    }
+
+    @ViewBuilder
+    private var deckView: some View {
+        if card.explainFailed {
+            HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                Image(systemName: "exclamationmark.circle")
+                    .foregroundStyle(Palette.warning)
+                    .accessibilityHidden(true)
+                Text("설명을 받지 못했어요")
+                    .foregroundStyle(Palette.ink2)
+                Button {
+                    Task { await model.refresh(force: true) }
+                } label: {
+                    // 글자 높이는 그대로 두고 누르는 영역만 44로(C-3)
+                    Text("다시 받기")
+                        .font(Typo.rowSub.weight(.semibold))
+                        .foregroundStyle(Palette.accent)
+                        .hitArea(vertical: 14)
+                }
+                .buttonStyle(PressScale(scale: 0.94, pressedTint: false))
+            }
+            .font(Typo.rowSub)
+            .padding(.top, Space.m)
+        } else if card.noExplanation, let notice = card.notice {
+            HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                Image(systemName: "info.circle")
+                    .accessibilityHidden(true)
+                Text(notice)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(Typo.rowSub)
+            .foregroundStyle(Palette.ink2)
+            .padding(.top, Space.m)
+        } else if let deck = card.deck {
+            Text(deck)
+                .font(Typo.deck)
+                .foregroundStyle(Palette.ink)
+                .lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, Space.m)
+        }
     }
 
     /// 토론 줄을 붙일 반응 칸 id(없으면 nil)
@@ -467,17 +507,17 @@ private struct DetailCardBody: View {
     @ViewBuilder
     private var mark: some View {
         if card.isBriefing {
-            DetailBriefingMark(size: 20)
+            DetailBriefingMark(size: 24)
                 .accessibilityHidden(true)
         } else if !card.source.isEmpty {
-            SourceMark(source: card.source, size: 20)
+            SourceMark(source: card.source, size: 24)
                 .accessibilityHidden(true)
         }
     }
 }
 
 /// 브리핑 항목의 표시: SourceMark와 같은 옅은 면 타일(accent)에 sunrise.
-private struct DetailBriefingMark: View {
+struct DetailBriefingMark: View {
     private let size: CGFloat
     @ScaledMetric(relativeTo: .footnote) private var scale: CGFloat = 1
     @Environment(\.colorScheme) private var colorScheme
@@ -499,14 +539,80 @@ private struct DetailBriefingMark: View {
     }
 }
 
+// MARK: - 찾는 중
+
+/// 찾는 중 자리: 받은 화면과 같은 배치(바탕 위 머리글 → 흰 지표 카드 → 흰 질문 카드). 바탕 위 막대는 card 색, 카드 안 막대는 cardInset.
+/// 높이는 같은 글자 스타일·줄 수로 잡는다. 맥박은 통째로 준다(움직임 줄이기면 멈춤).
+private struct DetailSkeleton: View {
+    @ScaledMetric(relativeTo: .title3) private var statHeight: CGFloat = 76
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
+                bar(Typo.eyebrowStrong, fraction: 0.35, onCard: false)
+                    .padding(.top, Space.s)
+                bar(Typo.headerTitle, fraction: 0.6, onCard: false)
+                    .padding(.top, Space.m)
+                bar(Typo.deck, fraction: 1, onCard: false)
+                    .padding(.top, Space.m)
+                bar(Typo.deck, fraction: 0.7, onCard: false)
+                    .padding(.top, Space.xs)
+            }
+            .screenGutter()
+
+            RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                .fill(Palette.card)
+                .frame(height: statHeight + 40)
+                .padding(.top, 20)
+                .cardMargin()
+
+            VStack(alignment: .leading, spacing: 0) {
+                bar(Typo.rowMain, fraction: 0.4, onCard: true)
+                bar(Typo.body, fraction: 1, onCard: true)
+                    .padding(.top, Space.m)
+                bar(Typo.body, fraction: 0.85, onCard: true)
+                    .padding(.top, Space.xs)
+                bar(Typo.body, fraction: 0.6, onCard: true)
+                    .padding(.top, Space.xs)
+            }
+            .padding(20)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+            .padding(.top, Space.xl)
+            .cardMargin()
+        }
+        .modifier(SkeletonPulse())
+        .accessibilityElement()
+        .accessibilityLabel("불러오는 중")
+    }
+
+    /// 글자 한 줄 높이의 막대(보이지 않는 글자로 높이를 잡는다)
+    private func bar(_ font: Font, fraction: CGFloat, onCard: Bool) -> some View {
+        Text(" ")
+            .font(font)
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .hidden()
+            .overlay(alignment: .leading) {
+                GeometryReader { geo in
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(onCard ? Palette.cardInset : Palette.card)
+                        .frame(width: geo.size.width * fraction)
+                        .padding(.vertical, 3)
+                }
+            }
+    }
+}
+
 // MARK: - ⑥ 지표 칸
 
-/// 칸 1~3개를 같은 폭으로. 값 stat(늘어난 값 accent), 설명 fine ink2. AX 크기에서는 세로로 쌓는다.
+/// 흰 카드 하나에 칸 1~3개를 같은 폭으로(사이는 세로 구분선). 값은 굴러가는 숫자(stat, 늘어난 값 accent),
+/// 설명 fine ink2. '지금 뜨는 목록에' 칸(상태)에는 신호점이 맥박 친다. 아래 기준 시각(fine ink3).
+/// AX 크기에서는 칸을 세로로 쌓는다(사이는 가로 구분선).
 struct StatGrid: View {
     private let cells: [StatCell]
     private let caption: String?
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .title3) private var minHeight: CGFloat = 64
+    @ScaledMetric(relativeTo: .title3) private var minHeight: CGFloat = 52
 
     init(cells: [StatCell], caption: String?) {
         self.cells = cells
@@ -514,14 +620,26 @@ struct StatGrid: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s) {
+        VStack(alignment: .leading, spacing: 0) {
             if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Space.s) {
-                    cellViews
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(cells.enumerated()), id: \.offset) { i, cell in
+                        if i > 0 {
+                            Hairline()
+                                .padding(.vertical, Space.m)
+                        }
+                        cellView(cell)
+                    }
                 }
             } else {
-                HStack(alignment: .top, spacing: Space.s) {
-                    cellViews
+                HStack(alignment: .top, spacing: 0) {
+                    ForEach(Array(cells.enumerated()), id: \.offset) { i, cell in
+                        if i > 0 {
+                            Hairline(axis: .vertical)
+                                .padding(.horizontal, Space.m)
+                        }
+                        cellView(cell)
+                    }
                 }
                 .fixedSize(horizontal: false, vertical: true)
             }
@@ -529,45 +647,60 @@ struct StatGrid: View {
                 Text(caption)
                     .font(Typo.fine)
                     .foregroundStyle(Palette.ink3)
+                    .padding(.top, Space.m)
             }
         }
+        .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
     }
 
-    private var cellViews: some View {
-        ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
-            VStack(alignment: .leading, spacing: 2) {
-                Text(cell.value)
-                    .font(Typo.stat)
-                    .foregroundStyle(cell.emphasized ? Palette.accent : Palette.ink)
-                    .lineLimit(2)
-                    .contentTransition(.numericText())
-                if !cell.caption.isEmpty {
-                    Text(cell.caption)
-                        .font(Typo.fine)
-                        .foregroundStyle(Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
+    private func cellView(_ cell: StatCell) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            HStack(alignment: .center, spacing: 6) {
+                RollingNumber(value: Self.number(cell.value), text: cell.value, font: Typo.stat,
+                              color: cell.emphasized ? Palette.accent : Palette.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                if Self.isStatus(cell) {
+                    Blip(color: cell.emphasized ? Palette.signal : Palette.accent, size: 7)
                 }
             }
-            .padding(Space.m)
-            .frame(maxWidth: .infinity, minHeight: minHeight, maxHeight: .infinity, alignment: .topLeading)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-            .accessibilityElement(children: .combine)
+            if !cell.caption.isEmpty {
+                Text(cell.caption)
+                    .font(Typo.fine)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
+        .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .topLeading)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// 굴러가는 숫자의 기준 값: 글 속 숫자만(“+3,341” → 3341, “3일째” → 3). 숫자가 없으면 0.
+    private static func number(_ text: String) -> Double {
+        Double(text.filter { $0.isNumber }) ?? 0
+    }
+
+    /// 지금 뜨는 목록의 상태 칸(“오늘 처음”·“3일째”)
+    private static func isStatus(_ cell: StatCell) -> Bool {
+        cell.caption == "지금 뜨는 목록에"
     }
 }
 
 // MARK: - ⑩ 질문 칸
 
-/// 칸 제목(rowMain 17 semibold ink, 오른쪽에 stamp fine ink3) → 8 → 본문. 제목이 없으면 본문만.
-/// 본문(가독성 명세 3-4): 1문장 = 한 문단, 2문장 이상 = 문장마다 단락(점 없음, 사이 12),
-/// 어디에 쓰나요 = 점 목록. 모두 body ink2, 줄 간격 4, 고를 수 있음. 칸 사이 28은 화면이 둔다.
+/// 흰 카드 하나(안쪽 20, 모서리 20). 제목 줄(rowMain ink | 오른쪽 stamp fine ink3 | 접기 갈매기)을 누르면 본문이 부드럽게 접히고 펼쳐진다
+/// (처음에는 펼침, 움직임 줄이기면 짧은 페이드). 제목이 없으면 본문만.
+/// 본문(가독성 명세 3-4): 1문장 = 한 문단, 2문장 이상 = 문장마다 단락(점 없음, 사이 12), 어디에 쓰나요 = 점 목록. 모두 body ink2, 고를 수 있음.
 /// 해 보기(명령 칸·문장 칸)는 TryItSection이 그린다: 제목 줄 오른쪽에 [보내기][복사], 상자에는 글만.
 struct QASection: View {
     private let title: String?
     private let stamp: String?
     private let content: CardSection.Body
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var expanded = true
 
     init(title: String?, stamp: String? = nil, body: CardSection.Body) {
         self.title = title
@@ -576,63 +709,94 @@ struct QASection: View {
     }
 
     var body: some View {
-        switch content {
-        case .code(let code):
-            TryItSection(title: title, copyText: code, sharesText: true) {
-                CodeBlock(code)
-            }
-        case .prose(let text, let commands):
-            // 백틱 명령이 있으면 복사·보내기는 명령만(줄마다), 없으면 [복사]가 문장 전체
-            if commands.isEmpty {
-                TryItSection(title: title, copyText: text, sharesText: false) {
-                    ProseBlock(text, commands: commands)
+        Group {
+            switch content {
+            case .code(let code):
+                TryItSection(title: title, copyText: code, sharesText: true) {
+                    CodeBlock(code)
                 }
-            } else {
-                TryItSection(title: title, copyText: commands.joined(separator: "\n"), sharesText: true,
-                             commandsOnly: true) {
-                    ProseBlock(text, commands: commands)
+            case .prose(let text, let commands):
+                // 백틱 명령이 있으면 복사·보내기는 명령만(줄마다), 없으면 [복사]가 문장 전체
+                if commands.isEmpty {
+                    TryItSection(title: title, copyText: text, sharesText: false) {
+                        ProseBlock(text, commands: commands)
+                    }
+                } else {
+                    TryItSection(title: title, copyText: commands.joined(separator: "\n"), sharesText: true,
+                                 commandsOnly: true) {
+                        ProseBlock(text, commands: commands)
+                    }
                 }
-            }
-        case .text, .sentences, .list:
-            VStack(alignment: .leading, spacing: Space.s) {
-                if let title {
-                    titleRow(title)
+            case .text, .sentences, .list:
+                VStack(alignment: .leading, spacing: 0) {
+                    if let title {
+                        Button {
+                            withAnimation(reduceMotion ? Motion.fade : Motion.disclose) {
+                                expanded.toggle()
+                            }
+                        } label: {
+                            titleRow(title)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressScale(scale: 0.98, cornerRadius: Radius.tile, pressedTint: false))
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(.isHeader)
+                        .accessibilityValue(expanded ? "펼침" : "접힘")
+                    }
+                    if expanded || title == nil {
+                        contentView
+                            .padding(.top, title == nil ? 0 : Space.m)
+                            .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.opacity.combined(with: .offset(y: -8)))
+                    }
                 }
-                contentView
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
     }
 
-    /// 제목 | stamp(오른쪽 끝, 제목 기준선). 큰 글씨(AX)에서는 둘이 한 줄에서 서로 밀리지 않게 stamp를 제목 아래로 내린다.
+    /// 제목 | stamp | 갈매기. 큰 글씨(AX)에서는 stamp를 제목 아래로 내린다.
     @ViewBuilder
     private func titleRow(_ title: String) -> some View {
         let titleText = Text(title)
             .font(Typo.rowMain)
             .foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
-        if let stamp {
-            let stampText = Text(stamp)
-                .font(Typo.fine)
-                .foregroundStyle(Palette.ink3)
-            if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 2) {
-                    titleText
-                    stampText
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            } else {
+        let chevron = Image(systemName: "chevron.down")
+            .font(.system(size: 12, weight: .bold))
+            .foregroundStyle(Palette.ink3)
+            .rotationEffect(.degrees(expanded ? 0 : -90))
+            .accessibilityHidden(true)
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: Space.s) {
                     titleText
                     Spacer(minLength: Space.s)
-                    stampText
-                        .lineLimit(1)
+                    chevron
+                }
+                if let stamp {
+                    Text(stamp)
+                        .font(Typo.fine)
+                        .foregroundStyle(Palette.ink3)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         } else {
-            titleText
+            HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                titleText
+                Spacer(minLength: Space.s)
+                if let stamp {
+                    Text(stamp)
+                        .font(Typo.fine)
+                        .foregroundStyle(Palette.ink3)
+                        .lineLimit(1)
+                }
+                chevron
+            }
         }
     }
 
@@ -654,7 +818,7 @@ struct QASection: View {
 
 // MARK: - ⑪ 해 보기 칸
 
-/// 명령 칸의 글: 가로 스크롤(원문 줄 유지). 상자·[보내기][복사]는 TryItSection이 둘러싼다.
+/// 명령 칸의 글: 가로 스크롤(원문 줄 유지), 줄 간격 4. 상자·[보내기][복사]는 TryItSection이 둘러싼다.
 struct CodeBlock: View {
     private let code: String
 
@@ -667,6 +831,7 @@ struct CodeBlock: View {
             Text(code)
                 .font(Typo.code)
                 .foregroundStyle(Palette.ink)
+                .lineSpacing(4)
                 .fixedSize(horizontal: true, vertical: true)
                 .textSelection(.enabled)
         }
@@ -696,20 +861,20 @@ struct ProseBlock: View {
     }
 }
 
-/// 해 보기 칸 한 벌: 제목 줄("해 보기" rowMain ink | 오른쪽 끝 [보내기] [복사], 제목 기준선) → 8 → 글 상자.
-/// 상자 = surface + hairline 테두리, 모서리 12, 안쪽 12. 상자 안에는 글만 둔다(버튼이 상자 첫 줄을 차지하지 않게).
-/// [복사] → 1.5초 "복사했어요" + 촉감 + VoiceOver 알림. '복사' → '복사했어요'로 바뀌어도 옆 [보내기]가 밀리지 않게 폭을 잡아 둔다.
+/// 해 보기 칸 한 벌(흰 카드 안): 제목 줄("해 보기" rowMain ink | 오른쪽 끝 [보내기] [복사] 작은 알약) → 12 → 글 상자.
+/// 상자 = cardInset, 모서리 14, 안쪽 14, 맨 위에 명령 칸이면 ">_" 표시. 상자 안에는 글만 둔다.
+/// [복사] → 1.5초 "복사했어요"(기호가 체크로) + 촉감 + VoiceOver 알림. 글이 바뀌어도 옆 [보내기]가 밀리지 않게 폭을 잡아 둔다.
 /// commandsOnly면 복사·보내기가 상자 안 문장이 아니라 명령만 다룬다(VoiceOver "명령 복사"·"명령 보내기").
-/// 큰 글씨(AX)에서는 제목과 버튼이 한 줄에서 서로 밀리지 않게 버튼을 제목 아래 줄로 내린다(QASection.titleRow와 같은 규칙).
-/// 제목이 없으면 버튼만 오른쪽 끝에 둔다.
+/// 큰 글씨(AX)에서는 버튼을 제목 아래 줄로 내린다. 제목이 없으면 버튼만 오른쪽 끝에 둔다.
 private struct TryItSection<Content: View>: View {
     private let title: String?
     private let copyText: String
     private let sharesText: Bool
     private let commandsOnly: Bool
     private let content: Content
-    @Environment(\.displayScale) private var displayScale
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .footnote) private var pillHeight: CGFloat = 30
     @State private var copied = false
     @State private var copyCount = 0
 
@@ -729,16 +894,12 @@ private struct TryItSection<Content: View>: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s) {
+        VStack(alignment: .leading, spacing: Space.m) {
             header
             content
-                .padding(Space.m)
+                .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
-                        .strokeBorder(Palette.hairline, lineWidth: 1 / max(displayScale, 1))
-                }
+                .background(Palette.cardInset, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .sensoryFeedback(.success, trigger: copyCount)
@@ -746,7 +907,9 @@ private struct TryItSection<Content: View>: View {
             guard copyCount > 0 else { return }
             do {
                 try await Task.sleep(nanoseconds: 1_500_000_000)
-                copied = false
+                withAnimation(reduceMotion ? Motion.fade : Motion.select) {
+                    copied = false
+                }
             } catch {
                 // 다시 눌러 새 대기가 시작됐다(그쪽이 되돌린다).
             }
@@ -762,12 +925,12 @@ private struct TryItSection<Content: View>: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Space.xs) {
+                VStack(alignment: .leading, spacing: Space.s) {
                     titleText
                     actions
                 }
             } else {
-                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                HStack(alignment: .center, spacing: Space.s) {
                     titleText
                     Spacer(minLength: Space.s)
                     actions
@@ -781,44 +944,56 @@ private struct TryItSection<Content: View>: View {
         }
     }
 
-    /// [보내기] [복사]. 글자 버튼은 보이는 높이를 그대로 두고 누르는 영역만 넓힌다(C-3 최소 44).
+    /// [보내기] [복사] 작은 알약(높이 30, 누르는 영역 44).
     private var actions: some View {
-        HStack(spacing: Space.l) {
+        HStack(spacing: Space.s) {
             if sharesText {
                 ShareLink(item: copyText) {
-                    Text("보내기")
-                        .font(Typo.eyebrowStrong)
-                        .foregroundStyle(Palette.accent)
-                        .lineLimit(1)
-                        .hitArea(vertical: 14, horizontal: 6)
+                    pill(symbol: "paperplane", text: "보내기", widthText: "보내기")
                 }
+                .buttonStyle(PressScale(scale: 0.94, pressedTint: false))
                 .accessibilityLabel(commandsOnly ? "명령 보내기" : "보내기")
             }
             Button {
                 copy()
             } label: {
-                // '복사' → '복사했어요'로 바뀌어도 옆 '보내기'가 밀리지 않게 긴 글로 폭을 잡아 둔다.
-                ZStack(alignment: .trailing) {
-                    Text("복사했어요")
-                        .hidden()
-                        .accessibilityHidden(true)
-                    Text(copied ? "복사했어요" : "복사")
-                        .contentTransition(.opacity)
-                }
-                .font(Typo.eyebrowStrong)
-                .foregroundStyle(Palette.accent)
-                .lineLimit(1)
-                .hitArea(vertical: 14, horizontal: 6)
+                pill(symbol: copied ? "checkmark" : "doc.on.doc", text: copied ? "복사했어요" : "복사",
+                     widthText: "복사했어요")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressScale(scale: 0.94, pressedTint: false))
             .accessibilityLabel(copyLabel)
         }
         .fixedSize()
     }
 
+    /// 기호 + 글 알약. widthText로 폭을 잡아 글이 바뀌어도 폭이 그대로다.
+    private func pill(symbol: String, text: String, widthText: String) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: symbol)
+                .font(.system(size: 11, weight: .bold))
+                .contentTransition(.symbolEffect(.replace))
+            ZStack(alignment: .leading) {
+                Text(widthText)
+                    .hidden()
+                    .accessibilityHidden(true)
+                Text(text)
+                    .contentTransition(.opacity)
+            }
+        }
+        .font(Typo.eyebrowStrong)
+        .foregroundStyle(Palette.accent)
+        .lineLimit(1)
+        .padding(.horizontal, Space.m)
+        .frame(height: pillHeight)
+        .background(Palette.accentSoft, in: Capsule())
+        .hitArea(vertical: max(0, (44 - pillHeight) / 2))
+    }
+
     private func copy() {
         UIPasteboard.general.string = copyText
-        copied = true
+        withAnimation(reduceMotion ? Motion.fade : Motion.select) {
+            copied = true
+        }
         copyCount += 1
         // VoiceOver에 "복사했어요"를 알린다(D-10)
         let message: String = "복사했어요"
@@ -828,10 +1003,10 @@ private struct TryItSection<Content: View>: View {
 
 // MARK: - ⑫ 토론 줄
 
-/// "Hacker News 토론" + "댓글 279" + 갈매기. 높이 52, surface, 모서리 12.
+/// 흰 카드 한 줄(높이 56, 모서리 20): 말풍선 타일 + "Hacker News 토론" + "댓글 279" + 갈매기. 누르면 0.97 눌림.
 struct DiscussionRow: View {
     @EnvironmentObject private var model: AppModel
-    @ScaledMetric(relativeTo: .body) private var height: CGFloat = 52
+    @ScaledMetric(relativeTo: .body) private var height: CGFloat = 56
     private let link: LinkItem
 
     init(_ link: LinkItem) {
@@ -842,87 +1017,111 @@ struct DiscussionRow: View {
         Button {
             model.openURL(link.url)
         } label: {
-            HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                Text(link.label)
-                    .font(Typo.body)
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-                if let note = link.note {
-                    Text(note)
-                        .font(Typo.meta)
-                        .foregroundStyle(Palette.ink2)
+            HStack(spacing: Space.m) {
+                LinkTile(symbol: "bubble.left.and.bubble.right.fill")
+                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                    Text(link.label)
+                        .font(Typo.rowMain)
+                        .foregroundStyle(Palette.ink)
                         .lineLimit(1)
+                    if let note = link.note {
+                        Text(note)
+                            .font(Typo.meta)
+                            .foregroundStyle(Palette.ink3)
+                            .lineLimit(1)
+                    }
                 }
                 Spacer(minLength: Space.s)
                 Image(systemName: "chevron.right")
-                    .font(Typo.meta)
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Palette.ink3)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, Space.l)
             .frame(maxWidth: .infinity, minHeight: height)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         }
-        .buttonStyle(PressableStyle())
+        .buttonStyle(PressScale(cornerRadius: Radius.card))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// 줄 앞 작은 타일(28, accentSoft 바탕 + accent 기호). 토론·교차 연결 줄에 쓴다.
+private struct LinkTile: View {
+    let symbol: String
+    @ScaledMetric(relativeTo: .body) private var side: CGFloat = 28
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(Palette.accent)
+            .frame(width: side, height: side)
+            .background(Palette.accentSoft, in: RoundedRectangle(cornerRadius: side * 0.3, style: .continuous))
+            .accessibilityHidden(true)
     }
 }
 
 // MARK: - ⑤ ⑦ 교차 연결
 
-/// accent 한 줄 + 갈매기(높이 44). "기술 설명 보기 · Strata", "12월 6일 아침 브리핑에 실렸어요"
+/// 흰 카드 한 줄(높이 52, 모서리 14): 타일 + accent 글 + 갈매기. "기술 설명 보기 · Strata", "12월 6일 아침 브리핑에 실렸어요"
 struct CrossLinkRow: View {
     private let title: String
+    private let symbol: String
     private let action: () -> Void
-    @ScaledMetric(relativeTo: .subheadline) private var height: CGFloat = 44
+    @ScaledMetric(relativeTo: .subheadline) private var height: CGFloat = 52
 
-    init(title: String, action: @escaping () -> Void) {
+    init(title: String, symbol: String = "arrow.right", action: @escaping () -> Void) {
         self.title = title
+        self.symbol = symbol
         self.action = action
     }
 
     var body: some View {
         Button(action: action) {
-            HStack(alignment: .firstTextBaseline, spacing: Space.xs) {
+            HStack(spacing: Space.m) {
+                LinkTile(symbol: symbol)
                 Text(title)
                     .font(Typo.rowSub.weight(.semibold))
+                    .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.leading)
+                Spacer(minLength: Space.s)
                 Image(systemName: "chevron.right")
-                    .font(Typo.meta)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Palette.ink3)
                     .accessibilityHidden(true)
-                Spacer(minLength: 0)
             }
-            .foregroundStyle(Palette.accent)
+            .padding(.horizontal, Space.l)
             .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
-            .contentShape(Rectangle())
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         }
-        .buttonStyle(PressableStyle())
+        .buttonStyle(PressScale(cornerRadius: Radius.tile))
     }
 }
 
 // MARK: - ⑬ 관련 링크
 
-/// 머리말 "관련 링크"(rowMain ink, 질문 칸 제목과 같은 모양) → 8 → 칩 묶음(가독성 명세 3-4).
-/// 칩 모양은 주제 칩(TopicChips)과 같다: Capsule, surface, 높이 28, 누르는 영역 44.
-/// 칩 안 = 출처 타일 14(모르는 주소는 "web") + 이름(meta ink2, 1줄, 넘치면 가운데를 자름).
+/// 흰 카드(안쪽 20): 머리말 "관련 링크"(rowMain ink) → 12 → 칩 묶음(가독성 명세 3-4).
+/// 칩 = Capsule, cardInset, 높이 32, 누르는 영역 44, 누르면 살짝 눌림(PressScale).
+/// 칩 안 = 출처 타일 16(모르는 주소는 "web") + 이름(meta ink2, 1줄, 넘치면 가운데를 자름).
 /// 가로 스크롤이 아니라 줄바꿈(ChipFlow)으로 링크가 모두 보인다. 칩 최대 폭은 줄 폭이다.
 struct LinkChips: View {
     @EnvironmentObject private var model: AppModel
-    @ScaledMetric(relativeTo: .footnote) private var height: CGFloat = 28
+    @ScaledMetric(relativeTo: .footnote) private var height: CGFloat = 32
     private let links: [LinkItem]
 
     init(_ links: [LinkItem]) {
         self.links = links
     }
 
-    /// 칩은 보이는 높이(28)를 지키고 누르는 영역만 44로 넓힌다(C-3).
+    /// 칩은 보이는 높이(32)를 지키고 누르는 영역만 44로 넓힌다(C-3).
     private var hitPad: CGFloat {
         max(0, (44 - height) / 2)
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s) {
+        VStack(alignment: .leading, spacing: Space.m) {
             Text("관련 링크")
                 .font(Typo.rowMain)
                 .foregroundStyle(Palette.ink)
@@ -933,7 +1132,9 @@ struct LinkChips: View {
                 }
             }
         }
+        .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
     }
 
     private func chip(_ link: LinkItem) -> some View {
@@ -941,7 +1142,7 @@ struct LinkChips: View {
             model.openURL(link.url)
         } label: {
             HStack(spacing: 6) {
-                SourceMark(source: link.source ?? "web", size: 14)
+                SourceMark(source: link.source ?? "web", size: 16)
                     .accessibilityHidden(true)
                 Text(link.label)
                     .font(Typo.meta)
@@ -949,12 +1150,13 @@ struct LinkChips: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
-            .padding(.horizontal, Space.m)
+            .padding(.leading, Space.s)
+            .padding(.trailing, Space.m)
             .frame(height: height)
-            .background(Palette.surface, in: Capsule())
+            .background(Palette.cardInset, in: Capsule())
             .hitArea(vertical: hitPad)
         }
-        .buttonStyle(PressableStyle())
+        .buttonStyle(PressScale(scale: 0.95, cornerRadius: height / 2))
         .accessibilityLabel(link.label)
         .accessibilityAddTraits(.isLink)
     }
@@ -1028,17 +1230,20 @@ struct BasisLine: View {
 
 // MARK: - ⑧ 주제 칩
 
-/// 높이 28, surface, meta ink2, 가로 스크롤. 누르면 주제 상세(아이패드는 오른쪽 칸에 쌓음).
+/// 가로 스크롤 칩(높이 34, 흰 card 알약). 칩 = 주제 이름(meta ink) + 그 주제의 최근 흐름 스파크라인(처음 보일 때 왼쪽에서 그려짐).
+/// 항목 하나에는 날짜별 값이 없으므로 그림은 그 항목이 속한 주제의 실제 계열(feed.topics[].series)만 쓴다(값을 지어내지 않음).
+/// 평소보다 많으면 accent 선. 계열이 2점 미만이면 이름만. 누르면 주제 상세(아이패드는 오른쪽 칸에 쌓음).
 struct TopicChips: View {
     @EnvironmentObject private var model: AppModel
-    @ScaledMetric(relativeTo: .footnote) private var height: CGFloat = 28
+    @ScaledMetric(relativeTo: .footnote) private var height: CGFloat = 34
+    @ScaledMetric(relativeTo: .footnote) private var sparkWidth: CGFloat = 30
     private let chips: [TopicChip]
 
     init(_ chips: [TopicChip]) {
         self.chips = chips
     }
 
-    /// 칩은 보이는 높이(28)를 지키고 누르는 영역만 44로 넓힌다(C-3). 가로 스크롤이 넘친 영역을 자르지 않게
+    /// 칩은 보이는 높이(34)를 지키고 누르는 영역만 44로 넓힌다(C-3). 가로 스크롤이 넘친 영역을 자르지 않게
     /// 스크롤 내용을 위아래로 키우고, 바깥 배치는 음수 여백으로 그대로 둔다.
     private var hitPad: CGFloat {
         max(0, (44 - height) / 2)
@@ -1051,44 +1256,76 @@ struct TopicChips: View {
                     Button {
                         model.open(.topic(chip.id), origin: .detail)
                     } label: {
-                        Text(chip.name)
-                            .font(Typo.meta)
-                            .foregroundStyle(Palette.ink2)
-                            .lineLimit(1)
-                            .padding(.horizontal, Space.m)
-                            .frame(height: height)
-                            .background(Palette.surface, in: Capsule())
-                            .hitArea(vertical: hitPad)
+                        label(chip)
                     }
-                    .buttonStyle(PressableStyle())
+                    .buttonStyle(PressScale(scale: 0.95, cornerRadius: height / 2))
+                    .accessibilityLabel(spoken(chip))
                 }
             }
-            .screenGutter()
+            .padding(.horizontal, Space.l)
             .padding(.vertical, hitPad)
         }
         .padding(.vertical, -hitPad)
     }
+
+    private func label(_ chip: TopicChip) -> some View {
+        let found = findTopic(chip.id)
+        let values = found?.series.map { $0.value } ?? []
+        return HStack(spacing: Space.s) {
+            Text(chip.name)
+                .font(Typo.meta.weight(.medium))
+                .foregroundStyle(Palette.ink)
+                .lineLimit(1)
+            if values.count >= 2 {
+                Sparkline(values: values, emphasized: rising(found))
+                    .frame(width: sparkWidth, height: height * 0.42)
+            }
+        }
+        .padding(.horizontal, 14)
+        .frame(height: height)
+        .background(Palette.card, in: Capsule())
+        .hitArea(vertical: hitPad)
+    }
+
+    private func findTopic(_ id: String) -> Topic? {
+        model.snapshot.feed?.topics.first { $0.id == id }
+    }
+
+    private func rising(_ topic: Topic?) -> Bool {
+        guard let topic, case .up = TopicMath.trend(topic) else { return false }
+        return true
+    }
+
+    /// "코딩 에이전트 주제, 평소보다 7건 많아요"
+    private func spoken(_ chip: TopicChip) -> String {
+        guard let found = findTopic(chip.id) else { return chip.name }
+        return chip.name + " 주제, " + TopicMath.sentence(found)
+    }
 }
 
-// MARK: - 아래 고정 띠
+// MARK: - 아래 떠 있는 띠
 
-/// 불투명 canvas + 위 구분선. [저장](폭 112) + [원문 보기](남은 폭, X 글 주소면 "X 글 보기": PrimaryAction).
-/// 링크가 없으면 저장이 전체 폭, AX 크기에서는 세로. 주 버튼은 AppModel.openURL로 연다(X 글은 앱 안 X 글 화면, 그 밖은 앱 안 사파리).
-/// enabled == false면(찾는 중) 두 버튼을 흐리게 두고 누를 수 없다.
+/// 떠 있는 알약(명세 I10): 불투명 raised 바탕 + 그림자(Elevation.float), 좌우 16, 높이 64.
+/// [저장](기호 + 글, 누르면 북마크가 채워지며 saveFlight·성공 햅틱) [공유](원형) [원문 보기](남은 폭, accent, X 글 주소면 "X 글 보기").
+/// 링크가 없으면 주 버튼이 빠지고 저장이 남은 폭을 채운다. AX 크기에서는 세로로 쌓은 둥근 판(모서리 20).
+/// 주 버튼은 AppModel.openURL로 연다(X 글은 앱 안 X 글 화면, 그 밖은 앱 안 사파리).
+/// enabled == false면(찾는 중) 버튼을 흐리게 두고 누를 수 없다.
 struct ActionBar: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var bookmarks: Bookmarks
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @ScaledMetric(relativeTo: .headline) private var saveWidth: CGFloat = 112
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @ScaledMetric(relativeTo: .headline) private var height: CGFloat = 52
     private let entry: SavedEntry?
     private let primary: PrimaryAction?
+    private let share: URL?
     private let enabled: Bool
 
-    init(entry: SavedEntry?, primary: PrimaryAction?, enabled: Bool = true) {
+    init(entry: SavedEntry?, primary: PrimaryAction?, share: URL?, enabled: Bool = true) {
         self.entry = entry
         self.primary = primary
+        self.share = share
         self.enabled = enabled
     }
 
@@ -1100,57 +1337,105 @@ struct ActionBar: View {
     }
 
     private var showsSave: Bool { entry != nil || !enabled }
+    private var showsShare: Bool { share != nil || !enabled }
     private var showsPrimary: Bool { primary != nil || !enabled }
 
     var body: some View {
-        VStack(spacing: 0) {
-            Hairline()
-            Group {
-                if large {
-                    VStack(spacing: Space.m) {
-                        if showsPrimary { primaryButton }
-                        if showsSave { saveButton(fullWidth: true) }
-                    }
-                } else {
-                    HStack(spacing: Space.m) {
-                        if showsSave { saveButton(fullWidth: !showsPrimary) }
-                        if showsPrimary { primaryButton }
-                    }
+        Group {
+            if large {
+                VStack(spacing: Space.s) {
+                    if showsPrimary { primaryButton }
+                    if showsSave { saveButton(fill: true) }
+                    if showsShare { shareButton(fill: true) }
+                }
+                .padding(Space.s)
+                .background {
+                    RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                        .fill(Palette.raised)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                                .strokeBorder(Palette.hairline, lineWidth: 0.5)
+                        }
+                        .elevation(Elevation.float)
+                }
+            } else {
+                HStack(spacing: 6) {
+                    if showsSave { saveButton(fill: !showsPrimary) }
+                    if showsShare { shareButton(fill: false) }
+                    if showsPrimary { primaryButton }
+                }
+                .padding(6)
+                .background {
+                    Capsule()
+                        .fill(Palette.raised)
+                        .overlay {
+                            Capsule().strokeBorder(Palette.hairline, lineWidth: 0.5)
+                        }
+                        .elevation(Elevation.float)
                 }
             }
-            .padding(.top, Space.m)
-            .padding(.bottom, Space.s)
-            .screenGutter()
         }
-        .background {
-            Palette.canvas
-                .ignoresSafeArea(edges: .bottom)
-        }
+        .frame(maxWidth: sizeClass == .regular ? 520 : CGFloat.infinity)
+        .padding(.horizontal, Space.l)
+        .padding(.top, Space.s)
+        .padding(.bottom, Space.s)
         .disabled(!enabled)
     }
 
-    private func saveButton(fullWidth: Bool) -> some View {
+    private func saveButton(fill: Bool) -> some View {
         Button {
             if let entry {
-                bookmarks.toggle(entry)
+                withAnimation(reduceMotion ? Motion.fade : Motion.select) {
+                    bookmarks.toggle(entry)
+                }
             }
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
+                    .contentTransition(.symbolEffect(.replace))
                     .symbolEffect(.bounce, value: isSaved)
                     .symbolEffectsRemoved(reduceMotion)
-                Text(isSaved ? "저장됨" : "저장")
-                    .lineLimit(1)
+                // '저장' ↔ '저장됨'으로 바뀌어도 폭이 그대로
+                ZStack {
+                    Text("저장됨")
+                        .hidden()
+                        .accessibilityHidden(true)
+                    Text(isSaved ? "저장됨" : "저장")
+                }
+                .lineLimit(1)
             }
             .font(Typo.rowMain)
             .foregroundStyle(enabled ? (isSaved ? Palette.accent : Palette.ink) : Palette.inkDisabled)
-            .frame(width: fullWidth ? nil : saveWidth)
-            .frame(maxWidth: fullWidth ? CGFloat.infinity : nil, minHeight: height)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+            .padding(.horizontal, 18)
+            .frame(maxWidth: fill ? CGFloat.infinity : nil, minHeight: height)
+            .background(isSaved ? Palette.accentSoft : Palette.cardInset, in: Capsule())
+            .contentShape(Capsule())
         }
-        .buttonStyle(PressableStyle())
-        .sensoryFeedback(.success, trigger: isSaved)
+        .buttonStyle(PressScale(scale: 0.95, pressedTint: false))
+        .saveFlight(when: isSaved)
+        .accessibilityLabel(isSaved ? "저장됨" : "저장")
+        .accessibilityHint(isSaved ? "누르면 저장을 취소해요" : "")
+    }
+
+    @ViewBuilder
+    private func shareButton(fill: Bool) -> some View {
+        let label = Image(systemName: "square.and.arrow.up")
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundStyle(enabled ? Palette.ink : Palette.inkDisabled)
+            .frame(width: fill ? nil : height, height: height)
+            .frame(maxWidth: fill ? CGFloat.infinity : nil)
+            .background(Palette.cardInset, in: Capsule())
+            .contentShape(Capsule())
+        if let share {
+            ShareLink(item: share) {
+                label
+            }
+            .buttonStyle(PressScale(scale: 0.92, pressedTint: false))
+            .accessibilityLabel("공유")
+        } else {
+            label
+                .accessibilityLabel("공유")
+        }
     }
 
     private var primaryButton: some View {
@@ -1159,17 +1444,21 @@ struct ActionBar: View {
                 model.openURL(primary.url)
             }
         } label: {
-            Text(primary?.title ?? "원문 보기")
-                .font(Typo.rowMain)
-                .foregroundStyle(enabled ? Palette.onAccent : Palette.inkDisabled)
-                .lineLimit(2)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, Space.m)
-                .frame(maxWidth: .infinity, minHeight: height)
-                .background(enabled ? Palette.accent : Palette.surface,
-                            in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-                .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+            HStack(spacing: 6) {
+                Text(primary?.title ?? "원문 보기")
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                Image(systemName: "arrow.up.right")
+                    .font(.system(size: 13, weight: .bold))
+                    .accessibilityHidden(true)
+            }
+            .font(Typo.rowMain)
+            .foregroundStyle(enabled ? Palette.onAccent : Palette.inkDisabled)
+            .padding(.horizontal, Space.l)
+            .frame(maxWidth: .infinity, minHeight: height)
+            .background(enabled ? Palette.accent : Palette.cardInset, in: Capsule())
+            .contentShape(Capsule())
         }
-        .buttonStyle(PressableStyle())
+        .buttonStyle(PressScale(scale: 0.96, pressedTint: false))
     }
 }

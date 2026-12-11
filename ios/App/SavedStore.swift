@@ -169,3 +169,74 @@ final class Bookmarks: ObservableObject {
         return result
     }
 }
+
+// MARK: - 표시용 계산 (저장함 줄, 개편 v3)
+
+extension SavedEntry {
+    /// 브리핑 항목 저장본인지(출처 타일 대신 브리핑 표시)
+    var isBriefingEntry: Bool {
+        kind == .briefingItem
+    }
+
+    /// 출처 타일 키("github" …). 브리핑 항목·모르면 "".
+    var sourceKey: String {
+        if let item { return item.source }
+        if let ex = explanation {
+            if let source = Clean.text(ex.source) { return source }
+            if let colon = ex.id.firstIndex(of: ":") { return String(ex.id[..<colon]) }
+        }
+        return ""
+    }
+
+    /// 굵은 이름 한 줄: 설명의 이름 → 짧은 이름. 브리핑은 항목 이름.
+    var displayName: String {
+        switch kind {
+        case .briefingItem:
+            return Clean.text(pick?.name) ?? Clean.text(note?.name) ?? id
+        case .feedItem:
+            if let item { return ItemText.name(item, explanation) }
+            if let ex = explanation {
+                if let name = Clean.text(ex.name) { return name }
+                var rest = Substring(ex.id)
+                if let colon = rest.firstIndex(of: ":") { rest = rest[rest.index(after: colon)...] }
+                if let slash = rest.lastIndex(of: "/") { rest = rest[rest.index(after: slash)...] }
+                return String(rest)
+            }
+            return id
+        }
+    }
+
+    /// 한국어 한 줄(회색): 한 줄 설명 → 브리핑 요약. 이름과 같거나 없으면 nil.
+    var displayLine: String? {
+        let line: String?
+        switch kind {
+        case .briefingItem:
+            line = Clean.text(pick?.summary) ?? Clean.oneLine(note?.text)
+        case .feedItem:
+            if let item {
+                line = ItemText.main(item, explanation)
+            } else {
+                line = Clean.oneLine(explanation?.oneLine)
+            }
+        }
+        guard let line, !line.isEmpty, line != displayName else { return nil }
+        return line
+    }
+
+    /// 출처 이름("GitHub", "아침 브리핑 · 써 볼 것")
+    var sourceLabel: String {
+        switch kind {
+        case .briefingItem:
+            return ["아침 브리핑", briefingSection?.title].compactMap { $0 }.joined(separator: " · ")
+        case .feedItem:
+            let key = sourceKey
+            guard !key.isEmpty else { return "" }
+            return SourceStyle.label(key, publisher: item?.publisher)
+        }
+    }
+
+    /// "12월 6일 저장"
+    var savedOnText: String {
+        TimeText.monthDay(TimeText.kstDay(savedAt)) + " 저장"
+    }
+}
