@@ -7,6 +7,8 @@ import SwiftUI
 // 줄을 누르면 앱 안 X 글 화면(Route.xPost → XPostView)을 연다: 앱이 X 공개 임베드 주소에서 본문·사진을 받아 기기에서 번역한다
 // (X 앱·사파리로 넘기지 않음, 같은 날 주인 결정). 아이패드는 오른쪽 칸에 첫 글을 자동으로 고른다. X 주소가 없는 빌드에서는 구간 자체가 없다.
 // '지난번에 여기까지' 기준 갱신은 AppModel·RootView가 정해진 세 시점에만 한다(이 화면은 읽기만 함).
+// 개편 v3(작업자 B): 구간은 알약 세그먼트·칩은 미끄러지는 알약 줄(I6, 목록을 좌우로 밀어도 구간이 바뀜), 줄은 차례로 떠오름(I1),
+// 새로고침 뒤 새 항목 신호점 + "새 소식 N개" 알약(I12), 머리 오른쪽 '넘겨 보기' 버튼 → 몰입 보기(I7, B_Reel.swift).
 
 struct NewsView: View {
     var body: some View {
@@ -21,11 +23,20 @@ struct NewsView: View {
 /// TabShell의 NavigationStack 안에서 그려진다.
 private struct NewsScreen: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var bookmarks: Bookmarks
+    @EnvironmentObject private var shell: ShellState
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.navOrigin) private var origin
     @State private var query = ""
     /// 마지막으로 맨 위로 올린 goToNews 번호(다른 탭에 있을 때 온 것도 나타날 때 처리)
     @State private var handledResetToken = 0
+    /// 새로고침 뒤 새 항목(I12): 줄 신호점과 "새 소식 N개" 알약
+    @StateObject private var fresh = NewsFreshMarks()
+    /// 넘겨 보기(I7) 덮개와 닫힌 뒤 할 일
+    @State private var reel: ReelSession?
+    @State private var reelExit: ReelExit?
+    @State private var reelDeniedTick = 0
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -51,8 +62,9 @@ private struct NewsScreen: View {
                             // X 구간은 피드가 없어도 머리(구간 선택)를 두고 목록 자리에서 상태를 보인다.
                             Section {
                                 XListBody()
+                                    .segmentSwipe(NewsSegment.shown, selection: $model.newsSegment)
                             } header: {
-                                NewsHeader()
+                                pinnedHeader(proxy)
                             }
                         } else if model.snapshot.feed == nil && !isWaiting {
                             noFeedState
@@ -60,11 +72,13 @@ private struct NewsScreen: View {
                         } else {
                             Section {
                                 NewsListBody()
+                                    .segmentSwipe(NewsSegment.shown, selection: $model.newsSegment)
                             } header: {
-                                NewsHeader()
+                                pinnedHeader(proxy)
                             }
                         }
                     }
+                    .environment(\.freshNewsIDs, fresh.ids)
                 }
                 .scrollHeaderSource()
                 .headerRefreshable { [showsX] in
@@ -96,10 +110,78 @@ private struct NewsScreen: View {
                         proxy.scrollTo(NewsAnchor.item(id), anchor: nil)
                     }
                 }
+                // 받은 피드가 바뀌면(새로고침) 전에 없던 항목을 센다(I12). 처음 받은 것은 새 것으로 치지 않는다.
+                .onChange(of: model.snapshot.feed?.generatedAt, initial: true) { _, _ in
+                    fresh.update(with: model.snapshot.allItems().map(\.id), reduceMotion: reduceMotion)
+                }
             }
         }
         // 소식이 없고 받기도 끝난 빈 화면에서는 상태 줄처럼 돋보기를 숨긴다(검색 중이면 남긴다).
-        .tabRootTitle("소식", search: showsSearch ? $query : nil, searchPrompt: NewsSearch.prompt, stickyBelow: true)
+        .tabRootTitle("소식", search: showsSearch ? $query : nil, searchPrompt: NewsSearch.prompt, stickyBelow: true) {
+            HeaderToolButton("넘겨 보기", systemImage: "rectangle.stack") {
+                openReel()
+            }
+        }
+        .sensoryFeedback(.warning, trigger: reelDeniedTick)
+        // 넘겨 보기(I7): 전체 화면 덮개. 닫힌 뒤 '자세히 보기'·X 글 원문 이동을 이 칸 규칙대로 한다.
+        .fullScreenCover(item: $reel, onDismiss: runReelExit) { session in
+            NewsReelView(session: session) { exit in
+                reelExit = exit
+            }
+            .environmentObject(model)
+            .environmentObject(bookmarks)
+            .environmentObject(shell)
+            .environment(\.tabIsActive, true)
+            // 위 막대를 끌어 내리면 덮개 뒤로 소식 목록이 보이게(덮개 자체 바탕은 남색)
+            .presentationBackground(.clear)
+        }
+    }
+
+    /// 고정 머리(구간·칩) + 새 소식 알약
+    private func pinnedHeader(_ proxy: ScrollViewProxy) -> some View {
+        NewsHeader(freshCount: fresh.announced) {
+            fresh.dismissPill()
+            withAnimation(reduceMotion ? nil : Motion.slide) {
+                proxy.scrollTo(NewsAnchor.top, anchor: .top)
+            }
+        }
+    }
+
+    /// 지금 구간·칩의 목록을 넘겨 보기로 연다. 볼 것이 없으면 경고 햅틱만.
+    private func openReel() {
+        let session: ReelSession
+        if showsX {
+            let posts = XPostList.unique(model.xSnapshot.feed?.items ?? [])
+            session = ReelSession(pages: posts.map { ReelPage(kind: .post($0)) },
+                                  title: NewsSegment.x.title,
+                                  scope: nil)
+        } else {
+            let segment = model.newsSegment
+            let filter = model.newsFilter
+            let items = NewsList.items(model.snapshot, segment: segment, filter: filter)
+            let snapshot = model.snapshot
+            let title = filter == .all ? segment.title : segment.title + " · " + filter.title
+            session = ReelSession(pages: items.map { ReelPage(kind: .item($0, snapshot.explanation($0), snapshot.status(of: $0))) },
+                                  title: title,
+                                  scope: PagingScope(label: filter.scopeLabel(segment: segment), ids: items.map(\.id)))
+        }
+        guard !session.pages.isEmpty else {
+            reelDeniedTick += 1
+            return
+        }
+        reel = session
+    }
+
+    /// 넘겨 보기가 닫힌 뒤: '자세히 보기'면 기술 카드(X 글이면 X 글 화면), X 글 원문이면 앱 안 X 글 화면
+    private func runReelExit() {
+        guard let exit = reelExit else { return }
+        reelExit = nil
+        switch exit {
+        case .open(let route):
+            model.open(route, origin: origin)
+        case .openURL(let raw):
+            model.openURL(raw, origin: origin)
+        }
     }
 
     /// 머리에 검색(돋보기)을 두는지
@@ -193,26 +275,28 @@ private enum NewsSearch {
 
 // MARK: - 고정 머리 (D-2 ②~③, 가독성 명세 3-3)
 
-/// 구간 Picker → 칩 줄. 불투명 canvas 바탕 + 아래 구분선. 높이 = 8 + Picker 32 + 12 + 칩 줄 32 + 8(약 92).
-/// X 구간은 칩이 없어(목록이 하나뿐) 칩 줄 자리에 같은 높이(ChipBar와 같은 @ScaledMetric .subheadline 32)로
-/// X 정렬 기준 한 줄을 세로 가운데에 둔다. 그래서 구간을 바꿔도 머리 높이와 목록 시작점이 같다.
-/// 지금 뜨는·새로 나온의 정렬 기준 글은 목록 맨 위(NewsListBody)에 있다.
+/// 알약 세그먼트(구간) → 칩 줄(I6). 불투명 canvas 바탕 + 아래 구분선. 높이 = 8 + 세그먼트 36 + 10 + 칩 줄 36 + 10(약 100).
+/// 세그먼트·칩 모두 고른 것 뒤의 강조 알약이 미끄러진다. 높이는 둘 다 @ScaledMetric(.subheadline) 36이다.
+/// X 구간은 칩이 없어(목록이 하나뿐) 칩 줄 자리에 같은 높이로 X 정렬 기준 한 줄을 세로 가운데에 둔다.
+/// 그래서 구간을 바꿔도 머리 높이와 목록 시작점이 같다. 지금 뜨는·새로 나온의 정렬 기준 글은 목록 맨 위(NewsListBody)에 있다.
+/// 새로고침으로 새 항목이 들어오면 머리 바로 아래에 "새 소식 N개" 알약이 내려왔다 사라진다(I12, 배치에 자리를 차지하지 않음).
 struct NewsHeader: View {
     @EnvironmentObject private var model: AppModel
-    @ScaledMetric(relativeTo: .subheadline) private var chipRowHeight: CGFloat = 32
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .subheadline) private var chipRowHeight: CGFloat = 36
+    private let freshCount: Int?
+    private let onFreshTap: () -> Void
+
+    init(freshCount: Int? = nil, onFreshTap: @escaping () -> Void = {}) {
+        self.freshCount = freshCount
+        self.onFreshTap = onFreshTap
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Picker("소식 구간", selection: $model.newsSegment) {
-                ForEach(NewsSegment.shown, id: \.self) { segment in
-                    Text(segment.title)
-                        .tag(segment)
-                }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .screenGutter()
-            .padding(.top, Space.s)
+            PillSegment(NewsSegment.shown, selection: $model.newsSegment) { $0.title }
+                .screenGutter()
+                .padding(.top, Space.s)
 
             Group {
                 if model.newsSegment == .x {
@@ -224,20 +308,27 @@ struct NewsHeader: View {
                                alignment: .leading)
                         .screenGutter()
                 } else {
-                    ChipBar(options: NewsFilter.chips(for: model.newsSegment),
-                            selection: $model.newsFilter,
-                            title: { $0.title },
-                            failed: { [snapshot = model.snapshot] chip in
-                                NewsList.sourceFailed(chip, in: snapshot)
-                            })
+                    NewsChipRow(NewsFilter.chips(for: model.newsSegment),
+                                selection: $model.newsFilter,
+                                failed: { [snapshot = model.snapshot] chip in
+                                    NewsList.sourceFailed(chip, in: snapshot)
+                                })
                 }
             }
-            .padding(.top, Space.m)
+            .padding(.top, 10)
         }
-        .padding(.bottom, Space.s)
+        .padding(.bottom, 10)
         .background(Palette.canvas)
         .overlay(alignment: .bottom) {
             Hairline()
+        }
+        .overlay(alignment: .bottom) {
+            if let freshCount {
+                NewsFreshPill(count: freshCount, action: onFreshTap)
+                    // 알약 위 끝을 머리 아래 끝 + 10에 둔다(목록 위에 뜸)
+                    .alignmentGuide(.bottom) { d in d[.top] - 10 }
+                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+            }
         }
     }
 }
@@ -365,7 +456,7 @@ private struct NewsListBody: View {
                 }
                 FeedRowButton(item: entry.item, trailing: segment == .hot ? .metric : .time, scope: scope)
                     .id(NewsAnchor.item(entry.item.id))
-                    .appearIn(entry.index)
+                    .staggerIn(entry.index)
             }
             // ⑧ 끝
             Text(footerText(count: items.count))
@@ -454,7 +545,7 @@ private struct XListBody: View {
                     Hairline().screenGutter()
                 }
                 XRowButton(post: entry.post)
-                    .appearIn(entry.index)
+                    .staggerIn(entry.index)
             }
             // ⑧ 끝
             Text(footerText(count: entries.count))
@@ -648,7 +739,7 @@ struct SearchResultsView: View {
         } label: {
             FeedRow(past: ex, isSaved: bookmarks.contains(id: ex.id), isSelected: model.isSelected(route, in: tab))
         }
-        .buttonStyle(RowPressStyle())
+        .buttonStyle(PressScale())
         .contextMenu {
             pastMenu(ex)
         }

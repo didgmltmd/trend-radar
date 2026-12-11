@@ -3,7 +3,7 @@ import SwiftUI
 // 화면 안 검색 칸. 탭 뿌리는 내비게이션 막대를 숨기므로(개편 v3 스크롤 머리) .searchable 대신 이 칸을 머리 아래에 둔다
 // (tabRootTitle(search:)의 돋보기 도구가 열고 닫는다). 글자·색·간격은 토큰만 쓴다.
 
-/// 돋보기 + 글 칸 + (글이 있으면) 지우기 버튼. 바탕 surface, 모서리 12, 최소 높이 36(@ScaledMetric, 글자와 함께 커짐).
+/// 돋보기 + 글 칸 + (글이 있으면) 지우기 버튼. 바탕 surface, 모서리 14(개편 v3 작은 면), 최소 높이 36(@ScaledMetric, 글자와 함께 커짐).
 /// 좌우 여백은 화면이 준다(소식은 screenGutter, 저장함은 목록 여백). 지우기 버튼이 나타나도 칸 높이·폭은 그대로다.
 /// 알약 전체(돋보기·빈 곳 포함)를 누르면 글 칸에 커서가 간다. 지우기 버튼은 자기 누르기가 먼저다(안쪽 버튼이 바깥 탭보다 앞섬).
 struct SearchField: View {
@@ -52,9 +52,9 @@ struct SearchField: View {
         .padding(.horizontal, Space.m)
         .padding(.vertical, Space.s)
         .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .leading)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         // 글 줄 밖(돋보기·위아래 여백·오른쪽 빈 곳)을 눌러도 글 칸에 커서가 가게 알약 모양 전체를 누르는 영역으로
-        .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .onTapGesture {
             focused = true
         }

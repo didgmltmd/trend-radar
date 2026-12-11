@@ -48,6 +48,16 @@ final class ScreenshotTests: XCTestCase {
         scroll(0.3, x: listX); pause(1.5); snap("09-briefing-scrolled")
         tab("브리핑"); pause(1.5); snap("10-briefing-top")   // 같은 탭 다시 누름
         note("10-briefing-tree")
+        // 작업자 B: 넘겨 보기(몰입 모드, I7) — 소식 머리의 '넘겨 보기' → 첫 장 → 위로 한 번 넘김 → 닫기
+        tab("소식"); pause(1.5)
+        let reel = app.buttons.matching(NSPredicate(format: "label == %@", "넘겨 보기")).firstMatch
+        if reel.waitForExistence(timeout: 3), reel.isHittable {
+            reel.tap(); pause(2.5); snap("b1-reel")
+            app.swipeUp(); pause(2); snap("b2-reel-next")
+            let close = app.buttons.matching(NSPredicate(format: "label == %@", "닫기")).firstMatch
+            if close.waitForExistence(timeout: 2) { close.tap() }
+            pause(1.5); snap("b3-news-after-reel")
+        }
     }
 
     /// 목록을 끄는 가로 자리: 아이패드는 왼쪽 목록 칸, 아이폰은 가운데
