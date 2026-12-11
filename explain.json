@@ -9875,7 +9875,110 @@
    "url": "https://huggingface.co/papers/2612.16918",
    "generatedAt": "2026-12-12T04:30+09:00",
    "basis": []
+  },
+  "hackernews:50850418": {
+   "name": "OpenFace",
+   "oneLine": "오픈소스 AI 모델과 데이터셋을 위한 영구 아카이브",
+   "what": "BitTorrent v2와 HTTP WebSeeds 등을 활용해 오픈 모델과 데이터셋을 보존하는 서비스예요. 중앙 저장소 없이 누구나 미러링할 수 있으며, SHA-256으로 검증된 멀티 소스 다운로드를 지원해요.",
+   "whyGood": "중앙 저장소 없이 P2P와 WebSeeds를 통해 가중치를 저장하며, 사용자가 남는 디스크를 활용해 소멸 위기 모델을 구출하는 시딩에 참여할 수 있어요.",
+   "whyHot": "Hacker News 771점을 기록했어요. 댓글에서는 모델 보존의 필요성에 공감하는 의견과 함께, 운영 주체가 익명이라는 점이나 UI 완성도, 기존 서비스와의 경쟁 관계에 대한 다양한 의견이 있어요.",
+   "useCases": [
+    "검증된 가중치 pull 및 검증",
+    "남는 디스크를 활용한 모델 시딩",
+    "독립적인 미러 서버 운영"
+   ],
+   "vsBefore": "만든 쪽은 중앙 저장소 없이도 모델을 보존할 수 있다고 해요.",
+   "tryIt": "openface pull Qwen/Qwen3-0.6B-FP8 --seed",
+   "id": "hackernews:50850418",
+   "source": "hackernews",
+   "url": "https://openface.co/",
+   "generatedAt": "2026-12-12T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50854703": {
+   "name": "STOP CSAM Act",
+   "oneLine": "클라우드 서비스의 면책권을 제거해 미디어 스캔을 강제하는 법안",
+   "what": "서비스 제공자가 고객의 콘텐츠를 스캔하지 않을 경우 제3자가 소송을 제기할 수 있게 하는 법안이에요. 결과적으로 기업들이 AI를 이용해 사용자의 암호화된 사진과 미디어를 검사하도록 만드는 구조예요.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 683점을 받았어요. 정부가 직접 할 수 없는 감시를 민사 소송을 통해 우회하려 한다는 비판과 함께, AI 기반의 대량 감시 시대가 열릴 것이라는 우려가 있어요.",
+   "useCases": [
+    "암호화된 클라우드 미디어 스캔",
+    "AI 기반 콘텐츠 모니터링"
+   ],
+   "vsBefore": "기존에는 정부가 영장 없이 콘텐츠를 검색하도록 강제할 수 없었지만, 이 법안은 기업의 면책권을 없애 소송을 통해 사실상 스캔을 의무화해요.",
+   "tryIt": null,
+   "id": "hackernews:50854703",
+   "source": "hackernews",
+   "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+   "generatedAt": "2026-12-12T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50857431": {
+   "name": "GPT-6.3 Astra",
+   "oneLine": "소리와 움직임을 직접 이해하는 OpenAI의 새로운 플래그십 모델",
+   "what": "코딩, 시각 디자인, 전문적인 업무를 위해 설계된 모델이에요. 텍스트뿐만 아니라 소리와 비디오의 움직임을 직접 인식해서 분석할 수 있어요.",
+   "whyGood": "만든 쪽은 기존 모델보다 더 똑똑하고 빠르며, 협업 능력이 좋아졌다고 해요. 특히 비디오 분석 시 프레임을 개별 처리하는 대신 인코딩하여 더 빠르고 저렴하게 처리할 수 있어요.",
+   "whyHot": "Hacker News에서 678점을 받았고 댓글이 380개 달렸어요. 성능과 비용 면에서 Gemini 4 Neon이 경쟁력이 있다는 의견과, 라이브 모드의 목소리가 듣기 불편하다는 반응이 있어요.",
+   "useCases": [
+    "소프트웨어 및 하드웨어 엔지니어링",
+    "비디오 및 애니메이션 편집",
+    "마케팅 및 디자인 작업",
+    "데이터 분석 및 법률/금융 작업"
+   ],
+   "vsBefore": "GPT-6.2 Astra보다 웹사이트 디자인 선호도가 높고, API 속도는 25% 빨라졌다고 해요. 또한 소리나 영상을 텍스트로 변환하지 않고 직접 토큰으로 처리해요.",
+   "tryIt": null,
+   "id": "hackernews:50857431",
+   "source": "hackernews",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "generatedAt": "2026-12-12T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50855968": {
+   "name": "Evolution Strategies (ES) for LLM Fine-tuning",
+   "oneLine": "강화학습 대신 진화 전략을 사용하는 LLM 파인튜닝 방식",
+   "what": "기존의 주류인 강화학습(RL) 대신 진화 전략(ES)을 사용하여 LLM을 파인튜닝하는 기술이에요. 차원 축소 없이 수십억 개의 파라미터 규모에서 전체 파라미터 파인튜닝을 수행해요.",
+   "whyGood": "만든 쪽은 ES가 지연된 보상에 대한 내성이 높고, 보상 해킹(reward hacking)에 덜 취약하며, 학습 안정성이 높다고 해요. 또한 다양한 베이스 LLM에서 견고하게 작동한다고 주장해요.",
+   "whyHot": "Hacker News 점수 128점을 기록했어요. 댓글에서는 VRAM 사용량이 적을 수 있다는 의견과 병렬화 가능성에 대한 논의가 있어요.",
+   "useCases": [
+    "LLM 파인튜닝",
+    "Backpropagation-free 포스트 트레이닝"
+   ],
+   "vsBefore": "만든 쪽은 기존 RL 구현보다 지연된 보상에 강하고 학습이 안정적이라고 해요. 댓글에서는 역전파(backpropagation)보다 VRAM을 적게 쓸 수도 있다는 의견이 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50855968",
+   "source": "hackernews",
+   "url": "https://arxiv.org/abs/2509.24372",
+   "generatedAt": "2026-12-12T07:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38823": {
+   "name": "GPT-6.3 Astra",
+   "oneLine": "오디오·동영상을 직접 이해하고 장시간 독립 작업을 수행하는 모델",
+   "what": "오디오와 동영상을 직접 이해하여 말투, 배경음, 미세한 움직임까지 파악하는 모델이에요. Codex와 Responses API에 도입된 지속 모드(persistent mode)를 통해 한 요청을 수 시간에서 하루 넘게 독립적으로 처리할 수 있어요.",
+   "whyGood": "동영상 프레임을 함께 인코딩해 분석에 필요한 토큰과 비용을 줄여요. 또한, 수학 연구 문제나 AI 하드웨어용 커널 작성 등 전문적인 작업 성적이 향상되었다고 해요.",
+   "whyHot": "사용량 한도가 3배 늘어나고 API 속도가 25% 빨라졌어요. 초기 테스트 참여자들은 복잡한 아이디어를 다룰 때 협업하기 편하다는 점을 높게 평가했어요.",
+   "useCases": [
+    "마케팅 및 영상/애니메이션 제작",
+    "게임 개발 및 시뮬레이션",
+    "재무 모델링 및 데이터 분석",
+    "법률 조사 및 서면 작성"
+   ],
+   "vsBefore": "기존 모델보다 오디오와 동영상을 직접 처리해 분석 속도가 높고 비용이 낮아요. 또한, 이전 모델보다 사용량 한도는 3배 늘고 API 제공 속도는 25% 높아졌어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38823",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38823",
+   "generatedAt": "2026-12-12T07:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-12T04:30+09:00"
+ "updatedAt": "2026-12-12T07:30+09:00"
 }
