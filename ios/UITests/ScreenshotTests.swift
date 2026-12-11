@@ -22,18 +22,21 @@ final class ScreenshotTests: XCTestCase {
         app.launch()
     }
 
-    /// 정지 화면: 브리핑 → (접힌 머리) → 브리핑 아래 → 소식 → (접힌 머리 + 고정 구간·칩) → 기술 카드 → 기술 카드 아래 → 추세 → 주제 상세
-    /// → 저장함 → 브리핑으로 돌아옴(스크롤 위치 유지) → 브리핑 다시 누름(맨 위로 + 머리 펼침)
+    /// 정지 화면: 브리핑 → (접힌 머리) → 브리핑 아래 → 소식 → (접힌 머리 + 고정 구간·칩) → 브리핑으로 갔다 옴(스크롤 위치 유지)
+    /// → 기술 카드 → 기술 카드 아래 → 추세 → 주제 상세 → 저장함 → 브리핑 스크롤 → 브리핑 다시 누름(맨 위로 + 머리 펼침)
     func testCapture() {
         pause(7)                                   // 첫 받기(소식·브리핑·설명)
         tab("브리핑"); pause(2.5); snap("01-briefing")
         note("01-briefing-tree")                   // 머리·탭바가 그려지는지 확인용(접근성 트리)
-        scroll(0.12); pause(1.5); snap("01b-briefing-collapsed")
-        scroll(0.3); pause(2); snap("02-briefing-more")
+        scroll(0.12, x: listX); pause(1.5); snap("01b-briefing-collapsed")
+        scroll(0.3, x: listX); pause(2); snap("02-briefing-more")
         tab("소식"); pause(2.5); snap("03-news")
-        scroll(0.25); pause(1.5); snap("03b-news-collapsed")
+        scroll(0.25, x: listX); pause(1.5); snap("03b-news-collapsed")
+        // 탭을 오가도 스크롤 위치가 남는지(탭 4개를 살려 둠). 딥링크 전에 본다.
+        tab("브리핑"); pause(1.5); snap("03c-briefing-kept")
+        tab("소식"); pause(1.5)
         openItem(); pause(3); snap("04-detail")
-        scroll(0.4); pause(2); snap("05-detail-more")
+        scroll(0.4, x: detailX); pause(2); snap("05-detail-more")
         back(); pause(1.5)
         tab("추세"); pause(3); snap("06-trends")
         if openTopic() {
@@ -41,10 +44,16 @@ final class ScreenshotTests: XCTestCase {
             back(); pause(1.5)                     // 밀어 넣은 화면에서는 탭바가 숨으므로 먼저 돌아간다
         }
         tab("저장함"); pause(2); snap("08-saved")
-        tab("브리핑"); pause(1.5); snap("09-briefing-kept")
-        tab("브리핑"); pause(1.5); snap("10-briefing-top")
+        tab("브리핑"); pause(1.5)
+        scroll(0.3, x: listX); pause(1.5); snap("09-briefing-scrolled")
+        tab("브리핑"); pause(1.5); snap("10-briefing-top")   // 같은 탭 다시 누름
         note("10-briefing-tree")
     }
+
+    /// 목록을 끄는 가로 자리: 아이패드는 왼쪽 목록 칸, 아이폰은 가운데
+    private var listX: Double { UIDevice.current.userInterfaceIdiom == .pad ? 0.15 : 0.5 }
+    /// 기술 카드를 끄는 가로 자리: 아이패드는 오른쪽 상세 칸
+    private var detailX: Double { UIDevice.current.userInterfaceIdiom == .pad ? 0.7 : 0.5 }
 
     /// 둘러보기 영상(워크플로가 화면을 녹화하는 동안 돈다): 사람이 쓰는 속도로 천천히
     func testWalkthrough() {
@@ -83,10 +92,10 @@ final class ScreenshotTests: XCTestCase {
         RunLoop.current.run(until: Date().addingTimeInterval(seconds))
     }
 
-    /// 화면을 손가락으로 천천히 끌어 넘긴다(양수: 위로 = 아래 내용 보기). 화면 높이에 대한 비율.
-    private func scroll(_ amount: Double) {
-        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: amount > 0 ? 0.72 : 0.3))
-        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: amount > 0 ? 0.72 - amount : 0.3 - amount))
+    /// 화면을 손가락으로 천천히 끌어 넘긴다(양수: 위로 = 아래 내용 보기). 화면 높이에 대한 비율. x는 끄는 가로 자리(비율).
+    private func scroll(_ amount: Double, x: Double = 0.5) {
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: amount > 0 ? 0.72 : 0.3))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: amount > 0 ? 0.72 - amount : 0.3 - amount))
         from.press(forDuration: 0.05, thenDragTo: to, withVelocity: 600, thenHoldForDuration: 0.3)
     }
 

@@ -62,4 +62,6 @@
 ## UI 테스트(`ios/UITests/ScreenshotTests.swift`)
 
 - `tab("소식")`은 이름이 같은 버튼(알약 탭바)을 누른다. `back()`은 `"뒤로"` 버튼, 없으면 시스템 뒤로.
-- 촬영: 01-briefing, 01b-briefing-collapsed, 02-briefing-more, 03-news, 03b-news-collapsed, 04-detail, 05-detail-more, 06-trends, 07-topic, 08-saved, 09-briefing-kept(탭 오가도 스크롤 유지), 10-briefing-top(같은 탭 다시 누름).
+- 촬영: 01-briefing, 01b-briefing-collapsed, 02-briefing-more, 03-news, 03b-news-collapsed, 03c-briefing-kept(탭 오가도 스크롤 유지), 04-detail, 05-detail-more, 06-trends, 07-topic, 08-saved, 09-briefing-scrolled, 10-briefing-top(같은 탭 다시 누름).
+- 목록 끌기는 `scroll(_, x: listX)`(아이패드는 왼쪽 칸), 기술 카드는 `x: detailX`(아이패드는 오른쪽 칸).
+- 딥링크(`app.open`)로 기술 카드를 연 뒤에는 앱이 다시 띄워진 것처럼 탭 상태가 처음으로 돌아갈 수 있다(v3 첫 실행 캡처에서 관찰). 상태 유지 확인은 딥링크 전에 한다.
