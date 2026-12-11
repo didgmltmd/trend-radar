@@ -118,6 +118,8 @@ struct FeedRowButton: View {
         let status = model.snapshot.status(of: item)
         let saved = bookmarks.contains(id: item.id)
         Button {
+            // 밀어서 저장·구간 넘기기 직후의 손 떼기는 누르기가 아니다
+            guard !PanTapGuard.suppressesTap else { return }
             model.open(route, origin: origin)
         } label: {
             FeedRow(item: item, ex: ex, status: status, trailing: trailing, isSaved: saved,
@@ -176,6 +178,8 @@ struct XRowButton: View {
 
     var body: some View {
         Button {
+            // 구간 넘기기(가로 끌기) 직후의 손 떼기는 누르기가 아니다
+            guard !PanTapGuard.suppressesTap else { return }
             model.open(route, origin: origin)
         } label: {
             FeedRow(post: post, isSelected: model.isSelected(route, in: tab))

@@ -331,6 +331,29 @@ extension View {
 
 // MARK: - 가로 끌기 (세로 스크롤을 막지 않음)
 
+/// 가로 끌기가 끝난 직후의 줄 누르기를 막는다. iOS 18부터 SwiftUI 버튼은 UIKit 팬이 손가락을 가져가도 손을 뗄 때 눌림을 보내서
+/// (2회차 캡처: 밀어서 저장과 함께 기술 카드가 열림) 줄 버튼이 이 값을 보고 누르기를 버린다.
+@MainActor
+enum PanTapGuard {
+    private static var active = false
+    private static var endedAt = Date.distantPast
+
+    /// 가로 끌기 중이거나 끝난 지 0.4초 안이면 true
+    static var suppressesTap: Bool {
+        active || Date().timeIntervalSince(endedAt) < 0.4
+    }
+
+    static func began() {
+        active = true
+    }
+
+    static func ended() {
+        guard active else { return }
+        active = false
+        endedAt = Date()
+    }
+}
+
 /// 가로 끌기 값(전역 = 창 좌표)
 struct PanValue {
     var translation: CGSize
@@ -350,9 +373,12 @@ extension View {
             simultaneousGesture(
                 DragGesture(minimumDistance: 14, coordinateSpace: .global)
                     .onChanged { value in
+                        let w = abs(value.translation.width), h = abs(value.translation.height)
+                        if w > 10, w > h { PanTapGuard.began() }
                         onChanged(PanValue(translation: value.translation, startLocation: value.startLocation))
                     }
                     .onEnded { value in
+                        PanTapGuard.ended()
                         onEnded(PanValue(translation: value.translation, startLocation: value.startLocation))
                     },
                 including: enabled ? .all : .subviews
@@ -388,12 +414,14 @@ private struct HorizontalPanGesture: UIGestureRecognizerRepresentable {
         let location = recognizer.location(in: nil)
         if recognizer.state == .began {
             context.coordinator.start = CGPoint(x: location.x - t.x, y: location.y - t.y)
+            PanTapGuard.began()
         }
         let value = PanValue(translation: CGSize(width: t.x, height: t.y), startLocation: context.coordinator.start)
         switch recognizer.state {
         case .began, .changed:
             onChanged(value)
         case .ended, .cancelled, .failed:
+            PanTapGuard.ended()
             onEnded(value)
         default:
             break
