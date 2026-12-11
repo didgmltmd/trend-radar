@@ -9097,7 +9097,180 @@
    "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
    "generatedAt": "2026-12-11T10:30+09:00",
    "basis": []
+  },
+  "papers:2612.01299": {
+   "name": "4K4World",
+   "oneLine": "10장 미만의 4K 이미지로 2초 만에 3D 장면을 만드는 기술이에요.",
+   "what": "Feed-forward 3D Gaussian Splatting을 활용해 4K 해상도의 새로운 시점을 합성하는 프레임워크예요. sparse한 frustum voxel grid를 사용해 중복을 줄이고, 2K와 4K 이미지 특징을 단계적으로 통합해 세부 디테일을 복구해요.",
+   "whyGood": "만든 쪽은 기존의 feed-forward 방식이나 per-scene optimization 방식보다 6개의 데이터셋에서 합성 품질이 더 높다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 10에 선정되었어요.",
+   "useCases": [
+    "4K 해상도의 novel-view rendering",
+    "실내 및 실외 장면의 3D 재구성"
+   ],
+   "vsBefore": "기존 방식은 4K나 2K 같은 고해상도로 확장할 때 메모리와 연산 비용이 많이 들지만, 이 방식은 이를 해결하려고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.01299",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.01299",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": []
+  },
+  "hackernews:50823234": {
+   "name": "Romacs",
+   "oneLine": "Rust로 만든 멀티스레드 지원 Emacs Lisp 머신",
+   "what": "Emacs의 워크플로우를 유지하면서 Rust를 활용해 성능을 높인 환경이에요. 코드 편집부터 웹 브라우징, PDF, 메일, 터미널, 에이전트 오케스트레이션까지 하나의 프로그래밍 가능한 환경에서 수행할 수 있어요.",
+   "whyGood": "만든 쪽은 기존 GNU Emacs보다 최대 180배 빠르며, 무거운 작업 중에도 UI가 멈추지 않는 환경을 제공한다고 해요. 또한 libffi를 통해 외부 라이브러리 호출이 더 자유로워요.",
+   "whyHot": "Hacker News에서 147점을 받았어요. 다만 댓글에서는 성능 수치 제시 방식에 대한 불신이나, 기술적 문제보다 생태계 유지가 더 큰 과제라는 의견도 있어요.",
+   "useCases": [
+    "코드 편집",
+    "웹 브라우징",
+    "PDF 읽기",
+    "메일 관리",
+    "멀티 에이전트 워크스페이스"
+   ],
+   "vsBefore": "기존 GNU Emacs는 단일 스레드 구조라 무거운 작업 시 UI가 멈추지만, Romacs는 멀티스레드 구조를 지향해요.",
+   "tryIt": "curl -fsSL https://thanosapollo.org/romacs/install.sh | bash",
+   "id": "hackernews:50823234",
+   "source": "hackernews",
+   "url": "https://thanosapollo.org/posts/romacs-intro/",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38784": {
+   "name": "FloatWeb+",
+   "oneLine": "웹사이트를 항상 위에 떠 있는 작은 창으로 띄워주는 브라우저예요.",
+   "what": "저장한 사이트마다 별도의 작은 WebView2 창을 생성해 줍니다. 창을 항상 위에 표시할 수 있고, 투명도 조절과 클릭 통과 기능도 지원해요.",
+   "whyGood": "창 투명도를 조절하고 클릭을 통과시킬 수 있어 창 아래 앱에 바로 입력할 수 있어요. 제목줄을 숨기거나 화면 가장자리로 접어둘 수도 있습니다.",
+   "whyHot": null,
+   "useCases": [
+    "번역기 사용",
+    "대시보드 확인",
+    "강의 시청"
+   ],
+   "vsBefore": "문서 작업 중에 웹페이지를 계속 오가야 하는 불편함을 줄여줍니다.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38784",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38784",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38783": {
+   "name": "commercial-license-skill",
+   "oneLine": "프로젝트 내 라이선스 위반 의존성을 스캔하고 대체재를 찾아주는 도구예요.",
+   "what": "프로젝트를 스캔하여 팀 라이선스 정책에 맞지 않는 의존성과 코드 내 사용 위치를 보여줘요. 허용 가능한 라이선스를 가진 대체 후보를 최신 릴리스 날짜, GitHub 스타 수, 저장소 링크와 함께 제안해요.",
+   "whyGood": "라이선스 위반으로 인한 저작권 침해나 판매 금지 같은 법적 리스크를 배포 전에 확인할 수 있어요.",
+   "whyHot": "null",
+   "useCases": [
+    "AI로 만든 앱 배포 전 라이선스 검토",
+    "팀 라이선스 정책에 맞지 않는 의존성 식별",
+    "라이선스 문제가 없는 대체 라이브러리 탐색"
+   ],
+   "vsBefore": "의존성 목록을 일일이 확인하는 대신, 스캔을 통해 정책 위반 항목과 대체 후보를 한눈에 파악할 수 있어요.",
+   "tryIt": "npx commercial-license-skill@1.0.0 scan . --no-snippets",
+   "id": "geeknews:https://news.hada.io/topic?id=38783",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38783",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38782": {
+   "name": "RemoteDebug",
+   "oneLine": "Tailscale로 iPhone에 Debug 빌드를 무선 설치하고 AI 에이전트와 검토하는 도구",
+   "what": "Mac에서 빌드한 Xcode Debug 앱을 케이블이나 TestFlight 없이 iPhone·iPad에 무선으로 설치합니다. AI 코딩 에이전트가 직접 실기기용 빌드를 만들고, 기기 로그와 크래시 보고서를 읽으며 화면이나 영상 검토를 요청할 수 있습니다.",
+   "whyGood": "만든 쪽은 외부 패키지 의존성이 없는 순수 Swift 구현체인 Swiftail을 통해 iOS의 메모리 상한 문제를 해결하고 빌드 비용을 줄였다고 해요.",
+   "whyHot": "null",
+   "useCases": [
+    "케이블 없이 iPhone에 Debug 빌드 무선 설치",
+    "AI 코딩 에이전트를 활용한 실기기 로그 및 크래시 분석",
+    "iPad를 이용한 미디어 스트리밍 및 화면 검토"
+   ],
+   "vsBefore": "기존 Go tsnet 코어를 사용했을 때보다 메모리 사용량이 적고 콜드 스타트업이 빠르다고 만든 쪽은 설명해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38782",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38782",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38779": {
+   "name": "GitHub Copilot 코드 리뷰 심각도 필터",
+   "oneLine": "GitHub Copilot 리뷰 댓글의 심각도를 선택해 필터링하는 기능이에요.",
+   "what": "pull request에 달리는 Copilot 코드 리뷰 댓글의 심각도를 고를 수 있는 기능이에요. 저장소 설정을 통해 낮은 심각도의 제안을 건너뛰고 우선순위가 높은 피드백만 볼 수 있어요.",
+   "whyGood": "사소한 제안 때문에 중요한 피드백을 놓치는 상황을 방지할 수 있어요. 리뷰를 아예 끄지 않고도 원하는 수준의 심각도만 골라 볼 수 있다는 점이 좋아요.",
+   "whyHot": "null",
+   "useCases": [
+    "중간 및 높은 심각도의 피드백만 확인하기",
+    "높은 심각도의 피드백만 확인하기",
+    "모든 심각도의 댓글 표시하기"
+   ],
+   "vsBefore": "사소한 제안이 섞여 있어 우선순위 피드백을 보기 어려웠던 점을 개선할 수 있어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38779",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38779",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38775": {
+   "name": "Evangelion UI",
+   "oneLine": "에반게리온 스타일의 경보 및 관제 인터페이스용 React 컴포넌트",
+   "what": "경보, 텔레메트리, 관제실 인터페이스를 만들기 위한 접근성을 갖춘 React 컴포넌트 41개로 구성되어 있어요. 시스템 맵, 차트, 육각형 필드, 카운트다운 등의 요소를 포함해요.",
+   "whyGood": "컴포넌트를 복사해서 원하는 대로 수정하며 사용할 수 있어요.",
+   "whyHot": "댓글에서 라이선스나 소스 저장소가 보이지 않아 사용하기 어려울 것 같다는 의견과, AI가 작성한 문체 같다는 지적이 있어요.",
+   "useCases": [
+    "경보 및 텔레메트리 인터페이스 구축",
+    "관제실용 UI 제작",
+    "상태 및 계측 정보 표시"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38775",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38775",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38774": {
+   "name": "CLI-Anything",
+   "oneLine": "AI 에이전트가 기존 앱을 조작하도록 CLI를 만들어주는 도구예요.",
+   "what": "앱의 소스 코드나 API 문서를 입력하면 코딩 에이전트가 쓸 수 있는 명령줄 도구를 만들어요. 만들어진 CLI는 실제 앱이나 백엔드 기능을 호출하며, 실행 결과는 JSON으로 받아 다음 작업에 쓸 수 있어요.",
+   "whyGood": "명령 생성 시 JSON 출력, 테스트, 사용법을 담은 SKILL.md를 함께 생성해요. 필요한 기능이 빠졌을 경우 추가 작업을 지정해 명령과 테스트를 보완할 수 있어요.",
+   "whyHot": "null",
+   "useCases": [
+    "Blender로 3D 장면 렌더링하기",
+    "LibreOffice로 문서를 PDF로 내보내기",
+    "Claude Code 플러그인 및 Codex 스킬 활용"
+   ],
+   "vsBefore": "null",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38774",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38774",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": []
+  },
+  "papers:2612.15016": {
+   "name": "MintZero",
+   "oneLine": "GPU 간 동기화 없이 여러 LoRA 세션을 동시에 학습하는 시스템이에요.",
+   "what": "공유 모델 위에서 독립적인 사용자 세션들을 동시에 파인튜닝하는 기술이에요. 각 GPU가 동료 GPU의 참여 없이 배치를 실행하고, 어댑터 그래디언트를 호스트 공유 메모리로 오프로드하여 비동기적으로 처리해요.",
+   "whyGood": "GPU 간의 집합 통신을 제거하여 통신 병목을 없앴어요. 요청 길이가 달라도 배치를 묶거나 유휴 GPU가 작업을 가져가는 방식으로 GPU 큐를 관리해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 10에 선정되었어요.",
+   "useCases": [
+    "공유 모델 기반의 동시 LoRA 파인튜닝",
+    "온라인 워크로드 환경의 멀티 LoRA 학습"
+   ],
+   "vsBefore": "만든 쪽은 기존 시스템이 GPU 간 통신이나 레이어 장벽 때문에 멈추는 문제를 해결했다고 해요. FSDP2나 ODC, LoRAFusion 같은 기존 방식보다 높은 처리량을 보여준다고 주장해요.",
+   "tryIt": null,
+   "id": "papers:2612.15016",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.15016",
+   "generatedAt": "2026-12-11T13:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-11T10:30+09:00"
+ "updatedAt": "2026-12-11T13:30+09:00"
 }
