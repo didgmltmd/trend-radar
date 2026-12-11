@@ -48,6 +48,20 @@ final class ScreenshotTests: XCTestCase {
         scroll(0.3, x: listX); pause(1.5); snap("09-briefing-scrolled")
         tab("브리핑"); pause(1.5); snap("10-briefing-top")   // 같은 탭 다시 누름
         note("10-briefing-tree")
+        // 브리핑·추세(작업자 A): 머리 카드 첫 줄 펼침 → 추세 그래프 칩 바꾸기(그래프 전환) → 추세 아래
+        let firstLine = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "1번")).firstMatch
+        if firstLine.waitForExistence(timeout: 2), firstLine.isHittable {
+            firstLine.tap(); pause(1.5); snap("a1-briefing-expanded")
+            firstLine.tap(); pause(1)
+        }
+        tab("추세"); pause(2)
+        // 칩 줄은 VoiceOver에서 조절 요소 하나("그래프로 볼 주제")라, 그 자리의 가운데(둘째 칩 쪽)를 누른다
+        let chips = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "그래프로 볼 주제")).firstMatch
+        if chips.waitForExistence(timeout: 2) {
+            chips.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            pause(1.5); snap("a2-trends-chip")
+        }
+        scroll(0.35, x: listX); pause(1.5); snap("a3-trends-more")
     }
 
     /// 목록을 끄는 가로 자리: 아이패드는 왼쪽 목록 칸, 아이폰은 가운데

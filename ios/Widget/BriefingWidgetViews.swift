@@ -393,7 +393,7 @@ struct BriefingLine: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text(String(index + 1))
-                .font(Typo.wHeader.monospacedDigit())
+                .font(WidgetNumeral.index)
                 .fontWeight(tone.boldEmphasis ? Font.Weight.bold : nil)
                 .foregroundStyle(tone.accent)
                 .widgetAccentable()

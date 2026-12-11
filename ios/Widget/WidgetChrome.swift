@@ -54,7 +54,8 @@ enum WidgetBits {
 
 // MARK: - 렌더링 모드별 색(명세 E-6)
 
-/// 렌더링 모드에 따른 색 고르기. 글자는 .primary/.secondary로만 칠하고, hex 색은 출처·포인트·경고 셋뿐이다.
+/// 렌더링 모드에 따른 색 고르기. 글자는 .primary/.secondary로만 칠하고, hex 색은 출처·포인트·신호·경고 넷뿐이다.
+/// 개편 v3(명세 2장): 포인트(accent)는 머리 기호·브리핑 번호, 신호(signal)는 늘어난 숫자·"오늘 처음"(앱의 신호점·급상승과 같은 역할).
 struct WidgetTone {
     let mode: WidgetRenderingMode
     let showsBackground: Bool
@@ -72,10 +73,17 @@ struct WidgetTone {
     /// 바탕이 남색인지(남색이면 WidgetChrome이 색 체계를 dark로 넘긴다).
     private var onNavy: Bool { WidgetStyle.navyInLight || scheme == .dark }
 
-    /// 머리 기호, 늘어난 숫자, "오늘 처음", 브리핑 번호. fullColor가 아니면 .primary(틴트는 widgetAccentable이 칠함).
+    /// 머리 기호, 브리핑 번호. fullColor가 아니면 .primary(틴트는 widgetAccentable이 칠함).
     var accent: Color {
         guard isFullColor else { return Color.primary }
         return onNavy ? Palette.onBrandAccent : Palette.color(.accent, scheme)
+    }
+
+    /// 늘어난 숫자, "오늘 처음"(신호·급상승, 개편 v3 토큰 signal). 남색 위는 다크 값(#FF8A3D).
+    /// fullColor가 아니면 .primary(틴트는 widgetAccentable이 칠함, vibrant는 굵기로 강조).
+    var signal: Color {
+        guard isFullColor else { return Color.primary }
+        return Palette.color(.signal, onNavy ? .dark : scheme)
     }
 
     /// 오래됨·받기 실패. fullColor가 아니면 기호 모양으로만 구분한다.
@@ -112,6 +120,19 @@ struct WidgetTone {
 
     /// vibrant에서는 강조를 색 대신 굵기로.
     var boldEmphasis: Bool { isVibrant }
+}
+
+// MARK: - 숫자 글꼴
+
+/// 위젯 숫자 글꼴(개편 v3 명세 2장 "숫자는 rounded + monospacedDigit"). 크기·굵기는 같은 자리의 Typo 위젯 글자와 같아
+/// 줄 높이·배치가 그대로다(모양만 앱 숫자와 맞춘다).
+enum WidgetNumeral {
+    /// 줄 머리 지표(Typo.wEyebrow와 같은 caption2 semibold)
+    static let eyebrow: Font = .system(.caption2, design: .rounded, weight: .semibold).monospacedDigit()
+    /// 줄 지표(Typo.wMain semibold와 같은 footnote semibold)
+    static let row: Font = .system(.footnote, design: .rounded, weight: .semibold).monospacedDigit()
+    /// 브리핑 번호(Typo.wHeader와 같은 caption semibold)
+    static let index: Font = .system(.caption, design: .rounded, weight: .semibold).monospacedDigit()
 }
 
 // MARK: - 크롬(바탕·색 체계·글자 상한을 여기서만)
@@ -336,7 +357,7 @@ struct WidgetEyebrow: View {
     }
 }
 
-/// "오늘 처음"(포인트, accentable) / "N일째"(.secondary)
+/// "오늘 처음"(신호색, accentable) / "N일째"(.secondary)
 struct WidgetStatusText: View {
     private let status: ItemStatus
 
@@ -358,7 +379,7 @@ struct WidgetStatusText: View {
         Text(status.text)
             .font(Typo.wEyebrow)
             .fontWeight((isNew && tone.boldEmphasis) ? Font.Weight.bold : nil)
-            .foregroundStyle(isNew ? tone.accent : Color.secondary)
+            .foregroundStyle(isNew ? tone.signal : Color.secondary)
             .widgetAccentable(isNew)
             .lineLimit(1, reservesSpace: true)
     }
@@ -369,7 +390,7 @@ enum WidgetMetricSize {
     case eyebrow, row
 }
 
-/// 지표 "오늘 별" .secondary + "+2,723" 포인트(accentable) + 꼬리("680점"의 "점") .secondary.
+/// 지표 "오늘 별" .secondary + "+2,723" 신호색(accentable) + 꼬리("680점"의 "점") .secondary.
 /// 값: .eyebrow = wEyebrow, .row = wMain semibold. 강조(늘어난 별)는 포인트 + widgetAccentable(vibrant는 굵게),
 /// 강조 아님은 크기와 상관없이 .secondary다. .row 값(13 semibold)이 .primary면 바로 아래 주 문장(13 medium .primary)보다
 /// 무거워 줄마다 숫자가 먼저 보이므로, 앱 MetricLabel(강조 아님 ink2)과 같이 색을 한 단계 낮춘다(가독성 명세 1절 #1·0-2 B-1).
@@ -393,13 +414,13 @@ struct WidgetMetric: View {
 
     private var valueFont: Font {
         switch size {
-        case .eyebrow: return Typo.wEyebrow
-        case .row: return Typo.wMain.weight(.semibold)
+        case .eyebrow: return WidgetNumeral.eyebrow
+        case .row: return WidgetNumeral.row
         }
     }
 
     private var valueColor: Color {
-        parts.emphasized ? tone.accent : Color.secondary
+        parts.emphasized ? tone.signal : Color.secondary
     }
 
     var body: some View {
