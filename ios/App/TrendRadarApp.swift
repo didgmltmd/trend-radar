@@ -1,7 +1,7 @@
 import SafariServices
 import SwiftUI
 
-// 앱 시작점(명세 B절, H-4). 탭 4개, 앱 전체에서 하나뿐인 시트, 크기 종류·앞뒤 전환·딥링크를 여기서 모델에 넘긴다.
+// 앱 시작점(명세 B절, H-4). 탭 4개(개편 v3: 직접 만든 알약 탭바), 앱 전체에서 하나뿐인 시트, 크기 종류·앞뒤 전환·딥링크를 여기서 모델에 넘긴다.
 
 @main
 struct TrendRadarApp: App {
@@ -20,30 +20,46 @@ struct TrendRadarApp: App {
     }
 }
 
+/// 뼈대(개편 v3 명세 1장). 시스템 TabView 대신 탭 4개를 모두 살려 둔 채 고른 탭만 보이고(스크롤 위치·경로·검색어가 그대로 남음),
+/// 아래 가운데에 떠 있는 알약 탭바(FloatingTabBar)를 띄운다. 가려진 탭은 누르기·VoiceOver·배경 루프(tabIsActive)에서 빠진다.
+/// 아이폰에서 밀어 넣은 화면(기술 카드·X 글 등)이 열려 있으면 탭바가 아래로 숨는다. 아이패드(regular)는 늘 보인다.
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var bookmarks: Bookmarks
+    @StateObject private var shell = ShellState()
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
     /// 마지막 탭(처음 실행은 브리핑)
     @SceneStorage("tab") private var storedTab: AppTab = .briefing
 
     var body: some View {
-        TabView(selection: $model.tab) {
-            BriefingView()
-                .tabItem { Label("브리핑", systemImage: "sunrise") }
-                .tag(AppTab.briefing)
-                .badge(briefingBadge)
-            NewsView()
-                .tabItem { Label("소식", systemImage: "dot.radiowaves.left.and.right") }
-                .tag(AppTab.news)
-            TrendsView()
-                .tabItem { Label("추세", systemImage: "chart.line.uptrend.xyaxis") }
-                .tag(AppTab.trends)
-            SavedView()
-                .tabItem { Label("저장함", systemImage: "bookmark") }
-                .tag(AppTab.saved)
+        ZStack {
+            ForEach(AppTab.allCases, id: \.self) { tab in
+                let active = model.tab == tab
+                tabContent(tab)
+                    .environment(\.tabIsActive, active)
+                    .opacity(active ? 1 : 0)
+                    .allowsHitTesting(active)
+                    .accessibilityHidden(!active)
+                    .zIndex(active ? 1 : 0)
+            }
         }
+        .overlay(alignment: .bottom) {
+            GeometryReader { geo in
+                FloatingTabBar(hidden: tabBarHidden,
+                               bottomGap: geo.safeAreaInsets.bottom > 0
+                                   ? TabBarMetrics.bottomGapWithIndicator
+                                   : TabBarMetrics.bottomGapWithoutIndicator)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            }
+            // 글자판이 올라와도 탭바는 화면 아래에 그대로(글자판 뒤로 가려짐)
+            .ignoresSafeArea(.keyboard)
+        }
+        // 저장 비행(I4): 탭바 저장함 아이콘 자리로 북마크가 날아간다
+        .overlayPreferenceValue(SavedIconAnchorKey.self) { anchor in
+            SaveFlightLayer(target: anchor, barHidden: tabBarHidden)
+        }
+        .environmentObject(shell)
         // 앱 전체에서 단 하나의 시트(B-2 2). 닫힌 뒤 대기 중인 딥링크를 처리한다.
         .sheet(item: $model.sheet, onDismiss: {
             model.sheetDidDismiss()
@@ -51,6 +67,7 @@ struct RootView: View {
             sheetContent(sheet)
                 .environmentObject(model)
                 .environmentObject(bookmarks)
+                .environmentObject(shell)
         }
         .onAppear {
             model.setRegular(sizeClass == .regular)
@@ -82,10 +99,19 @@ struct RootView: View {
         }
     }
 
-    /// 아직 열어 보지 않은 새 브리핑이 있으면 '새'
-    private var briefingBadge: Text? {
-        guard Features.briefingBadge, model.hasUnopenedBriefing else { return nil }
-        return Text("새")
+    @ViewBuilder
+    private func tabContent(_ tab: AppTab) -> some View {
+        switch tab {
+        case .briefing: BriefingView()
+        case .news: NewsView()
+        case .trends: TrendsView()
+        case .saved: SavedView()
+        }
+    }
+
+    /// 아이폰에서 지금 탭에 밀어 넣은 화면이 있으면 탭바를 숨긴다.
+    private var tabBarHidden: Bool {
+        sizeClass != .regular && !(model.nav.main[model.tab] ?? []).isEmpty
     }
 
     @ViewBuilder

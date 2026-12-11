@@ -22,18 +22,28 @@ final class ScreenshotTests: XCTestCase {
         app.launch()
     }
 
-    /// 정지 화면: 브리핑 → 브리핑 아래 → 소식 → 기술 카드 → 기술 카드 아래 → 추세 → 주제 상세
+    /// 정지 화면: 브리핑 → (접힌 머리) → 브리핑 아래 → 소식 → (접힌 머리 + 고정 구간·칩) → 기술 카드 → 기술 카드 아래 → 추세 → 주제 상세
+    /// → 저장함 → 브리핑으로 돌아옴(스크롤 위치 유지) → 브리핑 다시 누름(맨 위로 + 머리 펼침)
     func testCapture() {
         pause(7)                                   // 첫 받기(소식·브리핑·설명)
         tab("브리핑"); pause(2.5); snap("01-briefing")
-        note("01-briefing-tree")                   // 큰 제목이 그려지는지 확인용(접근성 트리)
-        scroll(0.35); pause(2); snap("02-briefing-more")
+        note("01-briefing-tree")                   // 머리·탭바가 그려지는지 확인용(접근성 트리)
+        scroll(0.12); pause(1.5); snap("01b-briefing-collapsed")
+        scroll(0.3); pause(2); snap("02-briefing-more")
         tab("소식"); pause(2.5); snap("03-news")
+        scroll(0.25); pause(1.5); snap("03b-news-collapsed")
         openItem(); pause(3); snap("04-detail")
         scroll(0.4); pause(2); snap("05-detail-more")
         back(); pause(1.5)
         tab("추세"); pause(3); snap("06-trends")
-        if openTopic() { pause(3); snap("07-topic") }
+        if openTopic() {
+            pause(3); snap("07-topic")
+            back(); pause(1.5)                     // 밀어 넣은 화면에서는 탭바가 숨으므로 먼저 돌아간다
+        }
+        tab("저장함"); pause(2); snap("08-saved")
+        tab("브리핑"); pause(1.5); snap("09-briefing-kept")
+        tab("브리핑"); pause(1.5); snap("10-briefing-top")
+        note("10-briefing-tree")
     }
 
     /// 둘러보기 영상(워크플로가 화면을 녹화하는 동안 돈다): 사람이 쓰는 속도로 천천히
@@ -80,8 +90,11 @@ final class ScreenshotTests: XCTestCase {
         from.press(forDuration: 0.05, thenDragTo: to, withVelocity: 600, thenHoldForDuration: 0.3)
     }
 
-    /// 밀어 넣은 화면에서 뒤로(기술 카드는 탭 막대를 숨기므로 탭을 바꾸기 전에 돌아간다)
+    /// 밀어 넣은 화면에서 뒤로(밀어 넣은 화면은 탭바를 숨기므로 탭을 바꾸기 전에 돌아간다).
+    /// 직접 만든 뒤로 버튼(accessibilityLabel "뒤로")이 있으면 그것을, 없으면 시스템 내비게이션 막대의 뒤로 버튼을 누른다.
     private func back() {
+        let custom = app.buttons.matching(NSPredicate(format: "label == %@", "뒤로")).firstMatch
+        if custom.waitForExistence(timeout: 1.5), custom.isHittable { custom.tap(); return }
         let button = app.navigationBars.buttons.element(boundBy: 0)
         if button.waitForExistence(timeout: 2) { button.tap() }
     }
@@ -101,12 +114,15 @@ final class ScreenshotTests: XCTestCase {
         add(shot)
     }
 
-    /// 탭 막대 버튼(아이폰 아래 막대·아이패드 위 떠 있는 막대 모두). 이름 뒤에 배지('새')가 붙어도 찾는다.
+    /// 탭 버튼. 떠 있는 알약 탭바(개편 v3)는 버튼 이름 = 탭 이름이다(새 브리핑 표시는 이름이 아니라 값으로 읽힘).
+    /// 예전 시스템 탭 막대(이름 뒤 배지 '새')도 받아 둔다.
     private func tab(_ name: String) {
+        let pill = app.buttons.matching(NSPredicate(format: "label == %@", name)).firstMatch
+        if pill.waitForExistence(timeout: 3), pill.isHittable { pill.tap(); return }
         let inBar = app.tabBars.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
-        if inBar.waitForExistence(timeout: 3) { inBar.tap(); return }
-        let any = app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", name, name + ",")).firstMatch
-        if any.waitForExistence(timeout: 3) { any.tap() }
+        if inBar.waitForExistence(timeout: 1) { inBar.tap(); return }
+        let any = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name + ",")).firstMatch
+        if any.waitForExistence(timeout: 1) { any.tap() }
     }
 
     /// 지금 탭(소식)에 기술 카드를 연다(딥링크: 탭을 바꾸지 않고 지금 탭에 쌓는다)
@@ -117,12 +133,18 @@ final class ScreenshotTests: XCTestCase {
         app.open(url)
     }
 
-    /// 추세 탭에서 주제 하나를 연다(이름을 담은 버튼)
+    /// 추세 탭에서 주제 하나를 연다(이름을 담은 버튼 가운데 지금 누를 수 있는 첫 버튼)
     private func openTopic() -> Bool {
         guard let topic = env["SHOT_TOPIC"] else { return false }
-        let card = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", topic)).firstMatch
-        guard card.waitForExistence(timeout: 4), card.isHittable else { return false }
-        card.tap()
-        return true
+        let cards = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", topic))
+        guard cards.firstMatch.waitForExistence(timeout: 4) else { return false }
+        for i in 0..<min(cards.count, 12) {
+            let card = cards.element(boundBy: i)
+            if card.isHittable {
+                card.tap()
+                return true
+            }
+        }
+        return false
     }
 }

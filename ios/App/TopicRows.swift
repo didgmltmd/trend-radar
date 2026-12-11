@@ -118,72 +118,7 @@ struct TopicRow: View {
     }
 }
 
-// MARK: - Sparkline
-
-/// 작은 그래프(D-4). 세로 눈금은 줄마다 0…그 줄 최댓값. 선 1.5pt(늘었음 accent, 그 밖 ink3), 마지막 점 4pt, 면 채움 없음.
-/// 점 1개면 가운데 짧은 선. 장식이라 VoiceOver에서 숨기고 줄 라벨이 대신 읽는다.
-struct Sparkline: View {
-    private let values: [Int]
-    private let emphasized: Bool
-
-    init(values: [Int], emphasized: Bool) {
-        self.values = values
-        self.emphasized = emphasized
-    }
-
-    var body: some View {
-        let color = emphasized ? Palette.accent : Palette.ink3
-        ZStack {
-            SparkShape(values: values, part: .line)
-                .stroke(color, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
-            SparkShape(values: values, part: .dot)
-                .fill(color)
-        }
-        .accessibilityHidden(true)
-    }
-}
-
-private struct SparkShape: Shape {
-    enum Part {
-        case line, dot
-    }
-
-    let values: [Int]
-    let part: Part
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        guard !values.isEmpty else { return path }
-        let area = rect.insetBy(dx: 2, dy: 2)
-        let top = max(values.max() ?? 0, 0)
-
-        func y(_ value: Int) -> CGFloat {
-            guard top > 0 else { return area.maxY }
-            return area.maxY - area.height * CGFloat(max(value, 0)) / CGFloat(top)
-        }
-
-        var points: [CGPoint] = []
-        if values.count == 1 {
-            let py = y(values[0])
-            points = [CGPoint(x: area.midX - 6, y: py), CGPoint(x: area.midX + 6, y: py)]
-        } else {
-            let step = area.width / CGFloat(values.count - 1)
-            for (i, value) in values.enumerated() {
-                points.append(CGPoint(x: area.minX + step * CGFloat(i), y: y(value)))
-            }
-        }
-
-        switch part {
-        case .line:
-            path.addLines(points)
-        case .dot:
-            if let last = points.last {
-                path.addEllipse(in: CGRect(x: last.x - 2, y: last.y - 2, width: 4, height: 4))
-            }
-        }
-        return path
-    }
-}
+// Sparkline은 Graphics.swift(개편 v3 그래픽 부품)로 옮겼다(처음 보일 때 그려지는 trim 연출 포함).
 
 // MARK: - 스켈레톤
 

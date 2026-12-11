@@ -45,48 +45,45 @@ private struct SavedListContent: View {
         "다 본 것 \(done.count)개"
     }
 
-    /// 제목 막대를 숨긴 아이패드(TabRootChrome)인지. 그때는 검색 칸과 편집·삭제 버튼을 목록 위 줄(inlineBar)에 둔다.
-    private var inlineChrome: Bool {
-        TabRootChrome.hidesBar(sizeClass)
-    }
-
     var body: some View {
         VStack(spacing: 0) {
-            if inlineChrome && !bookmarks.entries.isEmpty && (Features.search || Features.savedEditMode) {
-                inlineBar
-            }
             Group {
                 if bookmarks.entries.isEmpty {
-                    EmptyState(symbol: .system("bookmark"),
+                    // 목록이 없으면 큰 탭 이름을 빈 화면 위에 둔다(스크롤 머리, 개편 v3)
+                    VStack(spacing: 0) {
+                        ScrollHeaderTitle()
+                        EmptyState(symbol: .system("bookmark"),
                                title: "저장한 기술이 없어요",
                                message: "기술 카드에서 저장을 누르면 여기에 모여요",
                                action: EmptyAction(title: "소식 보기", run: {
                                    model.goToNews(.hot, filter: .all)
                                }))
+                            .frame(maxHeight: .infinity)
+                    }
                 } else if !trimmedQuery.isEmpty && toView.isEmpty && done.isEmpty {
-                    EmptyState(title: "‘\(trimmedQuery)’ 검색 결과가 없어요")
+                    VStack(spacing: 0) {
+                        ScrollHeaderTitle()
+                        EmptyState(title: "‘\(trimmedQuery)’ 검색 결과가 없어요")
+                            .frame(maxHeight: .infinity)
+                    }
                 } else {
                     list
                 }
             }
             .frame(maxHeight: .infinity)
         }
-        .tabRootTitle("저장함")
-        .toolbar {
-            // 아이폰(막대가 보일 때): 오른쪽 편집/완료, 편집 중 왼쪽 삭제. 아이패드는 inlineBar가 같은 동작을 맡는다.
-            ToolbarItem(placement: .topBarTrailing) {
-                if !inlineChrome && Features.savedEditMode && !bookmarks.entries.isEmpty {
-                    Button(editTitle, action: toggleEdit)
-                }
+        // 검색은 머리의 돋보기, 편집·완료·삭제는 머리 오른쪽 글자 도구(아이폰·아이패드 같음)
+        .tabRootTitle("저장함",
+                      search: Features.search && !bookmarks.entries.isEmpty ? $query : nil,
+                      searchPrompt: SavedSearch.prompt) {
+            if isEditing {
+                HeaderTextButton("삭제", role: .destructive, action: deletePicked)
+                    .disabled(picked.isEmpty)
             }
-            ToolbarItem(placement: .topBarLeading) {
-                if !inlineChrome && isEditing {
-                    Button("삭제", role: .destructive, action: deletePicked)
-                        .disabled(picked.isEmpty)
-                }
+            if Features.savedEditMode && !bookmarks.entries.isEmpty {
+                HeaderTextButton(editTitle, action: toggleEdit)
             }
         }
-        .modifier(SavedSearchModifier(enabled: Features.search && !inlineChrome, text: $query))
         .onChange(of: bookmarks.entries) { _, entries in
             let ids = Set(entries.map { $0.id })
             picked = picked.intersection(ids)
@@ -96,7 +93,7 @@ private struct SavedListContent: View {
         }
     }
 
-    // MARK: 동작(막대 버튼·inlineBar가 함께 쓴다)
+    // MARK: 동작(머리 도구 버튼)
 
     private func toggleEdit() {
         // 움직임 줄이기면 선택 원이 미끄러져 들어오지 않고 바로 바뀐다(C-6)
@@ -115,70 +112,16 @@ private struct SavedListContent: View {
         picked = []
     }
 
-    // MARK: 아이패드 위 줄
-
-    /// 아이패드(제목 막대를 숨김): [검색 칸(목록 여백에 맞춤)] [삭제(편집 중)] [편집/완료]. 스크롤과 상관없이 목록 위에 고정한다
-    /// (검색 결과가 없을 때도 검색어를 고칠 수 있게). 버튼은 막대 버튼처럼 글자만, 누르는 영역 최소 44.
-    /// 큰 글씨(AX)에서는 버튼 글이 길어져 검색 칸이 눌려 사라지므로, 검색 칸을 한 줄 전체에 두고 버튼은 그 아래 줄 오른쪽에 둔다
-    /// (해 보기 머리 줄과 같은 규칙: 큰 글씨면 세로로 쌓는다).
-    private var inlineBar: some View {
-        Group {
-            if typeSize.isAccessibilitySize && Features.search {
-                VStack(alignment: .trailing, spacing: Space.xs) {
-                    SearchField(text: $query, prompt: SavedSearchModifier.prompt)
-                    if isEditing || Features.savedEditMode {
-                        HStack(spacing: Space.l) {
-                            barButtons
-                        }
-                    }
-                }
-            } else {
-                HStack(spacing: Space.l) {
-                    if Features.search {
-                        SearchField(text: $query, prompt: SavedSearchModifier.prompt)
-                    } else {
-                        Spacer(minLength: 0)
-                    }
-                    barButtons
-                }
-            }
-        }
-        .padding(.horizontal, gutter)
-        .padding(.bottom, Space.s)
-    }
-
-    /// [삭제(편집 중)] [편집/완료]
-    @ViewBuilder
-    private var barButtons: some View {
-        if isEditing {
-            Button(role: .destructive, action: deletePicked) {
-                barButtonLabel("삭제")
-            }
-            .buttonStyle(.borderless)
-            .disabled(picked.isEmpty)
-        }
-        if Features.savedEditMode {
-            Button(action: toggleEdit) {
-                barButtonLabel(editTitle)
-            }
-            .buttonStyle(.borderless)
-        }
-    }
-
-    /// 막대 버튼 같은 글자 버튼(색은 버튼 역할이 정함: 보통 accent, 삭제는 시스템 빨강). 누르는 영역 최소 44×44.
-    private func barButtonLabel(_ title: String) -> some View {
-        Text(title)
-            .font(Typo.body)
-            .lineLimit(1)
-            .fixedSize()
-            .frame(minWidth: 44, minHeight: 44)
-            .contentShape(Rectangle())
-    }
-
     // MARK: 목록
 
     private var list: some View {
         List(selection: selection) {
+            // 큰 탭 이름(스크롤 머리, 개편 v3)
+            ScrollHeaderTitle()
+                .listRowInsets(EdgeInsets())
+                .listRowSeparator(.hidden)
+                .listRowBackground(Palette.canvas)
+                .selectionDisabled()
             if !toView.isEmpty {
                 SectionHeader("볼 것")
                     .padding(.top, Space.s)
@@ -333,20 +276,7 @@ private struct SavedListContent: View {
     }
 }
 
-/// [선택] 저장함 검색(Features.search로 켜고 끔).
-/// 아이폰은 막대의 .searchable, 아이패드는 SavedListContent.inlineBar의 SearchField(같은 query·같은 거르기).
-private struct SavedSearchModifier: ViewModifier {
+/// [선택] 저장함 검색(Features.search로 켜고 끔). 검색 칸은 tabRootTitle(search:)이 머리 아래에 둔다.
+private enum SavedSearch {
     static let prompt = "저장한 것에서 찾기"
-
-    let enabled: Bool
-    @Binding var text: String
-
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if enabled {
-            content.searchable(text: $text, prompt: Self.prompt)
-        } else {
-            content
-        }
-    }
 }

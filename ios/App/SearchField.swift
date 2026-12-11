@@ -1,7 +1,7 @@
 import SwiftUI
 
-// 화면 안 검색 칸. 아이패드 탭 뿌리는 제목 막대를 숨기므로(TabRootChrome) .searchable 대신 이 칸을 목록 위에 둔다.
-// 아이폰은 그대로 막대의 .searchable을 쓴다. 글자·색·간격은 토큰만 쓴다.
+// 화면 안 검색 칸. 탭 뿌리는 내비게이션 막대를 숨기므로(개편 v3 스크롤 머리) .searchable 대신 이 칸을 머리 아래에 둔다
+// (tabRootTitle(search:)의 돋보기 도구가 열고 닫는다). 글자·색·간격은 토큰만 쓴다.
 
 /// 돋보기 + 글 칸 + (글이 있으면) 지우기 버튼. 바탕 surface, 모서리 12, 최소 높이 36(@ScaledMetric, 글자와 함께 커짐).
 /// 좌우 여백은 화면이 준다(소식은 screenGutter, 저장함은 목록 여백). 지우기 버튼이 나타나도 칸 높이·폭은 그대로다.
@@ -11,10 +11,13 @@ struct SearchField: View {
     private let prompt: String
     @ScaledMetric(relativeTo: .body) private var minHeight: CGFloat = 36
     @FocusState private var focused: Bool
+    private let autofocus: Bool
 
-    init(text: Binding<String>, prompt: String) {
+    /// autofocus: 나타나자마자 커서를 둔다(머리의 돋보기로 열었을 때)
+    init(text: Binding<String>, prompt: String, autofocus: Bool = false) {
         self._text = text
         self.prompt = prompt
+        self.autofocus = autofocus
     }
 
     var body: some View {
@@ -54,6 +57,9 @@ struct SearchField: View {
         .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
         .onTapGesture {
             focused = true
+        }
+        .onAppear {
+            if autofocus { focused = true }
         }
         // VoiceOver는 안의 글 칸·지우기 버튼을 따로 읽는다(바깥 탭이 알약을 한 덩어리로 묶지 않게)
         .accessibilityElement(children: .contain)

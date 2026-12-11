@@ -3,7 +3,8 @@ import SwiftUI
 // 탭 뼈대(명세 B-2, H-4). 아이폰(compact)은 탭마다 NavigationStack 하나,
 // 아이패드(regular)는 형제 NavigationStack 두 개(왼쪽 목록 | 세로 구분선 | 오른쪽 상세). 스택을 중첩하지 않는다.
 // 화면 파일은 navigationDestination을 따로 달지 않는다(여기 TabShell이 한 번만 단다).
-// 탭 뿌리의 제목 막대 규칙(아이폰 큰 제목, 아이패드는 막대 숨김)도 여기 한 곳(tabRootTitle)에 둔다.
+// 개편 v3: 시스템 탭 막대·큰 제목을 쓰지 않는다. 탭 뿌리 머리는 ScrollHeader.swift(tabRootTitle), 떠 있는 알약 탭바와
+// 그 아래 여백(tabBarClearance)은 Shell.swift. 탭 4개는 RootView가 모두 살려 두고 보이기만 바꾼다.
 
 // MARK: - 환경 값
 
@@ -91,12 +92,12 @@ struct TabShell<ListContent: View>: View {
     private var compact: some View {
         NavigationStack(path: model.binding(tab, .main)) {
             list()
+                .tabBarClearance()
                 .screenChrome(grouped: grouped)
                 .navigationDestination(for: Route.self) { route in
                     RouteView(route: route)
                 }
         }
-        .tabBarChrome()
         .environment(\.navOrigin, .list)
     }
 
@@ -105,12 +106,12 @@ struct TabShell<ListContent: View>: View {
             HStack(spacing: 0) {
                 NavigationStack(path: model.binding(tab, .main)) {
                     list()
+                        .tabBarClearance()
                         .screenChrome(grouped: grouped)
                         .navigationDestination(for: Route.self) { route in
                             RouteView(route: route)
                         }
                 }
-                .tabBarChrome()
                 .frame(width: Self.leftWidth(geo.size.width))
                 .environment(\.navOrigin, .list)
 
@@ -123,7 +124,6 @@ struct TabShell<ListContent: View>: View {
                             RouteView(route: route)
                         }
                 }
-                .tabBarChrome()
                 .frame(maxWidth: .infinity)
                 .environment(\.navOrigin, .detail)
             }
@@ -169,65 +169,6 @@ private struct DetailPlaceholder: View {
     }
 }
 
-// MARK: - 탭 뿌리 제목 막대
-
-/// 탭 뿌리(브리핑·소식·추세·저장함)가 제목 막대를 숨기는지. 한 규칙을 tabRootTitle과 화면(소식·저장함의 검색 칸·편집 버튼 자리)이 함께 쓴다.
-/// 아이패드(regular) + iPadOS 18 이상: 탭 막대가 위에 떠 있어 큰 제목이 그려지지 않고, 제목 막대 줄과 빈 큰 제목 줄(약 100pt)만
-/// 남는다. 그래서 막대를 숨긴다. 아이폰(compact)과 iPadOS 17(탭 막대가 아래)은 큰 제목을 그대로 둔다.
-enum TabRootChrome {
-    static func hidesBar(_ sizeClass: UserInterfaceSizeClass?) -> Bool {
-        guard sizeClass == .regular else { return false }
-        if #available(iOS 18.0, *) { return true }
-        return false
-    }
-
-    /// 막대를 숨겼을 때 탭 막대 아래에서 첫 줄까지 두는 간격
-    static let topSpacing: CGFloat = Space.s
-}
-
-extension View {
-    /// 탭 뿌리 제목. 아이폰: navigationTitle + 큰 제목. 아이패드(TabRootChrome.hidesBar): 제목 막대를 숨기고 내용이 탭 막대 바로
-    /// 아래(topSpacing 8)에서 시작한다. 제목은 그대로 달아 둔다(밀어 넣은 화면의 뒤로 버튼·VoiceOver 화면 이름).
-    /// 숨긴 막대 대신 위 안전 영역 + 8을 화면 바탕색(grouped면 회색)으로 덮어(불투명, C-3) 스크롤한 글이 탭 막대 뒤로 비치지 않게 하고,
-    /// 소식 탭 고정 머리는 그 바로 아래(검색 칸을 스크롤 위에 고정한 아이패드에서는 검색 칸 아래)에 붙는다
-    /// (8은 안전 영역에 더하므로 당겨서 새로고침·맨 위로 올리기·빈 화면 가운데도 그 아래 기준).
-    /// 밀어 넣은 화면(RouteView)은 이 규칙을 받지 않아 제목 막대를 그대로 가진다. 화면 바탕(screenChrome) 안쪽에서 건다(groupedScreen을 읽음).
-    func tabRootTitle(_ title: String) -> some View {
-        modifier(TabRootTitle(title: title))
-    }
-}
-
-private struct TabRootTitle: ViewModifier {
-    let title: String
-    @Environment(\.horizontalSizeClass) private var sizeClass
-    @Environment(\.groupedScreen) private var grouped
-
-    private var hides: Bool {
-        TabRootChrome.hidesBar(sizeClass)
-    }
-
-    func body(content: Content) -> some View {
-        // 같은 뷰 구조에 값만 바꿔 건다(크기 종류가 바뀌어도 화면 상태가 갈리지 않게).
-        // 덮개는 높이 0 줄을 안전 영역 위 끝(= 위 안전 영역 + 8, safeAreaPadding 안쪽)에 두고 위로만 넓혀 그 영역을 정확히 덮는다.
-        content
-            .overlay(alignment: .top) {
-                if hides {
-                    Color.clear
-                        .frame(height: 0)
-                        .background {
-                            (grouped ? Palette.grouped : Palette.canvas)
-                                .ignoresSafeArea(edges: .top)
-                        }
-                        .accessibilityHidden(true)
-                }
-            }
-            .safeAreaPadding(.top, hides ? TabRootChrome.topSpacing : 0)
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(hides ? .inline : .large)
-            .toolbar(hides ? .hidden : .automatic, for: .navigationBar)
-    }
-}
-
 // MARK: - RouteView
 
 /// 경로 하나를 화면으로. 기술 카드(.item/.briefingItem/.saved) → DetailView, 주제 → TopicDetailView, 참고 목록 → ReferenceListView,
@@ -235,6 +176,7 @@ private struct TabRootTitle: ViewModifier {
 /// 주제 상세는 허브 화면이라 회색 바탕(grouped), 나머지(기술 카드·참고 목록)는 흰 바탕이다.
 struct RouteView: View {
     let route: Route
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         Group {
@@ -249,6 +191,8 @@ struct RouteView: View {
                 XPostView(ref: ref)
             }
         }
+        // 아이폰은 밀어 넣은 화면에서 탭바가 숨는다. 아이패드는 늘 보이므로 아래 내용이 가리지 않게 비운다.
+        .tabBarClearance(sizeClass == .regular)
         .screenChrome(grouped: grouped)
     }
 
@@ -322,7 +266,7 @@ extension View {
     }
 
     /// 화면 바탕과 제목 막대: 불투명(C-3). grouped면 회색 허브 바탕(Palette.grouped), 아니면 canvas.
-    /// TabShell이 탭 뿌리에, RouteView가 밀어 넣은 화면에 붙인다. 탭 막대는 여기서 건드리지 않는다(TabShell이 한 번 건다).
+    /// TabShell이 탭 뿌리에, RouteView가 밀어 넣은 화면에 붙인다(탭 뿌리는 막대를 숨기고 머리 막대가 같은 바탕을 쓴다).
     func screenChrome(grouped: Bool = false) -> some View {
         let fill = grouped ? Palette.grouped : Palette.canvas
         return self
@@ -333,16 +277,6 @@ extension View {
             .toolbarBackground(fill, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .environment(\.groupedScreen, grouped)
-    }
-}
-
-private extension View {
-    /// 탭 막대: 어느 화면에서나 canvas 불투명. TabShell의 NavigationStack마다 한 번만 건다
-    /// (화면 바탕을 따르면 회색 허브 화면에서 흰 화면을 밀어 넣을 때 탭 막대 색이 바뀐다).
-    func tabBarChrome() -> some View {
-        self
-            .toolbarBackground(Palette.canvas, for: .tabBar)
-            .toolbarBackground(.visible, for: .tabBar)
     }
 }
 

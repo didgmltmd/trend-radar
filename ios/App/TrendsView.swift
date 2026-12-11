@@ -24,6 +24,8 @@ private struct TrendsListContent: View {
         ScrollView {
             ReadableColumn {
                 LazyVStack(alignment: .leading, spacing: 0) {
+                    // 큰 탭 이름(스크롤 머리, 개편 v3)
+                    ScrollHeaderTitle()
                     // 카드 밖 글은 cardGutter(32): 카드 안 글과 세로줄이 맞는다
                     StatusLine(kind: .feed)
                         .padding(.top, Space.xs)
@@ -36,7 +38,8 @@ private struct TrendsListContent: View {
                 }
             }
         }
-        .refreshable {
+        .scrollHeaderSource()
+        .headerRefreshable {
             await model.refresh(force: true, quiet: true)
         }
         .tabRootTitle("추세")

@@ -46,6 +46,8 @@ private struct BriefingScreen: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
+                    // 큰 탭 이름(스크롤 머리, 개편 v3)
+                    ScrollHeaderTitle()
                     Color.clear
                         .frame(height: 0)
                         .id(BriefingAnchor.top)
@@ -56,7 +58,8 @@ private struct BriefingScreen: View {
                     .animation(.easeInOut(duration: 0.25), value: model.snapshot.briefing != nil)
                 }
             }
-            .refreshable {
+            .scrollHeaderSource()
+            .headerRefreshable {
                 await model.refresh(force: true, quiet: true)
             }
             // 딥링크(today?h=)·교차 연결(브리핑에 실렸어요)로 온 줄까지 스크롤한다. 비춤은 줄이 스스로 한다.

@@ -30,18 +30,11 @@ private struct NewsScreen: View {
     var body: some View {
         ScrollViewReader { proxy in
             VStack(spacing: 0) {
-                if showsInlineSearch {
-                    // 아이패드(제목 막대를 숨김): 목록 여백에 맞춘 화면 안 검색 칸. 아이폰은 막대의 .searchable.
-                    // 목록 밖(스크롤 위)에 고정한다: 결과와 함께 밀려 올라가지 않고, 멀리 내려도 칸이 재사용되며 커서를 잃지 않는다
-                    // (저장함 inlineBar와 같은 자리). 고정 머리(NewsHeader)는 스크롤 영역 맨 위, 곧 이 칸 바로 아래에 붙는다.
-                    // 칸 위는 tabRootTitle의 8(탭 막대 아래 간격)이 그대로 준다.
-                    // 아래 12: 상태 줄의 넓힌 누르는 영역(위 16)이 검색 칸에 겹치지 않게(12 + 상태 줄 위 4 = 16).
-                    SearchField(text: $query, prompt: NewsSearch.prompt)
-                        .screenGutter()
-                        .padding(.bottom, Space.m)
-                }
+                // 검색 칸은 머리(tabRootTitle의 돋보기)가 머리 아래에 고정해 둔다(결과와 함께 밀려 올라가지 않고 커서를 잃지 않음).
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
+                        // 큰 탭 이름(스크롤 머리, 개편 v3). 구간·칩(NewsHeader)은 Section 머리라 스크롤하면 접힌 머리 바로 아래에 붙는다.
+                        ScrollHeaderTitle()
                         Color.clear
                             .frame(height: 0)
                             .id(NewsAnchor.top)
@@ -73,7 +66,8 @@ private struct NewsScreen: View {
                         }
                     }
                 }
-                .refreshable { [showsX] in
+                .scrollHeaderSource()
+                .headerRefreshable { [showsX] in
                     if showsX {
                         await model.refreshX(quiet: true)
                     } else {
@@ -104,18 +98,13 @@ private struct NewsScreen: View {
                 }
             }
         }
-        .tabRootTitle("소식")
-        .modifier(NewsSearch(query: $query, inline: inlineSearch))
+        // 소식이 없고 받기도 끝난 빈 화면에서는 상태 줄처럼 돋보기를 숨긴다(검색 중이면 남긴다).
+        .tabRootTitle("소식", search: showsSearch ? $query : nil, searchPrompt: NewsSearch.prompt, stickyBelow: true)
     }
 
-    /// 검색 칸을 화면 안에 두는지(아이패드에서 제목 막대를 숨길 때. 규칙은 TabRootChrome 한 곳)
-    private var inlineSearch: Bool {
-        Features.search && TabRootChrome.hidesBar(sizeClass)
-    }
-
-    /// 화면 안 검색 칸을 그리는지. 소식이 없고 받기도 끝난 빈 화면에서는 상태 줄처럼 숨긴다(검색 중이면 남긴다).
-    private var showsInlineSearch: Bool {
-        inlineSearch && (showsStatus || !query.isEmpty)
+    /// 머리에 검색(돋보기)을 두는지
+    private var showsSearch: Bool {
+        Features.search && (showsStatus || !query.isEmpty)
     }
 
     /// 첫 받기 전이거나 받는 중(캐시 없음)
@@ -197,22 +186,9 @@ private enum NewsList {
     }
 }
 
-/// 검색 필드[선택]. Features.search가 꺼지면 붙이지 않는다.
-/// 아이폰은 막대의 .searchable, 아이패드(inline)는 NewsScreen이 목록 맨 위에 SearchField를 둔다(같은 query·같은 거르기).
-private struct NewsSearch: ViewModifier {
+/// 검색[선택]. Features.search가 꺼지면 머리에 돋보기가 없다. 검색 칸은 tabRootTitle(search:)이 머리 아래에 둔다.
+private enum NewsSearch {
     static let prompt = "기술 이름이나 설명으로 찾기"
-
-    @Binding var query: String
-    let inline: Bool
-
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if Features.search && !inline {
-            content.searchable(text: $query, prompt: Self.prompt)
-        } else {
-            content
-        }
-    }
 }
 
 // MARK: - 고정 머리 (D-2 ②~③, 가독성 명세 3-3)
