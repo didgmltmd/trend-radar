@@ -1,0 +1,47 @@
+# 화면 찍기 전용 프로젝트 설정(.github/workflows/ios-screenshots.yml 만 쓴다): 본 설정(project.yml)에
+# 위젯 찍기 앱과 UI 테스트 타깃을 덧붙인다. 앱·위젯·TestFlight 빌드는 project.yml 만 쓰므로 이 타깃들이 들어가지 않는다.
+include:
+  - project.yml
+targets:
+  # 위젯 찍기 앱(.github/workflows/ios-screenshots.yml이 GalleryWidget/ 사본을 만든 뒤에만 생성). 배포하지 않는다.
+  WidgetGallery:
+    type: application
+    platform: iOS
+    sources:
+      - WidgetGalleryApp
+      - GalleryWidget
+      - Shared
+    info:
+      path: WidgetGalleryApp/Info.plist
+      properties:
+        CFBundleDisplayName: 위젯 갤러리
+        CFBundleDevelopmentRegion: ko
+        UILaunchScreen: {}
+        FeedBaseURL: https://didgmltmd.github.io/trend-radar/
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.didgmltmd.trendradar.gallery
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
+        ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+  # App Store 미리보기용 실제 화면 찍기(.github/workflows/ios-screenshots.yml). 앱에는 들어가지 않는다.
+  TrendRadarUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: TrendRadar
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.didgmltmd.trendradar.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: TrendRadar
+schemes:
+  TrendRadar:
+    build:
+      targets:
+        WidgetGallery: all
+    test:
+      targets:
+        - TrendRadarUITests
