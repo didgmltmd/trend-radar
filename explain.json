@@ -9599,7 +9599,27 @@
    "url": "https://www.producthunt.com/products/exa-ai",
    "generatedAt": "2026-12-11T18:31+09:00",
    "basis": []
+  },
+  "hackernews:50836606": {
+   "name": "Theta",
+   "oneLine": "출시 2일 만에 8만 명을 모은 덴마크 소셜 네트워크",
+   "what": "덴마크에서 출시된 새로운 소셜 미디어 플랫폼이에요. 커뮤니티 중심의 온라인 그룹이 어떻게 잘 작동하는지에 대한 10년의 연구를 바탕으로 만들어졌어요.",
+   "whyGood": "만든 쪽은 혐오 표현, 허위 정보, 사용자 유지 메커니즘 등에 대한 연구 결과를 반영했다고 해요.",
+   "whyHot": "Hacker News에서 918점을 기록하며 화제가 되었어요. 다만, 초기 가입자보다 실제 유지율이 중요하며 기부금만으로 운영이 가능할지에 대한 회의적인 시각도 있어요.",
+   "useCases": [
+    "지역 기반 커뮤니티 운영",
+    "사용자 관리형 그룹 형성"
+   ],
+   "vsBefore": "만든 쪽은 덴마크의 Facebook 그룹 사례를 연구하여 커뮤니티 중심의 모델을 구축했다고 해요.",
+   "tryIt": null,
+   "id": "hackernews:50836606",
+   "source": "hackernews",
+   "url": "https://cphpost.dk/2026-12-08/news/round-up/new-danish-social-network-theta-reaches-86000-users-in-two-days/",
+   "generatedAt": "2026-12-11T20:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
   }
  },
- "updatedAt": "2026-12-11T18:31+09:00"
+ "updatedAt": "2026-12-11T20:30+09:00"
 }
