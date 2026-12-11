@@ -10,7 +10,7 @@ on:
     branches: [screenshots, redesign-3]
 
 concurrency:
-  group: ios-screenshots
+  group: ios-screenshots-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
