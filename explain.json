@@ -9619,7 +9619,129 @@
    "basis": [
     "HN 댓글"
    ]
+  },
+  "github:DietrichGebert/ponytail": {
+   "name": "Ponytail",
+   "oneLine": "AI 에이전트가 최소한의 코드로 효율적인 작업을 수행하게 돕는 기술",
+   "what": "AI 에이전트가 불필요한 코드를 작성하지 않고, 기존 코드나 표준 라이브러리를 최대한 재사용하도록 유도하는 프롬프트 기반 기술이에요. 마치 숙련된 시니어 개발자처럼 문제를 파악해 가장 간결하고 안전한 해결책을 찾게 만듭니다.",
+   "whyGood": "만든 쪽은 Ponytail 5 사용 시 코드량 53%, 시간 41%, 비용 26%, 토큰 45%를 줄일 수 있다고 해요. 또한 위험한 로직에 테스트를 포함하는 비율이 98%에 달한다고 주장합니다.",
+   "whyHot": "오늘 하루 동안 스타가 645개 늘어났으며, 전체 스타 수는 208,861개입니다.",
+   "useCases": [
+    "AI 에이전트의 코드 작성 효율화",
+    "코드 리뷰 및 리포지토리 감사",
+    "코드 부채 관리"
+   ],
+   "vsBefore": "기존 방식은 라이브러리를 새로 설치하거나 코드를 길게 작성하지만, Ponytail은 기존 컴포넌트나 브라우저 기능을 찾아 단 몇 줄로 해결해요.",
+   "tryIt": "/plugin marketplace add DietrichGebert/ponytail",
+   "id": "github:DietrichGebert/ponytail",
+   "source": "github",
+   "url": "https://github.com/DietrichGebert/ponytail",
+   "generatedAt": "2026-12-11T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:xtool-org/xtool": {
+   "name": "xtool",
+   "oneLine": "Linux, Windows, macOS에서 iOS 앱을 빌드하고 배포하는 도구",
+   "what": "Xcode의 기능을 오픈 표준으로 재현한 크로스 플랫폼 도구예요. SwiftPM 패키지를 iOS 앱으로 빌드하고, 앱을 서명하여 설치하거나 Apple Developer Services와 프로그래밍 방식으로 상호작용할 수 있어요.",
+   "whyGood": "2.0 베타 버전에서는 hot reloading, Xcode 프로젝트 빌드, macOS 앱 컴파일을 지원해요.",
+   "whyHot": "오늘 스타가 531개 늘어났으며, GitHub Trending all 목록에 올라와 있어요.",
+   "useCases": [
+    "SwiftPM 패키지를 iOS 앱으로 빌드하기",
+    "iOS 앱 서명 및 기기 설치",
+    "Apple Developer Services와 상호작용하기"
+   ],
+   "vsBefore": "Linux, Windows, macOS 등 다양한 환경에서 Xcode 기능을 대체하여 사용할 수 있어요.",
+   "tryIt": "xtool --help",
+   "id": "github:xtool-org/xtool",
+   "source": "github",
+   "url": "https://github.com/xtool-org/xtool",
+   "generatedAt": "2026-12-11T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:usemoss/moss": {
+   "name": "Moss",
+   "oneLine": "검색 기능이 내장된 저지연 LLM 추론 인프라",
+   "what": "음성, 웹, 장기 실행 에이전트를 위한 LLM 추론 서비스예요. 모델이 답변하기 전에 지정된 인덱스를 검색하여 데이터를 근거로 답변할 수 있게 도와줘요.",
+   "whyGood": "모델과 검색 기능이 같은 머신에서 실행되어 지연 시간이 낮아요. OpenAI SDK를 그대로 사용하면서 베이스 URL과 키만 바꿔서 쓸 수도 있어요.",
+   "whyHot": "오늘 하루 동안 스타가 516개 늘어났고, GitHub Trending Python 목록에 올라왔어요.",
+   "useCases": [
+    "음성 에이전트",
+    "웹 에이전트",
+    "장기 실행 에이전트"
+   ],
+   "vsBefore": "만든 쪽은 자사의 fastlane-1 모델이 CALLM 벤치마크에서 31개 모델 중 1위를 차지했다고 해요.",
+   "tryIt": "pip install moss",
+   "id": "github:usemoss/moss",
+   "source": "github",
+   "url": "https://github.com/usemoss/moss",
+   "generatedAt": "2026-12-11T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:cloudflare/security-audit-skill": {
+   "name": "security-audit-skill",
+   "oneLine": "코딩 에이전트를 보안 감사 전문가로 변신시키는 스킬",
+   "what": "코딩 에이전트가 코드베이스 전체를 감사하거나 CI에서 변경 사항을 리뷰하도록 돕는 도구예요. 6단계 워크플로우를 통해 격리된 에이전트들이 샌드박스에서 취약점을 재현하며 심층 분석을 수행해요.",
+   "whyGood": "공격 경로, 영향도, 수정 방법, 그리고 두 번째 독립적인 체크 결과까지 포함된 상세 보고서를 받을 수 있어요.",
+   "whyHot": "GitHub Trending 목록에 올랐으며, 오늘 하루에만 스타가 453개 늘어 전체 스타가 84,460개를 기록했어요.",
+   "useCases": [
+    "코드베이스 전체 보안 감사",
+    "CI 환경에서 변경 사항(Diff) 리뷰",
+    "저장소용 위협 모델(Threat Model) 파일 작성"
+   ],
+   "vsBefore": "만든 쪽은 이 스킬이 Cloudflare의 취약점 발견 하네스(vulnerability discovery harness)의 시작점이 된 기술이라고 해요.",
+   "tryIt": "git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill",
+   "id": "github:cloudflare/security-audit-skill",
+   "source": "github",
+   "url": "https://github.com/cloudflare/security-audit-skill",
+   "generatedAt": "2026-12-11T22:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "hf-models:Nanbeige/Nanbeige4.3-3B": {
+   "name": "Nanbeige4.3-3B",
+   "oneLine": "3B 규모로 강력한 에이전트 기능을 수행하는 모델이에요.",
+   "what": "Looped Transformer 구조를 가진 compact agentic model이에요. 코딩, 도구 사용, 전문적인 오피스 업무 및 심층 연구와 추론을 수행할 수 있어요.",
+   "whyGood": "만든 쪽은 이 모델이 4B 이하의 모든 베이스라인을 능가하고, 더 큰 9B~15B 모델들보다 전반적으로 앞선다고 해요. 또한 'Non-Thinking mode'를 통해 빠른 로컬 워크플로우를 지원해요.",
+   "whyHot": "Hugging Face 트렌딩 목록에 올라와 있으며, 좋아요 수가 678개예요.",
+   "useCases": [
+    "코딩 및 소프트웨어 엔지니어링",
+    "도구 사용 및 자동화",
+    "전문적인 오피스 업무",
+    "심층 연구 및 추론"
+   ],
+   "vsBefore": "만든 쪽은 3B 규모임에도 불구하고 4B 이하 모델들을 능가하며, 일부 벤치마크에서는 훨씬 큰 9B~15B 모델들보다 우수하다고 해요.",
+   "tryIt": null,
+   "id": "hf-models:Nanbeige/Nanbeige4.3-3B",
+   "source": "hf-models",
+   "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+   "generatedAt": "2026-12-11T22:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/superintendent-app": {
+   "name": "Superintendent",
+   "oneLine": "사용자와 AI를 위한 SQL 데스크톱 앱",
+   "what": "CSV 파일과 데이터베이스를 다루는 SQL 데스크톱 앱이에요. 사용자와 AI가 함께 사용할 수 있도록 설계되었습니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "CSV 파일 관리",
+    "데이터베이스 관리"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/superintendent-app",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/superintendent-app",
+   "generatedAt": "2026-12-11T22:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-11T20:30+09:00"
+ "updatedAt": "2026-12-11T22:30+09:00"
 }
