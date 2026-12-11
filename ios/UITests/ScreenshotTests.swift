@@ -53,11 +53,14 @@ final class ScreenshotTests: XCTestCase {
         tab("소식"); pause(1.5)
         openItem(); pause(3)
         scroll(0.1, x: detailX); pause(1.5); snap("c1-detail-collapsed")
-        // 아이패드는 왼쪽 목록에도 "저장" 버튼이 있을 수 있어 기술 카드 안에서 찾는다
-        let cDetail = app.otherElements.matching(identifier: "detail").firstMatch
-        let cSave = (cDetail.exists ? cDetail.buttons : app.buttons)
-            .matching(NSPredicate(format: "label == %@", "저장")).firstMatch
-        if cSave.waitForExistence(timeout: 2), cSave.isHittable { cSave.tap() }
+        // 가려진 탭의 기술 카드도 트리에 남아 있어(아이패드) 누를 수 있는 첫 "저장"을 누른다
+        let cSaves = app.buttons.matching(NSPredicate(format: "label == %@", "저장"))
+        if cSaves.firstMatch.waitForExistence(timeout: 2) {
+            for i in 0..<min(cSaves.count, 8) where cSaves.element(boundBy: i).isHittable {
+                cSaves.element(boundBy: i).tap()
+                break
+            }
+        }
         pause(1.5); snap("c2-detail-saved")
         if UIDevice.current.userInterfaceIdiom != .pad { back(); pause(1.5) }   // 아이패드는 오른쪽 칸 뿌리라 돌아갈 곳이 없다
         tab("저장함"); pause(2.5); snap("c3-saved-list")

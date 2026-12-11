@@ -331,6 +331,7 @@ private struct DetailPagingControl: View {
 /// 위에서 아래로: [바탕 위] 출처 타일·출처 줄 → 큰 이름 → 원문 제목 → 한 줄 설명 → ⑤ 기술 설명 연결
 /// → [흰 카드] ⑥ 지표 칸 → ⑦ 브리핑 연결 → ⑧ 주제 칩(주제 흐름 스파크라인) → [흰 카드마다] ⑩ ⑪ 질문 칸 · ⑫ 토론
 /// → [흰 카드] ⑬ 관련 링크 → [바탕 위] ⑭ 근거. 카드 바깥 16, 카드 안 20, 카드 사이 12.
+/// 차례로 떠오름(staggerIn)은 걸지 않는다: 줌 전환(iOS 18)에서는 onAppear가 전환 끝에 와서 커지는 카드가 빈 채로 보였다.
 private struct DetailCardBody: View {
     let card: CardModel
     /// 머리 위 줄에 보이는 넘기기 범위 이름(없으면 nil). 브리핑 구간 이름과 같으면 ① 출처 줄에서 뺀다.
@@ -340,7 +341,6 @@ private struct DetailCardBody: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             hero
-                .staggerIn(0)
 
             // ⑤ 기술 설명 연결(브리핑 항목)
             if let link = card.techLink {
@@ -349,7 +349,6 @@ private struct DetailCardBody: View {
                 }
                 .padding(.top, Space.l)
                 .cardMargin()
-                .staggerIn(1)
             }
 
             // ⑥ 지표 칸
@@ -357,7 +356,6 @@ private struct DetailCardBody: View {
                 StatGrid(cells: card.stats, caption: card.statsCaption)
                     .padding(.top, 20)
                     .cardMargin()
-                    .staggerIn(1)
             }
 
             // ⑦ 브리핑 연결(피드 항목)
@@ -367,14 +365,12 @@ private struct DetailCardBody: View {
                 }
                 .padding(.top, Space.m)
                 .cardMargin()
-                .staggerIn(2)
             }
 
             // ⑧ 주제 칩(좌우 여백은 가로 스크롤 안에서 넣음)
             if !card.topics.isEmpty {
                 TopicChips(card.topics)
                     .padding(.top, Space.l)
-                    .staggerIn(2)
             }
 
             // ⑩ 질문 칸(⑫ 토론은 반응 칸 바로 아래) · ⑬ 관련 링크 · ⑭ 근거
@@ -387,7 +383,6 @@ private struct DetailCardBody: View {
                                 DiscussionRow(discussion)
                             }
                         }
-                        .staggerIn(3 + i)
                     }
                     // 반응 칸이 없으면 토론 줄은 질문 칸들 뒤 제자리
                     if discussionAnchor == nil, let discussion = card.discussion {
