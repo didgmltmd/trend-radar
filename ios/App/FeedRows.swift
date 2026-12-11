@@ -1,13 +1,12 @@
 import SwiftUI
 
-// 소식 줄(명세 D-2-1 FeedRow, D-5 SavedRow)과 그 뼈대(RowDisplay·RowLayout·MetricLabel), 받는 중 자리(FeedRowSkeleton).
-// Rows.swift에서 옮겼다(가독성 명세 2-6). 이후 소식 묶음(N)이 고친다.
-// 모든 줄은 좌우 여백(screenGutter)을 스스로 넣고, 고른 줄·누른 줄 바탕은 모서리 12·좌우 8 들임이다.
-// 화면은 줄을 가장자리까지 붙여 두고 줄 사이에 Hairline().screenGutter()를 둔다.
-// 글 줄은 lineLimit(n)으로 상한만 두고 자리를 예약하지 않는다(자연 높이). 한 줄짜리 제목 아래에 빈 줄이 생기지 않아
-// 제목과 보조 줄이 붙어 있고, 줄마다 위아래 안쪽 여백(12)은 같다. 높이를 고정하는 것은 내용이 한 칸에서 갈아 끼워지는
-// 머리 줄(지표·시각·빈 칸, 최소 22)뿐이다.
-// 받는 중 자리(스켈레톤)는 줄과 같은 파일에 둔다. 줄 모양을 바꾸면 스켈레톤도 같은 글자 스타일·줄 수·안쪽 여백으로 맞춘다.
+// 소식 줄(명세 D-2-1 FeedRow, D-5 SavedRow)과 그 뼈대(RowDisplay·RowLayout), 받는 중 자리(FeedRowSkeleton).
+// 개편 v3(명세 4장 소식): 줄 = 출처 타일(40) + 굵은 이름 + 한국어 한 줄(회색, 최대 2줄) + 출처·상태 작은 줄 | 오른쪽 지표(굴러가는 숫자).
+// '오늘 처음'은 이름 옆 signal 점, 방금 새로고침으로 들어온 줄은 그 점이 잠깐 맥박 친다(I12, 환경 freshNewsIDs).
+// 누르면 0.97 눌림(I2, PressScale), 꾹 누르면 미리보기 + 저장·원문·공유(I3), 오른쪽으로 밀면 저장(I4, 북마크가 탭바 저장함으로 날아감).
+// 모든 줄은 좌우 여백(screenGutter)을 스스로 넣는다. 화면은 줄을 가장자리까지 붙여 두고 줄 사이에 Hairline().screenGutter()를 둔다.
+// 글 줄은 lineLimit(n)으로 상한만 두고 자리를 예약하지 않는다(자연 높이).
+// 받는 중 자리(스켈레톤)는 줄과 같은 파일에 둔다. 줄 모양을 바꾸면 스켈레톤도 같은 치수로 맞춘다.
 
 // MARK: - FeedRow
 
@@ -18,13 +17,13 @@ enum FeedRowTrailing {
     case explainedAt(String)    // 설명 generatedAt → "12월 4일 정리"
 }
 
-/// 소식·검색·주제 상세 공용 줄. 머리(출처 · 상태 | 지표) / 주인공 한국어 최대 2줄 / 보조 최대 1줄.
+/// 소식·검색·주제 상세 공용 줄.
 struct FeedRow: View {
     private let display: RowDisplay
     private let isSelected: Bool
 
     init(item: TrendItem, ex: Explanation?, status: ItemStatus?, trailing: FeedRowTrailing, isSaved: Bool,
-         isSelected: Bool = false) {
+         isSelected: Bool = false, fresh: Bool = false) {
         let end: RowDisplay.Trailing
         switch trailing {
         case .metric:
@@ -44,26 +43,27 @@ struct FeedRow: View {
                 end = .empty
             }
         }
+        let name = ItemText.name(item, ex)
+        let main = ItemText.main(item, ex)
         display = RowDisplay(mark: .source(item.source),
                              sourceLabel: SourceStyle.label(item.source, publisher: item.publisher),
                              status: status,
-                             main: ItemText.main(item, ex),
-                             secondary: ItemText.secondary(item, ex),
+                             title: name,
+                             subtitle: main != name ? main : ItemText.secondary(item, ex),
                              trailing: end,
-                             isSaved: isSaved)
+                             isSaved: isSaved,
+                             fresh: fresh)
         self.isSelected = isSelected
     }
 
-    /// 피드에 없는 지난 설명(검색 '지난 설명' 묶음). 머리 = 출처 | "12월 4일 정리", 주인공 = oneLine, 보조 = 이름.
+    /// 피드에 없는 지난 설명(검색 '지난 설명' 묶음). 이름 / 한 줄 설명 / 출처 | "12월 4일 정리".
     init(past ex: Explanation, isSaved: Bool, isSelected: Bool = false) {
         display = RowText.pastDisplay(ex, isSaved: isSaved)
         self.isSelected = isSelected
     }
 
-    /// X 글(소식 탭 X 구간). 머리 = X | 반응 수("좋아요 1,234 · 리포스트 56", 숫자만 크게),
-    /// 주인공 = 한국어 한 줄 요약, 보조 = 작성자 · @계정 · 올린 시각.
-    /// 요약이 없으면 같은 자리·같은 크기에 "이 글은 한국어 요약이 없어요"(ink3). 원문 전문은 앱에 없다.
-    /// 작성자를 모르면 보조 줄에는 올린 시각만, 둘 다 없으면 보조 줄을 그리지 않는다.
+    /// X 글(소식 탭 X 구간). 이름 자리 = 작성자 · @계정, 한국어 줄 = 한 줄 요약(없으면 안내 문장 ink3),
+    /// 작은 줄 = X · 올린 시각, 오른쪽 = 좋아요 수.
     init(post: XPost, isSelected: Bool = false) {
         let summary = XText.summary(post)
         let time = TimeText.relative(post.createdAt)
@@ -76,12 +76,12 @@ struct FeedRow: View {
         display = RowDisplay(mark: .source("x"),
                              sourceLabel: SourceStyle.label("x"),
                              status: nil,
-                             main: summary ?? XText.noSummary,
-                             secondary: XText.author(post),
+                             title: XText.author(post) ?? SourceStyle.label("x"),
+                             subtitle: summary ?? XText.noSummary,
                              trailing: end,
                              isSaved: false,
-                             secondaryTail: time.isEmpty ? nil : time,
-                             mainMuted: summary == nil)
+                             metaTail: time.isEmpty ? nil : time,
+                             subtitleMuted: summary == nil)
         self.isSelected = isSelected
     }
 
@@ -90,13 +90,17 @@ struct FeedRow: View {
     }
 }
 
-/// FeedRow를 누를 수 있게 감싼 것: 누르면 기술 카드(open(.item, origin: 이 칸)), 꾹 누르면 저장·원문 열기(X 글 주소면 앱 안 X 글 보기)·공유.
+/// FeedRow를 누를 수 있게 감싼 것: 누르면 기술 카드(open(.item, origin: 이 칸)), 꾹 누르면 미리보기 + 저장·원문 열기·공유,
+/// 오른쪽으로 밀면 저장/저장 취소. 새로 저장되면 줄의 출처 타일 자리에서 탭바 저장함으로 북마크가 날아간다(I4).
 /// 저장 표시·고른 줄 표시·상태("오늘 처음"/"N일째")를 모델에서 읽는다. 소식·검색·주제 상세가 같이 쓴다.
 struct FeedRowButton: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var bookmarks: Bookmarks
+    @EnvironmentObject private var shell: ShellState
     @Environment(\.navOrigin) private var origin
     @Environment(\.appTab) private var tab
+    @Environment(\.freshNewsIDs) private var freshIDs
+    @State private var frame = RowFrameBox()
     private let item: TrendItem
     private let trailing: FeedRowTrailing
     private let scope: PagingScope?
@@ -111,14 +115,48 @@ struct FeedRowButton: View {
     var body: some View {
         let ex = model.snapshot.explanation(item)
         let route = Route.item(ItemRef(item: item, ex: ex, scope: scope))
+        let status = model.snapshot.status(of: item)
+        let saved = bookmarks.contains(id: item.id)
         Button {
+            // 밀어서 저장·구간 넘기기 직후의 손 떼기는 누르기가 아니다
+            guard !PanTapGuard.suppressesTap else { return }
             model.open(route, origin: origin)
         } label: {
-            FeedRow(item: item, ex: ex, status: model.snapshot.status(of: item), trailing: trailing,
-                    isSaved: bookmarks.contains(id: item.id), isSelected: model.isSelected(route, in: tab))
+            FeedRow(item: item, ex: ex, status: status, trailing: trailing, isSaved: saved,
+                    isSelected: model.isSelected(route, in: tab), fresh: freshIDs.contains(item.id))
         }
-        .buttonStyle(RowPressStyle())
-        .feedRowMenu(item: item, ex: ex)
+        .buttonStyle(PressScale())
+        // ZOOM: zoomSource(id:) — 작업자 C의 줌 전환(I5) 출발점은 여기(Button 바로 뒤)에 .zoomSource(id: item.id)로 붙인다.
+        .feedRowMenu(item: item, ex: ex, status: status) {
+            toggleSave(ex, afterMenu: true)
+        }
+        .swipeToSave(saved: saved) {
+            toggleSave(ex, afterMenu: false)
+        }
+        .trackFrame(frame)
+    }
+
+    /// 저장 ↔ 저장 취소. 새로 저장하면 줄의 출처 타일 자리에서 북마크를 날린다(꾹 누르기 메뉴는 메뉴가 닫힌 뒤에).
+    /// 도착하면 탭바가 저장함 아이콘을 통통 튀기고 성공 햅틱을 낸다(ShellState).
+    private func toggleSave(_ ex: Explanation?, afterMenu: Bool) {
+        let wasSaved = bookmarks.contains(id: item.id)
+        bookmarks.toggle(Bookmarks.entry(item: item, ex: ex, snapshot: model.snapshot))
+        guard !wasSaved else { return }
+        let shell = shell
+        let box = frame
+        if afterMenu {
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 380_000_000)
+                shell.launchSaveFlight(from: Self.flightStart(box.rect))
+            }
+        } else {
+            shell.launchSaveFlight(from: Self.flightStart(box.rect))
+        }
+    }
+
+    /// 출처 타일 가운데(줄 왼쪽 여백 + 타일 반, 위 여백 + 타일 반)
+    private static func flightStart(_ rect: CGRect) -> CGPoint {
+        CGPoint(x: rect.minX + Space.gutter + 20, y: rect.minY + RowMetrics.vertical + 20)
     }
 }
 
@@ -140,11 +178,13 @@ struct XRowButton: View {
 
     var body: some View {
         Button {
+            // 구간 넘기기(가로 끌기) 직후의 손 떼기는 누르기가 아니다
+            guard !PanTapGuard.suppressesTap else { return }
             model.open(route, origin: origin)
         } label: {
             FeedRow(post: post, isSelected: model.isSelected(route, in: tab))
         }
-        .buttonStyle(RowPressStyle())
+        .buttonStyle(PressScale())
         .contextMenu {
             if let raw = Clean.text(post.url), let url = URL(string: raw) {
                 ShareLink(item: url) {
@@ -155,23 +195,28 @@ struct XRowButton: View {
     }
 }
 
-/// 꾹 누르기 메뉴(D-2-1): "저장"/"저장 취소" · "원문 열기"(주소가 X 글이면 앱 안 "X 글 보기", LinkRouting.menuTitle) · "공유"
+/// 꾹 누르기(I3, D-2-1): 미리보기(출처·이름·한 줄 설명·설명·지표 칸) + "저장"/"저장 취소" ·
+/// "원문 열기"(주소가 X 글이면 앱 안 "X 글 보기", LinkRouting.menuTitle) · "공유"
 struct FeedRowMenu: ViewModifier {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var bookmarks: Bookmarks
     @Environment(\.navOrigin) private var origin
     private let item: TrendItem
     private let ex: Explanation?
+    private let status: ItemStatus?
+    private let toggle: () -> Void
 
-    init(item: TrendItem, ex: Explanation?) {
+    init(item: TrendItem, ex: Explanation?, status: ItemStatus?, toggle: @escaping () -> Void) {
         self.item = item
         self.ex = ex
+        self.status = status
+        self.toggle = toggle
     }
 
     func body(content: Content) -> some View {
         content.contextMenu {
             Button {
-                bookmarks.toggle(Bookmarks.entry(item: item, ex: ex, snapshot: model.snapshot))
+                toggle()
             } label: {
                 if bookmarks.contains(id: item.id) {
                     Label("저장 취소", systemImage: "bookmark.slash")
@@ -189,19 +234,28 @@ struct FeedRowMenu: ViewModifier {
                     Label("공유", systemImage: "square.and.arrow.up")
                 }
             }
+        } preview: {
+            let name = ItemText.name(item, ex)
+            let line = ItemText.main(item, ex)
+            RowPreviewCard(source: item.source,
+                           sourceLabel: SourceStyle.label(item.source, publisher: item.publisher),
+                           name: name,
+                           line: line == name ? nil : line,
+                           what: Clean.text(ex?.what),
+                           stats: MetricText.stats(item, status: status))
         }
     }
 }
 
 extension View {
-    func feedRowMenu(item: TrendItem, ex: Explanation?) -> some View {
-        modifier(FeedRowMenu(item: item, ex: ex))
+    func feedRowMenu(item: TrendItem, ex: Explanation?, status: ItemStatus?, toggle: @escaping () -> Void) -> some View {
+        modifier(FeedRowMenu(item: item, ex: ex, status: status, toggle: toggle))
     }
 }
 
 // MARK: - SavedRow
 
-/// 저장함 줄(D-5). FeedRow 뼈대: 머리(표시 + 출처 | "12월 6일 저장") / 주인공 최대 2줄 / 보조 최대 1줄(없으면 그리지 않음).
+/// 저장함 줄(D-5). FeedRow 뼈대: 표시 타일 | 이름 / 한 줄 설명 / 출처 | "12월 6일 저장".
 struct SavedRow: View {
     private let display: RowDisplay
     private let isSelected: Bool
@@ -217,6 +271,14 @@ struct SavedRow: View {
 }
 
 // MARK: - FeedRow·SavedRow 공용 뼈대
+
+/// 줄 치수(스켈레톤·저장 비행 출발점도 같은 값)
+enum RowMetrics {
+    /// 줄 위아래 안쪽 여백
+    static let vertical: CGFloat = 14
+    /// 출처 타일 한 변
+    static let tile: CGFloat = 40
+}
 
 /// 줄 하나에 그릴 값
 private struct RowDisplay {
@@ -234,27 +296,32 @@ private struct RowDisplay {
     var mark: Mark
     var sourceLabel: String
     var status: ItemStatus?
-    var main: String
-    var secondary: String?
+    /// 굵은 이름
+    var title: String
+    /// 한국어 한 줄(회색). 이름과 같으면 nil
+    var subtitle: String?
     var trailing: Trailing
     var isSaved: Bool
-    /// 보조 줄 끝에 늘 보이게 붙일 짧은 글(X 글의 올린 시각). 앞 글이 길면 앞 글만 줄어든다.
-    var secondaryTail: String? = nil
-    /// 주인공 자리에 내용 대신 안내 문장이 들어갔을 때(ink3)
-    var mainMuted: Bool = false
+    /// 작은 줄 끝에 붙일 짧은 글(X 글의 올린 시각)
+    var metaTail: String? = nil
+    /// 한국어 줄 자리에 내용 대신 안내 문장이 들어갔을 때(ink3)
+    var subtitleMuted: Bool = false
+    /// 방금 새로고침으로 들어온 줄(신호점이 잠깐 맥박)
+    var fresh: Bool = false
 
-    /// VoiceOver 읽는 순서: 주인공 → 보조 → 출처 → 상태 → 지표(→ 저장됨)
+    /// VoiceOver 읽는 순서: 이름 → 한 줄 설명 → 출처 → 상태 → (시각) → 지표(→ 저장됨)
     var accessibilityText: String {
-        var parts: [String] = [main]
-        if let secondary { parts.append(secondary) }
-        if let secondaryTail { parts.append(secondaryTail) }
+        var parts: [String] = [title]
+        if let subtitle { parts.append(subtitle) }
         parts.append(sourceLabel)
         if let status { parts.append(status.text) }
+        if let metaTail { parts.append(metaTail) }
         switch trailing {
         case .metric(let metric): parts.append(Self.spoken(metric))
         case .text(let text): parts.append(text)
         case .empty: break
         }
+        if fresh { parts.append("새로 들어옴") }
         if isSaved { parts.append("저장됨") }
         return parts.filter { !$0.isEmpty }.joined(separator: ", ")
     }
@@ -270,17 +337,14 @@ private struct RowDisplay {
     }
 }
 
-/// 줄 뼈대(가독성 명세 3-3): 위아래 12 / 머리(최소 22 = 지표 숫자 줄 높이) / 6 / 주인공 rowMain 최대 2줄(AX 3줄)
-/// / 2 / 보조 rowSub 최대 1줄(AX 2줄). 주인공·보조는 자리를 예약하지 않는다(자연 높이, 보조가 없으면 그 줄과 위 2를 뺀다).
-/// 머리 높이는 지표·시각·빈 칸 어느 경우에도 같다(지표는 늘 머리 첫 줄 오른쪽, 숫자 기준선 맞춤).
-/// 큰 글씨(AX)는 머리 두 줄이고 둘째 줄도 숫자 한 줄 높이를 예약한다.
-/// 받는 중 자리(FeedRowSkeleton)가 같은 치수(흔한 모양: 주인공 2줄 + 보조 1줄)를 쓴다. 여기 치수를 바꾸면 스켈레톤도 함께 바꾼다.
+/// 줄 뼈대: 위아래 14 / [타일 40] 12 [이름 rowMain 최대 2줄 / 2 / 한국어 rowSub ink2 최대 2줄 / 4 / 출처·상태 eyebrow ink3 1줄]
+/// 8 [오른쪽 지표(위 숫자 numeral, 아래 앞 낱말 fine)]. 큰 글씨(AX)에서는 지표가 오른쪽 칸 대신 글 아래 줄로 내려간다.
+/// 받는 중 자리(FeedRowSkeleton)가 같은 치수를 쓴다. 여기 치수를 바꾸면 스켈레톤도 함께 바꾼다.
 private struct RowLayout: View {
     private let display: RowDisplay
     private let isSelected: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .headline) private var headMinHeight: CGFloat = 22
-    @ScaledMetric(relativeTo: .footnote) private var savedMarkSize: CGFloat = 11
+    @ScaledMetric(relativeTo: .footnote) private var savedMarkSize: CGFloat = 10
 
     init(display: RowDisplay, isSelected: Bool) {
         self.display = display
@@ -290,26 +354,39 @@ private struct RowLayout: View {
     private var large: Bool { typeSize.isAccessibilitySize }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            header
-            Text(display.main)
-                .font(Typo.rowMain)
-                .foregroundStyle(display.mainMuted ? Palette.ink3 : Palette.ink)
-                .lineLimit(large ? 3 : 2)
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 6)
-            if hasSecondary {
-                secondaryLine
-                    .padding(.top, 2)
+        HStack(alignment: .top, spacing: Space.m) {
+            mark
+            VStack(alignment: .leading, spacing: 0) {
+                titleLine
+                if let subtitle = display.subtitle, !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(Typo.rowSub)
+                        .foregroundStyle(display.subtitleMuted ? Palette.ink3 : Palette.ink2)
+                        .lineLimit(large ? 4 : 2)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 2)
+                }
+                metaLine
+                    .padding(.top, Space.xs)
+                if large, hasTrailing {
+                    trailingView
+                        .padding(.top, Space.xs)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if !large, hasTrailing {
+                trailingView
+                    .fixedSize()
+                    .padding(.leading, Space.xs)
             }
         }
-        .padding(.vertical, Space.m)
+        .padding(.vertical, RowMetrics.vertical)
         .screenGutter()
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             if isSelected {
-                RoundedRectangle(cornerRadius: Radius.m, style: .continuous)
+                RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
                     .fill(Palette.accentSoft)
                     .padding(.horizontal, Space.s)
             }
@@ -320,129 +397,89 @@ private struct RowLayout: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    /// 보조 글(빈 글은 없는 것으로 본다)
-    private var secondaryText: String? {
-        guard let text = display.secondary, !text.isEmpty else { return nil }
-        return text
-    }
-
-    /// 보조 줄을 그릴지: 보조 글이나 끝 글 중 하나라도 있을 때만(빈 줄을 예약하지 않는다)
-    private var hasSecondary: Bool {
-        secondaryText != nil || display.secondaryTail != nil
-    }
-
-    /// 보조 줄(rowSub ink2, 최대 1줄 · 큰 글씨 최대 2줄). 끝 글(secondaryTail)이 있으면 앞 글만 줄이고 끝 글은 늘 보인다.
-    @ViewBuilder
-    private var secondaryLine: some View {
-        if let tail = display.secondaryTail {
-            HStack(alignment: .firstTextBaseline, spacing: 0) {
-                if let secondary = secondaryText {
-                    Text(secondary)
-                        .lineLimit(large ? 2 : 1)
-                        .multilineTextAlignment(.leading)
-                }
-                Text(secondaryText == nil ? tail : " · " + tail)
-                    .lineLimit(1)
-                    .fixedSize()
-                    .layoutPriority(1)
-                Spacer(minLength: 0)
-            }
-            .font(Typo.rowSub)
-            .foregroundStyle(Palette.ink2)
-        } else {
-            Text(secondaryText ?? "")
-                .font(Typo.rowSub)
-                .foregroundStyle(Palette.ink2)
-                .lineLimit(large ? 2 : 1)
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-
-    /// 머리 줄. 기본 = 한 줄(가운데 맞춤, 최소 22). 큰 글씨(AX)에서는 늘 두 줄(1줄 = 표시 + 출처 · 상태,
-    /// 2줄 = 지표)이고, 2줄은 값이 시각이든 없든 숫자(numeral) 한 줄 높이를 예약한다.
-    @ViewBuilder
-    private var header: some View {
-        if large {
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 0) {
-                    mark
-                        .padding(.trailing, 6)
-                    sourceAndStatus
-                    Spacer(minLength: Space.s)
-                    savedMark
-                }
-                ZStack(alignment: .leading) {
-                    Text(" ")
-                        .font(Typo.numeral)
-                        .lineLimit(1)
-                        .hidden()
-                        .accessibilityHidden(true)
-                    trailingView
-                }
-            }
-        } else {
-            HStack(alignment: .center, spacing: 0) {
-                mark
-                    .padding(.trailing, 6)
-                sourceAndStatus
-                Spacer(minLength: Space.s)
-                savedMark
-                trailingView
-                    .fixedSize()
-                    .layoutPriority(1)
-            }
-            .frame(minHeight: headMinHeight)
-        }
+    private var hasTrailing: Bool {
+        if case .empty = display.trailing { return false }
+        return true
     }
 
     @ViewBuilder
     private var mark: some View {
         switch display.mark {
         case .source(let source):
-            SourceMark(source: source, size: 18)
+            NewsSourceTile(source: source, size: RowMetrics.tile)
         case .briefing:
-            BriefingMark(size: 18)
+            BriefingMark(size: RowMetrics.tile)
         }
     }
 
-    /// 출처 이름(eyebrow.semibold ink2) + " · 오늘 처음"(accent semibold) / " · 4일째"(ink3)
-    private var sourceAndStatus: some View {
-        HStack(spacing: 0) {
+    /// 굵은 이름 + ('오늘 처음'이면) signal 점. 방금 들어온 줄이면 점이 맥박 친다(Blip).
+    private var titleLine: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(display.title)
+                .font(Typo.rowMain)
+                .foregroundStyle(Palette.ink)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .layoutPriority(1)
+            newMark
+        }
+    }
+
+    @ViewBuilder
+    private var newMark: some View {
+        if display.fresh {
+            Blip(size: 7)
+                .alignmentGuide(.firstTextBaseline) { d in d.height / 2 + 5 }
+                .transition(.opacity)
+        } else if display.status == .newToday {
+            Circle()
+                .fill(Palette.signal)
+                .frame(width: 6, height: 6)
+                .alignmentGuide(.firstTextBaseline) { d in d.height / 2 + 5 }
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// 출처 이름 · 상태("오늘 처음" signal semibold / "4일째" ink3) · (X 글 시각) + 저장했으면 작은 북마크
+    private var metaLine: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
             Text(display.sourceLabel)
-                .font(Typo.eyebrowStrong)
-                .foregroundStyle(Palette.ink2)
+                .font(Typo.eyebrow)
+                .foregroundStyle(Palette.ink3)
                 .lineLimit(1)
             if let status = display.status {
                 Text(" · " + status.text)
                     .font(status == .newToday ? Typo.eyebrowStrong : Typo.eyebrow)
-                    .foregroundStyle(status == .newToday ? Palette.accent : Palette.ink3)
+                    .foregroundStyle(status == .newToday ? Palette.signal : Palette.ink3)
                     .lineLimit(1)
                     .layoutPriority(1)
+            }
+            if let tail = display.metaTail {
+                Text(" · " + tail)
+                    .font(Typo.eyebrow)
+                    .foregroundStyle(Palette.ink3)
+                    .lineLimit(1)
+                    .fixedSize()
+                    .layoutPriority(1)
+            }
+            if display.isSaved {
+                Image(systemName: "bookmark.fill")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: savedMarkSize, height: savedMarkSize)
+                    .foregroundStyle(Palette.accent)
+                    .padding(.leading, 6)
+                    .accessibilityHidden(true)
             }
         }
     }
 
-    /// 저장한 항목은 오른쪽 앞에 bookmark.fill(11pt, accent)
-    @ViewBuilder
-    private var savedMark: some View {
-        if display.isSaved {
-            Image(systemName: "bookmark.fill")
-                .resizable()
-                .scaledToFit()
-                .frame(width: savedMarkSize, height: savedMarkSize)
-                .foregroundStyle(Palette.accent)
-                .padding(.trailing, Space.xs)
-        }
-    }
-
-    /// 오른쪽: 지표(숫자 모양) 또는 시각·저장 날짜·"12월 4일 정리"(meta ink3, 강조할 숫자가 아님). 없으면 비운다.
-    /// 높이는 머리(최소 22, AX는 숫자 한 줄 예약)가 지킨다.
+    /// 오른쪽: 지표(굴러가는 숫자) 또는 시각·저장 날짜·"12월 4일 정리"(meta ink3, 강조할 숫자가 아님).
     @ViewBuilder
     private var trailingView: some View {
         switch display.trailing {
         case .metric(let parts):
-            MetricLabel(parts: parts)
+            NewsRowMetric(parts: parts)
         case .text(let text):
             Text(text)
                 .font(Typo.meta)
@@ -454,34 +491,7 @@ private struct RowLayout: View {
     }
 }
 
-/// 목록 지표(가독성 명세 3-3): lead(meta ink3) + value(numeral 17 둥근 굵은 숫자) + suffix(meta ink3).
-/// 값은 늘어난 별(강조)만 accent, 그 밖은 ink2 — 한 줄의 주인공(한국어 줄, 17 semibold ink)과 무게를 다투지 않게.
-/// Text + Text 대신 HStack으로 둔다. 숫자 기준선에 맞춘다.
-private struct MetricLabel: View {
-    let parts: MetricParts
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 3) {
-            if let lead = parts.lead {
-                Text(lead)
-                    .font(Typo.meta)
-                    .foregroundStyle(Palette.ink3)
-            }
-            Text(parts.value)
-                .font(Typo.numeral)
-                .foregroundStyle(parts.emphasized ? Palette.accent : Palette.ink2)
-                .contentTransition(.numericText())
-            if let suffix = parts.suffix {
-                Text(suffix)
-                    .font(Typo.meta)
-                    .foregroundStyle(Palette.ink3)
-            }
-        }
-        .lineLimit(1)
-    }
-}
-
-/// 브리핑 항목 저장본의 표시. SourceMark와 같은 옅은 면 타일(accent)에 sunrise.
+/// 브리핑 항목 저장본의 표시. 출처 타일과 같은 옅은 면 타일(accent)에 sunrise.
 private struct BriefingMark: View {
     private let size: CGFloat
     @ScaledMetric(relativeTo: .footnote) private var scale: CGFloat = 1
@@ -492,15 +502,15 @@ private struct BriefingMark: View {
     }
 
     var body: some View {
-        let side = size * scale
-        Image(systemName: "sunrise")
+        let side = size * min(max(scale, 1), 1.4)
+        Image(systemName: "sunrise.fill")
             .resizable()
             .scaledToFit()
-            .frame(width: side * 0.55, height: side * 0.55)
+            .frame(width: side * 0.46, height: side * 0.46)
             .foregroundStyle(Palette.accent)
             .frame(width: side, height: side)
             .background(Palette.accent.opacity(colorScheme == .dark ? 0.18 : 0.12),
-                        in: RoundedRectangle(cornerRadius: side * 0.28, style: .continuous))
+                        in: RoundedRectangle(cornerRadius: side * 0.3, style: .continuous))
             .accessibilityHidden(true)
     }
 }
@@ -543,7 +553,7 @@ private enum RowText {
     static func pastDisplay(_ ex: Explanation, isSaved: Bool) -> RowDisplay {
         let sourceKey = Self.source(of: ex)
         let shortName = Self.name(of: ex)
-        let mainLine = Clean.oneLine(ex.oneLine) ?? shortName
+        let line = Clean.oneLine(ex.oneLine)
         let end: RowDisplay.Trailing
         if let on = Self.explainedOn(ex.generatedAt) {
             end = .text(on)
@@ -553,13 +563,13 @@ private enum RowText {
         return RowDisplay(mark: .source(sourceKey),
                           sourceLabel: SourceStyle.label(sourceKey),
                           status: nil,
-                          main: mainLine,
-                          secondary: shortName == mainLine ? nil : shortName,
+                          title: shortName,
+                          subtitle: line == shortName ? nil : line,
                           trailing: end,
                           isSaved: isSaved)
     }
 
-    /// 저장함 줄: 주인공 = oneLine 또는 summary(없으면 이름), 보조 = 이름(주인공과 다를 때).
+    /// 저장함 줄: 이름 / 한 줄 설명(oneLine·summary, 이름과 같으면 없음) / 출처 | "12월 6일 저장".
     static func savedDisplay(_ entry: SavedEntry) -> RowDisplay {
         let end = RowDisplay.Trailing.text(Self.savedOn(entry.savedAt))
         switch entry.kind {
@@ -567,69 +577,61 @@ private enum RowText {
             let sectionTitle: String? = entry.briefingSection?.title
             let label = ["아침 브리핑", sectionTitle].compactMap { $0 }.joined(separator: " · ")
             let itemName = Clean.text(entry.pick?.name) ?? Clean.text(entry.note?.name) ?? ""
-            let mainLine = Clean.text(entry.pick?.summary) ?? itemName
-            return RowDisplay(mark: .briefing, sourceLabel: label, status: nil, main: mainLine,
-                              secondary: itemName == mainLine ? nil : itemName, trailing: end, isSaved: false)
+            let line = Clean.text(entry.pick?.summary) ?? Clean.text(entry.note?.text)
+            let title = itemName.isEmpty ? (line ?? "") : itemName
+            return RowDisplay(mark: .briefing, sourceLabel: label, status: nil, title: title,
+                              subtitle: line == title ? nil : line, trailing: end, isSaved: false)
         case .feedItem:
             if let item = entry.item {
-                let mainLine = ItemText.main(item, entry.explanation)
+                let line = ItemText.main(item, entry.explanation)
                 let itemName = ItemText.name(item, entry.explanation)
                 return RowDisplay(mark: .source(item.source),
                                   sourceLabel: SourceStyle.label(item.source, publisher: item.publisher),
-                                  status: nil, main: mainLine,
-                                  secondary: itemName == mainLine ? nil : itemName, trailing: end, isSaved: false)
+                                  status: nil, title: itemName,
+                                  subtitle: itemName == line ? nil : line, trailing: end, isSaved: false)
             }
             if let ex = entry.explanation {
                 var display = Self.pastDisplay(ex, isSaved: false)
                 display.trailing = end
                 return display
             }
-            return RowDisplay(mark: .source(""), sourceLabel: "", status: nil, main: entry.id,
-                              secondary: nil, trailing: end, isSaved: false)
+            return RowDisplay(mark: .source(""), sourceLabel: "", status: nil, title: entry.id,
+                              subtitle: nil, trailing: end, isSaved: false)
         }
     }
 }
 
 // MARK: - 스켈레톤
 
-/// FeedRow 한 줄 자리(가독성 명세 2-3, 3-3). RowLayout과 같은 치수:
-///   머리 = 기본 최소 22(@ScaledMetric .headline, RowLayout headMinHeight) /
-///          AX 두 줄 = [eyebrowStrong 1줄, 최소 18(출처 타일)] 2 [numeral 1줄(RowLayout이 숫자 한 줄을 예약)]
-///   6 / 주인공 rowMain 2줄(AX 3줄) / 2 / 보조 rowSub 1줄(AX 2줄), 위아래 12.
-/// 줄은 자연 높이라 받은 뒤 높이가 글 길이에 따라 다르다. 스켈레톤은 가장 흔한 모양(주인공 상한 줄 수 + 보조 한 줄)을 그린다.
+/// FeedRow 한 줄 자리. RowLayout과 같은 치수: 위아래 14 / [타일 40(글자 크기 따라 1.4배까지)] 12
+/// [이름 rowMain 1줄 / 2 / 한국어 rowSub 2줄(AX 4줄) / 4 / 출처 eyebrow 1줄] [오른쪽 숫자 자리].
+/// 줄은 자연 높이라 받은 뒤 높이가 글 길이에 따라 다르다. 스켈레톤은 가장 흔한 모양(이름 1줄 + 한국어 2줄)을 그린다.
 /// SkeletonRows(.feedRow)·TopicDetailSkeleton이 부른다.
 struct FeedRowSkeleton: View {
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .footnote) private var markSide: CGFloat = 18
-    @ScaledMetric(relativeTo: .headline) private var headMinHeight: CGFloat = 22
+    @ScaledMetric(relativeTo: .footnote) private var scale: CGFloat = 1
 
     init() {}
 
     private var large: Bool { typeSize.isAccessibilitySize }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            header
-            SkeletonText(font: Typo.rowMain, lines: large ? 3 : 2, widths: [.fraction(1), .fraction(0.8)])
-                .padding(.top, 6)
-            SkeletonText(font: Typo.rowSub, lines: large ? 2 : 1, widths: [.fraction(0.55)])
-                .padding(.top, 2)
-        }
-        .padding(.vertical, Space.m)
-        .screenGutter()
-    }
-
-    @ViewBuilder
-    private var header: some View {
-        if large {
-            VStack(alignment: .leading, spacing: 2) {
-                SkeletonText(font: Typo.eyebrowStrong, lines: 1, widths: [.fraction(0.4)])
-                    .frame(minHeight: markSide)
-                SkeletonText(font: Typo.numeral, lines: 1, widths: [.fraction(0.3)])
+        let side = RowMetrics.tile * min(max(scale, 1), 1.4)
+        HStack(alignment: .top, spacing: Space.m) {
+            SkeletonBlock(width: side, height: side, radius: side * 0.3)
+            VStack(alignment: .leading, spacing: 0) {
+                SkeletonText(font: Typo.rowMain, lines: 1, widths: [.fraction(0.45)])
+                SkeletonText(font: Typo.rowSub, lines: large ? 4 : 2, widths: [.fraction(1), .fraction(0.7)])
+                    .padding(.top, 2)
+                SkeletonText(font: Typo.eyebrow, lines: 1, widths: [.fraction(0.35)])
+                    .padding(.top, Space.xs)
             }
-        } else {
-            SkeletonText(font: Typo.eyebrowStrong, lines: 1, widths: [.fraction(0.4)])
-                .frame(minHeight: headMinHeight)
+            if !large {
+                SkeletonText(font: Typo.numeral, lines: 1, widths: [.fixed(44)], trailing: true)
+                    .frame(width: 52)
+            }
         }
+        .padding(.vertical, RowMetrics.vertical)
+        .screenGutter()
     }
 }

@@ -3,11 +3,12 @@ import SwiftUI
 // 출처 상태 시트(명세 D-6). RootView의 단 하나뿐인 시트(RootSheet.sources)에서 띄운다(.presentationDetents는 RootView가 붙임).
 // 묶음 셋(소식·설명·브리핑) + 맨 아래 [다시 받기]. sources[].error와 briefing.unchecked 원문은 보여 주지 않는다.
 // 시트 안의 NavigationStack은 제목 막대용이다(시트는 TabView 위에 뜨므로 스택 중첩이 아님).
+// 개편 v3(작업자 B, 구조 유지): 출처 목록은 둥근 면(모서리 20) 안에 출처 타일과 함께, '다시 받기'는 accentSoft 알약 + 눌림(PressScale).
 
 struct SourcesSheet: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
-    @ScaledMetric(relativeTo: .body) private var rowMinHeight: CGFloat = 48
+    @ScaledMetric(relativeTo: .body) private var rowMinHeight: CGFloat = 52
     @ScaledMetric(relativeTo: .headline) private var buttonHeight: CGFloat = 52
 
     var body: some View {
@@ -36,10 +37,13 @@ struct SourcesSheet: View {
             if let sources = model.snapshot.feed?.sources, !sources.isEmpty {
                 VStack(spacing: 0) {
                     ForEach(sources.indices, id: \.self) { i in
-                        if i > 0 { Hairline() }
+                        if i > 0 { Hairline().padding(.leading, 32 + Space.m) }
                         sourceRow(sources[i])
                     }
                 }
+                .padding(.horizontal, Space.l)
+                .padding(.vertical, Space.xs)
+                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
                 .padding(.top, Space.s)
             }
 
@@ -57,15 +61,20 @@ struct SourcesSheet: View {
             Button {
                 Task { await model.refresh(force: true) }
             } label: {
-                Text("다시 받기")
-                    .font(Typo.rowMain)
-                    .foregroundStyle(model.loading ? Palette.inkDisabled : Palette.accent)
-                    .lineLimit(1)
-                    .frame(maxWidth: .infinity, minHeight: buttonHeight)
-                    .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-                    .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+                HStack(spacing: Space.s) {
+                    Image(systemName: "arrow.clockwise")
+                        .font(.system(size: 15, weight: .bold))
+                        .accessibilityHidden(true)
+                    Text("다시 받기")
+                        .lineLimit(1)
+                }
+                .font(Typo.rowMain)
+                .foregroundStyle(model.loading ? Palette.inkDisabled : Palette.accent)
+                .frame(maxWidth: .infinity, minHeight: buttonHeight)
+                .background(model.loading ? Palette.surface : Palette.accentSoft, in: Capsule())
+                .contentShape(Capsule())
             }
-            .buttonStyle(PressableStyle())
+            .buttonStyle(PressScale(scale: 0.97, pressedTint: false))
             .disabled(model.loading)
             .padding(.top, Space.xl)
         }
@@ -99,11 +108,10 @@ struct SourcesSheet: View {
         .padding(.top, 2)
     }
 
-    /// 출처 한 줄: 표시 24 + 이름(body ink) | "35개"(meta ink2) 또는 경고 기호 + "받지 못했어요"(warning). 최소 48.
+    /// 출처 한 줄: 출처 타일 32 + 이름(body ink) | "35개"(meta ink2) 또는 경고 기호 + "받지 못했어요"(warning). 최소 52.
     private func sourceRow(_ source: SourceStatus) -> some View {
         HStack(spacing: Space.m) {
-            SourceMark(source: source.id, size: 24)
-                .accessibilityHidden(true)
+            NewsSourceTile(source: source.id, size: 32)
             Text(Self.name(of: source))
                 .font(Typo.body)
                 .foregroundStyle(Palette.ink)

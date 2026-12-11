@@ -62,6 +62,25 @@ final class ScreenshotTests: XCTestCase {
             pause(1.5); snap("a2-trends-chip")
         }
         scroll(0.35, x: listX); pause(1.5); snap("a3-trends-more")
+        // 작업자 B: 넘겨 보기(몰입 모드, I7) — 소식 머리의 '넘겨 보기' → 첫 장 → 위로 한 번 넘김 → 닫기
+        tab("소식"); pause(1.5)
+        let reel = app.buttons.matching(NSPredicate(format: "label == %@", "넘겨 보기")).firstMatch
+        if reel.waitForExistence(timeout: 3), reel.isHittable {
+            reel.tap(); pause(2.5); snap("b1-reel")
+            app.swipeUp(); pause(2); snap("b2-reel-next")
+            let close = app.buttons.matching(NSPredicate(format: "label == %@", "닫기")).firstMatch
+            if close.waitForExistence(timeout: 2) { close.tap() }
+            pause(1.5); snap("b3-news-after-reel")
+        }
+        // 작업자 B: 목록 줄 꾹 누르기 미리보기(I3) → 닫기, 오른쪽으로 밀어 저장(I4: 북마크가 탭바 저장함으로 날아가는 중)
+        let row = app.coordinate(withNormalizedOffset: CGVector(dx: listX + 0.1, dy: 0.5))
+        row.press(forDuration: 1.3); pause(1.2); snap("b4-row-preview")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap(); pause(1.2)
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: listX * 0.5 + 0.1, dy: 0.5))
+        let to = app.coordinate(withNormalizedOffset: CGVector(dx: listX * 0.5 + 0.1 + (listX < 0.5 ? 0.22 : 0.55), dy: 0.5))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: 900, thenHoldForDuration: 0.25)
+        pause(0.3); snap("b5-swipe-save")
+        pause(1.5); snap("b6-after-save")
     }
 
     /// 목록을 끄는 가로 자리: 아이패드는 왼쪽 목록 칸, 아이폰은 가운데
