@@ -21,11 +21,14 @@ struct BriefingHeroCard<Lines: View>: View {
     private let eyebrow: String
     private let title: String?
     private let lines: Lines
+    private let spins: Bool
     @State private var onScreen = true
 
-    init(eyebrow: String, title: String?, @ViewBuilder lines: () -> Lines) {
+    /// spins: 레이더 부채꼴을 돌릴지(받는 중 자리는 false: 받는 중은 상태 줄이 말하고, 첫 실행의 일을 줄인다)
+    init(eyebrow: String, title: String?, spins: Bool = true, @ViewBuilder lines: () -> Lines) {
         self.eyebrow = eyebrow
         self.title = title
+        self.spins = spins
         self.lines = lines()
     }
 
@@ -62,7 +65,7 @@ struct BriefingHeroCard<Lines: View>: View {
             ZStack(alignment: .topTrailing) {
                 Palette.brandNavy
                 RadarScope(size: 260, tint: Palette.onBrandAccent, ringOpacity: 0.22, sweepOpacity: 0.32,
-                           spins: onScreen)
+                           spins: spins && onScreen)
                     .offset(x: 96, y: -104)
             }
         }
@@ -272,7 +275,7 @@ extension BriefRow {
 
 // MARK: - 참고할 것 한 줄
 
-/// '참고할 것' 카드의 줄 하나. [앞 세 항목의 출처 타일(32)을 8씩 겹쳐 놓은 묶음 | 12 | 이름을 " · "로 이은 글(rowSub ink, 최대 2줄(AX 3줄)) | 갈매기].
+/// '참고할 것' 카드의 줄 하나. [앞 세 항목의 출처 타일(32)을 6씩 겹쳐 놓은 묶음 | 12 | 이름을 " · "로 이은 글(rowSub ink, 최대 2줄(AX 3줄)) | 갈매기].
 /// 위아래 12, 최소 높이 44. 개수는 카드 머리 오른쪽에만 둔다.
 struct BriefingReferenceRow: View {
     private let names: [String]
@@ -303,8 +306,8 @@ struct BriefingReferenceRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: Space.m) {
             if !stack.isEmpty, !large {
-                // 8만 겹친다(타일 32의 가운데 기호는 가리지 않음). 타일마다 카드색 테두리 2로 앞뒤를 가른다.
-                HStack(spacing: -8) {
+                // 6만 겹친다(타일 32의 가운데 기호는 가리지 않음). 타일마다 카드색 테두리 2로 앞뒤를 가른다.
+                HStack(spacing: -6) {
                     ForEach(Array(stack.enumerated()), id: \.offset) { i, source in
                         SourceTile(source: source, size: 32)
                             .background(Palette.card, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
@@ -368,7 +371,7 @@ struct BriefRowSkeleton: View {
 
 /// 브리핑 탭 첫 받기 자리. 받은 화면과 같은 카드·간격이다:
 /// [남색 머리 카드: 위 줄 + 제목 막대 + 3 × (번호 동그라미 자리 | 제목 rowMain 1줄)] → 16 → [카드: 머리 막대 + 3 × BriefRowSkeleton].
-/// 맥박은 회색 막대에만 준다(남색 바탕·레이더는 그대로 — 받는 동안 레이더가 돈다).
+/// 맥박은 회색 막대에만 준다(남색 바탕·멈춘 레이더는 그대로).
 struct BriefingSkeleton: View {
     @ScaledMetric(relativeTo: .headline) private var badge: CGFloat = 26
 
@@ -376,7 +379,7 @@ struct BriefingSkeleton: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: ACardMetrics.gap) {
-            BriefingHeroCard(eyebrow: "아침 브리핑", title: nil) {
+            BriefingHeroCard(eyebrow: "아침 브리핑", title: nil, spins: false) {
                 VStack(spacing: 0) {
                     ForEach(0..<3, id: \.self) { i in
                         if i > 0 { Hairline().rowGutter() }
