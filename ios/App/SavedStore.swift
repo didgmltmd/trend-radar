@@ -219,8 +219,8 @@ extension SavedEntry {
                 line = Clean.oneLine(explanation?.oneLine)
             }
         }
-        guard let line, !line.isEmpty, line != displayName else { return nil }
-        return line
+        guard let text = line, !text.isEmpty, text != displayName else { return nil }
+        return text
     }
 
     /// 출처 이름("GitHub", "아침 브리핑 · 써 볼 것")
