@@ -9427,7 +9427,179 @@
    "url": "https://huggingface.co/papers/2612.15631",
    "generatedAt": "2026-12-11T16:30+09:00",
    "basis": []
+  },
+  "papers:2612.17246": {
+   "name": "Latent Knowledge in LFMs",
+   "oneLine": "대형 파운데이션 모델이 가진 잠재 지식을 정의하고 분석하는 연구예요.",
+   "what": "모델이 학습했지만 특정 조건에서 제대로 표현하거나 사용하지 못하는 정보를 latent knowledge로 정의해요. 이 지식이 어떻게 형성되고 조직되는지, 그리고 이를 어떻게 회복하거나 테스트할 수 있는지 다뤄요.",
+   "whyGood": "Probes를 통해 답변에 없는 정보를 찾아내거나, 특정 컴포넌트에 개입하여 모델이 지식을 사용하는지 테스트할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 71건을 기록했어요.",
+   "useCases": [
+    "모델의 지식 접근성 및 안정성 측정",
+    "지식 재사용 및 모델 능력 평가",
+    "과학적 발견, 월드 모델, 에이전트 연구"
+   ],
+   "vsBefore": "질문을 재구성하면 사실 회상이 방해받거나 이미지를 쓰지 않고 시각 질문에 답하는 등, 기존의 불완전한 지식 활용 사례를 분석해요.",
+   "tryIt": null,
+   "id": "papers:2612.17246",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.17246",
+   "generatedAt": "2026-12-11T18:30+09:00",
+   "basis": []
+  },
+  "hackernews:50843521": {
+   "name": "Attention (Really) Is All You Need",
+   "oneLine": "기술 시대에 상실되어가는 인간의 집중력에 관한 에세이",
+   "what": "스마트폰과 현대 기술이 인간의 집중력을 어떻게 저하시키는지 다룹니다. 생산성 중심의 경제가 깊은 사고와 숙련된 제작의 가치를 어떻게 바꾸었는지 설명하는 글이에요.",
+   "whyGood": null,
+   "whyHot": "Hacker News 576점, 댓글 198개를 기록했어요. 글의 상당 부분이 AI(Claude)로 작성되었다는 비판과 아이러니함에 대한 논쟁이 있습니다.",
+   "useCases": [
+    "기술과 집중력의 관계 고찰",
+    "현대 생산성 개념에 대한 비판적 사고"
+   ],
+   "vsBefore": "과거에는 한 가지 문제에 몰입할 수 있는 환경이 있었으나, 현재는 끊임없는 연결로 인해 집중력이 분산되어 있습니다.",
+   "tryIt": null,
+   "id": "hackernews:50843521",
+   "source": "hackernews",
+   "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+   "generatedAt": "2026-12-11T18:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.17181": {
+   "name": "3D coding",
+   "oneLine": "3D 공간과 동적 콘텐츠를 실행 가능한 프로그램으로 표현하는 기술이에요.",
+   "what": "기존의 mesh나 radiance fields 같은 출력물과 달리, 공간과 움직임을 소프트웨어 코드로 나타내요. 이를 통해 기하학적 구조, 외형, 동작을 생성하고 편집할 수 있어요.",
+   "whyGood": "코드로 표현하기 때문에 편집, 시뮬레이션, 제조에 필요한 명시적인 구조를 가질 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 44건을 기록했어요.",
+   "useCases": [
+    "engineering",
+    "BIM",
+    "robotics and autonomous driving",
+    "Web 3D and games",
+    "visual media"
+   ],
+   "vsBefore": "기존의 3D 생성 모델은 현실적인 결과물을 만들지만 편집이나 시뮬레이션을 위한 명시적 구조가 부족하다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.17181",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.17181",
+   "generatedAt": "2026-12-11T18:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/": {
+   "name": "orjson 취약점 이슈",
+   "oneLine": "Python/C JSON 파싱 라이브러리 orjson의 미패치 보안 취약점",
+   "what": "orjson은 Python/C 기반의 JSON 파싱 라이브러리예요. 최근 Trail of Bits가 이 라이브러리에서 패치되지 않은 심각한 취약점들을 발견했어요.",
+   "whyGood": null,
+   "whyHot": "vLLM, AutoGPT, Streamlit, DSPy 등 많은 라이브러리가 이 패키지에 의존하고 있기 때문이에요.",
+   "useCases": [
+    "신뢰할 수 없는 소스의 JSON 처리",
+    "vLLM, AutoGPT, Streamlit, DSPy 환경"
+   ],
+   "vsBefore": "유지 관리자가 패치 버전을 출시하지 않아, 라이브러리를 완전히 제거하거나 meteorjson fork로 전환하는 것이 대안으로 제시되었어요.",
+   "tryIt": null,
+   "id": "announcements:https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+   "generatedAt": "2026-12-11T18:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38801": {
+   "name": "Romacs",
+   "oneLine": "Rust로 구현하여 성능과 멀티스레드 환경을 개선한 Emacs Lisp 머신",
+   "what": "코드 편집, 웹, PDF, 메일, 터미널 등을 하나의 환경으로 통합하려는 Rust 기반 도구예요. Rust 기반 버퍼와 렌더링 스레드, 별도 작업 VM을 사용하여 작업을 분리하면서도 Elisp의 순차 실행 의미론을 유지해요.",
+   "whyGood": "만든 쪽은 파일 탐색과 대용량 파일 처리 등 일상 작업에서 성능이 크게 개선되었다고 해요. 특히 15MB C 헤더 열기나 4만 줄 파일의 구문 스캔 속도가 매우 빨라졌다고 주장해요.",
+   "whyHot": "GeekNews에 올라온 후, 멀티스레드 지원과 성능 향상에 대한 기대가 있어요. 다만 댓글에서는 속도 향상 수치가 특수한 사례에 치우쳐 있다는 지적과 함께, Elisp의 설계 한계로 인한 근본적인 해결 가능성에 의문을 제기하기도 해요.",
+   "useCases": [
+    "코드 편집",
+    "웹 브라우징",
+    "PDF 리딩",
+    "메일 관리",
+    "터미널 사용",
+    "AI 에이전트 조율"
+   ],
+   "vsBefore": "GNU Emacs의 단일 스레드 병목 현상을 해결하기 위해 버퍼와 렌더링을 분리했어요. 또한 libffi 직접 호출을 지원하여 외부 라이브러리 연결이 더 쉬워요.",
+   "tryIt": "cargo",
+   "id": "geeknews:https://news.hada.io/topic?id=38801",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38801",
+   "generatedAt": "2026-12-11T18:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38800": {
+   "name": "당신의 아들은 오픈소스 AI 해커인가요?",
+   "oneLine": "오픈웨이트 AI 시대의 기술 자율성을 풍자하는 허구의 글",
+   "what": "자녀가 AI를 직접 내려받아 실행하자 이를 불법으로 간주하는 아버지의 이야기를 담은 패러디입니다. 로컬 추론, GPU 구매, AI 문헌 읽기 등을 위험 신호로 나열하며 기업 승인 모델만 안전하다는 태도를 풍자합니다.",
+   "whyGood": null,
+   "whyHot": "댓글에서는 요즘처럼 암울한 분위기에 웃음을 준다는 반응과 함께, 특정 기업에만 의존하는 환경의 위험성을 짚어주는 풍자가 와닿는다는 의견이 있어요.",
+   "useCases": [
+    "오픈웨이트 AI 시대의 기술적 자율성 고찰",
+    "기업 주도 AI 생태계에 대한 풍자"
+   ],
+   "vsBefore": "기업이 승인한 AI만 안전하다고 믿는 태도와 달리, 로컬에서 직접 모델을 돌리고 학습하는 독립적 사용을 대조시켜 보여줍니다.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38800",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38800",
+   "generatedAt": "2026-12-11T18:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38799": {
+   "name": "Show GN",
+   "oneLine": "명령어를 입력해 읽는 터미널 방식의 모바일 청첩장",
+   "what": "하객이 help, info, dday 같은 명령어를 입력하여 내용을 확인하는 청첩장이에요. 모바일에서는 추천 칩을 사용할 수 있고, 예식장까지 달리는 원버튼 게임 기능도 포함되어 있어요.",
+   "whyGood": "프레임워크나 빌드 없이 테마당 index.html 파일 하나로 구성되어 있고, CONFIG만 바꾸면 GitHub Pages로 무료 배포가 가능해요.",
+   "whyHot": "null",
+   "useCases": [
+    "터미널 환경을 사용하는 개발자용 청첩장",
+    "GitHub Pages를 이용한 무료 청첩장 배포"
+   ],
+   "vsBefore": "null",
+   "tryIt": "null",
+   "id": "geeknews:https://news.hada.io/topic?id=38799",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38799",
+   "generatedAt": "2026-12-11T18:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38794": {
+   "name": "atlas",
+   "oneLine": "LLM의 장황한 설명 대신 코드 저장소 구조를 시각화해 보여주는 도구",
+   "what": "시스템 사용자, 주요 앱, 외부 서비스를 컨테이너로 나타내고 이들의 상호작용을 연결선으로 보여줘요. Claude에 설치해 컨테이너와 관계를 대상으로 대화하며 저장소 구조를 이해할 수 있어요.",
+   "whyGood": "LLM이 쏟아내는 장문의 텍스트나 복잡한 아티팩트 대신 구성 요소와 관계를 직관적으로 볼 수 있어요. 대규모 코드 변경 사항을 전체 아키텍처 안에서 확인하며 맥락을 파악하기 좋아요.",
+   "whyHot": "LLM의 장황한 코드 설명에 피로를 느끼던 사용자들에게 유용하다는 반응이에요. 다만 주요 에이전트 루프를 찾는 등 시각화의 깊이가 필요한 질문에는 답변이 부족하다는 의견도 있어요.",
+   "useCases": [
+    "저장소 구조 이해",
+    "LLM이 만든 대규모 코드 변경 사항 파악",
+    "시스템 구성 요소 간의 관계 탐색"
+   ],
+   "vsBefore": "LLM의 장황한 텍스트 설명이나 과도하게 상세한 아티팩트보다 구조를 이해하는 데 유용해요.",
+   "tryIt": "/plugin install atlas@atlas",
+   "id": "geeknews:https://news.hada.io/topic?id=38794",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38794",
+   "generatedAt": "2026-12-11T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/exa-ai": {
+   "name": "Exa 3.1",
+   "oneLine": "AI 에이전트를 위한 빠른 검색 엔진",
+   "what": "AI 에이전트가 사용할 수 있는 빠른 검색 기능을 제공해요. 더 큰 구조화된 인덱스를 활용해요.",
+   "whyGood": "AI 에이전트가 검색하기에 빠르고 구조화된 인덱스를 가지고 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "AI 에이전트용 검색"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/exa-ai",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/exa-ai",
+   "generatedAt": "2026-12-11T18:31+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-11T16:30+09:00"
+ "updatedAt": "2026-12-11T18:31+09:00"
 }
