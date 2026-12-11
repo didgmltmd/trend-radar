@@ -9270,7 +9270,164 @@
    "url": "https://huggingface.co/papers/2612.15016",
    "generatedAt": "2026-12-11T13:30+09:00",
    "basis": []
+  },
+  "hackernews:50843242": {
+   "name": "Worst Car Rental Ever",
+   "oneLine": "Avis 렌터카 이용 중 발생한 황당한 서비스 오류와 부당 청구 기록",
+   "what": "작성자가 Avis에서 빌린 차량의 엔진 과열로 고립된 후, 업체 측의 미흡한 대응과 잘못된 비용 청구 과정을 담은 글이에요. 차량이 반납되었음에도 미반납 처리가 되거나, 멀쩡한 차량에 대해 거액의 파손 비용을 청구받은 경험을 상세히 적었습니다.",
+   "whyGood": null,
+   "whyHot": "Hacker News 630점, 댓글 362개를 기록했어요. 기업들이 비용 절감을 위해 고객 서비스를 AI로 대체하거나 방치하며 발생하는 문제에 대해 많은 논의가 이루어지고 있어요.",
+   "useCases": [
+    "기업의 고객 서비스 및 운영 프로세스 오류 사례 연구",
+    "부당한 비용 청구에 대한 대응 사례 확인"
+   ],
+   "vsBefore": "작성자는 이전에도 비슷한 글을 쓴 적이 있지만, 이번 경험은 훨씬 더 심각한 수준이라고 언급했어요.",
+   "tryIt": null,
+   "id": "hackernews:50843242",
+   "source": "hackernews",
+   "url": "http://blog.rongarret.info/2026/12/worst-car-rental-ever.html",
+   "generatedAt": "2026-12-11T16:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50842081": {
+   "name": "Evangelion UI",
+   "oneLine": "알람과 텔레메트리 관리를 위한 React 컴포넌트 라이브러리",
+   "what": "알람, 텔레메트리, 컨트롤 룸 구축에 사용할 수 있는 41개의 React 컴포넌트와 1개의 블록을 제공해요. 세 가지 테마가 포함되어 있으며 사용자가 직접 가져가서 사용할 수 있어요.",
+   "whyGood": "MIT 라이선스로 제공되어 자유롭게 사용할 수 있어요.",
+   "whyHot": "Hacker News에서 524점을 받았고, 댓글 109개가 달렸어요. 프로젝트가 매우 멋지다는 반응과 함께 대시보드 디자인에 사용하고 싶다는 의견이 있어요.",
+   "useCases": [
+    "알람 시스템",
+    "텔레메트리 모니터링",
+    "컨트롤 룸 UI"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50842081",
+   "source": "hackernews",
+   "url": "https://www.ff.bio/ui/evangelion",
+   "generatedAt": "2026-12-11T16:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "papers:2612.14777": {
+   "name": "Object Anchor",
+   "oneLine": "3D 렌더링을 실사 비디오로 바꾸는 객체 중심 생성 렌더링 기술",
+   "what": "거친 3D 렌더링을 실사 같은 비디오로 변환하는 기술이에요. 각 객체에 고정된 공간 앵커를 부여해, 움직임이나 장면 재방문 시에도 객체의 모습이 일관되게 유지되도록 합니다.",
+   "whyGood": "3D 그래픽의 정밀한 공간·모션 제어와 비디오 생성 모델의 실사감을 결합할 수 있어요. 만든 쪽은 PROWBench에서 오픈 소스 모델 중 객체 일관성과 카메라 팔로잉 성능이 뛰어나다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 61을 기록했어요.",
+   "useCases": [
+    "3D 렌더링 기반 실사 비디오 생성",
+    "일관된 객체 외형이 필요한 비디오 생성"
+   ],
+   "vsBefore": "기존의 기하학적 조건부 제어는 객체의 위치는 조절하지만, 시점과 시간 간의 대응 관계를 명확히 설정하지 못해 객체 외형이 불일치하는 문제가 있었어요.",
+   "tryIt": null,
+   "id": "papers:2612.14777",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.14777",
+   "generatedAt": "2026-12-11T16:30+09:00",
+   "basis": []
+  },
+  "papers:2612.17172": {
+   "name": "PyRUA-Coder 1.0",
+   "oneLine": "코드 기반 액션 표현으로 실시간성과 일반화 성능을 잡은 로봇 에이전트",
+   "what": "코드 기반 액션 표현을 사용하여 로봇의 동작, 추론, 메모리를 통합하는 에이전트예요. RCR 방식을 통해 명시적 추론 대신 라인 단위의 의미론적 주석을 사용하여 태스크 관련 문맥을 유지해요.",
+   "whyGood": "만든 쪽은 기존의 명시적 추론 방식보다 토큰 소비를 18-45배 줄이면서도 실시간 실행이 가능하다고 해요. 또한 RCR을 통해 코드만 생성할 때보다 미학습 벤치마크에서 zero-shot 태스크 성공률을 높였다고 설명해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 수치가 37이에요.",
+   "useCases": [
+    "시뮬레이션 환경에서의 로봇 제어",
+    "미학습 물리 이중 팔 로봇의 실시간 제어"
+   ],
+   "vsBefore": "기존의 EEF 액션이 고립된 동작을 인코딩하는 것과 달리, 코드는 공간 관계와 시간적 의존성을 포함해요. 만든 쪽은 기존의 reasoning agent보다 토큰 소비가 훨씬 적고 성능이 높다고 주장해요.",
+   "tryIt": null,
+   "id": "papers:2612.17172",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.17172",
+   "generatedAt": "2026-12-11T16:30+09:00",
+   "basis": []
+  },
+  "hackernews:50847856": {
+   "name": "open-weight AI 모델 규제 루머",
+   "oneLine": "정부와 AI 기업이 open-weight 모델을 제한하려 한다는 소식",
+   "what": "정부와 프론티어 AI 랩이 open-weight 모델의 사용을 어렵게 만들려 한다는 루머가 있어요. KYC(본인 인증)를 강제하거나 막대한 벌금을 위협하는 방식으로 Hugging Face나 GitHub 같은 플랫폼부터 규제할 수 있다고 해요.",
+   "whyGood": "null",
+   "whyHot": "Hacker News에서 379점을 받았고 댓글이 180개 달렸어요. 정보의 신뢰성에 의문을 제기하거나 이미 모델 확산은 막을 수 없다는 반응이 있어요.",
+   "useCases": [
+    "AI 연구",
+    "사이버 보안 운영",
+    "자체적인 sovereign AI 시스템 구축"
+   ],
+   "vsBefore": "프론티어 AI 랩이 수익 확보와 국가 안보를 이유로 open-weight 모델의 확산을 막으려 한다는 주장이 있어요.",
+   "tryIt": null,
+   "id": "hackernews:50847856",
+   "source": "hackernews",
+   "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241",
+   "generatedAt": "2026-12-11T16:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38788": {
+   "name": "O11y-1 Flash & Gavel-1",
+   "oneLine": "관측 가능성 업무 수행과 AI 에이전트 검증을 위한 오픈 웨이트 모델군",
+   "what": "O11y-1 Flash는 대시보드 작성, 장애 조사, 데이터 분석을 수행하는 관측 가능성 특화 모델이에요. Gavel-1은 AI 에이전트의 대화가 성공했는지 확률을 계산해 사람이 검토할 대화를 선별하도록 도와줘요.",
+   "whyGood": "자체 인프라에서 실행할 수 있어 민감한 데이터를 외부 API로 보내지 않아도 돼요. Apache 2.0 라이선스로 모델을 수정해 자체 에이전트를 구축할 수도 있어요.",
+   "whyHot": "댓글에서는 Qwen과 Perplexity 모델을 기반으로 삼은 점과 구현 비용이 낮다는 점이 언급되었어요. 다만, 벤치마크 데이터셋이 공개되지 않은 점이나 인위적으로 추천 수가 올라간 것 같다는 의견도 있어요.",
+   "useCases": [
+    "자연어 요청을 통한 대시보드 초안 생성",
+    "메트릭, 로그, 트레이스를 활용한 장애 조사",
+    "AI 에이전트의 작업 결과 검증 및 비용 절감"
+   ],
+   "vsBefore": "Gavel-1은 이전 판단 모델보다 점수가 22점 높고, 비용은 4분의 1, 판정 시간은 4배 이상 빨라졌다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38788",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38788",
+   "generatedAt": "2026-12-11T16:30+09:00",
+   "basis": []
+  },
+  "papers:2612.16321": {
+   "name": "JoyAI-Retail-VL",
+   "oneLine": "이커머스 환경에 최적화된 멀티모달 모델 제품군이에요.",
+   "what": "온라인 리테일의 시각 검색, 쇼핑 지원, 콘텐츠 모더레이션 등을 수행하는 모델이에요. 도메인 전문성과 일반적인 성능, 효율성의 균형을 맞춘 것이 특징이에요.",
+   "whyGood": "만든 쪽은 이 모델이 일반 벤치마크와 이커머스 미세 조정 작업에서 크기가 비슷한 오픈 웨이트 베이스라인 모델들보다 성능이 뛰어나다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 20에 선정되었어요.",
+   "useCases": [
+    "시각 검색",
+    "쇼핑 지원",
+    "콘텐츠 모더레이션",
+    "품질 검사"
+   ],
+   "vsBefore": "만든 쪽은 수천억 개의 파라미터를 가진 모델이 실무에서 쓰기 어렵다는 점을 고려해, 도메인 숙련도와 효율성을 모두 잡았다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.16321",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.16321",
+   "generatedAt": "2026-12-11T16:30+09:00",
+   "basis": []
+  },
+  "papers:2612.15631": {
+   "name": "Qwen-SVG",
+   "oneLine": "코드 표현을 통해 시각, 언어, 오디오를 통합 생성하는 모델",
+   "what": "언어, 이미지, 비디오, 오디오를 각각의 코드로 변환하여 생성하는 기술이에요. 텍스트는 글자나 윤곽선으로, 이미지는 경로와 그라데이션으로, 오디오는 변형된 이산 코사인 변환 기반의 코드로 표현해요.",
+   "whyGood": "모든 멀티모달 데이터를 실행 가능한 코드로 통일하여 생성 문제를 해결해요. JavaScript 렌더러를 통해 코드로 저장된 오디오 계수를 파형으로 합성할 수 있어요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 19건을 기록했어요.",
+   "useCases": [
+    "다국어 텍스트 타이포그래피 생성",
+    "경로와 그라데이션 기반 객체 이미지 생성",
+    "객체의 움직임을 포함한 비디오 생성",
+    "음성, 효과음, 음악 생성"
+   ],
+   "vsBefore": "기존 모델은 시각 및 음향 신호를 잠재 표현(latent representation)으로 압축해 언어와 정렬하지만, 이 모델은 실행 가능한 코드를 공유 표현으로 사용해요.",
+   "tryIt": null,
+   "id": "papers:2612.15631",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.15631",
+   "generatedAt": "2026-12-11T16:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-11T13:30+09:00"
+ "updatedAt": "2026-12-11T16:30+09:00"
 }
