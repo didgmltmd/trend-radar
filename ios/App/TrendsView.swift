@@ -483,8 +483,8 @@ struct TopicDetailView: View {
                 RadarEmpty("오늘은 이 주제로 잡힌 소식이 없어요")
             }
         }
-        .navigationTitle(topic?.name ?? "")
-        .navigationBarTitleDisplayMode(.inline)
+        // 직접 만든 접히는 머리(C_PushedHeader): 원형 뒤로 + 스크롤하면 큰 이름이 막대 제목으로 접힘
+        .pushedHeader(title: topic?.name ?? "", eyebrow: "주제", background: Palette.grouped)
     }
 }
 
@@ -503,6 +503,7 @@ private struct TopicDetailBody: View {
         ScrollView {
             ReadableColumn {
                 VStack(alignment: .leading, spacing: ACardMetrics.gap) {
+                    PushedLargeTitle(topic.name)
                     // 카드 1(제목 없음, 안 20): 대표 숫자 줄 + 막대 그래프(처음 보일 때 아래에서 자람)
                     ACard {
                         VStack(alignment: .leading, spacing: 0) {

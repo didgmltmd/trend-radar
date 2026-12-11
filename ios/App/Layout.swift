@@ -87,6 +87,7 @@ struct TabShell<ListContent: View>: View {
             }
         }
         .environment(\.appTab, tab)
+        .zoomNamespaceRoot()   // 줌 전환(I5) 네임스페이스: 이 탭의 목록과 밀어 넣은 화면이 함께 쓴다(C_Zoom.swift)
     }
 
     private var compact: some View {

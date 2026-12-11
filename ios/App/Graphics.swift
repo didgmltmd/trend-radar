@@ -377,7 +377,8 @@ struct PillSegment<Option: Hashable>: View {
             .background {
                 ZStack {
                     if style == .chips {
-                        Capsule().fill(Palette.surface)
+                        // surface는 다크에서 카드 색과 같아 카드 안 칩 바탕이 사라진다 → 한 단계 진한 surfacePressed
+                        Capsule().fill(Palette.surfacePressed)
                     }
                     if selected {
                         Capsule()

@@ -65,3 +65,11 @@
 - 촬영: 01-briefing, 01b-briefing-collapsed, 02-briefing-more, 03-news, 03b-news-collapsed, 03c-briefing-kept(탭 오가도 스크롤 유지), 04-detail, 05-detail-more, 06-trends, 07-topic, 08-saved, 09-briefing-scrolled, 10-briefing-top(같은 탭 다시 누름).
 - 목록 끌기는 `scroll(_, x: listX)`(아이패드는 왼쪽 칸), 기술 카드는 `x: detailX`(아이패드는 오른쪽 칸).
 - 딥링크(`app.open`)로 기술 카드를 연 뒤에는 앱이 다시 띄워진 것처럼 탭 상태가 처음으로 돌아갈 수 있다(v3 첫 실행 캡처에서 관찰). 상태 유지 확인은 딥링크 전에 한다.
+
+## 합친 뒤 알아 둘 것 (2026-12-11)
+
+- 줌 전환(`C_Zoom.swift`): 네임스페이스는 `TabShell`이 한 번 건다(`.zoomNamespaceRoot()`). 출발 줄은 `.zoomSource(id: route.zoomID)`, 도착 화면은 `.zoomDestination(id: route.zoomID)`.
+- 줌으로 열리는 화면에는 `staggerIn`을 쓰지 않는다: 줌에서는 `onAppear`가 전환 끝에 와서 커지는 동안 화면이 비어 보인다.
+- 스크롤 안의 SwiftUI `DragGesture`는 iOS 18부터 세로 스크롤을 막는다. 가로 끌기는 `B_RowParts.swift`의 UIKit 팬 방식을 쓴다.
+- 탭 4개를 모두 살려 두므로, 가려진 탭의 `staggerIn`은 실행 직후 미리 끝난다(처음 들어갈 때 떠오름이 안 보일 수 있다).
+- 밀어 넣은 화면의 머리는 `C_PushedHeader.swift`의 `.pushedHeader(...)` + `.pushedHeaderTitle()`/`PushedLargeTitle`.

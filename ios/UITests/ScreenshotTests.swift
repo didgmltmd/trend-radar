@@ -81,6 +81,36 @@ final class ScreenshotTests: XCTestCase {
         from.press(forDuration: 0.05, thenDragTo: to, withVelocity: 900, thenHoldForDuration: 0.25)
         pause(0.3); snap("b5-swipe-save")
         pause(1.5); snap("b6-after-save")
+
+        // 작업자 C(개편 v3): 기술 카드 접힌 머리 → 저장(떠 있는 띠) → 저장함 줄 → 저장함에서 카드 열기(iOS 18 줌) → 다 봤어요 체크
+        tab("소식"); pause(1.5)
+        openItem(); pause(3)
+        scroll(0.1, x: detailX); pause(1.5); snap("c1-detail-collapsed")
+        // 가려진 탭의 기술 카드도 트리에 남아 있어(아이패드) 누를 수 있는 첫 "저장"을 누른다
+        let cSaves = app.buttons.matching(NSPredicate(format: "label == %@", "저장"))
+        if cSaves.firstMatch.waitForExistence(timeout: 2) {
+            for i in 0..<min(cSaves.count, 8) where cSaves.element(boundBy: i).isHittable {
+                cSaves.element(boundBy: i).tap()
+                break
+            }
+        }
+        pause(1.5); snap("c2-detail-saved")
+        if UIDevice.current.userInterfaceIdiom != .pad { back(); pause(1.5) }   // 아이패드는 오른쪽 칸 뿌리라 돌아갈 곳이 없다
+        tab("저장함"); pause(2.5); snap("c3-saved-list")
+        note("c3-saved-tree")
+        let cRow = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "일 저장")).firstMatch
+        if cRow.waitForExistence(timeout: 2), cRow.isHittable {
+            cRow.tap(); pause(0.25); snap("c4-saved-zoom-mid")
+            pause(2); snap("c5-saved-detail")
+            back(); pause(1.5)
+        }
+        let cCheck = app.buttons.matching(NSPredicate(format: "label == %@", "다 봤어요")).firstMatch
+        if cCheck.waitForExistence(timeout: 2), cCheck.isHittable {
+            cCheck.tap(); pause(0.35); snap("c6-saved-check")
+            pause(1.5); snap("c7-saved-done")
+            let cDone = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "다 본 것")).firstMatch
+            if cDone.waitForExistence(timeout: 2), cDone.isHittable { cDone.tap(); pause(1.2); snap("c8-saved-done-open") }
+        }
     }
 
     /// 목록을 끄는 가로 자리: 아이패드는 왼쪽 목록 칸, 아이폰은 가운데

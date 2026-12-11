@@ -126,7 +126,7 @@ struct FeedRowButton: View {
                     isSelected: model.isSelected(route, in: tab), fresh: freshIDs.contains(item.id))
         }
         .buttonStyle(PressScale())
-        // ZOOM: zoomSource(id:) — 작업자 C의 줌 전환(I5) 출발점은 여기(Button 바로 뒤)에 .zoomSource(id: item.id)로 붙인다.
+        .zoomSource(id: route.zoomID)   // 줌 전환(I5) 출발점: 이 줄에서 기술 카드가 커지며 열린다(iOS 18+)
         .feedRowMenu(item: item, ex: ex, status: status) {
             toggleSave(ex, afterMenu: true)
         }

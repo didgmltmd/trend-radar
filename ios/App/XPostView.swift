@@ -179,7 +179,6 @@ enum XTranslationCache {
 
 struct XPostView: View {
     @EnvironmentObject private var model: AppModel
-    @Environment(\.horizontalSizeClass) private var sizeClass
     let ref: XPostRef
 
     @State private var load: XPostLoad = .loading
@@ -212,19 +211,17 @@ struct XPostView: View {
 
     var body: some View {
         content
-            .navigationTitle("X 글")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar(sizeClass == .compact ? .hidden : .automatic, for: .tabBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    if let url = shareURL {
-                        ShareLink(item: url) {
-                            Image(systemName: "square.and.arrow.up")
-                        }
-                        .accessibilityLabel("공유")
+            // 개편 v3: 시스템 막대 대신 직접 만든 머리(원형 뒤로 · "X 글" · 원형 공유). 스크롤하면 아래 구분선이 나타난다.
+            .pushedHeader(title: "X 글", pinnedTitle: true) {
+                if let url = shareURL {
+                    ShareLink(item: url) {
+                        CircleToolLabel(systemImage: "square.and.arrow.up")
                     }
+                    .buttonStyle(PressScale(scale: 0.92, pressedTint: false))
+                    .accessibilityLabel("공유")
                 }
             }
+            .zoomDestination(id: Route.xPost(ref).zoomID)
             .task(id: retryToken) {
                 if case .loaded = load { return }
                 load = .loading
@@ -412,6 +409,7 @@ private struct XPostBody: View {
         VStack(alignment: .leading, spacing: 0) {
             // ① 작성자 줄
             XAuthorLine(author: post.author, createdAt: post.createdAt ?? feedPost?.createdAt, size: .large)
+                .pushedHeaderTitle()
                 .padding(.top, Space.l)
                 .screenGutter()
 
@@ -436,7 +434,7 @@ private struct XPostBody: View {
                                 article: quoted.article, translatedTitle: translated[XTranslationJob.quotedArticleTitleID],
                                 translatedPreview: translated[XTranslationJob.quotedArticlePreviewID])
                 }
-                .buttonStyle(PressableStyle())
+                .buttonStyle(PressScale(cornerRadius: Radius.card))
                 .accessibilityHint("인용한 글을 열어요")
                 .padding(.top, Space.l)
                 .screenGutter()
@@ -596,7 +594,7 @@ private struct XPostBody: View {
             .textSelection(.enabled)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Space.m)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
             .accessibilityLabel("원문, " + post.text)
     }
 
@@ -767,10 +765,10 @@ private struct XMediaView: View {
                 .overlay {
                     XRemoteImage(url: photo.url, background: Palette.surface)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-                .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         }
-        .buttonStyle(PressableStyle())
+        .buttonStyle(PressScale(scale: 0.98, cornerRadius: Radius.tile))
         .accessibilityLabel(Self.photoLabel(photo, index: index, count: photos.count))
         .accessibilityHint("크게 봐요")
     }
@@ -866,11 +864,11 @@ private struct XVideoPlayer: View {
                         }
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(PressableStyle())
+                    .buttonStyle(PressScale(scale: 0.98, pressedTint: false))
                     .accessibilityLabel(video.isGIF ? "움직이는 그림 재생" : "영상 재생")
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
             .onDisappear {
                 // 다른 화면으로 갔다 돌아오면 대표 사진부터 다시(움직이는 그림의 반복 관찰자도 함께 지운다)
                 player?.pause()
@@ -927,7 +925,7 @@ private struct XQuotedCard: View {
                     .overlay {
                         XRemoteImage(url: photo.url, background: Palette.canvas)
                     }
-                    .clipShape(RoundedRectangle(cornerRadius: Radius.s, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                     .accessibilityHidden(true)
             }
             if let article {
@@ -942,10 +940,10 @@ private struct XQuotedCard: View {
             .font(Typo.fine.weight(.semibold))
             .foregroundStyle(Palette.accent)
         }
-        .padding(Space.m)
+        .padding(Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -989,8 +987,8 @@ private struct XArticleCard: View {
 
     var body: some View {
         XArticleText(article: article, title: title, preview: preview)
-            .padding(Space.m)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
+            .padding(Space.l)
+            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
     }
 }
 
