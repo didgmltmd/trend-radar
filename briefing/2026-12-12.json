@@ -1,0 +1,184 @@
+{
+ "title": "AI·코딩 아침 브리핑 — 2026-12-12 (토)",
+ "date": "2026-12-12",
+ "headline": [
+  "OpenAI가 새 플래그십 GPT-6.3 Astra를 냈어요. Codex에서 하루 넘게 혼자 일하는 지속 모드를 켤 수 있어요.",
+  "Anthropic이 Claude Code v2.1.346을 냈어요. OTel로 실패를 집계한다면 대시보드 기준을 다시 봐야 해요.",
+  "HashiCorp 침해 사고 공지가 이틀 넘게 끊겼어요. 공격자가 아직 내부에 있는지도 모른다고 해요(작성자 주장)."
+ ],
+ "headlineShort": [
+  "GPT-6.3 Astra 출시",
+  "Claude Code v2.1.346",
+  "HashiCorp 침해 후속: 공지 공백"
+ ],
+ "tryNow": [
+  {
+   "name": "GPT-6.3 Astra",
+   "summary": "코딩·디자인·업무용 OpenAI 새 플래그십 모델이에요.",
+   "what": "ChatGPT·Codex 유료 요금제와 API에 배포 중이에요. 오디오·동영상을 직접 이해하고, Codex에 지속 모드가 생겼어요. API 가격은 6.2 Astra와 같아요(100만 토큰당 입력 8달러).",
+   "tryIt": "Codex 설정에서 persistent mode를 켜고 긴 작업을 맡겨 봐요.",
+   "note": "Terminal-Bench 4.1 67.3%는 OpenAI가 잰 점수예요(만든 쪽 측정). 일부 평가에서 경고를 지나치거나 요청 밖 행동이 늘었다고 밝혔어요.",
+   "links": [
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://x.com/OpenAIDevs/status/2131467777986945381",
+    "https://news.ycombinator.com/item?id=50857431"
+   ]
+  },
+  {
+   "name": "Claude Code v2.1.346",
+   "summary": "버그 수정이 대부분인 Claude Code 새 릴리스예요.",
+   "what": "OTel 스팬에 error.type과 도구 이름이 붙어요. 실패한 턴은 이제 error 상태로 기록돼요. 백그라운드 세션 삭제 때 공유 worktree가 지워지던 문제도 고쳤어요.",
+   "tryIt": "업데이트 후 OTel 대시보드의 실패 집계 기준부터 확인해요.",
+   "note": "macOS 샌드박스에 sandbox.allowNewRepositories 옵션이 생겼어요. 켜면 프로젝트 안에서 git 저장소를 만들 수 있어요.",
+   "links": [
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+   ]
+  },
+  {
+   "name": "Crush v1.0.0",
+   "summary": "Charm의 터미널 코딩 에이전트가 1.0이 됐어요.",
+   "what": "에이전트와 함께 쓰는 대화형 터미널과 새 압축 기능이 들어갔어요. Go로 만든 coreutils인 Turtle이 모든 플랫폼에서 기본으로 켜져요. 256KiB가 넘는 도구 결과는 잘라서 파일로 저장해요.",
+   "tryIt": "npm install -g @charmland/crush",
+   "note": "Plan 모드의 계획이 .crush/plans/ 에 자동 저장돼요. 원치 않으면 option save-plans false 로 꺼요.",
+   "links": [
+    "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+    "https://github.com/charmbracelet/crush",
+    "https://news.ycombinator.com/item?id=50856699"
+   ]
+  },
+  {
+   "name": "security-audit-skill",
+   "summary": "Cloudflare가 공개한 보안 감사용 에이전트 스킬이에요.",
+   "what": "코드베이스 전체 감사, 브랜치 변경 리뷰, 위협 모델 작성을 맡길 수 있어요. 결함마다 공격 경로, 영향, 수정안, 독립 재검증 결과를 붙여요. Claude Code·Codex·OpenCode처럼 서브에이전트가 되는 하네스가 필요해요.",
+   "tryIt": "git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill",
+   "note": "받은 뒤 skills/security-audit 폴더를 ~/.claude/skills/ 같은 스킬 폴더에 복사해요. 중간 크기 저장소 감사에 1~2.5시간, 17~51달러가 든다고 해요(만든 쪽 안내).",
+   "links": [
+    "https://github.com/cloudflare/security-audit-skill"
+   ]
+  },
+  {
+   "name": "Lumo Code",
+   "summary": "Proton이 낸 프라이버시 중심 터미널 코딩 에이전트예요.",
+   "what": "요청을 기기에서 암호화해 Lumo 추론 서버로 보낸다고 해요(만든 쪽 주장). /privacy on 을 켜면 이메일·키 같은 개인 정보를 가려서 보내요. OpenAI 호환 엔드포인트라면 Ollama·LM Studio도 붙일 수 있어요.",
+   "tryIt": "curl -fsSL https://lumo.protondownload.com/code/latest/install.sh | sh",
+   "note": "공개는 12월 10일이고 Product Hunt 출시가 12월 11일이에요. Windows는 README의 PowerShell 설치 명령을 써요.",
+   "links": [
+    "https://github.com/ProtonLumo/lumo-code",
+    "https://www.producthunt.com/products/proton-2"
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "name": "HashiCorp 침해 후속",
+   "text": "HashiCorp가 공개 공지 없이 일부 고객에게만 설명하고 있어요. 맡긴 키·시크릿을 모두 바꾸라고 권했다고 해요(Gergely Orosz 전언).",
+   "links": [
+    "https://x.com/GergelyOrosz/status/2131369752366821563",
+    "https://news.hada.io/topic?id=38821",
+    "https://x.com/GergelyOrosz/status/2131474363119800642"
+   ]
+  },
+  {
+   "name": "Anthropic 위험 평가 갱신",
+   "text": "Anthropic이 8월 위험 보고서의 두 항목을 고쳤어요. AI 연구 자동화 위험을 '낮음'에서 '불확실'로 올렸어요.",
+   "links": [
+    "https://www.anthropic.com/news/risk-report-updates",
+    "https://x.com/AnthropicAI/status/2131186019987063040"
+   ]
+  },
+  {
+   "name": "TRACE Act 초안",
+   "text": "12월 9일 공개된 미국 TRACE Act 초안을 분석한 글이에요. 중국 모델의 GGUF 양자화본도 대상이 될 수 있다고 봐요(작성자 주장).",
+   "links": [
+    "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+    "https://news.ycombinator.com/item?id=50852005",
+    "https://news.hada.io/topic?id=38812"
+   ]
+  }
+ ],
+ "reference": [
+  {
+   "name": "Mozilla의 GPT-6 Cyber 활용",
+   "text": "Mozilla가 GPT-6 Cyber로 약 3주간 Firefox 버그 146개를 찾았어요. Codex SDK를 감싼 얇은 Python 래퍼로 작업 흐름을 묶었다고 해요.",
+   "links": [
+    "https://openai.com/business/customer-stories/mozilla-firefox-security"
+   ]
+  },
+  {
+   "name": "OpenFace",
+   "text": "공개 모델·데이터셋을 BitTorrent v2로 보존하는 MIT 아카이브예요. HF_ENDPOINT 미러로 기존 Hugging Face 도구에 붙일 수 있다고 해요.",
+   "links": [
+    "https://openface.co/",
+    "https://news.ycombinator.com/item?id=50850418",
+    "https://news.hada.io/topic?id=38817"
+   ]
+  }
+ ],
+ "trending": [
+  {
+   "repo": "cloudflare/security-audit-skill",
+   "summary": "코딩 에이전트에 다단계 보안 감사를 맡기는 스킬",
+   "language": "JavaScript",
+   "starsToday": "453"
+  },
+  {
+   "repo": "garrytan/gstack",
+   "summary": "에이전트가 쓴 코드의 리뷰·QA·위험 명령 차단을 묶은 도구",
+   "language": "TypeScript",
+   "starsToday": "290"
+  },
+  {
+   "repo": "DietrichGebert/ponytail",
+   "summary": "에이전트가 코드를 덜 쓰도록 유도하는 스킬",
+   "language": "JavaScript",
+   "starsToday": "645"
+  },
+  {
+   "repo": "usemoss/moss",
+   "summary": "검색을 내장한 저지연 LLM 추론, OpenAI 호환 API 제공",
+   "language": "Python",
+   "starsToday": "516"
+  },
+  {
+   "repo": "google-research/harness2",
+   "summary": "Google Research의 재귀형 에이전트 하네스 연구 코드",
+   "language": "Python",
+   "starsToday": "232"
+  },
+  {
+   "repo": "xtool-org/xtool",
+   "summary": "Linux·Windows에서도 SwiftPM으로 iOS 앱을 빌드하는 Xcode 대체",
+   "language": "Swift",
+   "starsToday": "531"
+  },
+  {
+   "repo": "jub0t/Concat",
+   "summary": "MCP를 지원하는 오픈소스 영상 편집기",
+   "language": "Rust",
+   "starsToday": "419"
+  },
+  {
+   "repo": "forcedotcom/sf-skills",
+   "summary": "Salesforce 앱 개발용 에이전트 스킬 모음",
+   "language": "Python",
+   "starsToday": "213"
+  },
+  {
+   "repo": "KKKKhazix/khazix-skills",
+   "summary": "다중 모델 협업 등을 담은 Claude Code·Codex용 스킬 모음",
+   "language": "Python",
+   "starsToday": "175"
+  },
+  {
+   "repo": "D4Vinci/Scrapling",
+   "summary": "단일 요청부터 대규모 크롤링까지 다루는 웹 스크래핑 프레임워크",
+   "language": "Python",
+   "starsToday": "175"
+  }
+ ],
+ "unchecked": [
+  "Reddit 커뮤니티 글은 이번에 확인하지 못했어요."
+ ],
+ "version": 1,
+ "sourceHash": "4b4ef1ed1f34"
+}
