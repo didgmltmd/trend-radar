@@ -327,7 +327,7 @@ struct NewsHeader: View {
                 NewsFreshPill(count: freshCount, action: onFreshTap)
                     // 알약 위 끝을 머리 아래 끝 + 10에 둔다(목록 위에 뜸)
                     .alignmentGuide(.bottom) { d in d[.top] - 10 }
-                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                    .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.move(edge: .top).combined(with: .opacity))
             }
         }
     }

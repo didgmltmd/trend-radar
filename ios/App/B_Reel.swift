@@ -99,7 +99,7 @@ struct NewsReelView: View {
 
     /// 오른쪽 위에 걸친 큰 레이더 원(은은하게). 넘겨도 제자리라 장이 그 위로 미끄러진다.
     private func backdrop(_ size: CGSize) -> some View {
-        RadarScope(size: max(size.width, 320) * 1.3, tint: Palette.onBrandAccent, ringOpacity: 0.14, sweepOpacity: 0.2)
+        RadarScope(size: max(size.width, 320) * 1.3, tint: Palette.onBrandAccent, ringOpacity: 0.14, sweepOpacity: 0.14)
             .position(x: size.width * 0.82, y: size.height * 0.22)
             .ignoresSafeArea()
             .allowsHitTesting(false)
@@ -372,10 +372,11 @@ private struct ReelPageView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            // 내용은 아래 버튼 바로 위에 모은다(릴스처럼 엄지 가까이). 위쪽 빈 곳에는 레이더 원이 보인다.
             Spacer(minLength: 0)
             content
-            Spacer(minLength: Space.xl)
             actions
+                .padding(.top, Space.xxl)
                 .staggerIn(5)
         }
         .padding(.leading, Space.xl)

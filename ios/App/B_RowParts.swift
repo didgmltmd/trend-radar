@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // 소식 목록 줄의 개편 v3 부품(작업자 B 전용 파일). 토대 부품(Motion·Graphics·Shell)만 조합하고 색·움직임 값은 토큰을 쓴다.
 // - NewsSourceTile: 줄 왼쪽 출처 타일(모티프 5)
@@ -215,7 +216,7 @@ private struct SwipeToSave: ViewModifier {
             .background(alignment: .leading) {
                 reveal
             }
-            .simultaneousGesture(drag, including: enabled ? .all : .subviews)
+            .horizontalPan(enabled: enabled, onChanged: changed, onEnded: ended)
             .sensoryFeedback(.selection, trigger: armTick)
             .accessibilityAction(named: saved ? "저장 취소" : "저장") {
                 toggle()
@@ -240,37 +241,35 @@ private struct SwipeToSave: ViewModifier {
         .accessibilityHidden(true)
     }
 
-    private var drag: some Gesture {
-        DragGesture(minimumDistance: 14, coordinateSpace: .global)
-            .onChanged { value in
-                if axis == .undecided {
-                    let w = abs(value.translation.width), h = abs(value.translation.height)
-                    guard w > 8 || h > 8 else { return }
-                    let horizontal = w > h * 1.4 && value.translation.width > 0
-                        && value.startLocation.x > NewsSwipeZone.edge
-                    axis = horizontal ? .horizontal : .vertical
-                }
-                guard axis == .horizontal else { return }
-                let raw = max(value.translation.width, 0)
-                // 문턱 뒤로는 고무줄처럼 덜 따라온다
-                let shown = raw <= NewsSwipeZone.saveThreshold
-                    ? raw : NewsSwipeZone.saveThreshold + (raw - NewsSwipeZone.saveThreshold) * 0.3
-                dx = shown
-                let nowArmed = raw >= NewsSwipeZone.saveThreshold
-                if nowArmed != armed {
-                    armed = nowArmed
-                    if nowArmed { armTick += 1 }
-                }
-            }
-            .onEnded { _ in
-                let fire = axis == .horizontal && armed
-                axis = .undecided
-                armed = false
-                withAnimation(Motion.press(reduce: reduceMotion)) {
-                    dx = 0
-                }
-                if fire { toggle() }
-            }
+    private func changed(_ value: PanValue) {
+        if axis == .undecided {
+            let w = abs(value.translation.width), h = abs(value.translation.height)
+            guard w > 8 || h > 8 else { return }
+            let horizontal = w > h * 1.4 && value.translation.width > 0
+                && value.startLocation.x > NewsSwipeZone.edge
+            axis = horizontal ? .horizontal : .vertical
+        }
+        guard axis == .horizontal else { return }
+        let raw = max(value.translation.width, 0)
+        // 문턱 뒤로는 고무줄처럼 덜 따라온다
+        let shown = raw <= NewsSwipeZone.saveThreshold
+            ? raw : NewsSwipeZone.saveThreshold + (raw - NewsSwipeZone.saveThreshold) * 0.3
+        dx = shown
+        let nowArmed = raw >= NewsSwipeZone.saveThreshold
+        if nowArmed != armed {
+            armed = nowArmed
+            if nowArmed { armTick += 1 }
+        }
+    }
+
+    private func ended(_ value: PanValue) {
+        let fire = axis == .horizontal && armed
+        axis = .undecided
+        armed = false
+        withAnimation(Motion.press(reduce: reduceMotion)) {
+            dx = 0
+        }
+        if fire { toggle() }
     }
 }
 
@@ -293,34 +292,32 @@ private struct SegmentSwipe<Option: Hashable>: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .simultaneousGesture(drag)
+            .horizontalPan(onChanged: changed, onEnded: ended)
             .sensoryFeedback(.selection, trigger: tick)
     }
 
-    private var drag: some Gesture {
-        DragGesture(minimumDistance: 18, coordinateSpace: .local)
-            .onChanged { value in
-                guard axis == .undecided else { return }
-                let w = abs(value.translation.width), h = abs(value.translation.height)
-                guard w > 10 || h > 10 else { return }
-                axis = w > h * 1.6 ? .horizontal : .vertical
-            }
-            .onEnded { value in
-                defer { axis = .undecided }
-                guard axis == .horizontal, let i = options.firstIndex(of: selection) else { return }
-                let dx = value.translation.width
-                var next: Int?
-                if dx < -NewsSwipeZone.pageThreshold {
-                    next = i + 1
-                } else if dx > NewsSwipeZone.pageThreshold, value.startLocation.x <= NewsSwipeZone.edge {
-                    next = i - 1
-                }
-                guard let next, options.indices.contains(next) else { return }
-                tick += 1
-                withAnimation(reduceMotion ? Motion.fade : Motion.slide) {
-                    selection = options[next]
-                }
-            }
+    private func changed(_ value: PanValue) {
+        guard axis == .undecided else { return }
+        let w = abs(value.translation.width), h = abs(value.translation.height)
+        guard w > 10 || h > 10 else { return }
+        axis = w > h * 1.6 ? .horizontal : .vertical
+    }
+
+    private func ended(_ value: PanValue) {
+        defer { axis = .undecided }
+        guard axis == .horizontal, let i = options.firstIndex(of: selection) else { return }
+        let dx = value.translation.width
+        var next: Int?
+        if dx < -NewsSwipeZone.pageThreshold {
+            next = i + 1
+        } else if dx > NewsSwipeZone.pageThreshold, value.startLocation.x <= NewsSwipeZone.edge {
+            next = i - 1
+        }
+        guard let next, options.indices.contains(next) else { return }
+        tick += 1
+        withAnimation(reduceMotion ? Motion.fade : Motion.slide) {
+            selection = options[next]
+        }
     }
 }
 
@@ -329,6 +326,94 @@ extension View {
     /// 가운데서 오른쪽으로 미는 것은 줄 저장(swipeToSave)이 쓴다.
     func segmentSwipe<Option: Hashable>(_ options: [Option], selection: Binding<Option>) -> some View {
         modifier(SegmentSwipe(options: options, selection: selection))
+    }
+}
+
+// MARK: - 가로 끌기 (세로 스크롤을 막지 않음)
+
+/// 가로 끌기 값(전역 = 창 좌표)
+struct PanValue {
+    var translation: CGSize
+    var startLocation: CGPoint
+}
+
+extension View {
+    /// 스크롤 안의 가로 끌기. iOS 18부터는 SwiftUI DragGesture가 스크롤 안에 있으면 세로 스크롤을 막아서(1회차 화면에서 확인),
+    /// 처음 움직임이 가로일 때만 시작하는 UIKit 팬(HorizontalPanGesture)을 쓴다. 세로로 시작한 끌기는 스크롤이 가져간다.
+    /// iOS 17은 동시 DragGesture(스크롤과 함께 인식)를 쓴다.
+    @ViewBuilder
+    func horizontalPan(enabled: Bool = true, onChanged: @escaping (PanValue) -> Void,
+                       onEnded: @escaping (PanValue) -> Void) -> some View {
+        if #available(iOS 18.0, *) {
+            gesture(HorizontalPanGesture(enabled: enabled, onChanged: onChanged, onEnded: onEnded))
+        } else {
+            simultaneousGesture(
+                DragGesture(minimumDistance: 14, coordinateSpace: .global)
+                    .onChanged { value in
+                        onChanged(PanValue(translation: value.translation, startLocation: value.startLocation))
+                    }
+                    .onEnded { value in
+                        onEnded(PanValue(translation: value.translation, startLocation: value.startLocation))
+                    },
+                including: enabled ? .all : .subviews
+            )
+        }
+    }
+}
+
+/// 가로로 시작할 때만 인식하는 팬. 다른 인식기(스크롤·바깥 가로 끌기)와 동시에 인식한다.
+@available(iOS 18.0, *)
+private struct HorizontalPanGesture: UIGestureRecognizerRepresentable {
+    let enabled: Bool
+    let onChanged: (PanValue) -> Void
+    let onEnded: (PanValue) -> Void
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator {
+        Coordinator()
+    }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.delegate = context.coordinator
+        pan.isEnabled = enabled
+        return pan
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        recognizer.isEnabled = enabled
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        let t = recognizer.translation(in: nil)
+        let location = recognizer.location(in: nil)
+        if recognizer.state == .began {
+            context.coordinator.start = CGPoint(x: location.x - t.x, y: location.y - t.y)
+        }
+        let value = PanValue(translation: CGSize(width: t.x, height: t.y), startLocation: context.coordinator.start)
+        switch recognizer.state {
+        case .began, .changed:
+            onChanged(value)
+        case .ended, .cancelled, .failed:
+            onEnded(value)
+        default:
+            break
+        }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var start: CGPoint = .zero
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return true }
+            let v = pan.velocity(in: nil)
+            return abs(v.x) > abs(v.y) * 1.3
+        }
+
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                               shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+            true
+        }
     }
 }
 
