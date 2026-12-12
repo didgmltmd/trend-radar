@@ -10169,7 +10169,94 @@
    "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
    "generatedAt": "2026-12-12T12:30+09:00",
    "basis": []
+  },
+  "hackernews:50856761": {
+   "name": "MSNightmare",
+   "oneLine": "14개의 Windows zero day를 공개했던 연구자의 사망 소식",
+   "what": "Windows의 zero day 취약점 14개를 공개했던 연구자 MSNightmare에 대한 소식이에요. 그의 사망 사실과 함께 경찰의 장비 압수 상황을 전하고 있어요.",
+   "whyGood": null,
+   "whyHot": "Hacker News에서 563점과 322개의 댓글을 기록했어요. 댓글에서는 사망 원인에 대해 다양한 추측과 이야기가 오가고 있어요.",
+   "useCases": [],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "hackernews:50856761",
+   "source": "hackernews",
+   "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
+   "generatedAt": "2026-12-12T18:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "geeknews:https://news.hada.io/topic?id=38846": {
+   "name": "Skiva",
+   "oneLine": "NFC 태그와 물리 토큰으로 조작하는 아이용 레트로 게임 콘솔",
+   "what": "NFC 태그가 담긴 미니 레코드로 게임을 고르고 캐릭터 토큰으로 프로필을 불러오는 자작 콘솔이에요. Raspberry Pi 5에서 Rust, SDL3, libretro를 기반으로 동작하며 SNES, N64, GBA, PlayStation을 지원해요.",
+   "whyGood": "레코드를 빼면 자동으로 저장되고 다시 올리면 이어서 플레이할 수 있어요. 아이마다 플레이 시간을 따로 관리하며, 시간이 다 되면 자동 저장 후 게임을 종료해요.",
+   "whyHot": "물리적인 게임 선택 경험과 아이들을 위한 시간 제한 기능이 결합된 점이 반응이 좋아요. 다만, 실물 매체의 형태만 빌린 디지털 잠금 해제 수단일 뿐이라는 의견도 있어요.",
+   "useCases": [
+    "아이들을 위한 게임 시간 제한 및 프로필 관리",
+    "물리적 토큰을 이용한 레트로 게임 플레이"
+   ],
+   "vsBefore": "기존 에뮬레이터의 메뉴 방식보다 물리적인 카트리지/CD 경험을 살려 게임 하나하나가 독립된 기기처럼 느껴지게 만들었다고 해요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38846",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38846",
+   "generatedAt": "2026-12-12T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/openai": {
+   "name": "GPT-6.3 Astra",
+   "oneLine": "보고 듣고 몇 시간 동안 작업할 수 있는 OpenAI의 새로운 플래그십 모델이에요.",
+   "what": "OpenAI에서 내놓은 새로운 플래그십 모델이에요. 시각과 청각을 활용하며 몇 시간 동안 작업을 수행할 수 있다고 해요.",
+   "whyGood": "보고 듣는 기능과 함께 장시간 작업이 가능하다는 점이 특징이에요.",
+   "whyHot": "null",
+   "useCases": [
+    "시각 및 청각 기반 작업"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/openai",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/openai",
+   "generatedAt": "2026-12-12T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/roma-2": {
+   "name": "Roma",
+   "oneLine": "AI agent를 위한 to-do list 서비스예요.",
+   "what": "AI agent가 수행해야 할 작업들을 관리하는 to-do list예요.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "AI agent 작업 관리"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/roma-2",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/roma-2",
+   "generatedAt": "2026-12-12T18:30+09:00",
+   "basis": []
+  },
+  "producthunt:https://www.producthunt.com/products/weaver-5": {
+   "name": "Weaver",
+   "oneLine": "이메일과 메시지 논의를 돕는 proactive AI agent예요.",
+   "what": "이메일과 메시지 상의 논의를 처리하는 proactive AI agent예요.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "이메일 논의",
+    "메시지 논의"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/weaver-5",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/weaver-5",
+   "generatedAt": "2026-12-12T18:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-12T12:30+09:00"
+ "updatedAt": "2026-12-12T18:30+09:00"
 }
