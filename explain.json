@@ -9978,7 +9978,103 @@
    "url": "https://news.hada.io/topic?id=38823",
    "generatedAt": "2026-12-12T07:30+09:00",
    "basis": []
+  },
+  "hackernews:50859326": {
+   "name": "GPT-6.3 Astra",
+   "oneLine": "높은 지능과 낮은 비용을 갖춘 OpenAI의 최신 모델",
+   "what": "Artificial Analysis Intelligence Index에서 2위를 기록한 모델이에요. 과학 및 지식 작업 분야에서 앞서 있으며, 최대 24시간 동안 작업할 수 있는 Persistent reasoning 모드를 사용해요.",
+   "whyGood": "만든 쪽은 Claude Fable 5.2 대비 작업당 비용이 약 4배 저렴하고 출력 토큰을 약 6배 적게 사용한다고 해요. 또한 Warmth와 Imagination 수치가 이전 모델보다 높아졌다고 해요.",
+   "whyHot": "Hacker News에서 187점을 받았고 댓글이 62개 달렸어요. 댓글에서는 특정 작업에서 Fable 5.2보다 낫다는 의견과 비용 경쟁력이 높다는 반응이 있어요.",
+   "useCases": [
+    "과학 및 지식 작업",
+    "코딩",
+    "최대 24시간 지속되는 추론 작업"
+   ],
+   "vsBefore": "GPT-6.2 Astra보다 지능 점수가 2점 높고, Warmth와 Imagination 등 여러 지표가 개선되었다고 해요. 다만 환각률(hallucination rate)은 이전보다 높아졌어요.",
+   "tryIt": null,
+   "id": "hackernews:50859326",
+   "source": "hackernews",
+   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+   "generatedAt": "2026-12-12T10:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "hackernews:50856949": {
+   "name": "RISC-V ISA ISO 표준화",
+   "oneLine": "RISC-V ISA 매뉴얼이 ISO/IEC 국제 표준으로 공식 승인되었습니다.",
+   "what": "하드웨어와 소프트웨어 사이의 계약을 정의하는 기술 규칙서인 RISC-V ISA 매뉴얼이 국제 표준이 된 것입니다. Volume I은 일반 사용자 레벨 코드를, Volume II는 OS 커널 같은 특권 소프트웨어를 다룹니다.",
+   "whyGood": "국제 표준으로서 공공 부문 조달 시 요구 사항으로 지정할 수 있고, 장기 사용이 필요한 산업 분야에서 안정성을 제공하며, 파편화를 방지할 수 있습니다.",
+   "whyHot": "Hacker News에서 77점을 기록했습니다. 댓글에서는 표준화로 인해 접근 비용이 발생할지 우려하거나, 여전히 GitHub에서 무료로 볼 수 있다는 반응이 있습니다.",
+   "useCases": [
+    "공공 부문 및 규제 대상 조달",
+    "자동차, 항공우주, 의료, 산업용 시스템",
+    "데이터 센터, IoT, AI"
+   ],
+   "vsBefore": "기존에는 공개된 산업 표준 사양이었으나, 이제는 ISO/IEC 국제 표준으로서 제도적 영속성을 갖추게 되었습니다.",
+   "tryIt": null,
+   "id": "hackernews:50856949",
+   "source": "hackernews",
+   "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/",
+   "generatedAt": "2026-12-12T10:30+09:00",
+   "basis": [
+    "HN 댓글"
+   ]
+  },
+  "announcements:https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/": {
+   "name": "GitHub Copilot usage reporting 개선",
+   "oneLine": "GitHub Copilot 사용량 보고 방식의 집계 오류를 수정한 업데이트예요.",
+   "what": "Copilot code review가 cloud agent 활동으로 잘못 계산되던 버그를 고쳤어요. 또한 하나의 code review가 여러 세션으로 중복 집계되던 것을 한 번만 집계되도록 변경했어요.",
+   "whyGood": "개발자가 각 기능을 실제로 사용하는 방식이 지표에 더 정확하게 반영돼요.",
+   "whyHot": null,
+   "useCases": [
+    "Copilot cloud agent 사용량 확인",
+    "Copilot code review 세션 수 확인"
+   ],
+   "vsBefore": "이전에는 code review가 cloud agent 활동에 포함되거나, 하나의 리뷰가 여러 세션으로 중복 집계되었어요.",
+   "tryIt": null,
+   "id": "announcements:https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+   "source": "announcements",
+   "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+   "generatedAt": "2026-12-12T10:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/": {
+   "name": "datasette-graphql",
+   "oneLine": "SQLite 데이터에 GraphQL 쿼리를 실행하고 AI로 쿼리를 만드는 도구예요.",
+   "what": "datasette-graphql 플러그인을 통해 SQLite 데이터에 GraphQL 엔드포인트를 추가해요. Datasette Agent를 사용하면 AI의 지원을 받아 GraphQL 쿼리를 구성할 수 있어요.",
+   "whyGood": "Datasette Agent를 통해 AI의 도움을 받아 GraphQL 쿼리를 작성할 수 있어요.",
+   "whyHot": null,
+   "useCases": [
+    "SQLite 데이터에 대한 GraphQL 쿼리 실행",
+    "AI를 이용한 GraphQL 쿼리 작성"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "announcements:https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+   "generatedAt": "2026-12-12T10:30+09:00",
+   "basis": []
+  },
+  "papers:2612.15910": {
+   "name": "StruC",
+   "oneLine": "래스터 이미지를 편집 가능한 SVG로 변환하는 기술",
+   "what": "이미지 조건부 SVG 생성 방법이에요. 공간적으로 구조화된 윤곽선 표현을 사용하여 모양, 색상 할당, 그리기 순서를 함께 학습해요.",
+   "whyGood": "만든 쪽은 구조적 복원력과 편집 가능성이 뛰어나며, 래스터 충실도를 유지하면서도 효율적인 추론이 가능하다고 해요.",
+   "whyHot": "Hugging Face 오늘의 논문 추천 35를 기록했어요.",
+   "useCases": [
+    "래스터 이미지에서 편집 가능한 벡터 그래픽 복구",
+    "열린 스트로크, 닫힌 모양, 복합 채우기 지원 SVG 생성"
+   ],
+   "vsBefore": "만든 쪽은 기존 베이스라인 모델들에 비해 구조적 복원과 편집 가능성 측면에서 더 나은 성능을 보인다고 해요.",
+   "tryIt": null,
+   "id": "papers:2612.15910",
+   "source": "papers",
+   "url": "https://huggingface.co/papers/2612.15910",
+   "generatedAt": "2026-12-12T10:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-12T07:30+09:00"
+ "updatedAt": "2026-12-12T10:30+09:00"
 }
