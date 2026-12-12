@@ -10074,7 +10074,102 @@
    "url": "https://huggingface.co/papers/2612.15910",
    "generatedAt": "2026-12-12T10:30+09:00",
    "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38840": {
+   "name": "GPT-6.3 Astra",
+   "oneLine": "비용 효율이 높고 과학·지식 업무에 강한 추론 모델이에요.",
+   "what": "Artificial Analysis Intelligence Index에서 64점으로 2위를 기록한 모델이에요. 최대 추론(max) 설정 시 과학 및 지식 업무에서 강점을 보이며, 코딩 성능도 개선되었어요.",
+   "whyGood": "Claude Fable 5.2와 비교했을 때 과제당 비용이 약 4분의 1 수준으로 저렴하고, 출력 토큰 사용량도 훨씬 적어요.",
+   "whyHot": "AA 지수에서 상위권을 기록하며 성능과 비용 효율을 동시에 보여주고 있어요. 다만, 환각률이 전작보다 높아졌다는 지표도 있어요.",
+   "useCases": [
+    "과학 및 지식 업무",
+    "코딩 에이전트 작업",
+    "자동화 평가"
+   ],
+   "vsBefore": "GPT-6.2 Astra보다 지수가 2점 높고, Claude Fable 5.2와는 코딩 성능 격차를 좁혔어요.",
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38840",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38840",
+   "generatedAt": "2026-12-12T12:30+09:00",
+   "basis": []
+  },
+  "announcements:https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/": {
+   "name": "GPT-6.3 Astra",
+   "oneLine": "GitHub Copilot에서 사용하는 OpenAI의 최신 Astra 모델이에요.",
+   "what": "에이전트 방식의 코딩과 장기 실행 작업, 터미널 작업을 위해 설계된 모델이에요. Visual Studio Code, JetBrains IDEs, Xcode 등 다양한 환경의 모델 선택기에서 사용할 수 있어요.",
+   "whyGood": "만든 쪽은 이 모델이 터미널 작업을 수행할 때 GPT-6.2 Astra와 비슷하거나 더 나은 수준을 보이면서도 토큰과 단계는 훨씬 적게 사용한다고 해요. 또한 코드 리뷰 시 GPT-6.1 Sol보다 실제 이슈를 거의 두 배 가까이 잡아냈다고 설명해요.",
+   "whyHot": null,
+   "useCases": [
+    "agentic coding",
+    "long-running tasks",
+    "terminal work"
+   ],
+   "vsBefore": "만든 쪽은 GPT-6.2 Astra보다 적은 토큰과 단계로 터미널 작업을 수행하며, GPT-6.1 Sol보다 코드 리뷰에서 더 많은 이슈를 잡아낸다고 해요.",
+   "tryIt": null,
+   "id": "announcements:https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+   "source": "announcements",
+   "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+   "generatedAt": "2026-12-12T12:30+09:00",
+   "basis": []
+  },
+  "geeknews:https://news.hada.io/topic?id=38837": {
+   "name": "unslop-anything",
+   "oneLine": "AI 티가 나는 UI를 찾아 고치는 에이전트 스킬",
+   "what": "모바일 앱, 웹앱, 웹사이트에서 AI 디자인 느낌이 나거나 사용을 방해하는 문제를 찾아냅니다. 실행 중인 앱의 화면과 동작을 확인한 뒤, 코드에서 발견한 문제의 파일과 줄 번호를 표시하며 기존 디자인 기준을 유지하며 수정합니다.",
+   "whyGood": "Android의 Material 3나 iPhone의 HIG 같은 기존 디자인 기준을 유지하며 수정할 수 있습니다. review로 문제 확인만 하거나 treat로 코드 수정과 결과 확인까지 진행할 수 있습니다.",
+   "whyHot": null,
+   "useCases": [
+    "조작을 막는 UI 수정",
+    "모바일 앱에 잘못 옮겨진 웹 디자인 수정",
+    "어디서나 보이는 기본 디자인 수정",
+    "정보를 주지 않는 숫자와 문구 수정"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "geeknews:https://news.hada.io/topic?id=38837",
+   "source": "geeknews",
+   "url": "https://news.hada.io/topic?id=38837",
+   "generatedAt": "2026-12-12T12:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/11/gpt-63-astra/": {
+   "name": "GPT-6.3 Astra",
+   "oneLine": "오디오, 비디오, 지속 추론이 가능한 OpenAI의 플래그십 모델이에요.",
+   "what": "Responses API를 통해 오디오를 직접 보내거나 비디오 이해 도구를 사용할 수 있어요. 또한 persistent reasoning 모드를 사용하면 모델이 목표를 달성할 때까지 최대 24시간 동안 작업할 수 있는 멀티모달 모델이에요.",
+   "whyGood": "만든 쪽은 API 제공 속도를 25% 높여 역대 가장 빠른 프론티어 모델이라고 해요. 또한 GPT-6.2 Astra보다 사용량을 3배 늘려 더 많은 사람이 사용할 수 있게 했어요.",
+   "whyHot": "Twitter에 새로운 Astra를 사용해 만든 인상적인 3D 장면 예시들이 올라오고 있어요.",
+   "useCases": [
+    "오디오 직접 전송 및 분석",
+    "비디오 이해 도구를 활용한 영상 검사",
+    "최대 24시간 동안 지속되는 복잡한 추론 작업"
+   ],
+   "vsBefore": "OpenAI의 발표에 따르면 Terminal-Bench 4.1에서 Gemini 4 Neon과 Claude Fable 5.2보다 높은 점수를 기록했으며, Fable 5.2 대비 작업당 비용은 10분의 1 수준이라고 해요.",
+   "tryIt": "reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}",
+   "id": "announcements:https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+   "generatedAt": "2026-12-12T12:30+09:00",
+   "basis": []
+  },
+  "announcements:https://simonwillison.net/2026/Dec/11/datasette-graphql/": {
+   "name": "datasette-graphql 3.2a0",
+   "oneLine": "SQLite 데이터베이스를 위한 자동 GraphQL API 제공 플러그인",
+   "what": "SQLite 데이터베이스에 자동으로 GraphQL API를 만들어주는 Datasette 플러그인이에요. Datasette Agent와 함께 설치하면 에이전트가 GraphQL 쿼리를 작성하고 테스트하는 도구를 가질 수 있어요.",
+   "whyGood": "Datasette Agent와 연동하여 쿼리 작성 및 테스트를 도울 수 있는 도구를 제공해요.",
+   "whyHot": null,
+   "useCases": [
+    "SQLite 데이터베이스에 GraphQL API 구축",
+    "Datasette Agent를 활용한 GraphQL 쿼리 작성 및 테스트"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "announcements:https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+   "source": "announcements",
+   "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+   "generatedAt": "2026-12-12T12:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-12T10:30+09:00"
+ "updatedAt": "2026-12-12T12:30+09:00"
 }
