@@ -10256,7 +10256,113 @@
    "url": "https://www.producthunt.com/products/weaver-5",
    "generatedAt": "2026-12-12T18:30+09:00",
    "basis": []
+  },
+  "github:twobirdsfly/Hentai-Park": {
+   "name": "Hentai-Park",
+   "oneLine": "다양한 성인용 콘텐츠를 한곳에서 모아보는 통합 클라이언트",
+   "what": "이미지, 영상, 음성, 소설, 게임 등 여러 사이트의 리소스를 통합 검색하고 관리하는 도구예요. 콘텐츠를 읽거나 시청하고, 구독하거나 오프라인으로 다운로드할 수 있는 기능을 제공해요.",
+   "whyGood": "여러 사이트를 돌아다닐 필요 없이 통합 검색과 랭킹 확인이 가능해요. 번역, 필터링, 프라이버시 보호 기능도 갖추고 있어요.",
+   "whyHot": "오늘 하루에만 스타가 1,638개 늘어났고, 전체 스타는 8,948개를 기록했어요.",
+   "useCases": [
+    "다양한 사이트의 콘텐츠 통합 검색",
+    "만화, 영상, 소설 등의 읽기 및 시청",
+    "콘텐츠 오프라인 다운로드 및 관리"
+   ],
+   "vsBefore": "만든 쪽은 여러 사이트를 일일이 찾는 번거로움을 해결하기 위해 개발했다고 해요.",
+   "tryIt": null,
+   "id": "github:twobirdsfly/Hentai-Park",
+   "source": "github",
+   "url": "https://github.com/twobirdsfly/Hentai-Park",
+   "generatedAt": "2026-12-12T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:BaaRai/ARTEX": {
+   "name": "ARTEX",
+   "oneLine": "증거를 기반으로 동작하는 자율 침투 테스트 시스템",
+   "what": "LLM을 사용하여 목표를 스스로 분해하고 실행하는 보안 플랫폼이에요. Planner가 계획을 세우면 Worker가 실제 도구를 사용해 공격을 수행하고, 그 결과를 두 개의 그래프(Asset, Exploration)에 기록해요.",
+   "whyGood": "단순한 채팅 도구가 아니라 실제 도구를 실행하며, 모든 발견 사항이 실제 HTTP 요청/응답 데이터와 연결되어 증거를 제공해요. 또한 사용자가 개입할 수 있는 Human-in-the-loop 기능과 예산/범위 제한 기능이 있어요.",
+   "whyHot": "오늘 하루에만 스타가 1,501개 늘어났고, 전체 스타는 38,497개를 기록하며 GitHub Trending 목록에 올랐어요.",
+   "useCases": [
+    "자율적인 보안 취약점 점검",
+    "공격 경로 및 자산 탐색",
+    "증거 기반의 침투 테스트 수행"
+   ],
+   "vsBefore": "단순히 스캐너를 채팅으로 돌리는 방식과 달리, Planner와 Worker가 협업하여 목표를 달성할 때까지 폐쇄 루프(closed loop)로 동작해요.",
+   "tryIt": "git clone https://github.com/BaaRai/ARTEX.git\ncd ARTEX\ncp .env.example .env\ndocker compose build artex artex-runner\ndocker compose --profile build-only build artex-worker artex-egress-proxy\ndocker compose up -d",
+   "id": "github:BaaRai/ARTEX",
+   "source": "github",
+   "url": "https://github.com/BaaRai/ARTEX",
+   "generatedAt": "2026-12-12T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:jub0t/Concat": {
+   "name": "Concat",
+   "oneLine": "로컬에서 실행되는 오픈소스 크로스 플랫폼 비디오 에디터",
+   "what": "CapCut의 오픈소스 대안을 표방하는 무료 비디오 편집 도구예요. 자동 자막, 음성 분리, 배경 제거 등 다양한 AI 기능을 제공하며 모든 데이터는 사용자 기기에만 저장돼요.",
+   "whyGood": "워터마크, 계정 생성, 구독 결제가 전혀 필요 없어요. AI 모델을 포함한 모든 기능이 100% 로컬에서 돌아가서 보안과 오프라인 작업에 유리해요.",
+   "whyHot": "오늘 하루에만 스타가 379개 늘어났고, GitHub Trending Rust 목록에 올라와 있어요.",
+   "useCases": [
+    "TikTok, Reels, Shorts 제작",
+    "YouTube 영상 편집",
+    "튜토리얼 및 화면 녹화",
+    "팟캐스트 클립 제작"
+   ],
+   "vsBefore": "기존 도구들과 달리 워터마크나 유료 결제 유도가 없고, 영상이 서버로 업로드되지 않아요.",
+   "tryIt": "cd src\ncargo run -p concat",
+   "id": "github:jub0t/Concat",
+   "source": "github",
+   "url": "https://github.com/jub0t/Concat",
+   "generatedAt": "2026-12-12T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "github:KKKKhazix/khazix-skills": {
+   "name": "Khazix Skills",
+   "oneLine": "AI Agent의 능력을 확장하는 구조화된 명령어 세트",
+   "what": "Agent가 직접 로드하여 사용할 수 있는 구조화된 명령어 집합이에요. Claude Code, Codex, Cursor 등 Agent Skills 표준을 지원하는 40개 이상의 도구에서 바로 쓸 수 있어요.",
+   "whyGood": "사용자가 직접 프로젝트에서 사용하며 검증한 실용적인 기능들로 구성되어 있어요.",
+   "whyHot": "GitHub Trending Python 목록에 올랐으며, 오늘 하루에만 스타가 321개 늘어났어요.",
+   "useCases": [
+    "다중 모델 협업(agent-cast)",
+    "목표 정의 및 태스크 분해(leader)",
+    "디스크 저장 공간 분석 및 정리(storage-analyzer)",
+    "AI 뉴스 및 트렌드 조회(aihot)",
+    "프로젝트 문서 및 메모리 정렬(neat-freak)",
+    "제품/기업 심층 분석 보고서 생성(hv-analysis)",
+    "특정 스타일의 글쓰기(khazix-writer)"
+   ],
+   "vsBefore": "기존의 단순 대화와 달리, Agent가 스스로 계획을 세우고 도구를 사용하며 장시간 작업을 수행할 수 있도록 돕는 '목표(Goal)' 중심의 협업이 가능해요.",
+   "tryIt": "帮我安装这个 skill：https://github.com/KKKKhazix/khazix-skills/tree/main/<skill-name>",
+   "id": "github:KKKKhazix/khazix-skills",
+   "source": "github",
+   "url": "https://github.com/KKKKhazix/khazix-skills",
+   "generatedAt": "2026-12-12T21:30+09:00",
+   "basis": [
+    "README"
+   ]
+  },
+  "producthunt:https://www.producthunt.com/products/soloriff": {
+   "name": "SoloRiff",
+   "oneLine": "구매 가능성이 높은 대상에게만 메시지를 쓰는 AI 영업 에이전트",
+   "what": "구매할 확률이 높은 사람을 찾아 메시지를 작성하는 AI sales agent입니다.",
+   "whyGood": null,
+   "whyHot": null,
+   "useCases": [
+    "AI 영업"
+   ],
+   "vsBefore": null,
+   "tryIt": null,
+   "id": "producthunt:https://www.producthunt.com/products/soloriff",
+   "source": "producthunt",
+   "url": "https://www.producthunt.com/products/soloriff",
+   "generatedAt": "2026-12-12T21:30+09:00",
+   "basis": []
   }
  },
- "updatedAt": "2026-12-12T18:30+09:00"
+ "updatedAt": "2026-12-12T21:30+09:00"
 }
